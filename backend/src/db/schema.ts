@@ -1,9 +1,40 @@
 import { sql } from 'drizzle-orm'
 import { integer, sqliteTable, text, uniqueIndex, index } from 'drizzle-orm/sqlite-core'
 
+export const users = sqliteTable('users', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  name: text('name').notNull(),
+  email: text('email').notNull(),
+  folio: text('folio').notNull(),
+  passwordHash: text('password_hash').notNull(),
+  role: text('role', { enum: ['student', 'editor', 'admin'] }).notNull().default('student'),
+  targetCareer: text('target_career').notNull().default(''),
+  defaultModuleSlugs: text('default_module_slugs', { mode: 'json' }).$type<string[] | null>(),
+  isActive: integer('is_active', { mode: 'boolean' }).notNull().default(true),
+  createdAt: text('created_at').notNull().default(sql`(datetime('now'))`),
+  updatedAt: text('updated_at').notNull().default(sql`(datetime('now'))`),
+}, (t) => [
+  // Explicit unique indexes (instead of column .unique()) keep drizzle-kit push from
+  // emitting duplicated CREATE INDEX statements when it has to rebuild a table.
+  uniqueIndex('users_email_unique').on(t.email),
+  uniqueIndex('users_folio_unique').on(t.folio),
+])
+
+export const sessions = sqliteTable('sessions', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  userId: integer('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  tokenHash: text('token_hash').notNull(),
+  expiresAt: integer('expires_at', { mode: 'number' }).notNull(),
+  createdAt: text('created_at').notNull().default(sql`(datetime('now'))`),
+}, (t) => [
+  uniqueIndex('sessions_token_hash_unique').on(t.tokenHash),
+  index('sessions_user_idx').on(t.userId),
+  index('sessions_expires_idx').on(t.expiresAt),
+])
+
 export const areas = sqliteTable('areas', {
   id: integer('id').primaryKey({ autoIncrement: true }),
-  slug: text('slug').notNull().unique(),
+  slug: text('slug').notNull(),
   name: text('name').notNull(),
   kind: text('kind', { enum: ['transversal', 'modulo', 'diagnostico'] }).notNull(),
   isModule: integer('is_module', { mode: 'boolean' }).notNull().default(false),
@@ -13,7 +44,9 @@ export const areas = sqliteTable('areas', {
   questionQuota: integer('question_quota').notNull(),
   description: text('description').notNull().default(''),
   sortOrder: integer('sort_order').notNull().default(0),
-})
+}, (t) => [
+  uniqueIndex('areas_slug_unique').on(t.slug),
+])
 
 export const subareas = sqliteTable('subareas', {
   id: integer('id').primaryKey({ autoIncrement: true }),
@@ -28,15 +61,17 @@ export const subareas = sqliteTable('subareas', {
 
 export const passages = sqliteTable('passages', {
   id: integer('id').primaryKey({ autoIncrement: true }),
-  slug: text('slug').notNull().unique(),
+  slug: text('slug').notNull(),
   title: text('title'),
   text: text('text').notNull(),
   areaId: integer('area_id').notNull().references(() => areas.id, { onDelete: 'cascade' }),
-})
+}, (t) => [
+  uniqueIndex('passages_slug_unique').on(t.slug),
+])
 
 export const questions = sqliteTable('questions', {
   id: integer('id').primaryKey({ autoIncrement: true }),
-  slug: text('slug').notNull().unique(),
+  slug: text('slug').notNull(),
   areaId: integer('area_id').notNull().references(() => areas.id, { onDelete: 'cascade' }),
   subareaId: integer('subarea_id').notNull().references(() => subareas.id, { onDelete: 'restrict' }),
   topic: text('topic').notNull().default(''),
@@ -44,9 +79,10 @@ export const questions = sqliteTable('questions', {
   prompt: text('prompt').notNull(),
   imageUrl: text('image_url'),
   difficulty: text('difficulty', { enum: ['easy', 'medium', 'hard'] }).notNull().default('medium'),
-  status: text('status', { enum: ['draft', 'active', 'pilot'] }).notNull().default('active'),
+  status: text('status', { enum: ['draft', 'active', 'pilot', 'archived'] }).notNull().default('active'),
   createdAt: text('created_at').notNull().default(sql`(datetime('now'))`),
 }, (t) => [
+  uniqueIndex('questions_slug_unique').on(t.slug),
   index('questions_area_idx').on(t.areaId),
   index('questions_subarea_idx').on(t.subareaId),
   index('questions_status_idx').on(t.status),
@@ -65,6 +101,7 @@ export const questionOptions = sqliteTable('question_options', {
 
 export const examAttempts = sqliteTable('exam_attempts', {
   id: text('id').primaryKey(),
+  userId: integer('user_id').references(() => users.id, { onDelete: 'set null' }),
   folio: text('folio').notNull(),
   mode: text('mode', { enum: ['full', 'practice', 'retry_wrong'] }).notNull(),
   selectedModuleSlugs: text('selected_module_slugs', { mode: 'json' }).$type<string[]>().notNull().default(sql`'[]'`),
@@ -84,6 +121,7 @@ export const examAttempts = sqliteTable('exam_attempts', {
 }, (t) => [
   index('attempts_status_idx').on(t.status),
   index('attempts_started_idx').on(t.startedAt),
+  index('attempts_user_idx').on(t.userId),
 ])
 
 export const attemptQuestions = sqliteTable('attempt_questions', {
@@ -104,12 +142,24 @@ export const questionReports = sqliteTable('question_reports', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   questionSlug: text('question_slug').notNull(),
   attemptId: text('attempt_id'),
+  userId: integer('user_id').references(() => users.id, { onDelete: 'set null' }),
   reason: text('reason').notNull(),
   notes: text('notes').notNull().default(''),
+  status: text('status', { enum: ['open', 'resolved', 'dismissed'] }).notNull().default('open'),
+  resolutionNotes: text('resolution_notes'),
+  resolvedBy: integer('resolved_by').references(() => users.id, { onDelete: 'set null' }),
+  resolvedAt: text('resolved_at'),
   createdAt: text('created_at').notNull().default(sql`(datetime('now'))`),
-})
+}, (t) => [
+  index('reports_status_idx').on(t.status),
+  index('reports_question_idx').on(t.questionSlug),
+  index('reports_user_idx').on(t.userId),
+])
 
+export type UserRow = typeof users.$inferSelect
+export type SessionRow = typeof sessions.$inferSelect
 export type AreaRow = typeof areas.$inferSelect
 export type QuestionRow = typeof questions.$inferSelect
 export type AttemptRow = typeof examAttempts.$inferSelect
 export type AttemptQuestionRow = typeof attemptQuestions.$inferSelect
+export type QuestionReportRow = typeof questionReports.$inferSelect

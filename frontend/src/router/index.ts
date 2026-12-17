@@ -1,38 +1,50 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useExamStore } from '../stores/examStore'
+import { useAuthStore } from '../stores/authStore'
 import SetupView from '../views/SetupView.vue'
-import AccessView from '../views/AccessView.vue'
-import ExamView from '../views/ExamView.vue'
-import ResultsView from '../views/ResultsView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
-  scrollBehavior() {
-    return { top: 0 }
-  },
+  scrollBehavior() { return { top: 0 } },
   routes: [
     { path: '/', name: 'setup', component: SetupView },
-    { path: '/acceso', name: 'access', component: AccessView },
-    { path: '/examen', name: 'exam', component: ExamView },
-    { path: '/resultados', name: 'results', component: ResultsView },
-    { path: '/:pathMatch(.*)*', redirect: '/' },
+    { path: '/login', name: 'login', component: () => import('../views/LoginView.vue'), meta: { guestOnly: true } },
+    { path: '/registro', name: 'register', component: () => import('../views/RegisterView.vue'), meta: { guestOnly: true } },
+    { path: '/perfil', name: 'profile', component: () => import('../views/ProfileView.vue'), meta: { requiresAuth: true } },
+    { path: '/historial', name: 'history', component: () => import('../views/HistoryView.vue'), meta: { requiresAuth: true } },
+    { path: '/admin', name: 'admin', component: () => import('../views/AdminView.vue'), meta: { requiresAuth: true, roles: ['editor', 'admin'] } },
+    { path: '/acceso', name: 'access', component: () => import('../views/AccessView.vue'), meta: { requiresAuth: true } },
+    { path: '/examen', name: 'exam', component: () => import('../views/ExamView.vue'), meta: { requiresAuth: true } },
+    { path: '/resultados/:id?', name: 'results', component: () => import('../views/ResultsView.vue'), meta: { requiresAuth: true } },
+    { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('../views/NotFoundView.vue') },
   ],
 })
 
-router.beforeEach((to) => {
+let hydratedOnce = false
+
+router.beforeEach(async (to) => {
+  const auth = useAuthStore()
   const store = useExamStore()
+  if (!hydratedOnce) {
+    await auth.hydrate()
+    store.hydrateForCurrentUser()
+    hydratedOnce = true
+  }
+
+  const isAuth = auth.isAuthenticated
+  const roles = (to.meta.roles as string[] | undefined) || null
+  if (to.meta.requiresAuth && !isAuth) {
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
+  if (to.meta.guestOnly && isAuth) return { name: 'setup' }
+  if (roles && (!auth.user || !roles.includes(auth.user.role))) return { name: 'setup' }
+
   const hasActive = !!store.attempt && (store.attempt.status === 'active' || store.attempt.status === 'paused')
   const hasFinished = !!store.attempt && store.attempt.status === 'finished' && !!store.lastResult
 
-  if (to.name === 'exam' && !hasActive) {
-    return hasFinished ? { name: 'results' } : { name: 'setup' }
-  }
-  if (to.name === 'access' && !hasActive && !store.setupDraft) {
-    return { name: 'setup' }
-  }
-  if (to.name === 'results' && !hasFinished) {
-    return hasActive ? { name: 'exam' } : { name: 'setup' }
-  }
+  if (to.name === 'exam' && !hasActive) return hasFinished ? { name: 'results' } : { name: 'setup' }
+  if (to.name === 'access' && !hasActive && !store.setupDraft) return { name: 'setup' }
+  if (to.name === 'results' && !to.params.id && !hasFinished && !hasActive) return { name: 'setup' }
   return true
 })
 

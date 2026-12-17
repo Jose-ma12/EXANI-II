@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import katex from 'katex'
+import DOMPurify from 'dompurify'
 
 const props = withDefaults(
   defineProps<{
@@ -20,20 +21,15 @@ function escapeHtml(input: string): string {
 }
 
 function renderMarkdownSafe(escaped: string): string {
-  // bold **text**
   let out = escaped.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-  // underline __text__
   out = out.replace(/__(.+?)__/g, '<u>$1</u>')
-  // italic *text* (simple)
   out = out.replace(/(^|[^\*])\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '$1<em>$2</em>')
-  // line breaks
   out = out.replace(/\n/g, '<br />')
   return out
 }
 
 function renderWithKatex(raw: string): string {
   const escaped = escapeHtml(raw)
-  // Extract math segments first to avoid markdown mangling them.
   const segments: { type: 'text' | 'math'; content: string; display: boolean }[] = []
   let i = 0
   while (i < escaped.length) {
@@ -47,20 +43,16 @@ function renderWithKatex(raw: string): string {
     }
     if (escaped[i] === '$') {
       const end = escaped.indexOf('$', i + 1)
-      // avoid matching $$ again and avoid empty
       if (end !== -1 && end > i + 1) {
         const content = escaped.slice(i + 1, end)
-        // Heuristic: skip if contains newline for inline
         segments.push({ type: 'math', content, display: false })
         i = end + 1
         continue
       }
     }
-    // read until next $
     let next = escaped.indexOf('$', i)
     if (next === -1) next = escaped.length
     if (next === i) {
-      // lone dollar sign, treat as text
       segments.push({ type: 'text', content: '$', display: false })
       i += 1
     } else {
@@ -72,7 +64,6 @@ function renderWithKatex(raw: string): string {
   return segments
     .map((seg) => {
       if (seg.type === 'text') return renderMarkdownSafe(seg.content)
-      // unescape HTML entities for KaTeX input (we escaped earlier)
       const math = seg.content
         .replace(/&amp;/g, '&')
         .replace(/&lt;/g, '<')
@@ -93,7 +84,13 @@ function renderWithKatex(raw: string): string {
     .join('')
 }
 
-const rendered = computed(() => renderWithKatex(props.text || ''))
+const rendered = computed(() => {
+  const html = renderWithKatex(props.text || '')
+  return DOMPurify.sanitize(html, {
+    USE_PROFILES: { html: true, svg: true, mathMl: true },
+    ADD_ATTR: ['class', 'style', 'aria-hidden', 'xmlns', 'encoding'],
+  })
+})
 </script>
 
 <template>

@@ -1,14 +1,25 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, onMounted, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { BarChart3, CheckCircle2, FileText, Home, RefreshCcw, RotateCcw, XCircle } from '@lucide/vue'
 import { useExamStore } from '../stores/examStore'
 import MathText from '../components/common/MathText.vue'
+import ReportQuestionModal from '../components/common/ReportQuestionModal.vue'
 
 const router = useRouter()
+const route = useRoute()
 const store = useExamStore()
 
+// /resultados/:id opened directly (bookmark, refresh, history link): fetch it from the server
+onMounted(async () => {
+  const id = typeof route.params.id === 'string' ? route.params.id : ''
+  if (!id || (store.attempt?.id === id && store.lastResult)) return
+  const res = await store.loadAttemptFromServer(id)
+  if (!res?.report) await router.replace({ name: 'history' })
+})
+
 const filter = ref<'all' | 'incorrect' | 'unanswered' | 'flagged'>('all')
+const reportQuestionId = ref<string | null>(null)
 
 const result = computed(() => store.lastResult)
 const attempt = computed(() => store.attempt)
@@ -215,9 +226,12 @@ function newSimulation() {
                 <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{{ item.question.areaName }} · {{ item.question.topic }}</p>
                 <p class="mt-1 text-sm font-medium text-slate-900 dark:text-slate-100">Reactivo {{ idx + 1 }}</p>
               </div>
-              <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold" :class="statusClass(item)">
-                {{ statusLabel(item) }}
-              </span>
+              <div class="flex items-center gap-2">
+                <button type="button" class="text-xs font-medium text-slate-600 underline-offset-2 hover:underline dark:text-slate-300" @click="reportQuestionId = item.question.id">Reportar</button>
+                <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold" :class="statusClass(item)">
+                  {{ statusLabel(item) }}
+                </span>
+              </div>
             </div>
 
             <MathText :text="item.question.prompt" class="mt-3 text-sm text-slate-800 dark:text-slate-100" />
@@ -261,6 +275,7 @@ function newSimulation() {
         </div>
       </section>
     </main>
+    <ReportQuestionModal :open="!!reportQuestionId" :question-id="reportQuestionId || ''" :attempt-id="attempt.id" @close="reportQuestionId = null" />
   </div>
 
   <div v-else class="flex min-h-screen items-center justify-center p-6">

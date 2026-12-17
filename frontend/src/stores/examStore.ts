@@ -1,8 +1,20 @@
 import { defineStore } from 'pinia'
 import { examService } from '../services/examService'
+import { useAuthStore } from './authStore'
 import type { AccessData, AnswerOptionId, Attempt, AttemptResult, ExamConfig } from '../types/exam'
 
-const STORAGE_KEY = 'exani-simulador-v1'
+const STORAGE_BASE = 'exani-simulador-v1'
+// Theme is a device preference, shared by every account
+const THEME_KEY = `${STORAGE_BASE}:theme`
+
+function loadTheme(): boolean | null {
+  try {
+    const v = localStorage.getItem(THEME_KEY)
+    return v === null ? null : v === 'dark'
+  } catch {
+    return null
+  }
+}
 
 interface PersistedState {
   attempt: Attempt | null
@@ -13,12 +25,23 @@ interface PersistedState {
   accessDraft: AccessData
 }
 
+function storageKey(uid?: number | 'anon') {
+  if (uid !== undefined) return `${STORAGE_BASE}:u:${uid}`
+  // Lazy import guard: auth store may not be ready during initial module eval
+  try {
+    const auth = useAuthStore()
+    return `${STORAGE_BASE}:u:${auth.user?.id ?? 'anon'}`
+  } catch {
+    return `${STORAGE_BASE}:u:anon`
+  }
+}
+
 function defaultConfig(): ExamConfig {
   return {
     mode: 'simulacro',
     moduleIds: ['calculo', 'fisica'],
     includeEnglish: true,
-    simulateAccess: true,
+    simulateAccess: false,
     durationMinutes: 270,
     pauseAllowed: false,
   }
@@ -26,9 +49,9 @@ function defaultConfig(): ExamConfig {
 
 function defaultAccess(): AccessData {
   return {
-    folio: 'EXA-2026-001234',
-    password: 'demo1234',
-    nombre: 'Sustentante de prueba',
+    folio: '',
+    password: '',
+    nombre: '',
     sede: 'En línea',
     accepted: false,
     sessionSelected: false,
@@ -37,13 +60,13 @@ function defaultAccess(): AccessData {
 
 function loadState(): PersistedState {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(storageKey())
     if (!raw) throw new Error('no state')
     const parsed = JSON.parse(raw) as Partial<PersistedState>
     return {
       attempt: parsed.attempt ?? null,
       lastResult: parsed.lastResult ?? null,
-      darkMode: parsed.darkMode ?? false,
+      darkMode: loadTheme() ?? parsed.darkMode ?? false,
       showTimer: parsed.showTimer ?? true,
       setupDraft: { ...defaultConfig(), ...(parsed.setupDraft ?? {}) },
       accessDraft: { ...defaultAccess(), ...(parsed.accessDraft ?? {}) },
@@ -52,7 +75,7 @@ function loadState(): PersistedState {
     return {
       attempt: null,
       lastResult: null,
-      darkMode: false,
+      darkMode: loadTheme() ?? false,
       showTimer: true,
       setupDraft: defaultConfig(),
       accessDraft: defaultAccess(),
@@ -61,7 +84,10 @@ function loadState(): PersistedState {
 }
 
 function persist(state: PersistedState) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+  try {
+    localStorage.setItem(storageKey(), JSON.stringify(state))
+    localStorage.setItem(THEME_KEY, state.darkMode ? 'dark' : 'light')
+  } catch { /* storage unavailable */ }
 }
 
 export const useExamStore = defineStore('exam', {
@@ -111,23 +137,12 @@ export const useExamStore = defineStore('exam', {
       document.documentElement.classList.toggle('dark', value)
       this._persist()
     },
-
-    toggleDarkMode() {
-      this.setDarkMode(!this.darkMode)
-    },
-
-    setShowTimer(value: boolean) {
-      this.showTimer = value
-      this._persist()
-    },
-
-    applyTheme() {
-      document.documentElement.classList.toggle('dark', this.darkMode)
-    },
+    toggleDarkMode() { this.setDarkMode(!this.darkMode) },
+    setShowTimer(value: boolean) { this.showTimer = value; this._persist() },
+    applyTheme() { document.documentElement.classList.toggle('dark', this.darkMode) },
 
     updateSetupDraft(patch: Partial<ExamConfig>) {
       this.setupDraft = { ...this.setupDraft, ...patch }
-      // keep duration coherent
       if (this.setupDraft.mode === 'simulacro') {
         this.setupDraft.durationMinutes = 270
         this.setupDraft.pauseAllowed = false
@@ -143,9 +158,36 @@ export const useExamStore = defineStore('exam', {
       this._persist()
     },
 
-    resetAccessDraft() {
+    resetAccessDraft() { this.accessDraft = defaultAccess(); this._persist() },
+
+    hydrateForCurrentUser() {
+      let hasSaved = false
+      try { hasSaved = localStorage.getItem(storageKey()) !== null } catch { /* storage unavailable */ }
+      const carriedDraft = this.setupDraft
+      const loaded = loadState()
+      this.attempt = loaded.attempt
+      this.lastResult = loaded.lastResult
+      this.darkMode = loaded.darkMode
+      this.showTimer = loaded.showTimer
+      // keep the configuration chosen before logging in when the account has nothing saved yet
+      this.setupDraft = hasSaved ? loaded.setupDraft : carriedDraft
+      this.accessDraft = loaded.accessDraft
+      this.warnings = []
+      this.applyTheme()
+    },
+
+    // Must run while auth.user is still set so the user's own key is removed
+    clearForLogout() {
+      try {
+        localStorage.removeItem(storageKey())
+        localStorage.removeItem(storageKey('anon'))
+      } catch { /* storage unavailable */ }
+      this.attempt = null
+      this.lastResult = null
+      this.warnings = []
+      this.loading = false
+      this.setupDraft = defaultConfig()
       this.accessDraft = defaultAccess()
-      this._persist()
     },
 
     async startNewAttempt() {
@@ -181,22 +223,30 @@ export const useExamStore = defineStore('exam', {
       }
     },
 
+    async loadAttemptFromServer(attemptId: string) {
+      this.loading = true
+      try {
+        const config = this.setupDraft
+        const access = this.accessDraft
+        const res = await examService.getAttempt(attemptId, config, access)
+        if (!res) return null
+        this.attempt = res.attempt
+        if (res.report) this.lastResult = res.report
+        this._persist()
+        return res
+      } finally {
+        this.loading = false
+      }
+    },
+
     goToQuestion(index: number) {
       if (!this.attempt) return
       const clamped = Math.max(0, Math.min(index, this.attempt.questions.length - 1))
       this.attempt.currentIndex = clamped
       this._persist()
     },
-
-    nextQuestion() {
-      if (!this.attempt) return
-      this.goToQuestion(this.attempt.currentIndex + 1)
-    },
-
-    prevQuestion() {
-      if (!this.attempt) return
-      this.goToQuestion(this.attempt.currentIndex - 1)
-    },
+    nextQuestion() { if (this.attempt) this.goToQuestion(this.attempt.currentIndex + 1) },
+    prevQuestion() { if (this.attempt) this.goToQuestion(this.attempt.currentIndex - 1) },
 
     selectAnswer(questionId: string, option: AnswerOptionId) {
       if (!this.attempt || this.attempt.status !== 'active') return
@@ -249,7 +299,6 @@ export const useExamStore = defineStore('exam', {
       if (!this.attempt || this.attempt.status !== 'active') return
       if (!this.attempt.expiresAt) return
       if (now >= this.attempt.expiresAt) {
-        // mark as finishing to avoid double-trigger; finishAttempt is async
         this.attempt.expiresAt = now
         void this.finishAttempt(true)
       }
@@ -264,7 +313,6 @@ export const useExamStore = defineStore('exam', {
 
     async finishAttempt(auto = false) {
       if (!this.attempt || this.attempt.status === 'finished' || (this.attempt as any)._finishing) return
-      // guard re-entry
       ;(this.attempt as any)._finishing = true
       this.attempt.status = 'finished'
       this.attempt.finishedAt = Date.now()
