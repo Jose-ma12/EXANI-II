@@ -1,10 +1,10 @@
 import { Router } from 'express'
-import { sqlite } from '../db/index.js'
+import { query } from '../db/index.js'
 
 export const healthRoutes = Router()
 
-healthRoutes.get('/health', (_req, res) => {
-  const row = sqlite.prepare(`SELECT COUNT(*) as count FROM questions WHERE status = 'active'`).get() as { count: number }
-  const areas = sqlite.prepare(`SELECT COUNT(*) as count FROM areas`).get() as { count: number }
+healthRoutes.get('/health', async (_req, res) => {
+  const row = (await query.get<{ count: number }>(`SELECT COUNT(*) as count FROM questions WHERE status = 'active'`))!
+  const areas = (await query.get<{ count: number }>(`SELECT COUNT(*) as count FROM areas`))!
   res.json({ ok: true, service: 'exani-backend', questionsLoaded: row.count, areasLoaded: areas.count })
 })

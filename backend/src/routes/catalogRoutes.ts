@@ -1,12 +1,12 @@
 import { Router } from 'express'
-import { sqlite } from '../db/index.js'
+import { query } from '../db/index.js'
 
 export const catalogRoutes = Router()
 
-catalogRoutes.get('/catalog', (_req, res) => {
-  const areas = sqlite.prepare(`SELECT * FROM areas ORDER BY sort_order, id`).all() as any[]
-  const subareas = sqlite.prepare(`SELECT * FROM subareas ORDER BY area_id, sort_order, id`).all() as any[]
-  const counts = sqlite.prepare(`SELECT area_id, COUNT(*) as available FROM questions WHERE status = 'active' GROUP BY area_id`).all() as any[]
+catalogRoutes.get('/catalog', async (_req, res) => {
+  const areas = await query.all(`SELECT * FROM areas ORDER BY sort_order, id`)
+  const subareas = await query.all(`SELECT * FROM subareas ORDER BY area_id, sort_order, id`)
+  const counts = await query.all(`SELECT area_id, COUNT(*) as available FROM questions WHERE status = 'active' GROUP BY area_id`)
   const countMap = new Map<number, number>(counts.map((c) => [c.area_id, c.available]))
 
   const payload = areas.map((a) => ({

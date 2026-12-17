@@ -1,4 +1,4 @@
-﻿import { sqlite } from '../db/index.js'
+import { query, type Query } from '../db/index.js'
 
 export interface ScoredArea {
   areaId: string
@@ -31,8 +31,8 @@ export interface ScoredQuestion {
   explanations: Record<'A' | 'B' | 'C', string>
 }
 
-export function scoreAttempt(attemptId: string) {
-  const rows = sqlite.prepare(`
+export async function scoreAttempt(attemptId: string, db: Query = query) {
+  const rows = await db.all(`
     SELECT aq.position, aq.selected_option, aq.option_order,
            q.id as qid, q.slug as qslug, q.topic, q.prompt, q.image_url,
            a.slug as area_slug, a.name as area_name, a.kind as area_kind, a.is_diagnostic,
@@ -45,14 +45,16 @@ export function scoreAttempt(attemptId: string) {
     LEFT JOIN passages p ON p.id = q.passage_id
     WHERE aq.attempt_id = ?
     ORDER BY aq.position
-  `).all(attemptId) as any[]
+  `, [attemptId])
 
-  const optionRowsStmt = sqlite.prepare(`SELECT label, text, is_correct, explanation FROM question_options WHERE question_id = ? ORDER BY label`)
+  const optionRows = rows.length
+    ? await db.all(`SELECT question_id, label, text, is_correct, explanation FROM question_options WHERE question_id = ANY(?::int[]) ORDER BY question_id, label`, [rows.map((r) => r.qid)])
+    : []
   const scored: ScoredQuestion[] = []
 
   for (const r of rows) {
-    const opts = optionRowsStmt.all(r.qid) as any[]
-    const correct = opts.find((o) => o.is_correct === 1)
+    const opts = optionRows.filter((o) => o.question_id === r.qid)
+    const correct = opts.find((o) => o.is_correct === true)
     const correctOption = (correct?.label ?? 'A') as 'A' | 'B' | 'C'
     const selected = (r.selected_option ?? null) as 'A' | 'B' | 'C' | null
     const explanations = { A: '', B: '', C: '' } as Record<'A' | 'B' | 'C', string>

@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction, CookieOptions } from 'express'
 import { env } from '../config/env.js'
-import { sqlite } from '../db/index.js'
+import { query } from '../db/index.js'
 import { timingSafeEqual } from 'node:crypto'
 import { sha256 } from '../utils/auth.js'
 
@@ -32,27 +32,27 @@ export function clearSessionCookieOptions(): CookieOptions {
   return rest
 }
 
-function getUserBySessionToken(token: string): AuthUser | undefined {
+async function getUserBySessionToken(token: string): Promise<AuthUser | undefined> {
   const tokenHash = sha256(token)
-  const row = sqlite.prepare(`
-    SELECT u.id, u.email, u.name, u.folio, u.role, u.is_active as isActive, s.expires_at as expiresAt
+  const row = await query.get(`
+    SELECT u.id, u.email, u.name, u.folio, u.role, u.is_active as "isActive", s.expires_at as "expiresAt"
     FROM sessions s
     JOIN users u ON u.id = s.user_id
     WHERE s.token_hash = ?
-  `).get(tokenHash) as any
+  `, [tokenHash])
   if (!row) return undefined
   if (Number(row.expiresAt) <= Date.now()) {
-    sqlite.prepare(`DELETE FROM sessions WHERE token_hash = ?`).run(tokenHash)
+    await query.run(`DELETE FROM sessions WHERE token_hash = ?`, [tokenHash])
     return undefined
   }
   if (!row.isActive) return undefined
   return { id: row.id, email: row.email, name: row.name, folio: row.folio, role: row.role, isActive: !!row.isActive }
 }
 
-export function attachUser(req: Request, _res: Response, next: NextFunction) {
+export async function attachUser(req: Request, _res: Response, next: NextFunction) {
   const token = req.cookies?.[env.SESSION_COOKIE_NAME]
   if (typeof token === 'string' && token.length > 10) {
-    const user = getUserBySessionToken(token)
+    const user = await getUserBySessionToken(token)
     if (user) { req.user = user; req.sessionToken = token }
   }
   next()

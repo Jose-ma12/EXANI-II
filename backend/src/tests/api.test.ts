@@ -1,7 +1,8 @@
-import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import request from 'supertest'
 
-process.env.DATABASE_URL = ':memory:'
+// Real PostgreSQL if TEST_DATABASE_URL is set (its data is wiped!); otherwise in-memory PGlite.
+process.env.DATABASE_URL = process.env.TEST_DATABASE_URL || 'pglite://memory'
 process.env.NODE_ENV = 'test'
 process.env.ADMIN_API_KEY = 'test-admin-key'
 process.env.SESSION_COOKIE_NAME = 'exani_session_test'
@@ -12,21 +13,24 @@ process.env.SEED_STUDENT_EMAIL = 'student@test.local'
 process.env.SEED_STUDENT_PASSWORD = 'Test-Student-Pass-9'
 
 const { createApp } = await import('../app.js')
-const { initDb, sqlite } = await import('../db/index.js')
+const { initDb, query, closeDb } = await import('../db/index.js')
 const { runSeed } = await import('../db/seed.js')
 
 const app = createApp()
 
-function resetData() {
-  sqlite.exec(`
-    DELETE FROM attempt_questions;
-    DELETE FROM exam_attempts;
-    DELETE FROM question_reports;
-    DELETE FROM sessions;
-    DELETE FROM users;
-  `)
+async function resetData() {
+  await query.run(`TRUNCATE attempt_questions, exam_attempts, question_reports, sessions, users RESTART IDENTITY CASCADE`)
   // reseed users only
-  runSeed()
+  await runSeed()
+  await loadCorrectLabels()
+}
+
+// Correct answers, refreshed before each test so correctLabel() can stay synchronous
+const correctLabels = new Map<string, string>()
+async function loadCorrectLabels() {
+  correctLabels.clear()
+  const rows = await query.all<{ slug: string; label: string }>(`SELECT q.slug, qo.label FROM question_options qo JOIN questions q ON q.id = qo.question_id WHERE qo.is_correct = true`)
+  for (const r of rows) correctLabels.set(r.slug, r.label)
 }
 
 async function registerAgent(name: string, email: string, password: string) {
@@ -41,13 +45,17 @@ async function loginAgent(email: string, password: string) {
   return { agent, res }
 }
 
-beforeAll(() => {
-  initDb()
-  runSeed()
+beforeAll(async () => {
+  await initDb()
+  await runSeed()
 })
 
-beforeEach(() => {
-  resetData()
+beforeEach(async () => {
+  await resetData()
+})
+
+afterAll(async () => {
+  await closeDb()
 })
 
 describe('catalog & health', () => {
@@ -218,7 +226,7 @@ describe('attempt lifecycle & security (anti-fuga)', () => {
     const { agent } = await registerAgent('S3', 's3@test.local', 'Password123!')
     const create = await agent.post('/api/attempts').send({ folio: 'T7', mode: 'full', selectedModuleSlugs: ['calculo', 'fisica'], includeEnglish: false })
     const id = create.body.attempt.id
-    sqlite.prepare(`UPDATE exam_attempts SET expires_at = ? WHERE id = ?`).run(Date.now() - 1000, id)
+    await query.run(`UPDATE exam_attempts SET expires_at = ? WHERE id = ?`, [Date.now() - 1000, id])
     const get = await agent.get(`/api/attempts/${id}`)
     expect(get.status).toBe(200)
     expect(['expired', 'completed']).toContain(get.body.attempt.status)
@@ -299,14 +307,14 @@ const PNG_1X1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUl
 const LEAK_KEYS = /"(correctOption|isCorrect|explanation|explanations|is_correct)"/
 
 function correctLabel(slug: string) {
-  return (sqlite.prepare(`SELECT qo.label FROM question_options qo JOIN questions q ON q.id = qo.question_id WHERE q.slug = ? AND qo.is_correct = 1`).get(slug) as { label: string }).label
+  return correctLabels.get(slug)!
 }
 function wrongLabel(slug: string) {
   return ['A', 'B', 'C'].find((l) => l !== correctLabel(slug))!
 }
 async function makeEditor(email: string) {
   const { agent, res } = await registerAgent('Editor', email, 'Password123!')
-  sqlite.prepare(`UPDATE users SET role = 'editor' WHERE id = ?`).run(res.body.user.id)
+  await query.run(`UPDATE users SET role = 'editor' WHERE id = ?`, [res.body.user.id])
   return agent
 }
 
@@ -346,7 +354,7 @@ describe('auth hardening', () => {
 
   it('inactive users get a generic login error and lose their sessions', async () => {
     const { agent, res } = await registerAgent('Gus', 'gus@test.local', 'Password123!')
-    sqlite.prepare(`UPDATE users SET is_active = 0 WHERE id = ?`).run(res.body.user.id)
+    await query.run(`UPDATE users SET is_active = false WHERE id = ?`, [res.body.user.id])
     expect((await agent.get('/api/auth/me')).status).toBe(401)
     const login = await request(app).post('/api/auth/login').send({ email: 'gus@test.local', password: 'Password123!' })
     const unknown = await request(app).post('/api/auth/login').send({ email: 'nobody@test.local', password: 'Password123!' })
@@ -440,7 +448,7 @@ describe('anti-leak on the full payload', () => {
     const patch = await agent.patch(`/api/attempts/${id}/answers/${qid}`).send({ selectedOption: 'B' })
     expect(JSON.stringify(patch.body)).not.toMatch(LEAK_KEYS)
 
-    sqlite.prepare(`UPDATE exam_attempts SET status = 'paused' WHERE id = ?`).run(id)
+    await query.run(`UPDATE exam_attempts SET status = 'paused' WHERE id = ?`, [id])
     const pausedGet = await agent.get(`/api/attempts/${id}`)
     expect(pausedGet.body.attempt.status).toBe('paused')
     expect(JSON.stringify(pausedGet.body)).not.toMatch(LEAK_KEYS)
@@ -457,7 +465,7 @@ describe('anti-leak on the full payload', () => {
     await agent.patch(`/api/attempts/${id}/answers/${qid}`).send({ selectedOption: 'C' })
     const flag = await agent.patch(`/api/attempts/${id}/answers/${qid}`).send({ isFlagged: true })
     expect(flag.body.selectedOption).toBe('C')
-    const rows = sqlite.prepare(`SELECT COUNT(*) as c FROM attempt_questions WHERE attempt_id = ?`).get(id) as { c: number }
+    const rows = (await query.get<{ c: number }>(`SELECT COUNT(*) as c FROM attempt_questions WHERE attempt_id = ?`, [id]))!
     expect(rows.c).toBe(create.body.questions.length)
   })
 })

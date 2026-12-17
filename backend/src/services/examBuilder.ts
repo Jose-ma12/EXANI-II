@@ -1,4 +1,4 @@
-import { sqlite } from '../db/index.js'
+import { query } from '../db/index.js'
 
 export type AttemptMode = 'full' | 'practice' | 'retry_wrong'
 
@@ -32,13 +32,13 @@ export interface BuiltQuestion {
   optionOrder: ('A' | 'B' | 'C')[]
 }
 
-export function validateModuleSelection(mode: AttemptMode, moduleSlugs: string[]) {
+export async function validateModuleSelection(mode: AttemptMode, moduleSlugs: string[]) {
   const unique = [...new Set(moduleSlugs)]
-  const rows = unique.map((slug) => sqlite.prepare(`SELECT slug, is_module, is_general, is_standalone, name, kind FROM areas WHERE slug = ?`).get(slug) as any)
+  const rows = await Promise.all(unique.map((slug) => query.get(`SELECT slug, is_module, is_general, is_standalone, name, kind FROM areas WHERE slug = ?`, [slug])))
   if (rows.some((r) => !r)) {
     return { ok: false as const, message: 'Uno o más módulos/áreas no existen en el catálogo.' }
   }
-  const modules = rows.filter(Boolean)
+  const modules = rows.filter((r) => r !== undefined)
 
   if (mode !== 'full') {
     // practice: allow 1+ areas/módulos without strict pairing rules
@@ -84,10 +84,25 @@ function shuffleOptions(): ('A' | 'B' | 'C')[] {
 }
 
 function getAreaBySlug(slug: string) {
-  return sqlite.prepare(`SELECT * FROM areas WHERE slug = ?`).get(slug) as any
+  return query.get(`SELECT * FROM areas WHERE slug = ?`, [slug])
 }
 
-export function buildAttemptQuestions(input: BuildAttemptInput): { questions: BuiltQuestion[]; warnings: string[]; coverage: CoverageItem[] } {
+type OptionRow = { question_id: number; label: 'A' | 'B' | 'C'; text: string }
+
+// One query for the options of many questions (avoids one round trip per question)
+async function getOptionsByQuestion(questionIds: number[]) {
+  const map = new Map<number, { label: 'A' | 'B' | 'C'; text: string }[]>()
+  if (questionIds.length === 0) return map
+  const rows = await query.all<OptionRow>(`SELECT question_id, label, text FROM question_options WHERE question_id = ANY(?::int[]) ORDER BY question_id, label`, [questionIds])
+  for (const r of rows) {
+    const list = map.get(r.question_id) ?? []
+    list.push({ label: r.label, text: r.text })
+    map.set(r.question_id, list)
+  }
+  return map
+}
+
+export async function buildAttemptQuestions(input: BuildAttemptInput): Promise<{ questions: BuiltQuestion[]; warnings: string[]; coverage: CoverageItem[] }> {
   const warnings: string[] = []
   const coverage: CoverageItem[] = []
   const selected: BuiltQuestion[] = []
@@ -104,13 +119,13 @@ export function buildAttemptQuestions(input: BuildAttemptInput): { questions: Bu
   }
 
   for (const areaSlug of targetAreaSlugs) {
-    const area = getAreaBySlug(areaSlug)
+    const area = await getAreaBySlug(areaSlug)
     if (!area) {
       warnings.push(`Área no encontrada: ${areaSlug}`)
       continue
     }
     const requested = area.question_quota as number
-    const rows = sqlite.prepare(`
+    const rows = await query.all(`
       SELECT q.id, q.slug, q.area_id, q.subarea_id, q.topic, q.passage_id, q.prompt, q.image_url,
              a.slug as area_slug, a.name as area_name, a.kind as area_kind,
              s.name as subarea_name, p.title as passage_title, p.text as passage_text
@@ -119,7 +134,8 @@ export function buildAttemptQuestions(input: BuildAttemptInput): { questions: Bu
       JOIN subareas s ON s.id = q.subarea_id
       LEFT JOIN passages p ON p.id = q.passage_id
       WHERE q.area_id = ? AND q.status = 'active'
-    `).all(area.id) as any[]
+      ORDER BY q.id
+    `, [area.id])
 
     const picked = input.mode === 'full' ? pickRandom(rows, requested) : rows
     if (picked.length < requested) {
@@ -127,8 +143,9 @@ export function buildAttemptQuestions(input: BuildAttemptInput): { questions: Bu
     }
     coverage.push({ areaSlug, requested, selected: picked.length })
 
+    const optionsByQuestion = await getOptionsByQuestion(picked.map((r) => r.id))
     for (const row of picked) {
-      const opts = sqlite.prepare(`SELECT label, text FROM question_options WHERE question_id = ? ORDER BY label`).all(row.id) as { label: 'A' | 'B' | 'C'; text: string }[]
+      const opts = optionsByQuestion.get(row.id) ?? []
       const optionOrder = shuffleOptions()
       selected.push({
         questionId: row.id,
@@ -153,31 +170,32 @@ export function buildAttemptQuestions(input: BuildAttemptInput): { questions: Bu
   return { questions: selected, warnings, coverage }
 }
 
-export function buildRetryQuestions(sourceAttemptId: string): { questions: BuiltQuestion[]; warnings: string[]; coverage: CoverageItem[]; sourceMode: string; sourceModules: string[]; includeEnglish: boolean } {
-  const attempt = sqlite.prepare(`SELECT * FROM exam_attempts WHERE id = ?`).get(sourceAttemptId) as any
+export async function buildRetryQuestions(sourceAttemptId: string): Promise<{ questions: BuiltQuestion[]; warnings: string[]; coverage: CoverageItem[]; sourceMode: string; sourceModules: string[]; includeEnglish: boolean }> {
+  const attempt = await query.get(`SELECT * FROM exam_attempts WHERE id = ?`, [sourceAttemptId])
   if (!attempt) throw new Error('Intento origen no encontrado')
-  const rows = sqlite.prepare(`
+  const rows = await query.all(`
     SELECT aq.question_id, aq.position
     FROM attempt_questions aq
     JOIN questions q ON q.id = aq.question_id
     JOIN areas a ON a.id = q.area_id
     WHERE aq.attempt_id = ?
-      AND a.is_diagnostic = 0
+      AND a.is_diagnostic = false
       AND (
         aq.selected_option IS NULL
         OR NOT EXISTS (
           SELECT 1 FROM question_options qo
-          WHERE qo.question_id = aq.question_id AND qo.label = aq.selected_option AND qo.is_correct = 1
+          WHERE qo.question_id = aq.question_id AND qo.label = aq.selected_option AND qo.is_correct = true
         )
       )
     ORDER BY aq.position
-  `).all(sourceAttemptId) as any[]
+  `, [sourceAttemptId])
 
   const warnings: string[] = []
   const coverage: CoverageItem[] = []
   const selected: BuiltQuestion[] = []
+  const optionsByQuestion = await getOptionsByQuestion(rows.map((r) => r.question_id))
   for (const r of rows) {
-    const row = sqlite.prepare(`
+    const row = await query.get(`
       SELECT q.id, q.slug, q.area_id, q.subarea_id, q.topic, q.passage_id, q.prompt, q.image_url,
              a.slug as area_slug, a.name as area_name, a.kind as area_kind,
              s.name as subarea_name, p.title as passage_title, p.text as passage_text
@@ -186,9 +204,9 @@ export function buildRetryQuestions(sourceAttemptId: string): { questions: Built
       JOIN subareas s ON s.id = q.subarea_id
       LEFT JOIN passages p ON p.id = q.passage_id
       WHERE q.id = ?
-    `).get(r.question_id) as any
+    `, [r.question_id])
     if (!row) continue
-    const opts = sqlite.prepare(`SELECT label, text FROM question_options WHERE question_id = ? ORDER BY label`).all(row.id) as { label: 'A' | 'B' | 'C'; text: string }[]
+    const opts = optionsByQuestion.get(row.id) ?? []
     selected.push({
       questionId: row.id,
       slug: row.slug,
@@ -209,7 +227,6 @@ export function buildRetryQuestions(sourceAttemptId: string): { questions: Built
   }
   if (selected.length === 0) warnings.push('No había preguntas falladas o sin responder para repetir.')
   coverage.push({ areaSlug: 'retry_wrong', requested: rows.length, selected: selected.length })
-  let sourceModules: string[] = []
-  try { sourceModules = JSON.parse(attempt.selected_module_slugs || '[]') } catch { sourceModules = [] }
+  const sourceModules: string[] = Array.isArray(attempt.selected_module_slugs) ? attempt.selected_module_slugs : []
   return { questions: selected, warnings, coverage, sourceMode: attempt.mode, sourceModules, includeEnglish: !!attempt.include_english }
 }

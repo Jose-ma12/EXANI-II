@@ -1,4 +1,6 @@
-import { initDb, sqlite } from './index.js'
+import { and, eq, sql } from 'drizzle-orm'
+import { closeDb, db, initDb, query } from './index.js'
+import { areas, passages, questionOptions, questions, subareas, users } from './schema.js'
 import { env } from '../config/env.js'
 import { generateFolio, normalizeEmail } from '../utils/auth.js'
 import bcrypt from 'bcryptjs'
@@ -278,91 +280,106 @@ const PASSAGES = [
   },
 ]
 
-function ensureSeedUser(emailRaw: string, password: string | undefined, name: string, role: 'admin' | 'student') {
+async function ensureSeedUser(emailRaw: string, password: string | undefined, name: string, role: 'admin' | 'student') {
   const email = normalizeEmail(emailRaw)
-  const existing = sqlite.prepare('SELECT id FROM users WHERE email = ?').get(email) as { id: number } | undefined
+  const [existing] = await db.select({ id: users.id }).from(users).where(eq(users.email, email))
   if (existing) return existing.id
   if (!password) {
     console.warn(`Seed: se omite ${email} (define su contraseña en backend/.env).`)
     return null
   }
   const passwordHash = bcrypt.hashSync(password, 12)
-  const folio = generateFolio()
-  const now = new Date().toISOString()
-  const info = sqlite.prepare("INSERT INTO users (name,email,folio,password_hash,role,target_career,default_module_slugs,is_active,created_at,updated_at) VALUES (?,?,?,?,?, '', NULL, 1, ?, ?)")
-    .run(name, email, folio, passwordHash, role, now, now)
-  return Number(info.lastInsertRowid)
+  // DO NOTHING: two instances booting at once must not fail on the unique email
+  const [inserted] = await db.insert(users)
+    .values({ name, email, folio: generateFolio(), passwordHash, role, targetCareer: '', defaultModuleSlugs: null, isActive: true })
+    .onConflictDoNothing()
+    .returning({ id: users.id })
+  return inserted?.id ?? null
 }
 
-export function runSeed() {
-  initDb()
-  const insertArea = sqlite.prepare(`INSERT INTO areas (slug,name,kind,is_module,is_general,is_standalone,is_diagnostic,question_quota,description,sort_order)
-    VALUES (@slug,@name,@kind,@isModule,@isGeneral,@isStandalone,@isDiagnostic,@questionQuota,@description,@sortOrder)
-    ON CONFLICT(slug) DO UPDATE SET name=excluded.name, kind=excluded.kind, is_module=excluded.is_module, is_general=excluded.is_general,
-      is_standalone=excluded.is_standalone, is_diagnostic=excluded.is_diagnostic, question_quota=excluded.question_quota,
-      description=excluded.description, sort_order=excluded.sort_order`)
-  const insertSub = sqlite.prepare(`INSERT INTO subareas (area_id,slug,name,question_quota,sort_order)
-    VALUES (@areaId,@slug,@name,@questionQuota,@sortOrder)
-    ON CONFLICT(area_id,slug) DO UPDATE SET name=excluded.name, question_quota=excluded.question_quota, sort_order=excluded.sort_order`)
-  const insertPassage = sqlite.prepare(`INSERT INTO passages (slug,title,text,area_id) VALUES (@slug,@title,@text,@areaId)
-    ON CONFLICT(slug) DO UPDATE SET title=excluded.title, text=excluded.text, area_id=excluded.area_id`)
-  const insertQuestion = sqlite.prepare(`INSERT INTO questions (slug,area_id,subarea_id,topic,passage_id,prompt,image_url,difficulty,status)
-    VALUES (@slug,@areaId,@subareaId,@topic,@passageId,@prompt,@imageUrl,@difficulty,@status)
-    ON CONFLICT(slug) DO UPDATE SET area_id=excluded.area_id, subarea_id=excluded.subarea_id, topic=excluded.topic, passage_id=excluded.passage_id,
-      prompt=excluded.prompt, image_url=excluded.image_url, difficulty=excluded.difficulty, status=excluded.status`)
-  const insertOption = sqlite.prepare(`INSERT INTO question_options (question_id,label,text,is_correct,explanation)
-    VALUES (@questionId,@label,@text,@isCorrect,@explanation)
-    ON CONFLICT(question_id,label) DO UPDATE SET text=excluded.text, is_correct=excluded.is_correct, explanation=excluded.explanation`)
+export async function runSeed() {
+  await initDb()
 
-  const tx = sqlite.transaction(() => {
+  await db.transaction(async (tx) => {
+    const areaIds = new Map<string, number>()
     for (const a of OFFICIAL_AREAS) {
-      insertArea.run({
-        slug: a.slug, name: a.name, kind: a.kind,
-        isModule: a.isModule ? 1 : 0, isGeneral: a.isGeneral ? 1 : 0, isStandalone: a.isStandalone ? 1 : 0, isDiagnostic: a.isDiagnostic ? 1 : 0,
-        questionQuota: a.questionQuota, description: a.description, sortOrder: a.sortOrder,
-      })
-      const areaRow = sqlite.prepare(`SELECT id FROM areas WHERE slug = ?`).get(a.slug) as { id: number }
-      a.subareas.forEach((s, idx) => {
-        insertSub.run({ areaId: areaRow.id, slug: s.slug, name: s.name, questionQuota: s.questionQuota, sortOrder: idx + 1 })
-      })
+      const { subareas: subs, ...areaValues } = a
+      const [areaRow] = await tx.insert(areas).values(areaValues)
+        .onConflictDoUpdate({
+          target: areas.slug,
+          set: {
+            name: excluded('name'), kind: excluded('kind'), isModule: excluded('is_module'), isGeneral: excluded('is_general'),
+            isStandalone: excluded('is_standalone'), isDiagnostic: excluded('is_diagnostic'), questionQuota: excluded('question_quota'),
+            description: excluded('description'), sortOrder: excluded('sort_order'),
+          },
+        })
+        .returning({ id: areas.id })
+      areaIds.set(a.slug, areaRow!.id)
+      for (const [idx, s] of subs.entries()) {
+        await tx.insert(subareas).values({ areaId: areaRow!.id, slug: s.slug, name: s.name, questionQuota: s.questionQuota, sortOrder: idx + 1 })
+          .onConflictDoUpdate({
+            target: [subareas.areaId, subareas.slug],
+            set: { name: excluded('name'), questionQuota: excluded('question_quota'), sortOrder: excluded('sort_order') },
+          })
+      }
     }
 
+    const passageIds = new Map<string, number>()
     for (const p of PASSAGES) {
-      const areaRow = sqlite.prepare(`SELECT id FROM areas WHERE slug = ?`).get(p.areaSlug) as { id: number }
-      insertPassage.run({ slug: p.slug, title: p.title, text: p.text, areaId: areaRow.id })
+      const [row] = await tx.insert(passages).values({ slug: p.slug, title: p.title, text: p.text, areaId: areaIds.get(p.areaSlug)! })
+        .onConflictDoUpdate({ target: passages.slug, set: { title: excluded('title'), text: excluded('text'), areaId: excluded('area_id') } })
+        .returning({ id: passages.id })
+      passageIds.set(p.slug, row!.id)
     }
 
     for (const q of MOCK_QUESTIONS) {
-      const areaRow = sqlite.prepare(`SELECT id FROM areas WHERE slug = ?`).get(q.areaSlug) as { id: number } | undefined
-      const subRow = sqlite.prepare(`SELECT id FROM subareas WHERE area_id = ? AND slug = ?`).get(areaRow?.id, q.subareaSlug) as { id: number } | undefined
-      if (!areaRow || !subRow) {
+      const areaId = areaIds.get(q.areaSlug)
+      const [subRow] = areaId
+        ? await tx.select({ id: subareas.id }).from(subareas).where(and(eq(subareas.areaId, areaId), eq(subareas.slug, q.subareaSlug)))
+        : []
+      if (!areaId || !subRow) {
         console.warn(`Skip question ${q.slug}: area/subarea not found (${q.areaSlug}/${q.subareaSlug})`)
         continue
       }
-      const passageRow = q.passageSlug
-        ? (sqlite.prepare(`SELECT id FROM passages WHERE slug = ?`).get(q.passageSlug) as { id: number } | undefined)
-        : undefined
-      insertQuestion.run({
-        slug: q.slug, areaId: areaRow.id, subareaId: subRow.id, topic: q.topic,
-        passageId: passageRow?.id ?? null, prompt: q.prompt, imageUrl: q.imageUrl ?? null, difficulty: 'medium', status: 'active',
+      const [qRow] = await tx.insert(questions).values({
+        slug: q.slug, areaId, subareaId: subRow.id, topic: q.topic,
+        passageId: q.passageSlug ? passageIds.get(q.passageSlug) ?? null : null,
+        prompt: q.prompt, imageUrl: q.imageUrl ?? null, difficulty: 'medium', status: 'active',
       })
-      const qRow = sqlite.prepare(`SELECT id FROM questions WHERE slug = ?`).get(q.slug) as { id: number }
-      for (const opt of q.options) {
-        insertOption.run({ questionId: qRow.id, label: opt.label, text: opt.text, isCorrect: opt.isCorrect ? 1 : 0, explanation: opt.explanation })
-      }
+        .onConflictDoUpdate({
+          target: questions.slug,
+          set: {
+            areaId: excluded('area_id'), subareaId: excluded('subarea_id'), topic: excluded('topic'), passageId: excluded('passage_id'),
+            prompt: excluded('prompt'), imageUrl: excluded('image_url'), difficulty: excluded('difficulty'), status: excluded('status'),
+          },
+        })
+        .returning({ id: questions.id })
+      await tx.insert(questionOptions)
+        .values(q.options.map((opt) => ({ questionId: qRow!.id, label: opt.label, text: opt.text, isCorrect: opt.isCorrect, explanation: opt.explanation })))
+        .onConflictDoUpdate({
+          target: [questionOptions.questionId, questionOptions.label],
+          set: { text: excluded('text'), isCorrect: excluded('is_correct'), explanation: excluded('explanation') },
+        })
     }
   })
 
-  tx()
-
   // Seed users (idempotent). Passwords come from env; no hardcoded real secrets.
-  ensureSeedUser(env.SEED_ADMIN_EMAIL, env.SEED_ADMIN_PASSWORD, 'Administrador EXANI', 'admin')
-  ensureSeedUser(env.SEED_STUDENT_EMAIL, env.SEED_STUDENT_PASSWORD, 'Estudiante Demo', 'student')
+  await ensureSeedUser(env.SEED_ADMIN_EMAIL, env.SEED_ADMIN_PASSWORD, 'Administrador EXANI', 'admin')
+  await ensureSeedUser(env.SEED_STUDENT_EMAIL, env.SEED_STUDENT_PASSWORD, 'Estudiante Demo', 'student')
 
-  const counts = sqlite.prepare(`SELECT (SELECT COUNT(*) FROM areas) as areas, (SELECT COUNT(*) FROM subareas) as subareas, (SELECT COUNT(*) FROM questions) as questions, (SELECT COUNT(*) FROM passages) as passages, (SELECT COUNT(*) FROM users) as users`).get() as any
-  console.log(`Seed completo: ${counts.areas} areas, ${counts.subareas} subareas, ${counts.passages} lecturas, ${counts.questions} preguntas, ${counts.users} usuarios.`)
+  const counts = await query.get<{ areas: number; subareas: number; questions: number; passages: number; users: number }>(
+    `SELECT (SELECT COUNT(*) FROM areas) as areas, (SELECT COUNT(*) FROM subareas) as subareas, (SELECT COUNT(*) FROM questions) as questions, (SELECT COUNT(*) FROM passages) as passages, (SELECT COUNT(*) FROM users) as users`,
+  )
+  console.log(`Seed completo: ${counts!.areas} areas, ${counts!.subareas} subareas, ${counts!.passages} lecturas, ${counts!.questions} preguntas, ${counts!.users} usuarios.`)
 }
 
-if (import.meta.url === `file://${process.argv[1]?.replace(/\\/g, '/')}` || process.argv[1]?.endsWith('seed.ts') || process.argv[1]?.endsWith('seed.js')) {
+// `excluded.<column>` refers to the row proposed for insertion in ON CONFLICT DO UPDATE
+function excluded(column: string) {
+  return sql.raw(`excluded."${column}"`)
+}
+
+if (process.argv[1]?.endsWith('seed.ts') || process.argv[1]?.endsWith('seed.js')) {
   runSeed()
+    .then(() => closeDb())
+    .catch(async (err) => { console.error(err); await closeDb(); process.exit(1) })
 }
