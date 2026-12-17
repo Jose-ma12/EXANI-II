@@ -35,7 +35,7 @@ export const importQuestionSchema = z.object({
   passageTitle: z.string().optional(),
   passageText: z.string().optional(),
   prompt: z.string().min(1),
-  imageUrl: z.string().url().optional().nullable(),
+  imageUrl: z.union([z.string().url().regex(/^https?:\/\//i), z.string().regex(/^\/uploads\/[\w-]+\.(png|jpe?g|webp)$/i)]).optional().nullable(),
   difficulty: z.enum(['easy', 'medium', 'hard']).default('medium'),
   status: z.enum(['draft', 'active', 'pilot']).default('active'),
   options: z.array(importOptionSchema).length(3),

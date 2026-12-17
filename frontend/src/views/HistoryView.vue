@@ -1,0 +1,224 @@
+<script setup lang="ts">
+import { computed, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { examService } from '../services/examService'
+import { useExamStore } from '../stores/examStore'
+import { useToastStore } from '../stores/toastStore'
+
+interface HistoryAttempt {
+  id: string
+  mode: 'full' | 'practice' | 'retry_wrong'
+  status: 'in_progress' | 'paused' | 'completed' | 'expired'
+  selectedModuleSlugs: string[]
+  includeEnglish: boolean
+  startedAt: number
+  submittedAt: number | null
+  rawScore: number | null
+  maxEvaluableScore: number | null
+  estimatedIndex: number | null
+  englishLevel: string | null
+}
+interface AccuracyRow { areaSlug: string; areaName: string; subareaName?: string; correct: number; total: number; percent: number }
+interface HistoryMetrics {
+  totalCompleted: number
+  averageIndex: number | null
+  bestIndex: number | null
+  accuracyByArea: AccuracyRow[]
+  accuracyBySubarea: AccuracyRow[]
+}
+
+const router = useRouter()
+const exam = useExamStore()
+const toast = useToastStore()
+
+const loading = ref(true)
+const busyId = ref<string | null>(null)
+const attempts = ref<HistoryAttempt[]>([])
+const metrics = ref<HistoryMetrics | null>(null)
+const modeFilter = ref('all')
+const statusFilter = ref('all')
+const showSubareas = ref(false)
+
+async function load() {
+  loading.value = true
+  try {
+    const res = await examService.listHistory()
+    attempts.value = res.attempts || []
+    metrics.value = res.metrics || null
+  } catch (e: any) {
+    toast.error(e?.message || 'No se pudo cargar el historial.')
+  } finally { loading.value = false }
+}
+onMounted(load)
+
+const filtered = computed(() => attempts.value.filter((a) => {
+  if (modeFilter.value !== 'all' && a.mode !== modeFilter.value) return false
+  if (statusFilter.value !== 'all' && a.status !== statusFilter.value) return false
+  return true
+}))
+
+const isOpen = (a: HistoryAttempt) => a.status === 'in_progress' || a.status === 'paused'
+const isClosed = (a: HistoryAttempt) => a.status === 'completed' || a.status === 'expired'
+
+function fmtDate(ts: number | null) { return ts ? new Date(ts).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' }) : '—' }
+function statusLabel(s: string) { return ({ in_progress: 'En curso', paused: 'Pausado', completed: 'Completado', expired: 'Expirado' } as Record<string, string>)[s] || s }
+function statusClass(s: string) {
+  if (s === 'completed') return 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
+  if (s === 'expired') return 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
+  return 'bg-sky-50 text-sky-800 dark:bg-sky-950/40 dark:text-sky-300'
+}
+function modeLabel(m: string) { return ({ full: 'Simulacro', practice: 'Práctica', retry_wrong: 'Repaso de incorrectas' } as Record<string, string>)[m] || m }
+function scoreLabel(a: HistoryAttempt) {
+  if (!isClosed(a)) return '—'
+  return a.maxEvaluableScore ? `${a.rawScore ?? 0}/${a.maxEvaluableScore}` : '—'
+}
+
+async function withBusy(id: string, fn: () => Promise<void>) {
+  busyId.value = id
+  try { await fn() } catch (e: any) { toast.error(e?.message || 'No se pudo completar la acción.') } finally { busyId.value = null }
+}
+
+function resumeAttempt(id: string) {
+  return withBusy(id, async () => {
+    const res = await exam.loadAttemptFromServer(id)
+    const status = res?.attempt?.status
+    if (status === 'active' || status === 'paused') await router.push('/examen')
+    else if (res?.report) await router.push(`/resultados/${id}`)
+    else toast.error('No se pudo abrir el intento.')
+  })
+}
+function viewResult(id: string) {
+  return withBusy(id, async () => {
+    const res = await exam.loadAttemptFromServer(id)
+    if (res?.report) await router.push(`/resultados/${id}`)
+    else toast.error('Este intento no tiene resultados.')
+  })
+}
+function retryWrong(id: string) {
+  return withBusy(id, async () => {
+    const res = await exam.loadAttemptFromServer(id)
+    if (!res?.report) { toast.error('No se pudo cargar el intento.'); return }
+    const retry = await exam.startRetryFailed()
+    if (retry) await router.push('/examen')
+  })
+}
+
+function barColor(p: number) {
+  if (p >= 70) return 'bg-emerald-600'
+  if (p >= 50) return 'bg-teal-600'
+  return 'bg-amber-500'
+}
+</script>
+
+<template>
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">Mi progreso</p>
+        <h1 class="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100">Historial</h1>
+      </div>
+      <div class="flex w-full flex-wrap gap-2 sm:w-auto">
+        <select v-model="modeFilter" aria-label="Filtrar por modo" class="filter">
+          <option value="all">Todos los modos</option>
+          <option value="full">Simulacro</option>
+          <option value="practice">Práctica</option>
+          <option value="retry_wrong">Repaso de incorrectas</option>
+        </select>
+        <select v-model="statusFilter" aria-label="Filtrar por estado" class="filter">
+          <option value="all">Todos los estados</option>
+          <option value="in_progress">En curso</option>
+          <option value="paused">Pausado</option>
+          <option value="completed">Completado</option>
+          <option value="expired">Expirado</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mb-6 grid gap-4 sm:grid-cols-3">
+      <div class="card p-4"><p class="text-xs text-slate-500 dark:text-slate-400">Intentos finalizados</p><p class="mt-1 text-2xl font-bold">{{ metrics?.totalCompleted ?? 0 }}</p></div>
+      <div class="card p-4"><p class="text-xs text-slate-500 dark:text-slate-400">Índice promedio</p><p class="mt-1 text-2xl font-bold text-teal-700 dark:text-teal-400">{{ metrics?.averageIndex ?? '—' }}</p></div>
+      <div class="card p-4"><p class="text-xs text-slate-500 dark:text-slate-400">Mejor índice</p><p class="mt-1 text-2xl font-bold">{{ metrics?.bestIndex ?? '—' }}</p></div>
+    </div>
+
+    <section class="card p-5">
+      <div v-if="loading" class="py-8 text-center text-sm text-slate-500">Cargando historial…</div>
+      <div v-else-if="filtered.length === 0" class="py-8 text-center text-sm text-slate-500">
+        No hay intentos para mostrar.
+        <RouterLink to="/" class="ml-1 font-medium text-teal-700 hover:underline dark:text-teal-400">Inicia uno nuevo</RouterLink>
+      </div>
+      <template v-else>
+        <!-- Tabla en pantallas medianas y grandes -->
+        <div class="hidden overflow-x-auto md:block">
+          <table class="min-w-full text-left text-sm">
+            <thead class="border-b border-slate-200 text-slate-500 dark:border-slate-700 dark:text-slate-400">
+              <tr><th class="py-2 pr-4">Fecha</th><th class="py-2 pr-4">Modo</th><th class="py-2 pr-4">Estado</th><th class="py-2 pr-4">Aciertos</th><th class="py-2 pr-4">Índice</th><th class="py-2">Acciones</th></tr>
+            </thead>
+            <tbody>
+              <tr v-for="a in filtered" :key="a.id" class="border-b border-slate-100 dark:border-slate-800">
+                <td class="whitespace-nowrap py-3 pr-4">{{ fmtDate(a.startedAt) }}</td>
+                <td class="py-3 pr-4">{{ modeLabel(a.mode) }}</td>
+                <td class="py-3 pr-4"><span class="rounded-full px-2 py-0.5 text-xs font-medium" :class="statusClass(a.status)">{{ statusLabel(a.status) }}</span></td>
+                <td class="py-3 pr-4">{{ scoreLabel(a) }}</td>
+                <td class="py-3 pr-4 font-semibold">{{ a.estimatedIndex ?? '—' }}</td>
+                <td class="py-3">
+                  <div class="flex flex-wrap gap-3">
+                    <button v-if="isOpen(a)" class="action" :disabled="busyId === a.id" @click="resumeAttempt(a.id)">Reanudar</button>
+                    <button v-if="isClosed(a)" class="action" :disabled="busyId === a.id" @click="viewResult(a.id)">Ver resultados</button>
+                    <button v-if="isClosed(a)" class="action-muted" :disabled="busyId === a.id" @click="retryWrong(a.id)">Reintentar incorrectas</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tarjetas en móvil -->
+        <ul class="space-y-3 md:hidden">
+          <li v-for="a in filtered" :key="a.id" class="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="font-semibold text-slate-900 dark:text-slate-100">{{ modeLabel(a.mode) }}</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">{{ fmtDate(a.startedAt) }}</p>
+              </div>
+              <span class="rounded-full px-2 py-0.5 text-xs font-medium" :class="statusClass(a.status)">{{ statusLabel(a.status) }}</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Aciertos: {{ scoreLabel(a) }} · Índice: <strong>{{ a.estimatedIndex ?? '—' }}</strong></p>
+            <div class="mt-3 flex flex-wrap gap-3 text-sm">
+              <button v-if="isOpen(a)" class="action" :disabled="busyId === a.id" @click="resumeAttempt(a.id)">Reanudar</button>
+              <button v-if="isClosed(a)" class="action" :disabled="busyId === a.id" @click="viewResult(a.id)">Ver resultados</button>
+              <button v-if="isClosed(a)" class="action-muted" :disabled="busyId === a.id" @click="retryWrong(a.id)">Reintentar incorrectas</button>
+            </div>
+          </li>
+        </ul>
+      </template>
+
+      <div v-if="metrics?.accuracyByArea?.length" class="mt-6 border-t border-slate-200 pt-5 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Precisión acumulada (intentos finalizados)</h2>
+          <div class="inline-flex rounded-lg border border-slate-200 p-0.5 text-xs dark:border-slate-700">
+            <button class="rounded-md px-2.5 py-1" :class="!showSubareas ? 'bg-teal-700 text-white' : 'text-slate-600 dark:text-slate-300'" @click="showSubareas = false">Por área</button>
+            <button class="rounded-md px-2.5 py-1" :class="showSubareas ? 'bg-teal-700 text-white' : 'text-slate-600 dark:text-slate-300'" @click="showSubareas = true">Por subárea</button>
+          </div>
+        </div>
+        <div class="mt-3 space-y-3">
+          <div v-for="row in (showSubareas ? metrics.accuracyBySubarea : metrics.accuracyByArea)" :key="row.areaSlug + (row.subareaName || '')">
+            <div class="flex justify-between gap-3 text-xs text-slate-600 dark:text-slate-300">
+              <span class="truncate">{{ showSubareas ? `${row.areaName} · ${row.subareaName}` : row.areaName }}</span>
+              <span class="shrink-0">{{ row.correct }}/{{ row.total }} ({{ row.percent.toFixed(0) }} %)</span>
+            </div>
+            <div class="mt-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800"><div class="h-2 rounded-full" :class="barColor(row.percent)" :style="{ width: `${Math.min(100, row.percent)}%` }"></div></div>
+          </div>
+        </div>
+        <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">El inglés es diagnóstico y no se incluye en estas métricas.</p>
+      </div>
+    </section>
+  </main>
+</template>
+
+<style scoped>
+@reference "../style.css";
+.card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900; }
+.filter { @apply flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 sm:flex-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100; }
+.action { @apply font-medium text-teal-700 hover:underline disabled:opacity-50 dark:text-teal-400; }
+.action-muted { @apply font-medium text-slate-700 hover:underline disabled:opacity-50 dark:text-slate-300; }
+</style>

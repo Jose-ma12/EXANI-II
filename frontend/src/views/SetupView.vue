@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { BookOpenCheck, Clock3, GraduationCap, Moon, Play, RotateCcw, Sun, TriangleAlert } from '@lucide/vue'
+import { BookOpenCheck, Clock3, Play, RotateCcw, TriangleAlert } from '@lucide/vue'
 import { DISCIPLINARY_MODULES, QUICK_PROFILES, TRANSVERSAL_AREAS, ENGLISH_AREA, getModuleById, validateModuleSelection } from '../data/catalog'
 import { useExamStore } from '../stores/examStore'
+import { useAuthStore } from '../stores/authStore'
 import type { ExamMode } from '../types/exam'
 
 const router = useRouter()
 const store = useExamStore()
+const auth = useAuthStore()
 
 const localError = ref('')
 const submitting = ref(false)
@@ -88,6 +90,11 @@ async function start() {
     localError.value = validation.value.message
     return
   }
+  if (!auth.isAuthenticated) {
+    // the draft survives login (see examStore.hydrateForCurrentUser); come back here to start
+    await router.push({ name: 'login', query: { redirect: '/' } })
+    return
+  }
   submitting.value = true
   try {
     const res = await store.startNewAttempt()
@@ -100,6 +107,8 @@ async function start() {
     } else {
       await router.push('/examen')
     }
+  } catch (e: any) {
+    localError.value = e?.message || 'No se pudo iniciar el intento.'
   } finally {
     submitting.value = false
   }
@@ -118,29 +127,6 @@ function resetAll() {
 
 <template>
   <div class="min-h-screen">
-    <header class="border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
-      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-        <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-700 text-white">
-            <GraduationCap class="h-5 w-5" />
-          </div>
-          <div>
-            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">Práctica EXANI-II</p>
-            <h1 class="text-lg font-bold text-slate-900 dark:text-slate-100 sm:text-xl">Simulador de examen</h1>
-          </div>
-        </div>
-        <button
-          type="button"
-          class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-          @click="store.toggleDarkMode()"
-        >
-          <Sun v-if="store.darkMode" class="h-4 w-4" />
-          <Moon v-else class="h-4 w-4" />
-          <span class="hidden sm:inline">{{ store.darkMode ? 'Modo claro' : 'Modo oscuro' }}</span>
-        </button>
-      </div>
-    </header>
-
     <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
       <div class="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
         <section class="space-y-6">

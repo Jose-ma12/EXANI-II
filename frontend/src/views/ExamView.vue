@@ -12,6 +12,7 @@ import MonitorModal from '../components/exam/MonitorModal.vue'
 import ConfirmFinishModal from '../components/exam/ConfirmFinishModal.vue'
 import HelpModal from '../components/exam/HelpModal.vue'
 import FloatingStimulusModal from '../components/exam/FloatingStimulusModal.vue'
+import ReportQuestionModal from '../components/common/ReportQuestionModal.vue'
 import type { AnswerOptionId } from '../types/exam'
 
 const router = useRouter()
@@ -27,6 +28,7 @@ const showConfirmFinish = ref(false)
 const finishing = ref(false)
 const floatingMode = ref<'stimulus' | 'options' | 'both' | null>(null)
 const mobileTab = ref<'pregunta' | 'opciones'>('pregunta')
+const showReport = ref(false)
 
 const attempt = computed(() => store.attempt)
 const question = computed(() => store.currentQuestion)
@@ -219,6 +221,10 @@ function goTo(index: number) {
     </div>
 
     <main class="mx-auto flex w-full max-w-[1800px] flex-1 flex-col px-3 py-3 lg:px-5 lg:py-4">
+      <div class="mb-3 flex items-center justify-between gap-3">
+        <p class="text-xs text-slate-500 dark:text-slate-400">Si detectas un error en el reactivo, repórtalo.</p>
+        <button type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200" @click="showReport = true">Reportar reactivo</button>
+      </div>
       <!-- Mobile tabs -->
       <div class="mb-3 flex gap-2 lg:hidden">
         <button type="button" class="mobile-tab" :class="mobileTab === 'pregunta' ? 'mobile-tab-active' : ''" @click="mobileTab = 'pregunta'">Pregunta</button>
@@ -276,6 +282,7 @@ function goTo(index: number) {
       @close="floatingMode = null"
       @select="onSelect"
     />
+    <ReportQuestionModal :open="showReport" :question-id="question.id" :attempt-id="attempt.id" @close="showReport = false" />
   </div>
 
   <div v-else class="flex min-h-screen items-center justify-center p-6 text-slate-600 dark:text-slate-300">

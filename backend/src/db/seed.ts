@@ -1,6 +1,7 @@
-import { db, initDb, sqlite } from './index.js'
-import { areas, subareas, passages, questions, questionOptions } from './schema.js'
-import { eq } from 'drizzle-orm'
+import { initDb, sqlite } from './index.js'
+import { env } from '../config/env.js'
+import { generateFolio, normalizeEmail } from '../utils/auth.js'
+import bcrypt from 'bcryptjs'
 
 type SeedSubarea = { slug: string; name: string; questionQuota: number }
 type SeedArea = {
@@ -277,6 +278,22 @@ const PASSAGES = [
   },
 ]
 
+function ensureSeedUser(emailRaw: string, password: string | undefined, name: string, role: 'admin' | 'student') {
+  const email = normalizeEmail(emailRaw)
+  const existing = sqlite.prepare('SELECT id FROM users WHERE email = ?').get(email) as { id: number } | undefined
+  if (existing) return existing.id
+  if (!password) {
+    console.warn(`Seed: se omite ${email} (define su contraseña en backend/.env).`)
+    return null
+  }
+  const passwordHash = bcrypt.hashSync(password, 12)
+  const folio = generateFolio()
+  const now = new Date().toISOString()
+  const info = sqlite.prepare("INSERT INTO users (name,email,folio,password_hash,role,target_career,default_module_slugs,is_active,created_at,updated_at) VALUES (?,?,?,?,?, '', NULL, 1, ?, ?)")
+    .run(name, email, folio, passwordHash, role, now, now)
+  return Number(info.lastInsertRowid)
+}
+
 export function runSeed() {
   initDb()
   const insertArea = sqlite.prepare(`INSERT INTO areas (slug,name,kind,is_module,is_general,is_standalone,is_diagnostic,question_quota,description,sort_order)
@@ -337,8 +354,13 @@ export function runSeed() {
   })
 
   tx()
-  const counts = sqlite.prepare(`SELECT (SELECT COUNT(*) FROM areas) as areas, (SELECT COUNT(*) FROM subareas) as subareas, (SELECT COUNT(*) FROM questions) as questions, (SELECT COUNT(*) FROM passages) as passages`).get() as any
-  console.log(`Seed completo: ${counts.areas} áreas, ${counts.subareas} subáreas, ${counts.passages} lecturas, ${counts.questions} preguntas.`)
+
+  // Seed users (idempotent). Passwords come from env; no hardcoded real secrets.
+  ensureSeedUser(env.SEED_ADMIN_EMAIL, env.SEED_ADMIN_PASSWORD, 'Administrador EXANI', 'admin')
+  ensureSeedUser(env.SEED_STUDENT_EMAIL, env.SEED_STUDENT_PASSWORD, 'Estudiante Demo', 'student')
+
+  const counts = sqlite.prepare(`SELECT (SELECT COUNT(*) FROM areas) as areas, (SELECT COUNT(*) FROM subareas) as subareas, (SELECT COUNT(*) FROM questions) as questions, (SELECT COUNT(*) FROM passages) as passages, (SELECT COUNT(*) FROM users) as users`).get() as any
+  console.log(`Seed completo: ${counts.areas} areas, ${counts.subareas} subareas, ${counts.passages} lecturas, ${counts.questions} preguntas, ${counts.users} usuarios.`)
 }
 
 if (import.meta.url === `file://${process.argv[1]?.replace(/\\/g, '/')}` || process.argv[1]?.endsWith('seed.ts') || process.argv[1]?.endsWith('seed.js')) {

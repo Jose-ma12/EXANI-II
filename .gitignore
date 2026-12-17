@@ -1,17 +1,32 @@
-﻿node_modules/
-.env
-.env.*
-!.env.example
-**/.env
-backend/uploads/*
-!backend/uploads/.gitkeep
-*.log
-*.db
-*.db-*
-frontend_vue_backup/
-backend_ts_backup/
-backend/data/
-frontend/vendor/
+# Dependencias y builds
+node_modules/
 dist/
 coverage/
+
+# Variables de entorno (se conserva la plantilla)
+.env
+.env.*
+**/.env
+!.env.example
+!**/.env.example
+
+# Bases de datos SQLite y respaldos
+*.db
+*.db-*
+data/*.db*
+backend/data/*.db*
+*.bak
+
+# Imágenes subidas (se conserva la carpeta)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Restos de migraciones anteriores
+frontend_vue_backup/
+backend_ts_backup/
+frontend/vendor/
+
+# Sistema y logs
+*.log
 .DS_Store
+Thumbs.db

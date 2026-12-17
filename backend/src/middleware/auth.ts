@@ -1,0 +1,100 @@
+import type { Request, Response, NextFunction, CookieOptions } from 'express'
+import { env } from '../config/env.js'
+import { sqlite } from '../db/index.js'
+import { timingSafeEqual } from 'node:crypto'
+import { sha256 } from '../utils/auth.js'
+
+export type AuthRole = 'student' | 'editor' | 'admin'
+export interface AuthUser { id: number; email: string; name: string; folio: string; role: AuthRole; isActive: boolean }
+
+declare global {
+  namespace Express {
+    interface Request {
+      user?: AuthUser
+      sessionToken?: string
+    }
+  }
+}
+
+export function sessionCookieOptions(): CookieOptions {
+  const isProd = env.NODE_ENV === 'production'
+  return {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: isProd,
+    path: '/',
+    maxAge: env.SESSION_TTL_DAYS * 24 * 60 * 60 * 1000,
+  }
+}
+
+export function clearSessionCookieOptions(): CookieOptions {
+  const { maxAge: _m, ...rest } = sessionCookieOptions()
+  return rest
+}
+
+function getUserBySessionToken(token: string): AuthUser | undefined {
+  const tokenHash = sha256(token)
+  const row = sqlite.prepare(`
+    SELECT u.id, u.email, u.name, u.folio, u.role, u.is_active as isActive, s.expires_at as expiresAt
+    FROM sessions s
+    JOIN users u ON u.id = s.user_id
+    WHERE s.token_hash = ?
+  `).get(tokenHash) as any
+  if (!row) return undefined
+  if (Number(row.expiresAt) <= Date.now()) {
+    sqlite.prepare(`DELETE FROM sessions WHERE token_hash = ?`).run(tokenHash)
+    return undefined
+  }
+  if (!row.isActive) return undefined
+  return { id: row.id, email: row.email, name: row.name, folio: row.folio, role: row.role, isActive: !!row.isActive }
+}
+
+export function attachUser(req: Request, _res: Response, next: NextFunction) {
+  const token = req.cookies?.[env.SESSION_COOKIE_NAME]
+  if (typeof token === 'string' && token.length > 10) {
+    const user = getUserBySessionToken(token)
+    if (user) { req.user = user; req.sessionToken = token }
+  }
+  next()
+}
+
+export function requireAuth(req: Request, res: Response, next: NextFunction) {
+  if (!req.user) return res.status(401).json({ error: 'No autenticado.' })
+  next()
+}
+
+export function optionalAuth(_req: Request, _res: Response, next: NextFunction) { next() }
+
+export function requireRole(...roles: AuthRole[]) {
+  return (req: Request, res: Response, next: NextFunction) => {
+    if (!req.user) return res.status(401).json({ error: 'No autenticado.' })
+    if (!roles.includes(req.user.role)) return res.status(403).json({ error: 'No autorizado para esta acción.' })
+    next()
+  }
+}
+
+export function getAdminKeyUser(req: Request): AuthUser | undefined {
+  const key = req.header('x-admin-key')
+  if (!key || !env.ADMIN_API_KEY) return undefined
+  const a = Buffer.from(sha256(key))
+  const b = Buffer.from(sha256(env.ADMIN_API_KEY))
+  if (!timingSafeEqual(a, b)) return undefined
+  // synthetic admin identity for CLI usage
+  return { id: 0, email: 'cli@local', name: 'CLI Admin', folio: 'CLI', role: 'admin', isActive: true }
+}
+
+export function requireAuthOrAdminKey(req: Request, res: Response, next: NextFunction) {
+  if (req.user && (req.user.role === 'admin' || req.user.role === 'editor')) return next()
+  const cli = getAdminKeyUser(req)
+  if (cli) { req.user = cli; return next() }
+  if (!req.user) return res.status(401).json({ error: 'No autenticado.' })
+  return res.status(403).json({ error: 'No autorizado para esta acción.' })
+}
+
+export function requireAdminOnly(req: Request, res: Response, next: NextFunction) {
+  if (req.user?.role === 'admin') return next()
+  const cli = getAdminKeyUser(req)
+  if (cli) { req.user = cli; return next() }
+  if (!req.user) return res.status(401).json({ error: 'No autenticado.' })
+  return res.status(403).json({ error: 'Solo un administrador puede realizar esta acción.' })
+}

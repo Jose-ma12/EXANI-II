@@ -132,6 +132,7 @@ export function scoreAttempt(attemptId: string) {
     : null
 
   return {
+    estimatedIndexIsOrientative: true, // índice orientativo 700-1300
     totalCorrect,
     totalQuestions: scored.length,
     totalEvaluable,
