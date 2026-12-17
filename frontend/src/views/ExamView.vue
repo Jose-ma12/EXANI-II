@@ -1,0 +1,294 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
+import { useExamStore } from '../stores/examStore'
+import { formatDuration } from '../services/examService'
+import ExamToolbar from '../components/exam/ExamToolbar.vue'
+import QuestionNavigator from '../components/exam/QuestionNavigator.vue'
+import StimulusPanel from '../components/exam/StimulusPanel.vue'
+import OptionsPanel from '../components/exam/OptionsPanel.vue'
+import CalculatorModal from '../components/exam/CalculatorModal.vue'
+import MonitorModal from '../components/exam/MonitorModal.vue'
+import ConfirmFinishModal from '../components/exam/ConfirmFinishModal.vue'
+import HelpModal from '../components/exam/HelpModal.vue'
+import FloatingStimulusModal from '../components/exam/FloatingStimulusModal.vue'
+import type { AnswerOptionId } from '../types/exam'
+
+const router = useRouter()
+const store = useExamStore()
+
+const now = ref(Date.now())
+let timer: number | null = null
+
+const showCalculator = ref(false)
+const showMonitor = ref(false)
+const showHelp = ref(false)
+const showConfirmFinish = ref(false)
+const finishing = ref(false)
+const floatingMode = ref<'stimulus' | 'options' | 'both' | null>(null)
+const mobileTab = ref<'pregunta' | 'opciones'>('pregunta')
+
+const attempt = computed(() => store.attempt)
+const question = computed(() => store.currentQuestion)
+const questions = computed(() => attempt.value?.questions ?? [])
+const questionIds = computed(() => questions.value.map((q) => q.id))
+
+const modeLabel = computed(() => {
+  if (!attempt.value) return ''
+  return attempt.value.config.mode === 'simulacro' ? 'Simulacro (270 min)' : 'Práctica'
+})
+
+const remainingMs = computed(() => {
+  // depend on now
+  void now.value
+  return store.getRemainingMs(Date.now())
+})
+
+const timeLabel = computed(() => {
+  if (!attempt.value) return '--:--:--'
+  if (attempt.value.config.mode === 'practica' && !attempt.value.expiresAt && attempt.value.status !== 'paused') {
+    // practice without timer: show elapsed
+    const start = attempt.value.startedAt ?? Date.now()
+    return formatDuration(Date.now() - start)
+  }
+  if (remainingMs.value === null) return '--:--:--'
+  return formatDuration(remainingMs.value)
+})
+
+const currentAnswer = computed<AnswerOptionId | null>(() => {
+  if (!attempt.value || !question.value) return null
+  return (attempt.value.answers[question.value.id] as AnswerOptionId | null) ?? null
+})
+
+const isFlagged = computed(() => {
+  if (!attempt.value || !question.value) return false
+  return !!attempt.value.flagged[question.value.id]
+})
+
+function startTimer() {
+  stopTimer()
+  timer = window.setInterval(() => {
+    now.value = Date.now()
+    store.tick(Date.now())
+    // if finished by tick
+    if (store.attempt?.status === 'finished' && store.lastResult) {
+      router.replace('/resultados')
+    }
+  }, 1000)
+}
+
+function stopTimer() {
+  if (timer !== null) {
+    window.clearInterval(timer)
+    timer = null
+  }
+}
+
+onMounted(() => {
+  if (!store.attempt) {
+    router.replace('/')
+    return
+  }
+  startTimer()
+  window.addEventListener('keydown', handleKeydown)
+})
+
+onBeforeUnmount(() => {
+  stopTimer()
+  window.removeEventListener('keydown', handleKeydown)
+})
+
+watch(
+  () => store.attempt?.status,
+  (status) => {
+    if (status === 'finished' && store.lastResult) {
+      router.replace('/resultados')
+    }
+  },
+)
+
+function handleKeydown(e: KeyboardEvent) {
+  const target = e.target as HTMLElement | null
+  const tag = target?.tagName?.toLowerCase()
+  if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) return
+  if (showCalculator.value || showMonitor.value || showHelp.value || showConfirmFinish.value || floatingMode.value) return
+  if (!store.attempt || store.attempt.status !== 'active') return
+
+  if (e.key === 'ArrowRight') { e.preventDefault(); store.nextQuestion() }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); store.prevQuestion() }
+  else if (e.key.toLowerCase() === 'r') { e.preventDefault(); if (question.value) store.toggleFlag(question.value.id) }
+  else if (['a', 'b', 'c'].includes(e.key.toLowerCase())) {
+    e.preventDefault()
+    if (question.value) store.selectAnswer(question.value.id, e.key.toUpperCase() as AnswerOptionId)
+  }
+}
+
+function onSelect(option: AnswerOptionId) {
+  if (!question.value) return
+  store.selectAnswer(question.value.id, option)
+}
+
+function onClear() {
+  if (!question.value) return
+  store.clearAnswer(question.value.id)
+}
+
+function onInterrupt() {
+  if (!attempt.value) return
+  if (attempt.value.config.mode === 'practica') {
+    if (attempt.value.status === 'paused') store.resumeAttempt()
+    else store.pauseAttempt()
+  } else {
+    alert('En el modo simulacro el tiempo no se puede pausar. Puedes usar "Terminar" para finalizar el intento.')
+  }
+}
+
+function requestFinish() {
+  showConfirmFinish.value = true
+}
+
+async function confirmFinish() {
+  finishing.value = true
+  try {
+    await store.finishAttempt(false)
+    showConfirmFinish.value = false
+    await router.replace('/resultados')
+  } finally {
+    finishing.value = false
+  }
+}
+
+function openFloating(mode: 'stimulus' | 'options' | 'both') {
+  floatingMode.value = mode
+}
+
+function goTo(index: number) {
+  store.goToQuestion(index)
+  mobileTab.value = 'pregunta'
+}
+</script>
+
+<template>
+  <div v-if="attempt && question" class="flex min-h-screen flex-col bg-slate-100 dark:bg-slate-950">
+    <ExamToolbar
+      :folio="attempt.access.folio"
+      :nombre="attempt.access.nombre || 'Sustentante'"
+      :mode-label="modeLabel"
+      :time-label="timeLabel"
+      :show-timer="store.showTimer"
+      :is-paused="attempt.status === 'paused'"
+      :is-practice="attempt.config.mode === 'practica'"
+      :dark-mode="store.darkMode"
+      :can-prev="attempt.currentIndex > 0"
+      :can-next="attempt.currentIndex < questions.length - 1"
+      :is-flagged="isFlagged"
+      @finish="requestFinish"
+      @interrupt="onInterrupt"
+      @toggle-timer="store.setShowTimer(!store.showTimer)"
+      @open-monitor="showMonitor = true"
+      @open-calculator="showCalculator = true"
+      @open-help="showHelp = true"
+      @toggle-flag="store.toggleFlag(question.id)"
+      @toggle-theme="store.toggleDarkMode()"
+      @prev="store.prevQuestion()"
+      @next="store.nextQuestion()"
+    />
+
+    <QuestionNavigator
+      :total="questions.length"
+      :current-index="attempt.currentIndex"
+      :answers="attempt.answers"
+      :flagged="attempt.flagged"
+      :question-ids="questionIds"
+      @go="goTo"
+    />
+
+    <div v-if="store.warnings.length" class="mx-auto w-full max-w-[1800px] px-3 pt-3 lg:px-5">
+      <div class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-200">
+        <p class="font-medium">Aviso sobre el banco de reactivos</p>
+        <ul class="mt-1 list-disc pl-5">
+          <li v-for="(w, i) in store.warnings" :key="i">{{ w }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div v-if="attempt.status === 'paused'" class="mx-auto w-full max-w-[1800px] px-3 pt-3 lg:px-5">
+      <div class="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900 dark:border-blue-900/60 dark:bg-blue-950/20 dark:text-blue-200">
+        El intento está en pausa. Pulsa <strong>Reanudar</strong> para continuar.
+      </div>
+    </div>
+
+    <main class="mx-auto flex w-full max-w-[1800px] flex-1 flex-col px-3 py-3 lg:px-5 lg:py-4">
+      <!-- Mobile tabs -->
+      <div class="mb-3 flex gap-2 lg:hidden">
+        <button type="button" class="mobile-tab" :class="mobileTab === 'pregunta' ? 'mobile-tab-active' : ''" @click="mobileTab = 'pregunta'">Pregunta</button>
+        <button type="button" class="mobile-tab" :class="mobileTab === 'opciones' ? 'mobile-tab-active' : ''" @click="mobileTab = 'opciones'">Opciones</button>
+      </div>
+
+      <div class="grid min-h-0 flex-1 gap-4 lg:grid-cols-2">
+        <div :class="['min-h-[320px]', mobileTab === 'pregunta' ? 'block' : 'hidden lg:block']">
+          <StimulusPanel
+            :question="question"
+            :index="attempt.currentIndex"
+            :total="questions.length"
+            @open-floating="openFloating('stimulus')"
+          />
+        </div>
+        <div :class="['min-h-[320px]', mobileTab === 'opciones' ? 'block' : 'hidden lg:block']">
+          <OptionsPanel
+            :question="question"
+            :selected="currentAnswer"
+            :allow-clear="attempt.config.mode === 'practica'"
+            @select="onSelect"
+            @clear="onClear"
+            @open-floating="openFloating('options')"
+          />
+        </div>
+      </div>
+    </main>
+
+    <CalculatorModal :open="showCalculator" @close="showCalculator = false" />
+    <MonitorModal
+      :open="showMonitor"
+      :questions="questions"
+      :answers="attempt.answers"
+      :flagged="attempt.flagged"
+      :current-index="attempt.currentIndex"
+      @close="showMonitor = false"
+      @go="goTo"
+    />
+    <ConfirmFinishModal
+      :open="showConfirmFinish"
+      :unanswered="store.unansweredCount"
+      :total="store.totalQuestions"
+      :loading="finishing"
+      @close="showConfirmFinish = false"
+      @confirm="confirmFinish"
+    />
+    <HelpModal :open="showHelp" @close="showHelp = false" />
+    <FloatingStimulusModal
+      v-if="floatingMode"
+      :open="!!floatingMode"
+      :question="question"
+      :selected="currentAnswer"
+      :allow-select="attempt.status === 'active'"
+      :mode="floatingMode"
+      @close="floatingMode = null"
+      @select="onSelect"
+    />
+  </div>
+
+  <div v-else class="flex min-h-screen items-center justify-center p-6 text-slate-600 dark:text-slate-300">
+    Cargando intento…
+  </div>
+</template>
+
+<style scoped>
+@reference "../style.css";
+.mobile-tab {
+  @apply flex-1 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200;
+}
+.mobile-tab-active {
+  @apply border-teal-600 bg-teal-50 text-teal-800 dark:border-teal-500 dark:bg-teal-950/30 dark:text-teal-300;
+}
+</style>

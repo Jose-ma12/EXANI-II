@@ -1,0 +1,115 @@
+import { sql } from 'drizzle-orm'
+import { integer, sqliteTable, text, uniqueIndex, index } from 'drizzle-orm/sqlite-core'
+
+export const areas = sqliteTable('areas', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  slug: text('slug').notNull().unique(),
+  name: text('name').notNull(),
+  kind: text('kind', { enum: ['transversal', 'modulo', 'diagnostico'] }).notNull(),
+  isModule: integer('is_module', { mode: 'boolean' }).notNull().default(false),
+  isGeneral: integer('is_general', { mode: 'boolean' }).notNull().default(false),
+  isStandalone: integer('is_standalone', { mode: 'boolean' }).notNull().default(false),
+  isDiagnostic: integer('is_diagnostic', { mode: 'boolean' }).notNull().default(false),
+  questionQuota: integer('question_quota').notNull(),
+  description: text('description').notNull().default(''),
+  sortOrder: integer('sort_order').notNull().default(0),
+})
+
+export const subareas = sqliteTable('subareas', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  areaId: integer('area_id').notNull().references(() => areas.id, { onDelete: 'cascade' }),
+  slug: text('slug').notNull(),
+  name: text('name').notNull(),
+  questionQuota: integer('question_quota').notNull(),
+  sortOrder: integer('sort_order').notNull().default(0),
+}, (t) => [
+  uniqueIndex('subareas_area_slug_uq').on(t.areaId, t.slug),
+])
+
+export const passages = sqliteTable('passages', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  slug: text('slug').notNull().unique(),
+  title: text('title'),
+  text: text('text').notNull(),
+  areaId: integer('area_id').notNull().references(() => areas.id, { onDelete: 'cascade' }),
+})
+
+export const questions = sqliteTable('questions', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  slug: text('slug').notNull().unique(),
+  areaId: integer('area_id').notNull().references(() => areas.id, { onDelete: 'cascade' }),
+  subareaId: integer('subarea_id').notNull().references(() => subareas.id, { onDelete: 'restrict' }),
+  topic: text('topic').notNull().default(''),
+  passageId: integer('passage_id').references(() => passages.id, { onDelete: 'set null' }),
+  prompt: text('prompt').notNull(),
+  imageUrl: text('image_url'),
+  difficulty: text('difficulty', { enum: ['easy', 'medium', 'hard'] }).notNull().default('medium'),
+  status: text('status', { enum: ['draft', 'active', 'pilot'] }).notNull().default('active'),
+  createdAt: text('created_at').notNull().default(sql`(datetime('now'))`),
+}, (t) => [
+  index('questions_area_idx').on(t.areaId),
+  index('questions_subarea_idx').on(t.subareaId),
+  index('questions_status_idx').on(t.status),
+])
+
+export const questionOptions = sqliteTable('question_options', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  questionId: integer('question_id').notNull().references(() => questions.id, { onDelete: 'cascade' }),
+  label: text('label', { enum: ['A', 'B', 'C'] }).notNull(),
+  text: text('text').notNull(),
+  isCorrect: integer('is_correct', { mode: 'boolean' }).notNull().default(false),
+  explanation: text('explanation').notNull().default(''),
+}, (t) => [
+  uniqueIndex('question_options_question_label_uq').on(t.questionId, t.label),
+])
+
+export const examAttempts = sqliteTable('exam_attempts', {
+  id: text('id').primaryKey(),
+  folio: text('folio').notNull(),
+  mode: text('mode', { enum: ['full', 'practice', 'retry_wrong'] }).notNull(),
+  selectedModuleSlugs: text('selected_module_slugs', { mode: 'json' }).$type<string[]>().notNull().default(sql`'[]'`),
+  includeEnglish: integer('include_english', { mode: 'boolean' }).notNull().default(false),
+  status: text('status', { enum: ['in_progress', 'completed', 'expired', 'paused'] }).notNull().default('in_progress'),
+  durationSeconds: integer('duration_seconds'),
+  startedAt: integer('started_at', { mode: 'number' }).notNull(),
+  expiresAt: integer('expires_at', { mode: 'number' }),
+  submittedAt: integer('submitted_at', { mode: 'number' }),
+  rawScore: integer('raw_score'),
+  maxEvaluableScore: integer('max_evaluable_score'),
+  estimatedIndex: integer('estimated_index'),
+  englishScore: integer('english_score'),
+  englishTotal: integer('english_total'),
+  englishLevel: text('english_level', { enum: ['Satisfactorio', 'Aún no satisfactorio'] }),
+  configJson: text('config_json', { mode: 'json' }).$type<Record<string, unknown>>(),
+}, (t) => [
+  index('attempts_status_idx').on(t.status),
+  index('attempts_started_idx').on(t.startedAt),
+])
+
+export const attemptQuestions = sqliteTable('attempt_questions', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  attemptId: text('attempt_id').notNull().references(() => examAttempts.id, { onDelete: 'cascade' }),
+  questionId: integer('question_id').notNull().references(() => questions.id, { onDelete: 'cascade' }),
+  position: integer('position').notNull(),
+  optionOrder: text('option_order', { mode: 'json' }).$type<('A' | 'B' | 'C')[]>().notNull(),
+  selectedOption: text('selected_option', { enum: ['A', 'B', 'C'] }),
+  isFlagged: integer('is_flagged', { mode: 'boolean' }).notNull().default(false),
+  updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+}, (t) => [
+  uniqueIndex('attempt_questions_uq').on(t.attemptId, t.questionId),
+  index('attempt_questions_attempt_idx').on(t.attemptId),
+])
+
+export const questionReports = sqliteTable('question_reports', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  questionSlug: text('question_slug').notNull(),
+  attemptId: text('attempt_id'),
+  reason: text('reason').notNull(),
+  notes: text('notes').notNull().default(''),
+  createdAt: text('created_at').notNull().default(sql`(datetime('now'))`),
+})
+
+export type AreaRow = typeof areas.$inferSelect
+export type QuestionRow = typeof questions.$inferSelect
+export type AttemptRow = typeof examAttempts.$inferSelect
+export type AttemptQuestionRow = typeof attemptQuestions.$inferSelect

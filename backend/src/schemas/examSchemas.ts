@@ -1,0 +1,72 @@
+import { z } from 'zod'
+
+export const optionLabelSchema = z.enum(['A', 'B', 'C'])
+
+export const createAttemptSchema = z.object({
+  folio: z.string().min(1).max(80).default('EXA-LOCAL'),
+  mode: z.enum(['full', 'practice', 'retry_wrong']),
+  selectedModuleSlugs: z.array(z.string().min(1)).default([]),
+  includeEnglish: z.boolean().default(false),
+  durationSeconds: z.number().int().positive().nullable().optional(),
+  sourceAttemptId: z.string().optional(),
+  config: z.record(z.string(), z.unknown()).optional(),
+})
+
+export const saveAnswerSchema = z.object({
+  selectedOption: optionLabelSchema.nullable().optional(),
+  isFlagged: z.boolean().optional(),
+}).refine((v) => v.selectedOption !== undefined || v.isFlagged !== undefined, {
+  message: 'Debes enviar selectedOption o isFlagged.',
+})
+
+export const importOptionSchema = z.object({
+  label: optionLabelSchema,
+  text: z.string().min(1),
+  isCorrect: z.boolean(),
+  explanation: z.string().min(1),
+})
+
+export const importQuestionSchema = z.object({
+  slug: z.string().min(1),
+  areaSlug: z.string().min(1),
+  subareaSlug: z.string().min(1),
+  topic: z.string().default(''),
+  passageSlug: z.string().optional(),
+  passageTitle: z.string().optional(),
+  passageText: z.string().optional(),
+  prompt: z.string().min(1),
+  imageUrl: z.string().url().optional().nullable(),
+  difficulty: z.enum(['easy', 'medium', 'hard']).default('medium'),
+  status: z.enum(['draft', 'active', 'pilot']).default('active'),
+  options: z.array(importOptionSchema).length(3),
+}).superRefine((q, ctx) => {
+  const labels = q.options.map((o) => o.label).sort().join(',')
+  if (labels !== 'A,B,C') {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Las opciones deben ser exactamente A, B y C.' })
+  }
+  const correctCount = q.options.filter((o) => o.isCorrect).length
+  if (correctCount !== 1) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Debe haber exactamente una opción correcta.' })
+  }
+  if ((q.passageSlug && !q.passageText) || (!q.passageSlug && q.passageText)) {
+    // allow passageSlug referencing existing passage without text; but if text provided slug required
+  }
+  if (q.passageText && !q.passageSlug) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'passageSlug es requerido cuando se envía passageText.' })
+  }
+})
+
+export const importBatchSchema = z.object({
+  questions: z.array(importQuestionSchema).min(1),
+})
+
+export const reportSchema = z.object({
+  questionId: z.string().min(1),
+  attemptId: z.string().optional(),
+  reason: z.string().min(1).max(120),
+  notes: z.string().max(2000).default(''),
+})
+
+export type CreateAttemptInput = z.infer<typeof createAttemptSchema>
+export type SaveAnswerInput = z.infer<typeof saveAnswerSchema>
+export type ImportQuestionInput = z.infer<typeof importQuestionSchema>
