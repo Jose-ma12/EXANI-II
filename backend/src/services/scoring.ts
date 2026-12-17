@@ -1,4 +1,4 @@
-import { sqlite } from '../db/index.js'
+﻿import { sqlite } from '../db/index.js'
 
 export interface ScoredArea {
   areaId: string
@@ -127,7 +127,9 @@ export function scoreAttempt(attemptId: string) {
     return (order[a.kind] - order[b.kind]) || a.areaName.localeCompare(b.areaName, 'es')
   })
 
-  const englishLevel = englishDiagnostic ? (englishDiagnostic.percent >= 60 ? 'Satisfactorio' : 'Aún no satisfactorio') as const : null
+  const englishLevel: 'Satisfactorio' | 'Aún no satisfactorio' | null = englishDiagnostic
+    ? (englishDiagnostic.percent >= 60 ? 'Satisfactorio' : 'Aún no satisfactorio')
+    : null
 
   return {
     totalCorrect,
@@ -141,3 +143,4 @@ export function scoreAttempt(attemptId: string) {
     questions: scored,
   }
 }
+
