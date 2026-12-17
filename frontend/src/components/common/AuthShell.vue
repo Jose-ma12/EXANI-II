@@ -4,10 +4,8 @@ defineProps<{ eyebrow: string; title: string; subtitle: string }>()
 
 <template>
   <main class="mx-auto flex min-h-[calc(100vh-140px)] max-w-5xl items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
+    <!-- Una sola tarjeta: el logotipo jaguar es el fondo de todo el rectángulo -->
     <div class="auth-card shadow-sm">
-      <!-- El logotipo cubre toda la tarjeta; el formulario flota encima -->
-      <img src="/jaguar-bg.png" alt="" aria-hidden="true" class="auth-bg-image" />
-
       <!-- Translucent layer so the form stays legible without hiding the jaguar -->
       <section class="auth-form">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">{{ eyebrow }}</p>
@@ -25,30 +23,27 @@ defineProps<{ eyebrow: string; title: string; subtitle: string }>()
 .auth-card {
   position: relative;
   width: 100%;
-  /* The logo is 1334x1059; matching that shape lets cover fill the card without cutting "Project Yucatán" */
-  max-width: 880px;
-  aspect-ratio: 1334 / 1059;
-  min-height: 580px;
+  max-width: 960px;
+  min-height: 540px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 2rem;
   border-radius: 1.25rem;
-  /* Only shows behind the transparent areas of the PNG */
+  /* The white base only shows behind the transparent areas of the PNG */
   background-color: #ffffff;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)),
+    url('/jaguar-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
-.auth-bg-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 1;
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
+:where(.dark) .auth-card {
+  background-image:
+    linear-gradient(rgba(8, 14, 24, 0.35), rgba(8, 14, 24, 0.35)),
+    url('/jaguar-bg.png');
 }
 .auth-form {
   position: relative;
@@ -60,27 +55,24 @@ defineProps<{ eyebrow: string; title: string; subtitle: string }>()
   border: 1px solid rgba(15, 23, 42, 0.08);
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 .auth-form :deep(input) {
   background-color: rgba(255, 255, 255, 0.85);
 }
 :where(.dark) .auth-form {
-  border-color: rgba(255, 255, 255, 0.14);
-  background: rgba(11, 18, 32, 0.58);
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(8, 14, 24, 0.5);
 }
 :where(.dark) .auth-form :deep(input) {
-  background-color: rgba(11, 18, 32, 0.78);
+  background-color: rgba(8, 14, 24, 0.78);
 }
 @media (max-width: 640px) {
   .auth-card {
-    aspect-ratio: auto;
-    min-height: 520px;
-    padding: 1.25rem;
+    min-height: 500px;
+    padding: 1rem;
   }
-  /* A tall, narrow card would crop the name off with cover, so keep the logo whole */
-  .auth-bg-image { object-fit: contain; }
-  .auth-form { padding: 1.5rem; }
+  .auth-form { padding: 1.5rem 1.25rem; }
 }
 </style>
