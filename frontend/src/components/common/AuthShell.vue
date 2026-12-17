@@ -4,18 +4,15 @@ defineProps<{ eyebrow: string; title: string; subtitle: string }>()
 
 <template>
   <main class="mx-auto flex min-h-[calc(100vh-140px)] max-w-5xl items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
-    <!-- Una sola tarjeta: el logotipo jaguar es el fondo de todo el rectángulo -->
-    <div class="auth-card shadow-sm">
-      <!-- Translucent layer so the form stays legible without hiding the jaguar -->
-      <section class="auth-form">
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">{{ eyebrow }}</p>
-        <h1 class="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-100">{{ title }}</h1>
-        <p class="mt-1 text-sm text-slate-700 dark:text-slate-300">{{ subtitle }}</p>
-        <div class="mt-6">
-          <slot />
-        </div>
-      </section>
-    </div>
+    <!-- Una sola tarjeta: el logotipo jaguar es el fondo del propio formulario -->
+    <section class="auth-card shadow-sm">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">{{ eyebrow }}</p>
+      <h1 class="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-100">{{ title }}</h1>
+      <p class="mt-1 text-sm text-slate-800 dark:text-slate-200">{{ subtitle }}</p>
+      <div class="mt-6">
+        <slot />
+      </div>
+    </section>
   </main>
 </template>
 
@@ -23,56 +20,44 @@ defineProps<{ eyebrow: string; title: string; subtitle: string }>()
 .auth-card {
   position: relative;
   width: 100%;
-  max-width: 960px;
-  min-height: 540px;
+  max-width: 480px;
+  min-height: 460px;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  border-radius: 1.25rem;
-  /* The white base only shows behind the transparent areas of the PNG */
-  background-color: #ffffff;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)),
-    url('/jaguar-bg.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-:where(.dark) .auth-card {
-  background-image:
-    linear-gradient(rgba(8, 14, 24, 0.35), rgba(8, 14, 24, 0.35)),
-    url('/jaguar-bg.png');
-}
-.auth-form {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 420px;
-  margin: 0 auto;
   padding: 2rem;
   border: 1px solid rgba(15, 23, 42, 0.08);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  /* The white base only shows behind the transparent areas of the PNG */
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.42)),
+    url('/jaguar-bg.png');
+  /* contain keeps the whole jaguar and "Project Yucatán" inside the card */
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
 }
-.auth-form :deep(input) {
-  background-color: rgba(255, 255, 255, 0.85);
+.auth-card :deep(input) {
+  background-color: rgba(255, 255, 255, 0.9);
 }
-:where(.dark) .auth-form {
+:where(.dark) .auth-card {
   border-color: rgba(255, 255, 255, 0.16);
-  background: rgba(8, 14, 24, 0.5);
+  background-image:
+    linear-gradient(rgba(8, 14, 24, 0.52), rgba(8, 14, 24, 0.52)),
+    url('/jaguar-bg.png');
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
 }
-:where(.dark) .auth-form :deep(input) {
-  background-color: rgba(8, 14, 24, 0.78);
+:where(.dark) .auth-card :deep(input) {
+  background-color: rgba(11, 18, 32, 0.84);
+}
+/* The shadow is for text over the image; inputs and buttons already have their own backgrounds */
+:where(.dark) .auth-card :deep(input),
+:where(.dark) .auth-card :deep(button) {
+  text-shadow: none;
 }
 @media (max-width: 640px) {
   .auth-card {
-    min-height: 500px;
-    padding: 1rem;
+    min-height: 0;
+    padding: 1.5rem 1.25rem;
   }
-  .auth-form { padding: 1.5rem 1.25rem; }
 }
 </style>
