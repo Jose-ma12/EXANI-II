@@ -50,9 +50,6 @@ const highlights = [
         <div class="mt-7">
           <slot />
         </div>
-        <div class="mt-6 border-t border-slate-100 pt-5 text-sm text-slate-600 dark:border-slate-800 dark:text-slate-300">
-          <slot name="footer" />
-        </div>
       </section>
     </div>
   </main>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
-import { ChevronDown, GraduationCap, History, LogOut, Moon, ShieldCheck, Sun, UserRound } from '@lucide/vue'
+import { ChevronDown, GraduationCap, LogOut, Moon, Sun } from '@lucide/vue'
 import { useAuthStore } from '../../stores/authStore'
 import { useExamStore } from '../../stores/examStore'
 import { roleLabel, userInitials } from '../../utils/user'
@@ -17,11 +17,23 @@ const menuRoot = ref<HTMLElement | null>(null)
 const isExamActive = computed(() => route.name === 'exam' && !!exam.attempt && (exam.attempt.status === 'active' || exam.attempt.status === 'paused'))
 const initials = computed(() => userInitials(auth.user?.name))
 
+const links = computed(() => [
+  { to: '/', label: 'Inicio', exact: true },
+  { to: '/historial', label: 'Historial', exact: false },
+  { to: '/perfil', label: 'Perfil', exact: false },
+  ...(auth.isEditor ? [{ to: '/admin', label: 'Admin', exact: false }] : []),
+])
+
+// Guests only ever see the link to the opposite auth screen (keeping ?redirect)
+const guestLink = computed(() => route.name === 'login'
+  ? { to: { name: 'register', query: route.query }, label: 'Crear cuenta' }
+  : { to: { name: 'login', query: route.name === 'register' ? route.query : {} }, label: 'Iniciar sesión' })
+
 async function logout() {
   menuOpen.value = false
   exam.clearForLogout()
   await auth.logout()
-  await router.push('/')
+  await router.push({ name: 'login' })
 }
 
 function onDocumentClick(e: MouseEvent) {
@@ -45,7 +57,7 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
   <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
     <div class="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
       <div class="flex items-center gap-6">
-        <RouterLink to="/" class="flex items-center gap-3">
+        <RouterLink :to="auth.isAuthenticated ? '/' : { name: 'login' }" class="flex items-center gap-3">
           <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-700 text-white">
             <GraduationCap class="h-5 w-5" />
           </div>
@@ -54,10 +66,8 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
             <p class="text-sm font-bold text-slate-900 dark:text-slate-100">Simulador</p>
           </div>
         </RouterLink>
-        <nav v-if="!isExamActive" class="hidden items-center gap-5 md:flex" aria-label="Principal">
-          <RouterLink to="/" class="nav-link" exact-active-class="nav-link-active">Inicio</RouterLink>
-          <RouterLink v-if="auth.isAuthenticated" to="/historial" class="nav-link" active-class="nav-link-active">Historial</RouterLink>
-          <RouterLink v-if="auth.isEditor" to="/admin" class="nav-link" active-class="nav-link-active">Admin</RouterLink>
+        <nav v-if="auth.isAuthenticated && !isExamActive" class="hidden items-center gap-5 md:flex" aria-label="Principal">
+          <RouterLink v-for="l in links" :key="l.to" :to="l.to" class="nav-link" :exact-active-class="l.exact ? 'nav-link-active' : ''" :active-class="l.exact ? '' : 'nav-link-active'">{{ l.label }}</RouterLink>
         </nav>
       </div>
 
@@ -67,55 +77,54 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
           <Moon v-else class="h-4 w-4" />
         </button>
 
-        <template v-if="!isExamActive">
-          <div v-if="auth.isAuthenticated" ref="menuRoot" class="relative">
-            <button
-              type="button"
-              class="flex items-center gap-2 rounded-xl border border-slate-200 py-1 pl-1 pr-2 text-left hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
-              aria-haspopup="menu"
-              :aria-expanded="menuOpen"
-              @click="menuOpen = !menuOpen"
-            >
-              <span class="avatar">{{ initials }}</span>
-              <span class="hidden max-w-[160px] leading-tight sm:block">
-                <span class="block truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{{ auth.user?.name }}</span>
-                <span class="block text-[11px] text-slate-500 dark:text-slate-400">{{ roleLabel(auth.user?.role) }}</span>
-              </span>
-              <ChevronDown class="h-4 w-4 text-slate-500 transition" :class="menuOpen ? 'rotate-180' : ''" />
-            </button>
+        <span v-if="isExamActive" class="rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">Examen en curso</span>
 
-            <div v-if="menuOpen" role="menu" class="absolute right-0 mt-2 w-64 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900">
-              <div class="flex items-center gap-3 border-b border-slate-100 px-4 py-3 dark:border-slate-800">
-                <span class="avatar">{{ initials }}</span>
-                <div class="min-w-0">
-                  <p class="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{{ auth.user?.name }}</p>
-                  <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ auth.user?.email }}</p>
-                </div>
-              </div>
-              <div class="py-1">
-                <RouterLink to="/perfil" role="menuitem" class="menu-item"><UserRound class="h-4 w-4" />Perfil</RouterLink>
-                <RouterLink to="/historial" role="menuitem" class="menu-item"><History class="h-4 w-4" />Historial</RouterLink>
-                <RouterLink v-if="auth.isEditor" to="/admin" role="menuitem" class="menu-item"><ShieldCheck class="h-4 w-4" />Admin</RouterLink>
-              </div>
-              <div class="border-t border-slate-100 py-1 dark:border-slate-800">
-                <button type="button" role="menuitem" class="menu-item w-full text-rose-700 dark:text-rose-300" @click="logout"><LogOut class="h-4 w-4" />Cerrar sesión</button>
+        <div v-else-if="auth.isAuthenticated" ref="menuRoot" class="relative">
+          <button
+            type="button"
+            class="flex items-center gap-2 rounded-xl border border-slate-200 py-1 pl-1 pr-2 text-left hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+            aria-haspopup="menu"
+            :aria-expanded="menuOpen"
+            @click="menuOpen = !menuOpen"
+          >
+            <span class="avatar">{{ initials }}</span>
+            <span class="hidden max-w-[160px] leading-tight sm:block">
+              <span class="block truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{{ auth.user?.name }}</span>
+              <span class="block text-[11px] text-slate-500 dark:text-slate-400">{{ roleLabel(auth.user?.role) }}</span>
+            </span>
+            <ChevronDown class="h-4 w-4 text-slate-500 transition" :class="menuOpen ? 'rotate-180' : ''" />
+          </button>
+
+          <div v-if="menuOpen" role="menu" class="absolute right-0 mt-2 w-64 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900">
+            <div class="flex items-center gap-3 border-b border-slate-100 px-4 py-3 dark:border-slate-800">
+              <span class="avatar">{{ initials }}</span>
+              <div class="min-w-0">
+                <p class="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{{ auth.user?.name }}</p>
+                <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ auth.user?.email }} · {{ roleLabel(auth.user?.role) }}</p>
               </div>
             </div>
+            <div class="py-1">
+              <button type="button" role="menuitem" class="menu-item w-full text-rose-700 dark:text-rose-300" @click="logout"><LogOut class="h-4 w-4" />Cerrar sesión</button>
+            </div>
           </div>
-          <template v-else>
-            <RouterLink to="/login" class="nav-link whitespace-nowrap px-1 sm:px-2">Iniciar sesión</RouterLink>
-            <RouterLink to="/registro" class="whitespace-nowrap rounded-lg bg-teal-700 px-3 py-2 text-sm font-semibold text-white hover:bg-teal-800">Crear cuenta</RouterLink>
-          </template>
-        </template>
-        <span v-else class="rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">Examen en curso</span>
+        </div>
+
+        <RouterLink v-else :to="guestLink.to" class="whitespace-nowrap rounded-lg bg-teal-700 px-3 py-2 text-sm font-semibold text-white hover:bg-teal-800">{{ guestLink.label }}</RouterLink>
       </div>
     </div>
+
+    <!-- Móvil: los enlaces principales siguen visibles en una segunda fila -->
+    <nav v-if="auth.isAuthenticated && !isExamActive" class="border-t border-slate-100 px-4 dark:border-slate-800 md:hidden" aria-label="Principal (móvil)">
+      <div class="mx-auto flex max-w-[1320px] gap-5 overflow-x-auto">
+        <RouterLink v-for="l in links" :key="l.to" :to="l.to" class="nav-link whitespace-nowrap py-2" :exact-active-class="l.exact ? 'nav-link-active' : ''" :active-class="l.exact ? '' : 'nav-link-active'">{{ l.label }}</RouterLink>
+      </div>
+    </nav>
   </header>
 </template>
 
 <style scoped>
 @reference "../../style.css";
-/* Discreet text links: they must not compete with the solid "Crear cuenta" button */
+/* Discreet text links: they must not compete with the solid action button */
 .nav-link { @apply border-b-2 border-transparent py-1 text-sm font-medium text-slate-600 transition hover:text-slate-900 dark:text-slate-300 dark:hover:text-white; }
 .nav-link-active { @apply border-teal-600 text-slate-900 dark:border-teal-400 dark:text-white; }
 .icon-btn { @apply inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700; }

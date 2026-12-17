@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useRoute, useRouter, RouterLink } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { CircleAlert, LoaderCircle } from '@lucide/vue'
 import AuthShell from '../components/common/AuthShell.vue'
 import PasswordField from '../components/common/PasswordField.vue'
@@ -86,11 +86,6 @@ async function submit() {
         {{ loading ? 'Creando cuenta…' : 'Crear cuenta' }}
       </button>
     </form>
-
-    <template #footer>
-      ¿Ya tienes cuenta?
-      <RouterLink :to="{ name: 'login', query: route.query }" class="font-semibold text-teal-700 hover:underline dark:text-teal-400">Inicia sesión</RouterLink>
-    </template>
   </AuthShell>
 </template>
 

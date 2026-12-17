@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { RouterLink, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 import { BookOpenCheck, ChevronDown, Clock3, LoaderCircle, Play, RotateCcw, Search, TriangleAlert } from '@lucide/vue'
 import { DISCIPLINARY_MODULES, QUICK_PROFILES, TRANSVERSAL_AREAS, ENGLISH_AREA, getModuleById, validateModuleSelection } from '../data/catalog'
 import { useExamStore } from '../stores/examStore'
@@ -161,18 +161,6 @@ function resetAll() {
 
 <template>
   <main class="mx-auto max-w-[1320px] px-4 py-6 sm:px-6 sm:py-8">
-    <!-- Hero compacto para visitantes -->
-    <section v-if="!auth.isAuthenticated" class="mb-6 flex flex-col gap-4 rounded-2xl border border-teal-200 bg-gradient-to-r from-teal-50 to-white px-5 py-4 dark:border-teal-900/60 dark:from-teal-950/40 dark:to-slate-900 sm:flex-row sm:items-center sm:justify-between">
-      <div>
-        <p class="font-semibold text-slate-900 dark:text-slate-100">Simulador EXANI-II con estructura y tiempo oficiales</p>
-        <p class="mt-0.5 text-sm text-slate-600 dark:text-slate-300">138 reactivos evaluables + 30 de inglés diagnóstico · 270 minutos · historial y resultados por área. Inicia sesión para guardar tu progreso.</p>
-      </div>
-      <div class="flex shrink-0 gap-2">
-        <RouterLink :to="{ name: 'login', query: { redirect: '/' } }" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700">Iniciar sesión</RouterLink>
-        <RouterLink :to="{ name: 'register', query: { redirect: '/' } }" class="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">Crear cuenta</RouterLink>
-      </div>
-    </section>
-
     <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
       <!-- Columna izquierda: configuración -->
       <section class="card p-5 sm:p-6">
@@ -312,7 +300,6 @@ function resetAll() {
             <Play v-else class="h-4 w-4" />
             {{ submitting ? 'Preparando…' : 'Iniciar simulacro' }}
           </button>
-          <p v-if="!auth.isAuthenticated" class="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">Te pediremos iniciar sesión; tu selección se conserva.</p>
           <button v-if="store.hasActiveAttempt" type="button" class="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700" @click="resume">
             <RotateCcw class="h-4 w-4" />
             Retomar intento guardado
