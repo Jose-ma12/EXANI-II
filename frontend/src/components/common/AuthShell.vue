@@ -43,14 +43,36 @@ const highlights = [
       </aside>
 
       <!-- Formulario -->
-      <section class="p-6 sm:p-10">
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">{{ eyebrow }}</p>
-        <h1 class="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-100">{{ title }}</h1>
-        <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">{{ subtitle }}</p>
-        <div class="mt-7">
-          <slot />
+      <section class="relative overflow-hidden p-6 sm:p-10">
+        <div class="jaguar-bg" aria-hidden="true"></div>
+        <div class="relative z-[1]">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">{{ eyebrow }}</p>
+          <h1 class="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-100">{{ title }}</h1>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">{{ subtitle }}</p>
+          <div class="mt-7">
+            <slot />
+          </div>
         </div>
       </section>
     </div>
   </main>
 </template>
+
+<style scoped>
+/* Decorative watermark behind the form; never interactive and never overflows the card */
+.jaguar-bg {
+  position: absolute;
+  inset: 1.5rem;
+  z-index: 0;
+  background-image: url('/jaguar-bg.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.08;
+  pointer-events: none;
+  user-select: none;
+}
+html.dark .jaguar-bg {
+  opacity: 0.12;
+}
+</style>
