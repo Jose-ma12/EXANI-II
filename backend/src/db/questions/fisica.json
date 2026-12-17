@@ -1,0 +1,173 @@
+{
+  "areaSlug": "fisica",
+  "questions": [
+    { "slug": "fs-001", "subareaSlug": "mecanica", "topic": "Conversión de unidades de rapidez", "difficulty": "easy",
+      "prompt": "Un automóvil viaja a 90 km/h. ¿Cuál es su rapidez en m/s?",
+      "options": [
+        { "label": "A", "text": "$25$ m/s", "isCorrect": true, "explanation": "Correcta. $90\\ \\frac{\\text{km}}{\\text{h}} \\times \\frac{1000\\ \\text{m}}{1\\ \\text{km}} \\times \\frac{1\\ \\text{h}}{3600\\ \\text{s}} = \\frac{90}{3.6} = 25$ m/s." },
+        { "label": "B", "text": "$324$ m/s", "isCorrect": false, "explanation": "Incorrecta. Se multiplicó por 3.6 en lugar de dividir." },
+        { "label": "C", "text": "$15$ m/s", "isCorrect": false, "explanation": "Incorrecta. No corresponde a ninguna conversión correcta de 90 km/h." }
+      ] },
+    { "slug": "fs-002", "subareaSlug": "mecanica", "topic": "Segunda ley de Newton", "difficulty": "easy",
+      "prompt": "¿Qué fuerza neta se necesita para que un cuerpo de 5 kg acelere a $3\\ \\text{m/s}^2$?",
+      "options": [
+        { "label": "A", "text": "$1.67$ N", "isCorrect": false, "explanation": "Incorrecta. Se dividió la masa entre la aceleración." },
+        { "label": "B", "text": "$15$ N", "isCorrect": true, "explanation": "Correcta. $F = ma = 5\\ \\text{kg} \\times 3\\ \\text{m/s}^2 = 15$ N." },
+        { "label": "C", "text": "$8$ N", "isCorrect": false, "explanation": "Incorrecta. Se sumaron masa y aceleración, que tienen unidades distintas." }
+      ] },
+    { "slug": "fs-003", "subareaSlug": "mecanica", "topic": "Caída libre", "difficulty": "medium",
+      "prompt": "Se deja caer una piedra desde el reposo. Sin considerar la resistencia del aire y con $g = 9.8\\ \\text{m/s}^2$, ¿qué rapidez tiene a los 2 s?",
+      "options": [
+        { "label": "A", "text": "$9.8$ m/s", "isCorrect": false, "explanation": "Incorrecta. Es la rapidez al cabo de 1 s." },
+        { "label": "B", "text": "$39.2$ m/s", "isCorrect": false, "explanation": "Incorrecta. Se multiplicó $g$ por $t^2 = 4$." },
+        { "label": "C", "text": "$19.6$ m/s", "isCorrect": true, "explanation": "Correcta. $v = v_0 + gt = 0 + 9.8 \\times 2 = 19.6$ m/s." }
+      ] },
+    { "slug": "fs-004", "subareaSlug": "mecanica", "topic": "Energía cinética", "difficulty": "easy",
+      "prompt": "¿Cuál es la energía cinética de una pelota de 2 kg que se mueve a 3 m/s?",
+      "options": [
+        { "label": "A", "text": "$9$ J", "isCorrect": true, "explanation": "Correcta. $E_c = \\frac{1}{2}mv^2 = \\frac{1}{2}(2)(3)^2 = 9$ J." },
+        { "label": "B", "text": "$6$ J", "isCorrect": false, "explanation": "Incorrecta. Es $mv$ (cantidad de movimiento, en kg·m/s), no la energía." },
+        { "label": "C", "text": "$18$ J", "isCorrect": false, "explanation": "Incorrecta. Falta el factor $\\frac{1}{2}$." }
+      ] },
+    { "slug": "fs-005", "subareaSlug": "mecanica", "topic": "Masa y peso", "difficulty": "medium",
+      "prompt": "Una astronauta tiene una masa de 60 kg en la Tierra. ¿Qué ocurre con su masa y su peso en la Luna, donde la gravedad es menor?",
+      "options": [
+        { "label": "A", "text": "Su masa y su peso disminuyen.", "isCorrect": false, "explanation": "Incorrecta. La masa es la cantidad de materia y no depende del lugar." },
+        { "label": "B", "text": "Su masa sigue siendo 60 kg y su peso disminuye.", "isCorrect": true, "explanation": "Correcta. El peso es $P = mg$; si $g$ disminuye, el peso disminuye, pero la masa no cambia." },
+        { "label": "C", "text": "Su masa disminuye y su peso permanece igual.", "isCorrect": false, "explanation": "Incorrecta. Invierte los conceptos de masa y peso." }
+      ] },
+    { "slug": "fs-006", "subareaSlug": "mecanica", "topic": "Energía potencial gravitacional", "difficulty": "easy",
+      "prompt": "¿Qué energía potencial gravitacional tiene una caja de 4 kg colocada a 5 m de altura? (Usa $g = 9.8\\ \\text{m/s}^2$.)",
+      "options": [
+        { "label": "A", "text": "$20$ J", "isCorrect": false, "explanation": "Incorrecta. Omite la aceleración de la gravedad." },
+        { "label": "B", "text": "$98$ J", "isCorrect": false, "explanation": "Incorrecta. Corresponde a la mitad del valor correcto." },
+        { "label": "C", "text": "$196$ J", "isCorrect": true, "explanation": "Correcta. $E_p = mgh = 4 \\times 9.8 \\times 5 = 196$ J." }
+      ] },
+    { "slug": "fs-007", "subareaSlug": "mecanica", "topic": "Conservación de la energía", "difficulty": "hard",
+      "prompt": "Un objeto se suelta desde 5 m de altura. Sin fricción y con $g = 9.8\\ \\text{m/s}^2$, ¿con qué rapidez aproximada llega al suelo?",
+      "options": [
+        { "label": "A", "text": "$9.9$ m/s", "isCorrect": true, "explanation": "Correcta. $mgh = \\frac{1}{2}mv^2 \\Rightarrow v = \\sqrt{2gh} = \\sqrt{2 \\times 9.8 \\times 5} = \\sqrt{98} \\approx 9.9$ m/s." },
+        { "label": "B", "text": "$98$ m/s", "isCorrect": false, "explanation": "Incorrecta. Falta obtener la raíz cuadrada de $2gh$." },
+        { "label": "C", "text": "$49$ m/s", "isCorrect": false, "explanation": "Incorrecta. Es $gh$, sin raíz ni factor 2." }
+      ] },
+    { "slug": "fs-008", "subareaSlug": "mecanica", "topic": "Tercera ley de Newton", "difficulty": "medium",
+      "prompt": "Al empujar una pared con una fuerza de 50 N, ¿qué hace la pared sobre la persona?",
+      "options": [
+        { "label": "A", "text": "No ejerce ninguna fuerza porque no se mueve.", "isCorrect": false, "explanation": "Incorrecta. Que la pared no se mueva no significa que no ejerza fuerza." },
+        { "label": "B", "text": "Ejerce una fuerza menor, porque es un objeto inanimado.", "isCorrect": false, "explanation": "Incorrecta. La tercera ley no depende de si el objeto está vivo." },
+        { "label": "C", "text": "Ejerce una fuerza de 50 N sobre la persona, en sentido opuesto.", "isCorrect": true, "explanation": "Correcta. Por la tercera ley de Newton, a toda acción corresponde una reacción de igual magnitud y sentido contrario, aplicada sobre el otro cuerpo." }
+      ] },
+    { "slug": "fs-009", "subareaSlug": "mecanica", "topic": "Conservación de la cantidad de movimiento", "difficulty": "hard",
+      "prompt": "Un carrito de 2 kg que se mueve a 3 m/s choca con otro de 1 kg en reposo y quedan unidos. ¿Cuál es la rapidez del conjunto?",
+      "options": [
+        { "label": "A", "text": "$3$ m/s", "isCorrect": false, "explanation": "Incorrecta. Ignora que la masa total aumenta tras el choque." },
+        { "label": "B", "text": "$2$ m/s", "isCorrect": true, "explanation": "Correcta. $p_{\\text{inicial}} = 2 \\times 3 = 6$ kg·m/s. Después: $(2 + 1)v = 6 \\Rightarrow v = 2$ m/s." },
+        { "label": "C", "text": "$1.5$ m/s", "isCorrect": false, "explanation": "Incorrecta. Resulta de promediar las velocidades sin considerar las masas." }
+      ] },
+    { "slug": "fs-010", "subareaSlug": "mecanica", "topic": "Trabajo mecánico", "difficulty": "medium",
+      "prompt": "Se jala un baúl 5 m con una fuerza de 10 N que forma un ángulo de $60^\\circ$ con la horizontal. ¿Qué trabajo realiza esa fuerza?",
+      "options": [
+        { "label": "A", "text": "$50$ J", "isCorrect": false, "explanation": "Incorrecta. Supone que toda la fuerza actúa en la dirección del desplazamiento." },
+        { "label": "B", "text": "$43.3$ J", "isCorrect": false, "explanation": "Incorrecta. Se usó $\\sin 60^\\circ$ en lugar de $\\cos 60^\\circ$." },
+        { "label": "C", "text": "$25$ J", "isCorrect": true, "explanation": "Correcta. $W = Fd\\cos\\theta = 10 \\times 5 \\times \\cos 60^\\circ = 50 \\times 0.5 = 25$ J." }
+      ] },
+    { "slug": "fs-011", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Velocidad de una onda", "difficulty": "easy",
+      "prompt": "Una onda tiene frecuencia de 50 Hz y longitud de onda de 2 m. ¿Cuál es su velocidad de propagación?",
+      "options": [
+        { "label": "A", "text": "$100$ m/s", "isCorrect": true, "explanation": "Correcta. $v = f\\lambda = 50\\ \\text{Hz} \\times 2\\ \\text{m} = 100$ m/s." },
+        { "label": "B", "text": "$25$ m/s", "isCorrect": false, "explanation": "Incorrecta. Se dividió la frecuencia entre la longitud de onda." },
+        { "label": "C", "text": "$52$ m/s", "isCorrect": false, "explanation": "Incorrecta. Se sumaron magnitudes distintas." }
+      ] },
+    { "slug": "fs-012", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Periodo y frecuencia", "difficulty": "easy",
+      "prompt": "Si una onda tiene una frecuencia de 4 Hz, ¿cuál es su periodo?",
+      "options": [
+        { "label": "A", "text": "$4$ s", "isCorrect": false, "explanation": "Incorrecta. Confunde periodo con frecuencia." },
+        { "label": "B", "text": "$0.25$ s", "isCorrect": true, "explanation": "Correcta. $T = \\frac{1}{f} = \\frac{1}{4} = 0.25$ s." },
+        { "label": "C", "text": "$0.4$ s", "isCorrect": false, "explanation": "Incorrecta. No corresponde a $\\frac{1}{4}$." }
+      ] },
+    { "slug": "fs-013", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Ley de Ohm", "difficulty": "easy",
+      "prompt": "Una resistencia de $4\\ \\Omega$ se conecta a una fuente de 12 V. ¿Qué corriente circula?",
+      "options": [
+        { "label": "A", "text": "$48$ A", "isCorrect": false, "explanation": "Incorrecta. Se multiplicaron voltaje y resistencia." },
+        { "label": "B", "text": "$0.33$ A", "isCorrect": false, "explanation": "Incorrecta. Se dividió la resistencia entre el voltaje." },
+        { "label": "C", "text": "$3$ A", "isCorrect": true, "explanation": "Correcta. $I = \\frac{V}{R} = \\frac{12\\ \\text{V}}{4\\ \\Omega} = 3$ A." }
+      ] },
+    { "slug": "fs-014", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Circuitos en serie", "difficulty": "medium",
+      "prompt": "Tres resistencias de $2\\ \\Omega$, $3\\ \\Omega$ y $5\\ \\Omega$ se conectan en serie a una fuente de 20 V. ¿Qué corriente circula?",
+      "options": [
+        { "label": "A", "text": "$2$ A", "isCorrect": true, "explanation": "Correcta. En serie: $R_T = 2 + 3 + 5 = 10\\ \\Omega$. Entonces $I = \\frac{20}{10} = 2$ A." },
+        { "label": "B", "text": "$10$ A", "isCorrect": false, "explanation": "Incorrecta. Se dividió 20 V entre la resistencia de 2 Ω únicamente." },
+        { "label": "C", "text": "$200$ A", "isCorrect": false, "explanation": "Incorrecta. Se multiplicaron voltaje y resistencia total." }
+      ] },
+    { "slug": "fs-015", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Circuitos en paralelo", "difficulty": "medium",
+      "prompt": "¿Cuál es la resistencia equivalente de dos resistencias de $6\\ \\Omega$ y $3\\ \\Omega$ conectadas en paralelo?",
+      "options": [
+        { "label": "A", "text": "$9\\ \\Omega$", "isCorrect": false, "explanation": "Incorrecta. Es la suma, que corresponde a una conexión en serie." },
+        { "label": "B", "text": "$2\\ \\Omega$", "isCorrect": true, "explanation": "Correcta. $\\frac{1}{R} = \\frac{1}{6} + \\frac{1}{3} = \\frac{1}{6} + \\frac{2}{6} = \\frac{3}{6}$, así que $R = 2\\ \\Omega$." },
+        { "label": "C", "text": "$4.5\\ \\Omega$", "isCorrect": false, "explanation": "Incorrecta. Es el promedio; en paralelo la equivalente es menor que la menor resistencia." }
+      ] },
+    { "slug": "fs-016", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Potencia eléctrica", "difficulty": "easy",
+      "prompt": "Un aparato conectado a 120 V consume 0.5 A. ¿Qué potencia consume?",
+      "options": [
+        { "label": "A", "text": "$60$ W", "isCorrect": true, "explanation": "Correcta. $P = VI = 120 \\times 0.5 = 60$ W." },
+        { "label": "B", "text": "$240$ W", "isCorrect": false, "explanation": "Incorrecta. Se dividió el voltaje entre la corriente (eso da una resistencia de 240 Ω)." },
+        { "label": "C", "text": "$120.5$ W", "isCorrect": false, "explanation": "Incorrecta. Se sumaron voltaje y corriente." }
+      ] },
+    { "slug": "fs-017", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Ley de Coulomb", "difficulty": "hard",
+      "prompt": "Si la distancia entre dos cargas puntuales se duplica, ¿qué ocurre con la fuerza eléctrica entre ellas?",
+      "options": [
+        { "label": "A", "text": "Se reduce a la mitad.", "isCorrect": false, "explanation": "Incorrecta. La fuerza depende del inverso del cuadrado de la distancia, no del inverso simple." },
+        { "label": "B", "text": "Se reduce a la cuarta parte.", "isCorrect": true, "explanation": "Correcta. $F = k\\frac{q_1 q_2}{r^2}$. Con $2r$: $F' = k\\frac{q_1 q_2}{4r^2} = \\frac{F}{4}$." },
+        { "label": "C", "text": "Se duplica.", "isCorrect": false, "explanation": "Incorrecta. Al aumentar la distancia, la fuerza disminuye." }
+      ] },
+    { "slug": "fs-018", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Reflexión", "difficulty": "easy",
+      "prompt": "Un rayo de luz incide sobre un espejo plano con un ángulo de $35^\\circ$ respecto a la normal. ¿Cuál es el ángulo de reflexión?",
+      "options": [
+        { "label": "A", "text": "$55^\\circ$", "isCorrect": false, "explanation": "Incorrecta. Es el ángulo respecto a la superficie del espejo, no respecto a la normal." },
+        { "label": "B", "text": "$70^\\circ$", "isCorrect": false, "explanation": "Incorrecta. Es el ángulo total entre el rayo incidente y el reflejado." },
+        { "label": "C", "text": "$35^\\circ$", "isCorrect": true, "explanation": "Correcta. Por la ley de la reflexión, el ángulo de reflexión es igual al de incidencia, ambos medidos respecto a la normal." }
+      ] },
+    { "slug": "fs-019", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Refracción", "difficulty": "medium",
+      "prompt": "Cuando un rayo de luz pasa del aire al agua de forma oblicua, ¿qué ocurre?",
+      "options": [
+        { "label": "A", "text": "Su rapidez disminuye y se desvía acercándose a la normal.", "isCorrect": true, "explanation": "Correcta. El agua tiene mayor índice de refracción que el aire: la luz viaja más lento y, por la ley de Snell, el rayo se acerca a la normal." },
+        { "label": "B", "text": "Su rapidez aumenta y se aleja de la normal.", "isCorrect": false, "explanation": "Incorrecta. Describe el paso de un medio más denso a uno menos denso." },
+        { "label": "C", "text": "Su frecuencia cambia y no se desvía.", "isCorrect": false, "explanation": "Incorrecta. En la refracción la frecuencia se mantiene; cambian la rapidez y la longitud de onda." }
+      ] },
+    { "slug": "fs-020", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Índice de refracción", "difficulty": "medium",
+      "prompt": "La luz viaja en un vidrio a $2 \\times 10^8$ m/s. Si en el vacío viaja a $3 \\times 10^8$ m/s, ¿cuál es el índice de refracción del vidrio?",
+      "options": [
+        { "label": "A", "text": "$0.67$", "isCorrect": false, "explanation": "Incorrecta. Se invirtió el cociente; el índice de un material siempre es mayor que 1." },
+        { "label": "B", "text": "$1.5$", "isCorrect": true, "explanation": "Correcta. $n = \\frac{c}{v} = \\frac{3 \\times 10^8}{2 \\times 10^8} = 1.5$." },
+        { "label": "C", "text": "$5$", "isCorrect": false, "explanation": "Incorrecta. Se sumaron los coeficientes de ambas rapideces." }
+      ] },
+    { "slug": "fs-021", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Lentes convergentes", "difficulty": "hard",
+      "prompt": "Un objeto se coloca a 30 cm de una lente convergente con distancia focal de 10 cm. ¿A qué distancia de la lente se forma la imagen?",
+      "options": [
+        { "label": "A", "text": "$7.5$ cm", "isCorrect": false, "explanation": "Incorrecta. Resulta de sumar los recíprocos en lugar de restarlos." },
+        { "label": "B", "text": "$20$ cm", "isCorrect": false, "explanation": "Incorrecta. Es la diferencia $30 - 10$, que no aplica la ecuación de lentes." },
+        { "label": "C", "text": "$15$ cm", "isCorrect": true, "explanation": "Correcta. $\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i} \\Rightarrow \\frac{1}{d_i} = \\frac{1}{10} - \\frac{1}{30} = \\frac{2}{30}$, así que $d_i = 15$ cm (imagen real)." }
+      ] },
+    { "slug": "fs-022", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Ondas mecánicas", "difficulty": "easy",
+      "prompt": "¿Por qué el sonido no se propaga en el vacío?",
+      "options": [
+        { "label": "A", "text": "Porque es una onda electromagnética que necesita luz.", "isCorrect": false, "explanation": "Incorrecta. El sonido no es una onda electromagnética." },
+        { "label": "B", "text": "Porque es una onda mecánica y necesita un medio material para propagarse.", "isCorrect": true, "explanation": "Correcta. El sonido es la vibración de partículas de un medio (aire, agua, sólidos); en el vacío no hay partículas que vibren." },
+        { "label": "C", "text": "Porque en el vacío su frecuencia se vuelve infinita.", "isCorrect": false, "explanation": "Incorrecta. No tiene sustento físico." }
+      ] },
+    { "slug": "fs-023", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Inducción electromagnética", "difficulty": "medium",
+      "prompt": "Al introducir y sacar repetidamente un imán de una bobina conectada a un amperímetro, se detecta corriente. ¿Qué principio explica el fenómeno?",
+      "options": [
+        { "label": "A", "text": "La ley de Faraday de la inducción electromagnética.", "isCorrect": true, "explanation": "Correcta. Un flujo magnético variable a través de la bobina induce una fuerza electromotriz y, por tanto, una corriente." },
+        { "label": "B", "text": "La ley de Ohm.", "isCorrect": false, "explanation": "Incorrecta. Relaciona voltaje, corriente y resistencia, pero no explica el origen de la corriente." },
+        { "label": "C", "text": "La ley de la reflexión.", "isCorrect": false, "explanation": "Incorrecta. Pertenece a la óptica." }
+      ] },
+    { "slug": "fs-024", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Fuerza magnética sobre un conductor", "difficulty": "hard",
+      "prompt": "Un alambre de 0.2 m conduce 4 A y está perpendicular a un campo magnético de 0.5 T. ¿Qué fuerza magnética actúa sobre él?",
+      "options": [
+        { "label": "A", "text": "$4$ N", "isCorrect": false, "explanation": "Incorrecta. Omite la longitud del alambre." },
+        { "label": "B", "text": "$0.1$ N", "isCorrect": false, "explanation": "Incorrecta. Omite la corriente." },
+        { "label": "C", "text": "$0.4$ N", "isCorrect": true, "explanation": "Correcta. $F = BIL\\sin\\theta = 0.5 \\times 4 \\times 0.2 \\times \\sin 90^\\circ = 0.4$ N." }
+      ] }
+  ]
+}

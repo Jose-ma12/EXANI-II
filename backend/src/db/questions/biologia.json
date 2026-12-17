@@ -1,0 +1,173 @@
+{
+  "areaSlug": "biologia",
+  "questions": [
+    { "slug": "bi-001", "subareaSlug": "la-celula", "topic": "Teoría celular", "difficulty": "easy",
+      "prompt": "¿Cuál de los siguientes enunciados forma parte de la teoría celular?",
+      "options": [
+        { "label": "A", "text": "Todas las células provienen de otras células preexistentes.", "isCorrect": true, "explanation": "Correcta. Junto con «todo ser vivo está formado por células» y «la célula es la unidad básica de la vida», es un postulado central de la teoría celular." },
+        { "label": "B", "text": "Las células se forman espontáneamente a partir de materia inerte.", "isCorrect": false, "explanation": "Incorrecta. La generación espontánea fue refutada; la teoría celular afirma lo contrario." },
+        { "label": "C", "text": "Solo los animales están formados por células.", "isCorrect": false, "explanation": "Incorrecta. Plantas, hongos, protistas y bacterias también son celulares." }
+      ] },
+    { "slug": "bi-002", "subareaSlug": "la-celula", "topic": "Célula vegetal", "difficulty": "easy",
+      "prompt": "¿Qué estructuras están presentes en una célula vegetal, pero no en una célula animal típica?",
+      "options": [
+        { "label": "A", "text": "Mitocondrias y ribosomas", "isCorrect": false, "explanation": "Incorrecta. Ambas células los tienen." },
+        { "label": "B", "text": "Pared celular de celulosa y cloroplastos", "isCorrect": true, "explanation": "Correcta. La pared da soporte a la célula vegetal y los cloroplastos realizan la fotosíntesis; las células animales carecen de ambos." },
+        { "label": "C", "text": "Núcleo y membrana plasmática", "isCorrect": false, "explanation": "Incorrecta. Son comunes a todas las células eucariotas." }
+      ] },
+    { "slug": "bi-003", "subareaSlug": "la-celula", "topic": "Membrana plasmática", "difficulty": "medium",
+      "prompt": "El modelo de mosaico fluido describe la membrana plasmática como:",
+      "options": [
+        { "label": "A", "text": "una pared rígida de proteínas sin movimiento.", "isCorrect": false, "explanation": "Incorrecta. La membrana es dinámica, no rígida." },
+        { "label": "B", "text": "una capa simple de carbohidratos.", "isCorrect": false, "explanation": "Incorrecta. Los carbohidratos son componentes minoritarios unidos a lípidos y proteínas." },
+        { "label": "C", "text": "una bicapa de fosfolípidos con proteínas que pueden desplazarse lateralmente.", "isCorrect": true, "explanation": "Correcta. Las proteínas «flotan» en la bicapa lipídica como piezas de un mosaico en movimiento." }
+      ] },
+    { "slug": "bi-004", "subareaSlug": "la-celula", "topic": "Transporte celular", "difficulty": "medium",
+      "prompt": "La bomba de sodio-potasio mueve iones en contra de su gradiente de concentración. ¿Qué tipo de transporte es?",
+      "options": [
+        { "label": "A", "text": "Transporte activo, porque requiere energía (ATP).", "isCorrect": true, "explanation": "Correcta. Mover sustancias de baja a alta concentración exige gasto de energía, que la bomba obtiene del ATP." },
+        { "label": "B", "text": "Difusión simple, porque no requiere proteínas.", "isCorrect": false, "explanation": "Incorrecta. La difusión va a favor del gradiente y la bomba es una proteína." },
+        { "label": "C", "text": "Ósmosis, porque mueve agua.", "isCorrect": false, "explanation": "Incorrecta. La ósmosis es el paso de agua, no de iones." }
+      ] },
+    { "slug": "bi-005", "subareaSlug": "la-celula", "topic": "Fotosíntesis", "difficulty": "easy",
+      "prompt": "¿Cuáles son los reactivos principales de la fotosíntesis?",
+      "options": [
+        { "label": "A", "text": "Glucosa y oxígeno", "isCorrect": false, "explanation": "Incorrecta. Son los productos de la fotosíntesis (y los reactivos de la respiración)." },
+        { "label": "B", "text": "Dióxido de carbono y agua, con energía luminosa", "isCorrect": true, "explanation": "Correcta. $6\\text{CO}_2 + 6\\text{H}_2\\text{O} \\xrightarrow{\\text{luz}} \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2$." },
+        { "label": "C", "text": "Nitrógeno y fósforo", "isCorrect": false, "explanation": "Incorrecta. Son nutrientes minerales, no reactivos de la fotosíntesis." }
+      ] },
+    { "slug": "bi-006", "subareaSlug": "la-celula", "topic": "Respiración celular", "difficulty": "medium",
+      "prompt": "¿Qué relación existe entre la fotosíntesis y la respiración celular aerobia?",
+      "options": [
+        { "label": "A", "text": "Ambas ocurren exclusivamente en animales.", "isCorrect": false, "explanation": "Incorrecta. Las plantas realizan ambos procesos; los animales, solo la respiración." },
+        { "label": "B", "text": "Son procesos idénticos que liberan oxígeno.", "isCorrect": false, "explanation": "Incorrecta. La respiración consume oxígeno." },
+        { "label": "C", "text": "Los productos de una son los reactivos de la otra.", "isCorrect": true, "explanation": "Correcta. La fotosíntesis produce glucosa y $\\text{O}_2$, que la respiración usa para liberar energía, $\\text{CO}_2$ y agua, que a su vez usa la fotosíntesis." }
+      ] },
+    { "slug": "bi-007", "subareaSlug": "la-celula", "topic": "Meiosis", "difficulty": "medium",
+      "prompt": "¿Cuál es una consecuencia del entrecruzamiento (crossing-over) durante la meiosis?",
+      "options": [
+        { "label": "A", "text": "Aumenta la variabilidad genética de los gametos.", "isCorrect": true, "explanation": "Correcta. Los cromosomas homólogos intercambian segmentos, lo que genera nuevas combinaciones de alelos." },
+        { "label": "B", "text": "Duplica el número de cromosomas de la especie.", "isCorrect": false, "explanation": "Incorrecta. La meiosis reduce el número de cromosomas a la mitad." },
+        { "label": "C", "text": "Produce células idénticas a la célula madre.", "isCorrect": false, "explanation": "Incorrecta. Eso ocurre en la mitosis." }
+      ] },
+    { "slug": "bi-008", "subareaSlug": "la-celula", "topic": "Herencia mendeliana", "difficulty": "medium",
+      "prompt": "Al cruzar dos plantas heterocigotas $Aa$, donde $A$ (flor morada) domina sobre $a$ (flor blanca), ¿qué proporción fenotípica se espera?",
+      "options": [
+        { "label": "A", "text": "1 morada : 1 blanca", "isCorrect": false, "explanation": "Incorrecta. Es la proporción de una cruza $Aa \\times aa$." },
+        { "label": "B", "text": "3 moradas : 1 blanca", "isCorrect": true, "explanation": "Correcta. El cuadro de Punnett da $AA$, $Aa$, $Aa$, $aa$: tres genotipos con al menos un $A$ (moradas) y uno $aa$ (blanca)." },
+        { "label": "C", "text": "Todas moradas", "isCorrect": false, "explanation": "Incorrecta. Ocurriría si un progenitor fuera $AA$." }
+      ] },
+    { "slug": "bi-009", "subareaSlug": "la-celula", "topic": "Genotipo y fenotipo", "difficulty": "easy",
+      "prompt": "¿Qué es el fenotipo de un organismo?",
+      "options": [
+        { "label": "A", "text": "El conjunto de genes que posee.", "isCorrect": false, "explanation": "Incorrecta. Eso es el genotipo." },
+        { "label": "B", "text": "El número de cromosomas de sus gametos.", "isCorrect": false, "explanation": "Incorrecta. Eso corresponde al número haploide." },
+        { "label": "C", "text": "Las características observables que resultan del genotipo y su interacción con el ambiente.", "isCorrect": true, "explanation": "Correcta. El fenotipo incluye rasgos como el color, la forma o la estatura." }
+      ] },
+    { "slug": "bi-010", "subareaSlug": "la-celula", "topic": "Retículo endoplásmico", "difficulty": "medium",
+      "prompt": "¿Qué distingue al retículo endoplásmico rugoso del liso?",
+      "options": [
+        { "label": "A", "text": "El rugoso tiene ribosomas adheridos y participa en la síntesis de proteínas.", "isCorrect": true, "explanation": "Correcta. Los ribosomas le dan aspecto rugoso; el liso, sin ribosomas, sintetiza lípidos y participa en la detoxificación." },
+        { "label": "B", "text": "El rugoso contiene el ADN de la célula.", "isCorrect": false, "explanation": "Incorrecta. El ADN se encuentra en el núcleo (y en mitocondrias y cloroplastos)." },
+        { "label": "C", "text": "El liso realiza la fotosíntesis.", "isCorrect": false, "explanation": "Incorrecta. La fotosíntesis ocurre en los cloroplastos." }
+      ] },
+    { "slug": "bi-011", "subareaSlug": "la-celula", "topic": "Teoría endosimbiótica", "difficulty": "hard",
+      "prompt": "¿Qué evidencia apoya la teoría endosimbiótica sobre el origen de mitocondrias y cloroplastos?",
+      "options": [
+        { "label": "A", "text": "Que se encuentran solo en células procariotas.", "isCorrect": false, "explanation": "Incorrecta. Se encuentran en células eucariotas." },
+        { "label": "B", "text": "Que poseen ADN circular propio y ribosomas semejantes a los bacterianos.", "isCorrect": true, "explanation": "Correcta. Estas características, junto con su doble membrana y su división parecida a la bacteriana, sugieren que fueron procariotas que vivieron dentro de otra célula." },
+        { "label": "C", "text": "Que no tienen membranas.", "isCorrect": false, "explanation": "Incorrecta. Ambos organelos tienen doble membrana." }
+      ] },
+    { "slug": "bi-012", "subareaSlug": "la-celula", "topic": "Mutaciones", "difficulty": "hard",
+      "prompt": "Una mutación en una célula de la piel de un adulto, causada por radiación ultravioleta:",
+      "options": [
+        { "label": "A", "text": "se transmitirá obligatoriamente a sus hijos.", "isCorrect": false, "explanation": "Incorrecta. Solo las mutaciones en células germinales (gametos) pueden heredarse." },
+        { "label": "B", "text": "no puede heredarse a la descendencia porque ocurrió en una célula somática.", "isCorrect": true, "explanation": "Correcta. Las mutaciones somáticas afectan al individuo (por ejemplo, pueden contribuir a un cáncer de piel), pero no pasan a los hijos." },
+        { "label": "C", "text": "cambia el ADN de todas las células del cuerpo.", "isCorrect": false, "explanation": "Incorrecta. Solo afecta a la célula mutada y a sus descendientes por mitosis." }
+      ] },
+    { "slug": "bi-013", "subareaSlug": "biodiversidad", "topic": "Clasificación de los seres vivos", "difficulty": "easy",
+      "prompt": "¿En qué reino se clasifican los organismos heterótrofos que se alimentan por absorción y tienen pared celular de quitina?",
+      "options": [
+        { "label": "A", "text": "Plantae", "isCorrect": false, "explanation": "Incorrecta. Las plantas son autótrofas y su pared es de celulosa." },
+        { "label": "B", "text": "Animalia", "isCorrect": false, "explanation": "Incorrecta. Los animales carecen de pared celular y suelen alimentarse por ingestión." },
+        { "label": "C", "text": "Fungi", "isCorrect": true, "explanation": "Correcta. Los hongos secretan enzimas, absorben los nutrientes y tienen pared de quitina." }
+      ] },
+    { "slug": "bi-014", "subareaSlug": "biodiversidad", "topic": "Nomenclatura binomial", "difficulty": "easy",
+      "prompt": "En el nombre científico *Panthera onca* (jaguar), ¿qué indica la palabra *Panthera*?",
+      "options": [
+        { "label": "A", "text": "El género", "isCorrect": true, "explanation": "Correcta. En la nomenclatura binomial, la primera palabra (con mayúscula) es el género y la segunda, el epíteto específico." },
+        { "label": "B", "text": "La familia", "isCorrect": false, "explanation": "Incorrecta. La familia del jaguar es Felidae, que no forma parte del binomio." },
+        { "label": "C", "text": "La especie completa", "isCorrect": false, "explanation": "Incorrecta. La especie la designan ambas palabras juntas." }
+      ] },
+    { "slug": "bi-015", "subareaSlug": "biodiversidad", "topic": "Selección natural", "difficulty": "medium",
+      "prompt": "Según Darwin, ¿qué condición es necesaria para que actúe la selección natural?",
+      "options": [
+        { "label": "A", "text": "Que todos los individuos de una población sean idénticos.", "isCorrect": false, "explanation": "Incorrecta. Sin variación no hay nada que seleccionar." },
+        { "label": "B", "text": "Que los organismos modifiquen sus rasgos por el uso y los transmitan.", "isCorrect": false, "explanation": "Incorrecta. Es la idea lamarckiana de la herencia de caracteres adquiridos." },
+        { "label": "C", "text": "Que exista variación heredable que afecte la supervivencia y la reproducción.", "isCorrect": true, "explanation": "Correcta. Los individuos con rasgos ventajosos dejan más descendencia, y esos rasgos se vuelven más frecuentes." }
+      ] },
+    { "slug": "bi-016", "subareaSlug": "biodiversidad", "topic": "Niveles tróficos", "difficulty": "medium",
+      "prompt": "En la cadena alimentaria pasto → conejo → coyote, ¿qué nivel trófico ocupa el coyote?",
+      "options": [
+        { "label": "A", "text": "Productor", "isCorrect": false, "explanation": "Incorrecta. El productor es el pasto." },
+        { "label": "B", "text": "Consumidor secundario", "isCorrect": true, "explanation": "Correcta. El pasto es productor, el conejo consumidor primario (herbívoro) y el coyote, que se come al conejo, consumidor secundario." },
+        { "label": "C", "text": "Consumidor primario", "isCorrect": false, "explanation": "Incorrecta. Ese lugar corresponde al conejo." }
+      ] },
+    { "slug": "bi-017", "subareaSlug": "biodiversidad", "topic": "Flujo de energía", "difficulty": "hard",
+      "prompt": "Si los productores de un ecosistema fijan 10 000 kcal, ¿cuántas llegarán aproximadamente a los consumidores secundarios, según la regla del 10 %?",
+      "options": [
+        { "label": "A", "text": "1 000 kcal", "isCorrect": false, "explanation": "Incorrecta. Es la energía que llega a los consumidores primarios." },
+        { "label": "B", "text": "100 kcal", "isCorrect": true, "explanation": "Correcta. En cada nivel pasa alrededor del 10 %: $10000 \\to 1000$ (primarios) $\\to 100$ kcal (secundarios)." },
+        { "label": "C", "text": "10 kcal", "isCorrect": false, "explanation": "Incorrecta. Correspondería a los consumidores terciarios." }
+      ] },
+    { "slug": "bi-018", "subareaSlug": "biodiversidad", "topic": "Relaciones interespecíficas", "difficulty": "medium",
+      "prompt": "La relación entre las abejas y las flores, en la que ambas especies se benefician, se llama:",
+      "options": [
+        { "label": "A", "text": "mutualismo", "isCorrect": true, "explanation": "Correcta. La abeja obtiene néctar y polen, y la planta logra su polinización." },
+        { "label": "B", "text": "parasitismo", "isCorrect": false, "explanation": "Incorrecta. En el parasitismo una especie se beneficia a costa de la otra." },
+        { "label": "C", "text": "depredación", "isCorrect": false, "explanation": "Incorrecta. Implica que una especie caza y consume a otra." }
+      ] },
+    { "slug": "bi-019", "subareaSlug": "biodiversidad", "topic": "Megadiversidad", "difficulty": "easy",
+      "prompt": "¿Por qué México se considera un país megadiverso?",
+      "options": [
+        { "label": "A", "text": "Porque tiene la mayor población humana del mundo.", "isCorrect": false, "explanation": "Incorrecta. La megadiversidad se refiere a la diversidad biológica, no a la población humana." },
+        { "label": "B", "text": "Porque solo tiene ecosistemas desérticos.", "isCorrect": false, "explanation": "Incorrecta. Tiene ecosistemas muy variados: selvas, bosques, desiertos, arrecifes y otros." },
+        { "label": "C", "text": "Porque alberga una proporción muy alta de las especies del planeta, muchas de ellas endémicas.", "isCorrect": true, "explanation": "Correcta. Su posición geográfica y su variedad de climas y relieves favorecen una gran riqueza de especies." }
+      ] },
+    { "slug": "bi-020", "subareaSlug": "biodiversidad", "topic": "Especie endémica", "difficulty": "medium",
+      "prompt": "El ajolote de Xochimilco (*Ambystoma mexicanum*) es una especie endémica porque:",
+      "options": [
+        { "label": "A", "text": "vive en todos los continentes.", "isCorrect": false, "explanation": "Incorrecta. Eso describiría una especie cosmopolita." },
+        { "label": "B", "text": "su distribución natural se restringe a una región geográfica específica.", "isCorrect": true, "explanation": "Correcta. En estado silvestre, el ajolote solo habita en el sistema lacustre del sur del Valle de México." },
+        { "label": "C", "text": "fue introducido por el ser humano desde otro país.", "isCorrect": false, "explanation": "Incorrecta. Eso sería una especie exótica." }
+      ] },
+    { "slug": "bi-021", "subareaSlug": "biodiversidad", "topic": "Especies invasoras", "difficulty": "medium",
+      "prompt": "¿Por qué las especies exóticas invasoras amenazan la biodiversidad local?",
+      "options": [
+        { "label": "A", "text": "Porque aumentan siempre el número total de especies.", "isCorrect": false, "explanation": "Incorrecta. Con frecuencia provocan la desaparición de especies nativas." },
+        { "label": "B", "text": "Porque solo se alimentan de basura humana.", "isCorrect": false, "explanation": "Incorrecta. Su impacto principal es ecológico, no su dieta específica." },
+        { "label": "C", "text": "Porque compiten con las nativas, las depredan o les transmiten enfermedades, a menudo sin depredadores naturales que las controlen.", "isCorrect": true, "explanation": "Correcta. Al no haber evolucionado juntas, las especies nativas suelen carecer de defensas frente a ellas." }
+      ] },
+    { "slug": "bi-022", "subareaSlug": "biodiversidad", "topic": "Ciclos biogeoquímicos", "difficulty": "hard",
+      "prompt": "En el ciclo del nitrógeno, ¿qué organismos transforman el $\\text{N}_2$ atmosférico en compuestos que las plantas pueden usar?",
+      "options": [
+        { "label": "A", "text": "Bacterias fijadoras de nitrógeno, como las asociadas a raíces de leguminosas.", "isCorrect": true, "explanation": "Correcta. Bacterias como *Rhizobium* convierten el $\\text{N}_2$ en amoniaco, que pasa a formas asimilables por las plantas." },
+        { "label": "B", "text": "Los mamíferos herbívoros.", "isCorrect": false, "explanation": "Incorrecta. Los animales obtienen nitrógeno de su alimento, no lo fijan." },
+        { "label": "C", "text": "Las plantas, directamente con sus hojas.", "isCorrect": false, "explanation": "Incorrecta. Las plantas no pueden usar el $\\text{N}_2$ del aire directamente." }
+      ] },
+    { "slug": "bi-023", "subareaSlug": "biodiversidad", "topic": "Evidencias de la evolución", "difficulty": "hard",
+      "prompt": "El brazo humano, el ala de un murciélago y la aleta de una ballena tienen la misma estructura ósea básica. Estas estructuras son:",
+      "options": [
+        { "label": "A", "text": "análogas, porque cumplen la misma función.", "isCorrect": false, "explanation": "Incorrecta. Las análogas tienen función similar pero distinto origen, y aquí las funciones son diferentes." },
+        { "label": "B", "text": "vestigiales, porque ya no tienen función.", "isCorrect": false, "explanation": "Incorrecta. Las tres son funcionales." },
+        { "label": "C", "text": "homólogas, porque comparten un origen evolutivo común.", "isCorrect": true, "explanation": "Correcta. Tienen el mismo patrón de huesos heredado de un ancestro común, aunque se adaptaron a funciones distintas." }
+      ] },
+    { "slug": "bi-024", "subareaSlug": "biodiversidad", "topic": "Conservación", "difficulty": "medium",
+      "prompt": "¿Cuál es la principal causa actual de pérdida de biodiversidad a nivel mundial?",
+      "options": [
+        { "label": "A", "text": "La destrucción y fragmentación de hábitats por actividades humanas.", "isCorrect": true, "explanation": "Correcta. La conversión de bosques y selvas en zonas agrícolas, urbanas o ganaderas elimina los espacios donde viven las especies." },
+        { "label": "B", "text": "El exceso de lluvias en zonas tropicales.", "isCorrect": false, "explanation": "Incorrecta. Las lluvias forman parte natural de esos ecosistemas." },
+        { "label": "C", "text": "La reproducción excesiva de especies nativas.", "isCorrect": false, "explanation": "Incorrecta. No es una causa reconocida de pérdida global de biodiversidad." }
+      ] }
+  ]
+}

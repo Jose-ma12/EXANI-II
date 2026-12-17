@@ -1,8 +1,9 @@
 import { Router } from 'express'
-import { z } from 'zod'
-import { query } from '../db/index.js'
+import { COL, col, nextId, nowIso, type AttemptDoc, type ReportDoc } from '../db/collections.js'
+import { db } from '../db/firebase.js'
 import { reportSchema } from '../schemas/examSchemas.js'
 import { requireAuth } from '../middleware/auth.js'
+import { getBank } from '../services/bank.js'
 
 export const reportRoutes = Router()
 
@@ -12,16 +13,23 @@ reportRoutes.post('/reports', requireAuth, async (req, res) => {
   const { questionId, attemptId, reason, notes } = parsed.data
 
   // Ensure question exists
-  const q = await query.get(`SELECT slug FROM questions WHERE slug = ?`, [questionId])
-  if (!q) return res.status(404).json({ error: 'Pregunta no encontrada.' })
+  if (!(await getBank()).questionBySlug.has(questionId)) return res.status(404).json({ error: 'Pregunta no encontrada.' })
 
   // Ensure attempt belongs to user if provided
   if (attemptId) {
-    const a = await query.get(`SELECT id FROM exam_attempts WHERE id = ? AND user_id = ?`, [attemptId, req.user!.id])
-    if (!a) return res.status(404).json({ error: 'Intento no encontrado.' })
+    const a = await col(COL.attempts).doc(attemptId).get()
+    if (!a.exists || Number((a.data() as AttemptDoc).user_id) !== req.user!.id) return res.status(404).json({ error: 'Intento no encontrado.' })
   }
 
-  const report = await query.get<{ id: number }>(`INSERT INTO question_reports (question_slug, attempt_id, user_id, reason, notes, status) VALUES (?, ?, ?, ?, ?, 'open') RETURNING id`,
-    [questionId, attemptId ?? null, req.user!.id, reason, notes ?? ''])
-  res.status(201).json({ ok: true, reportId: report!.id })
+  const reportId = await db.runTransaction(async (tx) => {
+    const id = await nextId(tx, 'question_reports')
+    const report: ReportDoc = {
+      id: id.value, question_slug: questionId, attempt_id: attemptId ?? null, user_id: req.user!.id, reason, notes: notes ?? '',
+      status: 'open', resolution_notes: null, resolved_by: null, resolved_at: null, created_at: nowIso(),
+    }
+    id.commit()
+    tx.set(col(COL.reports).doc(String(report.id)), report)
+    return report.id
+  })
+  res.status(201).json({ ok: true, reportId })
 })

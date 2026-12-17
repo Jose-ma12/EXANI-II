@@ -1,12 +1,17 @@
 import { Router } from 'express'
 import { z } from 'zod'
 import multer from 'multer'
+import fs from 'node:fs'
+import path from 'node:path'
 import { randomUUID } from 'node:crypto'
-import { query, transaction, type Query } from '../db/index.js'
-import { importBatchSchema, type ImportQuestionInput } from '../schemas/examSchemas.js'
-import { requireAdminOnly, requireAuthOrAdminKey } from '../middleware/auth.js'
+import { COL, col, commitInBatches, nowIso, type QuestionDoc, type ReportDoc, type UserDoc } from '../db/collections.js'
+import { db } from '../db/firebase.js'
+import { importBatchSchema, passageInputSchema } from '../schemas/examSchemas.js'
+import { invalidateSessionCache, requireAdminOnly, requireAuthOrAdminKey } from '../middleware/auth.js'
 import { uploadLimiter } from '../middleware/rateLimit.js'
-import { saveImage } from '../services/imageStorage.js'
+import { env, uploadsDir } from '../config/env.js'
+import { applyPassage, applyQuestion, getBank, invalidateBank, removePassage, type Bank } from '../services/bank.js'
+import { WritePlan } from '../services/questionWriter.js'
 
 export const adminRoutes = Router()
 
@@ -38,13 +43,6 @@ const questionUpsertSchema = z.object({
   if (correctCount !== 1) ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Debe haber exactamente una opción correcta.' })
 })
 
-const passageSchema = z.object({
-  slug: z.string().min(1),
-  title: z.string().optional().nullable(),
-  text: z.string().min(1),
-  areaSlug: z.string().min(1),
-})
-
 const reportPatchSchema = z.object({
   status: z.enum(['open','resolved','dismissed']),
   resolutionNotes: z.string().max(4000).optional().nullable(),
@@ -55,321 +53,291 @@ const userPatchSchema = z.object({
   isActive: z.boolean().optional(),
 }).refine((v) => v.role !== undefined || v.isActive !== undefined, { message: 'Debes enviar role o isActive.' })
 
-function getAreaBySlug(slug: string, db: Query = query) { return db.get(`SELECT * FROM areas WHERE slug = ?`, [slug]) }
-function getSubarea(areaId: number, slug: string, db: Query = query) { return db.get(`SELECT * FROM subareas WHERE area_id = ? AND slug = ?`, [areaId, slug]) }
-function getPassageBySlug(slug: string, db: Query = query) { return db.get(`SELECT * FROM passages WHERE slug = ?`, [slug]) }
-
-// Route ids must be integers; anything else is a 404 instead of a PostgreSQL cast error
+// Route ids must be integers; anything else is a 404
 function parseId(value: string) {
   return /^\d{1,9}$/.test(value) ? Number(value) : null
 }
 
-async function upsertQuestion(q: ImportQuestionInput | z.infer<typeof questionUpsertSchema>, tx: Query) {
-  const area = await getAreaBySlug(q.areaSlug, tx)
-  if (!area) throw new Error(`Área no encontrada: ${q.areaSlug}`)
-  const sub = await getSubarea(area.id, q.subareaSlug, tx)
-  if (!sub) throw new Error(`Subárea no encontrada: ${q.subareaSlug} (área ${q.areaSlug})`)
-  let passageId: number | null = null
-  const passageSlug = (q as any).passageSlug
-  if (passageSlug) {
-    const passageText = (q as any).passageText as string | undefined
-    const p = await getPassageBySlug(passageSlug, tx)
-    if (p) {
-      passageId = p.id
-      if (passageText) await tx.run(`UPDATE passages SET title = ?, text = ?, area_id = ? WHERE id = ?`, [(q as any).passageTitle ?? p.title, passageText, area.id, p.id])
-    } else if (passageText) {
-      const inserted = await tx.get(`INSERT INTO passages (slug,title,text,area_id) VALUES (?,?,?,?) RETURNING id`, [passageSlug, (q as any).passageTitle ?? null, passageText, area.id])
-      passageId = inserted!.id
-    } else {
-      throw new Error(`Lectura no encontrada: ${passageSlug}`)
-    }
-  }
-  const imageUrl = (q as any).imageUrl || null
-  const row = (await tx.get<{ id: number }>(`INSERT INTO questions (slug, area_id, subarea_id, topic, passage_id, prompt, image_url, difficulty, status)
-    VALUES (?,?,?,?,?,?,?,?,?)
-    ON CONFLICT(slug) DO UPDATE SET area_id=excluded.area_id, subarea_id=excluded.subarea_id, topic=excluded.topic, passage_id=excluded.passage_id,
-      prompt=excluded.prompt, image_url=excluded.image_url, difficulty=excluded.difficulty, status=excluded.status
-    RETURNING id`,
-    [q.slug, area.id, sub.id, q.topic ?? '', passageId, q.prompt, imageUrl, (q as any).difficulty ?? 'medium', (q as any).status ?? 'active']))!
-  for (const opt of q.options) {
-    await tx.run(`INSERT INTO question_options (question_id,label,text,is_correct,explanation)
-      VALUES (?,?,?,?,?)
-      ON CONFLICT(question_id,label) DO UPDATE SET text=excluded.text, is_correct=excluded.is_correct, explanation=excluded.explanation`,
-      [row.id, opt.label, opt.text, opt.isCorrect, opt.explanation])
-  }
-  return row.id
+async function commitPlan(plan: WritePlan) {
+  await commitInBatches(plan.ops)
+  for (const p of plan.passages.values()) await applyPassage(p)
+  for (const q of plan.questions.values()) await applyQuestion(q)
 }
 
-async function shapeQuestions(rows: any[]) {
-  const options = rows.length
-    ? await query.all(`SELECT question_id, label, text, is_correct as "isCorrect", explanation FROM question_options WHERE question_id = ANY(?::int[]) ORDER BY label`, [rows.map((r) => r.id)])
-    : []
-  return rows.map((row) => shapeQuestion(row, options.filter((o) => o.question_id === row.id)))
-}
-
-function shapeQuestion(row: any, options: any[]) {
+function shapeQuestion(bank: Bank, q: QuestionDoc) {
+  const area = bank.areaBySlug.get(q.area_slug)
+  const sub = area?.subareas.find((s) => s.slug === q.subarea_slug)
   return {
-    id: row.id, slug: row.slug, prompt: row.prompt, topic: row.topic, imageUrl: row.image_url, difficulty: row.difficulty, status: row.status,
-    areaSlug: row.area_slug, areaName: row.area_name, subareaSlug: row.subarea_slug, subareaName: row.subarea_name,
-    passageId: row.passage_id, passageSlug: row.passage_slug,
-    options: options.map(o => ({ label: o.label, text: o.text, isCorrect: !!o.isCorrect, explanation: o.explanation })),
+    id: q.id, slug: q.slug, prompt: q.prompt, topic: q.topic, imageUrl: q.image_url, difficulty: q.difficulty, status: q.status,
+    areaSlug: q.area_slug, areaName: area?.name ?? '', subareaSlug: q.subarea_slug, subareaName: sub?.name ?? '',
+    passageId: q.passage_id, passageSlug: q.passage_id ? bank.passages.get(q.passage_id)?.slug ?? null : null,
+    options: q.options.map((o) => ({ label: o.label, text: o.text, isCorrect: !!o.is_correct, explanation: o.explanation })),
   }
+}
+
+// Coverage computed from the in-memory bank (zero Firestore reads)
+function coverage(bank: Bank) {
+  return bank.areas.map((a) => {
+    const subareas = a.subareas.map((s) => {
+      const available = [...bank.questions.values()].filter((q) => q.area_slug === a.slug && q.subarea_slug === s.slug && q.status === 'active').length
+      return { subareaSlug: s.slug, subareaName: s.name, quota: s.question_quota, available, missing: Math.max(0, s.question_quota - available) }
+    })
+    return {
+      areaSlug: a.slug, areaName: a.name, areaQuota: a.question_quota,
+      available: subareas.reduce((n, s) => n + s.available, 0),
+      missing: subareas.reduce((n, s) => n + s.missing, 0),
+      subareas,
+    }
+  })
 }
 
 // Coverage / stats
 adminRoutes.get('/admin/stats', async (_req, res) => {
-  const rows = await query.all(`
-    SELECT a.slug as area_slug, a.name as area_name, a.question_quota as area_quota,
-           s.slug as subarea_slug, s.name as subarea_name, s.question_quota as subarea_quota,
-           SUM(CASE WHEN q.status = 'active' THEN 1 ELSE 0 END) as available
-    FROM areas a
-    JOIN subareas s ON s.area_id = a.id
-    LEFT JOIN questions q ON q.subarea_id = s.id
-    GROUP BY a.id, s.id
-    ORDER BY a.sort_order, s.sort_order
-  `)
-
-  const grouped = new Map<string, any>()
-  for (const r of rows) {
-    if (!grouped.has(r.area_slug)) {
-      grouped.set(r.area_slug, { areaSlug: r.area_slug, areaName: r.area_name, areaQuota: r.area_quota, available: 0, missing: 0, subareas: [] })
-    }
-    const g = grouped.get(r.area_slug)
-    const available = Number(r.available || 0)
-    const missing = Math.max(0, r.subarea_quota - available)
-    g.subareas.push({ subareaSlug: r.subarea_slug, subareaName: r.subarea_name, quota: r.subarea_quota, available, missing })
-    g.available += available
-    g.missing += missing
-  }
-  const totals = await query.get(`SELECT
-    (SELECT COUNT(*) FROM questions WHERE status='active') as "activeQuestions",
-    (SELECT COUNT(*) FROM questions WHERE status='draft') as "draftQuestions",
-    (SELECT COUNT(*) FROM questions WHERE status='archived') as "archivedQuestions",
-    (SELECT COUNT(*) FROM question_reports WHERE status='open') as "openReports",
-    (SELECT COUNT(*) FROM users) as users
-  `)
-  res.json({ areas: [...grouped.values()], totals })
+  const bank = await getBank()
+  const byStatus = (status: QuestionDoc['status']) => [...bank.questions.values()].filter((q) => q.status === status).length
+  // count() aggregations cost one read each
+  const [openReports, users] = await Promise.all([
+    col(COL.reports).where('status', '==', 'open').count().get(),
+    col(COL.users).count().get(),
+  ])
+  res.json({
+    areas: coverage(bank),
+    totals: {
+      activeQuestions: byStatus('active'),
+      draftQuestions: byStatus('draft'),
+      archivedQuestions: byStatus('archived'),
+      openReports: openReports.data().count,
+      users: users.data().count,
+    },
+  })
 })
 
 adminRoutes.get('/admin/questions/stats', async (_req, res) => {
-  const rows = await query.all(`
-    SELECT a.slug as area_slug, a.name as area_name, a.question_quota as area_quota,
-           s.slug as subarea_slug, s.name as subarea_name, s.question_quota as subarea_quota,
-           SUM(CASE WHEN q.status = 'active' THEN 1 ELSE 0 END) as available
-    FROM areas a
-    JOIN subareas s ON s.area_id = a.id
-    LEFT JOIN questions q ON q.subarea_id = s.id
-    GROUP BY a.id, s.id
-    ORDER BY a.sort_order, s.sort_order
-  `)
-  const grouped = new Map<string, any>()
-  for (const r of rows) {
-    if (!grouped.has(r.area_slug)) {
-      grouped.set(r.area_slug, { areaSlug: r.area_slug, areaName: r.area_name, areaQuota: r.area_quota, available: 0, missing: 0, subareas: [] })
-    }
-    const g = grouped.get(r.area_slug)
-    const available = Number(r.available || 0)
-    const missing = Math.max(0, r.subarea_quota - available)
-    g.subareas.push({ subareaSlug: r.subarea_slug, subareaName: r.subarea_name, quota: r.subarea_quota, available, missing })
-    g.available += available
-    g.missing += missing
-  }
-  res.json({ areas: [...grouped.values()] })
+  res.json({ areas: coverage(await getBank()) })
 })
 
 // Questions CRUD
 adminRoutes.get('/admin/questions', async (req, res) => {
+  const bank = await getBank()
   const page = Math.max(1, Number(req.query.page || 1))
   const pageSize = Math.min(100, Math.max(1, Number(req.query.pageSize || 20)))
-  const search = String(req.query.search || '').trim()
+  const search = String(req.query.search || '').trim().toLowerCase()
   const areaSlug = String(req.query.areaSlug || '').trim()
   const status = String(req.query.status || '').trim()
-  const where: string[] = []
-  const params: any[] = []
-  // ILIKE keeps SQLite's case-insensitive LIKE behavior
-  if (search) { where.push(`(q.slug ILIKE ? OR q.prompt ILIKE ? OR q.topic ILIKE ?)`); params.push(`%${search}%`, `%${search}%`, `%${search}%`) }
-  if (areaSlug) { where.push(`a.slug = ?`); params.push(areaSlug) }
-  if (status) { where.push(`q.status = ?`); params.push(status) }
-  const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : ''
-  const total = (await query.get<{ c: number }>(`SELECT COUNT(*) as c FROM questions q JOIN areas a ON a.id=q.area_id JOIN subareas s ON s.id=q.subarea_id ${whereSql}`, params))!.c
-  const rows = await query.all(`
-    SELECT q.*, a.slug as area_slug, a.name as area_name, s.slug as subarea_slug, s.name as subarea_name, p.slug as passage_slug
-    FROM questions q
-    JOIN areas a ON a.id = q.area_id
-    JOIN subareas s ON s.id = q.subarea_id
-    LEFT JOIN passages p ON p.id = q.passage_id
-    ${whereSql}
-    ORDER BY q.id DESC LIMIT ? OFFSET ?
-  `, [...params, pageSize, (page - 1) * pageSize])
-  res.json({ items: await shapeQuestions(rows), page, pageSize, total, totalPages: Math.max(1, Math.ceil(total / pageSize)) })
+  const rows = [...bank.questions.values()]
+    .filter((q) => !search || [q.slug, q.prompt, q.topic].some((v) => v.toLowerCase().includes(search)))
+    .filter((q) => !areaSlug || q.area_slug === areaSlug)
+    .filter((q) => !status || q.status === status)
+    // newest first, like the former ORDER BY id DESC
+    .sort((a, b) => b.created_at.localeCompare(a.created_at) || b.slug.localeCompare(a.slug, 'es', { numeric: true }))
+  const total = rows.length
+  const items = rows.slice((page - 1) * pageSize, page * pageSize).map((q) => shapeQuestion(bank, q))
+  res.json({ items, page, pageSize, total, totalPages: Math.max(1, Math.ceil(total / pageSize)) })
 })
 
 adminRoutes.get('/admin/questions/:slug', async (req, res) => {
-  const row = await query.get(`
-    SELECT q.*, a.slug as area_slug, a.name as area_name, s.slug as subarea_slug, s.name as subarea_name, p.slug as passage_slug
-    FROM questions q JOIN areas a ON a.id=q.area_id JOIN subareas s ON s.id=q.subarea_id LEFT JOIN passages p ON p.id=q.passage_id
-    WHERE q.slug = ?
-  `, [req.params.slug])
-  if (!row) return res.status(404).json({ error: 'Pregunta no encontrada.' })
-  const [question] = await shapeQuestions([row])
-  res.json({ question })
+  const bank = await getBank()
+  const q = bank.questionBySlug.get(req.params.slug)
+  if (!q) return res.status(404).json({ error: 'Pregunta no encontrada.' })
+  res.json({ question: shapeQuestion(bank, q) })
 })
 
 adminRoutes.post('/admin/questions', async (req, res) => {
   const input = questionUpsertSchema.parse(req.body)
-  const existing = await query.get(`SELECT id FROM questions WHERE slug = ?`, [input.slug])
-  if (existing) return res.status(409).json({ error: 'Ya existe una pregunta con ese slug.' })
-  const id = await transaction((tx) => upsertQuestion(input as any, tx))
+  const bank = await getBank()
+  if (bank.questionBySlug.has(input.slug)) return res.status(409).json({ error: 'Ya existe una pregunta con ese slug.' })
+  const plan = new WritePlan(bank)
+  const { id } = plan.upsertQuestion(input)
+  await commitPlan(plan)
   res.status(201).json({ ok: true, id, slug: input.slug })
 })
 
 adminRoutes.put('/admin/questions/:slug', async (req, res) => {
   const input = questionUpsertSchema.parse(req.body)
-  const existing = await query.get(`SELECT id FROM questions WHERE slug = ?`, [req.params.slug])
+  const bank = await getBank()
+  const existing = bank.questionBySlug.get(req.params.slug)
   if (!existing) return res.status(404).json({ error: 'Pregunta no encontrada.' })
-  // allow slug change by updating row if different
-  await transaction(async (tx) => {
-    if (input.slug !== req.params.slug) {
-      const clash = await tx.get(`SELECT id FROM questions WHERE slug = ?`, [input.slug])
-      if (clash) throw Object.assign(new Error('Ya existe una pregunta con ese slug.'), { status: 409 })
-    }
-    const newId = await upsertQuestion(input as any, tx)
-    if (input.slug !== req.params.slug) {
-      // upsert inserted a new row; move refs then delete old
-      await tx.run(`UPDATE attempt_questions SET question_id = ? WHERE question_id = ?`, [newId, existing.id])
-      await tx.run(`UPDATE question_reports SET question_slug = ? WHERE question_slug = ?`, [input.slug, req.params.slug])
-      await tx.run(`DELETE FROM question_options WHERE question_id = ?`, [existing.id])
-      await tx.run(`DELETE FROM questions WHERE id = ?`, [existing.id])
-    }
-  })
+  const clash = bank.questionBySlug.get(input.slug)
+  if (clash && clash.id !== existing.id) return res.status(409).json({ error: 'Ya existe una pregunta con ese slug.' })
+  // The document keeps its id, so attempts that reference it stay valid after a slug change
+  const plan = new WritePlan(bank)
+  plan.upsertQuestion(input, existing.id)
+  if (input.slug !== req.params.slug) {
+    const reports = await col(COL.reports).where('question_slug', '==', req.params.slug).get()
+    for (const r of reports.docs) plan.ops.push({ type: 'update', ref: r.ref, data: { question_slug: input.slug } })
+  }
+  await commitPlan(plan)
   res.json({ ok: true, slug: input.slug })
 })
 
 adminRoutes.delete('/admin/questions/:slug', async (req, res) => {
-  const existing = await query.get(`SELECT id FROM questions WHERE slug = ?`, [req.params.slug])
+  const existing = (await getBank()).questionBySlug.get(req.params.slug)
   if (!existing) return res.status(404).json({ error: 'Pregunta no encontrada.' })
-  await query.run(`UPDATE questions SET status = 'archived' WHERE id = ?`, [existing.id])
+  await col(COL.questions).doc(existing.id).update({ status: 'archived' })
+  await applyQuestion({ ...existing, status: 'archived' })
   res.json({ ok: true, slug: req.params.slug, status: 'archived' })
 })
 
 // Passages CRUD
 adminRoutes.get('/admin/passages', async (_req, res) => {
-  const rows = await query.all(`SELECT p.*, a.slug as area_slug, a.name as area_name, (SELECT COUNT(*) FROM questions q WHERE q.passage_id=p.id) as question_count
-    FROM passages p JOIN areas a ON a.id=p.area_id ORDER BY p.id DESC`)
-  res.json({ items: rows.map((p) => ({ id: p.id, slug: p.slug, title: p.title, text: p.text, areaSlug: p.area_slug, areaName: p.area_name, questionCount: p.question_count })) })
+  const bank = await getBank()
+  const items = [...bank.passages.values()]
+    .sort((a, b) => b.slug.localeCompare(a.slug, 'es', { numeric: true }))
+    .map((p) => ({
+      id: p.id, slug: p.slug, title: p.title, text: p.text, areaSlug: p.area_slug, areaName: bank.areaBySlug.get(p.area_slug)?.name ?? '',
+      questionCount: [...bank.questions.values()].filter((q) => q.passage_id === p.id).length,
+    }))
+  res.json({ items })
 })
 
 adminRoutes.post('/admin/passages', async (req, res) => {
-  const input = passageSchema.parse(req.body)
-  const area = await getAreaBySlug(input.areaSlug)
-  if (!area) return res.status(400).json({ error: 'Área no encontrada.' })
-  const existing = await getPassageBySlug(input.slug)
-  if (existing) return res.status(409).json({ error: 'Ya existe una lectura con ese slug.' })
-  const inserted = await query.get(`INSERT INTO passages (slug,title,text,area_id) VALUES (?,?,?,?) RETURNING id`, [input.slug, input.title ?? null, input.text, area.id])
-  res.status(201).json({ ok: true, id: inserted!.id })
+  const input = passageInputSchema.parse(req.body)
+  const bank = await getBank()
+  if (!bank.areaBySlug.has(input.areaSlug)) return res.status(400).json({ error: 'Área no encontrada.' })
+  if (bank.passageBySlug.has(input.slug)) return res.status(409).json({ error: 'Ya existe una lectura con ese slug.' })
+  const plan = new WritePlan(bank)
+  const passage = plan.upsertPassage(input)
+  await commitPlan(plan)
+  res.status(201).json({ ok: true, id: passage.id })
 })
 
 adminRoutes.put('/admin/passages/:slug', async (req, res) => {
-  const input = passageSchema.parse(req.body)
-  const existing = await getPassageBySlug(req.params.slug)
+  const input = passageInputSchema.parse(req.body)
+  const bank = await getBank()
+  const existing = bank.passageBySlug.get(req.params.slug)
   if (!existing) return res.status(404).json({ error: 'Lectura no encontrada.' })
-  const area = await getAreaBySlug(input.areaSlug)
-  if (!area) return res.status(400).json({ error: 'Área no encontrada.' })
-  const clash = input.slug !== req.params.slug ? await getPassageBySlug(input.slug) : null
+  if (!bank.areaBySlug.has(input.areaSlug)) return res.status(400).json({ error: 'Área no encontrada.' })
+  const clash = input.slug !== req.params.slug ? bank.passageBySlug.get(input.slug) : null
   if (clash) return res.status(409).json({ error: 'Ya existe una lectura con ese slug.' })
-  await query.run(`UPDATE passages SET slug=?, title=?, text=?, area_id=? WHERE id=?`, [input.slug, input.title ?? null, input.text, area.id, existing.id])
+  const plan = new WritePlan(bank)
+  plan.upsertPassage(input, existing.id)
+  await commitPlan(plan)
   res.json({ ok: true })
 })
 
 adminRoutes.delete('/admin/passages/:slug', async (req, res) => {
-  const existing = await getPassageBySlug(req.params.slug)
+  const bank = await getBank()
+  const existing = bank.passageBySlug.get(req.params.slug)
   if (!existing) return res.status(404).json({ error: 'Lectura no encontrada.' })
-  const count = (await query.get<{ c: number }>(`SELECT COUNT(*) as c FROM questions WHERE passage_id=?`, [existing.id]))!.c
+  const count = [...bank.questions.values()].filter((q) => q.passage_id === existing.id).length
   if (count > 0) return res.status(409).json({ error: 'No se puede eliminar: hay preguntas asociadas a esta lectura.' })
-  await query.run(`DELETE FROM passages WHERE id=?`, [existing.id])
+  await col(COL.passages).doc(existing.id).delete()
+  await removePassage(existing.id)
   res.json({ ok: true })
 })
 
-// Import
+// Import: every question is validated against the bank first; valid ones are written in batches of 400
 adminRoutes.post('/admin/questions/import', async (req, res) => {
   const parsed = importBatchSchema.safeParse(req.body)
   if (!parsed.success) return res.status(400).json({ error: 'Payload inválido', details: parsed.error.flatten() })
+  const plan = new WritePlan(await getBank())
   const results: { slug: string; status: 'inserted' | 'updated' | 'error'; message?: string }[] = []
   for (const q of parsed.data.questions) {
     try {
-      const existing = await query.get(`SELECT id FROM questions WHERE slug = ?`, [q.slug])
-      await transaction((tx) => upsertQuestion(q, tx))
-      results.push({ slug: q.slug, status: existing ? 'updated' : 'inserted' })
+      results.push({ slug: q.slug, status: plan.upsertQuestion(q).status })
     } catch (err: any) {
       results.push({ slug: q.slug, status: 'error', message: err?.message || String(err) })
     }
   }
+  await commitPlan(plan)
   const inserted = results.filter((r) => r.status === 'inserted').length
   const updated = results.filter((r) => r.status === 'updated').length
   const failed = results.filter((r) => r.status === 'error')
   res.status(failed.length ? 207 : 200).json({ ok: failed.length === 0, inserted, updated, failedCount: failed.length, results })
 })
 
+// Reloads the bank from Firestore (e.g. after running `npm run seed:questions` against production)
+adminRoutes.post('/admin/cache/reload', requireAdminOnly, async (_req, res) => {
+  invalidateBank()
+  const bank = await getBank()
+  res.json({ ok: true, areas: bank.areas.length, questions: bank.questions.size, passages: bank.passages.size })
+})
+
 // Reports
 adminRoutes.get('/admin/reports', async (req, res) => {
   const status = String(req.query.status || '').trim()
-  const where = status ? `WHERE r.status = ?` : ''
-  const params = status ? [status] : []
-  const rows = await query.all(`
-    SELECT r.*, u.email as reporter_email, u.name as reporter_name, resolver.email as resolver_email
-    FROM question_reports r
-    LEFT JOIN users u ON u.id = r.user_id
-    LEFT JOIN users resolver ON resolver.id = r.resolved_by
-    ${where}
-    ORDER BY r.created_at DESC, r.id DESC LIMIT 500
-  `, params)
+  const snap = status
+    ? await col(COL.reports).where('status', '==', status).get()
+    : await col(COL.reports).orderBy('created_at', 'desc').limit(500).get()
+  const rows = snap.docs.map((d) => d.data() as ReportDoc)
+    .sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id)
+    .slice(0, 500)
+  const userIds = [...new Set(rows.flatMap((r) => [r.user_id, r.resolved_by]).filter((v): v is number => typeof v === 'number'))]
+  const users = new Map<number, UserDoc>()
+  if (userIds.length) {
+    const snaps = await db.getAll(...userIds.map((id) => col(COL.users).doc(String(id))))
+    for (const s of snaps) if (s.exists) users.set(Number(s.id), s.data() as UserDoc)
+  }
   res.json({ items: rows.map((r) => ({
     id: r.id, questionSlug: r.question_slug, attemptId: r.attempt_id, reason: r.reason, notes: r.notes,
-    status: r.status, resolutionNotes: r.resolution_notes, resolvedBy: r.resolved_by, resolverEmail: r.resolver_email,
-    resolvedAt: r.resolved_at, createdAt: r.created_at, reporterEmail: r.reporter_email, reporterName: r.reporter_name,
+    status: r.status, resolutionNotes: r.resolution_notes, resolvedBy: r.resolved_by,
+    resolverEmail: r.resolved_by !== null ? users.get(r.resolved_by)?.email ?? null : null,
+    resolvedAt: r.resolved_at, createdAt: r.created_at,
+    reporterEmail: r.user_id !== null ? users.get(r.user_id)?.email ?? null : null,
+    reporterName: r.user_id !== null ? users.get(r.user_id)?.name ?? null : null,
   })) })
 })
 
 adminRoutes.patch('/admin/reports/:id', async (req, res) => {
   const input = reportPatchSchema.parse(req.body)
   const id = parseId(String(req.params.id))
-  const existing = id === null ? undefined : await query.get(`SELECT * FROM question_reports WHERE id = ?`, [id])
-  if (!existing) return res.status(404).json({ error: 'Reporte no encontrado.' })
-  const resolvedAt = input.status === 'open' ? null : new Date().toISOString()
-  const resolvedBy = input.status === 'open' ? null : (req.user?.id && req.user.id > 0 ? req.user.id : null)
-  const row = await query.get(`UPDATE question_reports SET status=?, resolution_notes=?, resolved_by=?, resolved_at=? WHERE id=? RETURNING *`,
-    [input.status, input.resolutionNotes ?? null, resolvedBy, resolvedAt, existing.id])
-  res.json({ ok: true, report: row })
+  const ref = col(COL.reports).doc(String(id))
+  const snap = id === null ? null : await ref.get()
+  if (!snap?.exists) return res.status(404).json({ error: 'Reporte no encontrado.' })
+  const patch = {
+    status: input.status,
+    resolution_notes: input.resolutionNotes ?? null,
+    resolved_by: input.status === 'open' ? null : (req.user?.id && req.user.id > 0 ? req.user.id : null),
+    resolved_at: input.status === 'open' ? null : nowIso(),
+  }
+  await ref.update(patch)
+  res.json({ ok: true, report: { ...(snap.data() as ReportDoc), ...patch } })
 })
 
 // Users (admin only)
-adminRoutes.get('/admin/users', requireAdminOnly, async (_req, res) => {
-  const rows = await query.all(`SELECT id,name,email,folio,role,target_career,default_module_slugs,is_active,created_at,updated_at FROM users ORDER BY created_at DESC, id DESC`)
-  res.json({ items: rows.map((u) => ({
+function shapeUser(u: UserDoc) {
+  return {
     id: u.id, name: u.name, email: u.email, folio: u.folio, role: u.role, targetCareer: u.target_career || '',
     defaultModuleSlugs: u.default_module_slugs ?? null,
     isActive: !!u.is_active, createdAt: u.created_at, updatedAt: u.updated_at,
-  })) })
+  }
+}
+
+adminRoutes.get('/admin/users', requireAdminOnly, async (_req, res) => {
+  const snap = await col(COL.users).get()
+  const rows = snap.docs.map((d) => d.data() as UserDoc).sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id)
+  res.json({ items: rows.map(shapeUser) })
 })
 
 adminRoutes.patch('/admin/users/:id', requireAdminOnly, async (req, res) => {
   const input = userPatchSchema.parse(req.body)
   const id = parseId(String(req.params.id))
-  const target = id === null ? undefined : await query.get(`SELECT * FROM users WHERE id=?`, [id])
-  if (!target) return res.status(404).json({ error: 'Usuario no encontrado.' })
+  const ref = col(COL.users).doc(String(id))
+  const snap = id === null ? null : await ref.get()
+  if (!snap?.exists) return res.status(404).json({ error: 'Usuario no encontrado.' })
+  const target = snap.data() as UserDoc
   const actorId = req.user?.id
   if (actorId && Number(actorId) === id) {
     if (input.role && input.role !== 'admin') return res.status(400).json({ error: 'No puedes degradar tu propio rol.' })
     if (input.isActive === false) return res.status(400).json({ error: 'No puedes desactivar tu propia cuenta.' })
   }
-  const nextRole = input.role ?? target.role
-  const nextActive = input.isActive ?? !!target.is_active
-  const row = (await query.get(`UPDATE users SET role=?, is_active=?, updated_at=now() WHERE id=?
-    RETURNING id,name,email,folio,role,target_career,default_module_slugs,is_active,created_at,updated_at`, [nextRole, nextActive, id]))!
-  res.json({ ok: true, user: { id: row.id, name: row.name, email: row.email, folio: row.folio, role: row.role, targetCareer: row.target_career || '', defaultModuleSlugs: row.default_module_slugs ?? null, isActive: !!row.is_active, createdAt: row.created_at, updatedAt: row.updated_at } })
+  const patch = { role: input.role ?? target.role, is_active: input.isActive ?? !!target.is_active, updated_at: nowIso() }
+  await ref.update(patch)
+  // Role/activation changes must apply to cached sessions immediately
+  invalidateSessionCache(target.id)
+  res.json({ ok: true, user: shapeUser({ ...target, ...patch }) })
 })
 
-// Uploads: el archivo queda en memoria (máx. 3 MB) y se valida antes de guardarlo en disco o Supabase Storage
+// Uploads. Production (Render) has an ephemeral disk and no external storage: questions use text,
+// LaTeX, clean HTML tables, inline SVG or an optional external HTTPS image URL instead.
+const UPLOADS_DISABLED_MESSAGE = 'La subida de imágenes está deshabilitada en producción. Crea el reactivo con texto, fórmulas LaTeX ($...$), '
+  + 'tablas HTML limpias (<table>), SVG inline sencillo o una URL HTTPS externa opcional en el campo de imagen.'
+const uploadsEnabled = () => env.NODE_ENV !== 'production'
+
+adminRoutes.get('/admin/uploads/status', (_req, res) => {
+  res.json({ enabled: uploadsEnabled(), message: uploadsEnabled() ? null : UPLOADS_DISABLED_MESSAGE })
+})
+
 // La extensión se deriva del MIME validado, nunca del nombre original (evita subir .html/.svg)
 const MIME_EXT: Record<string, string> = { 'image/png': '.png', 'image/jpeg': '.jpg', 'image/webp': '.webp' }
 const upload = multer({
@@ -389,13 +357,17 @@ function hasImageSignature(buf: Buffer, mime: string) {
   return false
 }
 
-adminRoutes.post('/admin/uploads', uploadLimiter, upload.single('image'), async (req, res) => {
+adminRoutes.post('/admin/uploads', (req, res, next) => {
+  if (!uploadsEnabled()) return res.status(501).json({ error: UPLOADS_DISABLED_MESSAGE, uploadsEnabled: false })
+  next()
+}, uploadLimiter, upload.single('image'), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No se recibió ningún archivo.' })
   if (!hasImageSignature(req.file.buffer, req.file.mimetype)) {
     return res.status(400).json({ error: 'El contenido del archivo no corresponde a una imagen válida.' })
   }
   const filename = `${randomUUID()}${MIME_EXT[req.file.mimetype]}`
-  const url = await saveImage(filename, req.file.buffer, req.file.mimetype)
-  res.status(201).json({ ok: true, url, filename, mimeType: req.file.mimetype, size: req.file.size })
+  if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true })
+  await fs.promises.writeFile(path.join(uploadsDir, filename), req.file.buffer)
+  res.status(201).json({ ok: true, url: `/uploads/${filename}`, filename, mimeType: req.file.mimetype, size: req.file.size })
 })
 

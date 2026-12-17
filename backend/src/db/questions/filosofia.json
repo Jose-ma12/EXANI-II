@@ -1,0 +1,173 @@
+{
+  "areaSlug": "filosofia",
+  "questions": [
+    { "slug": "fi-001", "subareaSlug": "fundamentos", "topic": "Origen de la filosofía", "difficulty": "easy",
+      "prompt": "Se considera que la filosofía occidental surgió en la antigua Grecia cuando los pensadores:",
+      "options": [
+        { "label": "A", "text": "comenzaron a explicar la naturaleza mediante la razón y no solo mediante mitos.", "isCorrect": true, "explanation": "Correcta. El paso «del mito al logos» caracteriza a los primeros filósofos, que buscaron un principio racional (*arché*) de la realidad." },
+        { "label": "B", "text": "prohibieron toda forma de religión.", "isCorrect": false, "explanation": "Incorrecta. La filosofía no surgió de una prohibición religiosa." },
+        { "label": "C", "text": "inventaron la escritura.", "isCorrect": false, "explanation": "Incorrecta. La escritura es muy anterior a la filosofía griega." }
+      ] },
+    { "slug": "fi-002", "subareaSlug": "fundamentos", "topic": "Presocráticos", "difficulty": "medium",
+      "prompt": "Tales de Mileto sostuvo que el principio (*arché*) de todas las cosas era:",
+      "options": [
+        { "label": "A", "text": "el fuego", "isCorrect": false, "explanation": "Incorrecta. El fuego como principio se asocia con Heráclito." },
+        { "label": "B", "text": "el agua", "isCorrect": true, "explanation": "Correcta. Tales propuso el agua como sustancia originaria de la que todo procede." },
+        { "label": "C", "text": "los números", "isCorrect": false, "explanation": "Incorrecta. Los pitagóricos consideraron el número como principio de la realidad." }
+      ] },
+    { "slug": "fi-003", "subareaSlug": "fundamentos", "topic": "Sócrates", "difficulty": "medium",
+      "prompt": "El método socrático conocido como mayéutica consiste en:",
+      "options": [
+        { "label": "A", "text": "memorizar las respuestas de los sabios.", "isCorrect": false, "explanation": "Incorrecta. Sócrates buscaba que el interlocutor pensara por sí mismo." },
+        { "label": "B", "text": "imponer una doctrina mediante discursos largos.", "isCorrect": false, "explanation": "Incorrecta. Eso se acerca más a la retórica que criticaba." },
+        { "label": "C", "text": "hacer preguntas para que el interlocutor descubra por sí mismo la verdad.", "isCorrect": true, "explanation": "Correcta. Como una partera (*maieutiké*), Sócrates «ayudaba a dar a luz» ideas mediante el diálogo." }
+      ] },
+    { "slug": "fi-004", "subareaSlug": "fundamentos", "topic": "Platón", "difficulty": "medium",
+      "prompt": "En la alegoría de la caverna de Platón, las sombras proyectadas en la pared representan:",
+      "options": [
+        { "label": "A", "text": "el conocimiento verdadero de las Ideas.", "isCorrect": false, "explanation": "Incorrecta. Las Ideas se representan con el mundo exterior iluminado por el Sol." },
+        { "label": "B", "text": "las apariencias sensibles que se confunden con la realidad.", "isCorrect": true, "explanation": "Correcta. Los prisioneros creen que las sombras son lo real; Platón ilustra así la opinión (*doxa*) frente al conocimiento verdadero." },
+        { "label": "C", "text": "los dioses del Olimpo.", "isCorrect": false, "explanation": "Incorrecta. La alegoría no se refiere a la mitología." }
+      ] },
+    { "slug": "fi-005", "subareaSlug": "fundamentos", "topic": "Aristóteles", "difficulty": "medium",
+      "prompt": "Para Aristóteles, la felicidad (*eudaimonía*) se alcanza principalmente mediante:",
+      "options": [
+        { "label": "A", "text": "la acumulación de riquezas.", "isCorrect": false, "explanation": "Incorrecta. Aristóteles considera la riqueza un medio, no el fin último." },
+        { "label": "B", "text": "la práctica de la virtud conforme a la razón.", "isCorrect": true, "explanation": "Correcta. La vida buena consiste en actuar virtuosamente, buscando el término medio entre el exceso y el defecto." },
+        { "label": "C", "text": "la búsqueda constante del placer inmediato.", "isCorrect": false, "explanation": "Incorrecta. Se acerca más a un hedonismo simple, que Aristóteles rechaza como fin último." }
+      ] },
+    { "slug": "fi-006", "subareaSlug": "fundamentos", "topic": "Disciplinas filosóficas", "difficulty": "easy",
+      "prompt": "¿Qué disciplina filosófica estudia el conocimiento, su origen, sus límites y su validez?",
+      "options": [
+        { "label": "A", "text": "La estética", "isCorrect": false, "explanation": "Incorrecta. Estudia la belleza y la experiencia artística." },
+        { "label": "B", "text": "La epistemología o teoría del conocimiento", "isCorrect": true, "explanation": "Correcta. Se pregunta qué podemos conocer, cómo y con qué grado de certeza." },
+        { "label": "C", "text": "La ética", "isCorrect": false, "explanation": "Incorrecta. Estudia la moral y el bien obrar." }
+      ] },
+    { "slug": "fi-007", "subareaSlug": "fundamentos", "topic": "Racionalismo", "difficulty": "hard",
+      "prompt": "La frase «Pienso, luego existo» se asocia con René Descartes. ¿Qué buscaba con ella?",
+      "options": [
+        { "label": "A", "text": "Una verdad indudable que resistiera la duda metódica.", "isCorrect": true, "explanation": "Correcta. Aunque dudara de todo, Descartes no podía dudar de que dudaba, es decir, de que pensaba; de ahí la certeza de su existencia como ser pensante." },
+        { "label": "B", "text": "Demostrar que los sentidos nunca se equivocan.", "isCorrect": false, "explanation": "Incorrecta. Descartes desconfía precisamente de los sentidos." },
+        { "label": "C", "text": "Negar la existencia del pensamiento.", "isCorrect": false, "explanation": "Incorrecta. Afirma el pensamiento como primera certeza." }
+      ] },
+    { "slug": "fi-008", "subareaSlug": "fundamentos", "topic": "Empirismo", "difficulty": "hard",
+      "prompt": "Para los empiristas, como John Locke, la mente al nacer es:",
+      "options": [
+        { "label": "A", "text": "un depósito de ideas innatas.", "isCorrect": false, "explanation": "Incorrecta. Las ideas innatas son propias del racionalismo." },
+        { "label": "B", "text": "una «tabla rasa» que se llena con la experiencia.", "isCorrect": true, "explanation": "Correcta. El empirismo sostiene que todo conocimiento procede de la experiencia sensible y de la reflexión sobre ella." },
+        { "label": "C", "text": "incapaz de conocer cualquier cosa.", "isCorrect": false, "explanation": "Incorrecta. Locke sostiene que sí conocemos, pero a partir de la experiencia." }
+      ] },
+    { "slug": "fi-009", "subareaSlug": "fundamentos", "topic": "Kant", "difficulty": "hard",
+      "prompt": "El imperativo categórico de Kant establece que se debe actuar:",
+      "options": [
+        { "label": "A", "text": "según lo que produzca mayor placer personal.", "isCorrect": false, "explanation": "Incorrecta. Kant rechaza fundar la moral en el placer o en las consecuencias." },
+        { "label": "B", "text": "solo cuando haya una recompensa.", "isCorrect": false, "explanation": "Incorrecta. Eso sería un imperativo hipotético o condicionado." },
+        { "label": "C", "text": "de modo que la máxima de la acción pueda querer convertirse en ley universal.", "isCorrect": true, "explanation": "Correcta. Una acción es moral si su principio podría ser adoptado por todos sin contradicción; además, se debe tratar a las personas como fines y no solo como medios." }
+      ] },
+    { "slug": "fi-010", "subareaSlug": "fundamentos", "topic": "Filosofía en México", "difficulty": "medium",
+      "prompt": "Sor Juana Inés de la Cruz, en su *Respuesta a sor Filotea de la Cruz*, defendió principalmente:",
+      "options": [
+        { "label": "A", "text": "el derecho de las mujeres al conocimiento y al estudio.", "isCorrect": true, "explanation": "Correcta. En ese texto argumenta a favor de su vocación intelectual y del acceso de las mujeres al saber." },
+        { "label": "B", "text": "la independencia política de la Nueva España.", "isCorrect": false, "explanation": "Incorrecta. La independencia es un proceso muy posterior (siglo XIX)." },
+        { "label": "C", "text": "el rechazo absoluto de la poesía.", "isCorrect": false, "explanation": "Incorrecta. Sor Juana fue una destacada poeta." }
+      ] },
+    { "slug": "fi-011", "subareaSlug": "quehacer-filosofico", "topic": "Lógica: argumento deductivo", "difficulty": "easy",
+      "prompt": "«Todos los mamíferos tienen pulmones. Los delfines son mamíferos. Por lo tanto, los delfines tienen pulmones.» Este razonamiento es:",
+      "options": [
+        { "label": "A", "text": "un argumento deductivo válido", "isCorrect": true, "explanation": "Correcta. Es un silogismo: si las premisas son verdaderas, la conclusión se sigue necesariamente." },
+        { "label": "B", "text": "un argumento inductivo débil", "isCorrect": false, "explanation": "Incorrecta. No generaliza a partir de casos particulares." },
+        { "label": "C", "text": "una falacia de autoridad", "isCorrect": false, "explanation": "Incorrecta. No apela a ninguna autoridad." }
+      ] },
+    { "slug": "fi-012", "subareaSlug": "quehacer-filosofico", "topic": "Lógica: inducción", "difficulty": "medium",
+      "prompt": "«Los cien cisnes que he observado son blancos; por tanto, todos los cisnes son blancos.» ¿Qué tipo de razonamiento es y cuál es su limitación?",
+      "options": [
+        { "label": "A", "text": "Deductivo; su conclusión es necesariamente verdadera.", "isCorrect": false, "explanation": "Incorrecta. La conclusión va más allá de lo observado; no es necesaria." },
+        { "label": "B", "text": "Inductivo; su conclusión es probable, pero puede refutarse con un solo caso contrario.", "isCorrect": true, "explanation": "Correcta. La inducción generaliza a partir de casos particulares; basta encontrar un cisne negro para refutar la conclusión." },
+        { "label": "C", "text": "Analógico; compara dos especies distintas.", "isCorrect": false, "explanation": "Incorrecta. No se comparan especies." }
+      ] },
+    { "slug": "fi-013", "subareaSlug": "quehacer-filosofico", "topic": "Falacias", "difficulty": "medium",
+      "prompt": "«No hay que tomar en serio su propuesta de transporte, porque él ni siquiera tiene auto.» ¿Qué falacia se comete?",
+      "options": [
+        { "label": "A", "text": "Falacia *ad populum*", "isCorrect": false, "explanation": "Incorrecta. Apela a lo que piensa la mayoría." },
+        { "label": "B", "text": "Falsa causa", "isCorrect": false, "explanation": "Incorrecta. Supone una relación causal inexistente." },
+        { "label": "C", "text": "Falacia *ad hominem*", "isCorrect": true, "explanation": "Correcta. Se ataca a la persona (sus circunstancias) en lugar de evaluar sus argumentos." }
+      ] },
+    { "slug": "fi-014", "subareaSlug": "quehacer-filosofico", "topic": "Falacias", "difficulty": "medium",
+      "prompt": "«Millones de personas usan este remedio, así que debe ser eficaz.» ¿Qué falacia se comete?",
+      "options": [
+        { "label": "A", "text": "Falacia *ad populum* (apelación a la mayoría)", "isCorrect": true, "explanation": "Correcta. Que muchos crean o hagan algo no prueba que sea verdadero o eficaz." },
+        { "label": "B", "text": "Falacia del hombre de paja", "isCorrect": false, "explanation": "Incorrecta. Consiste en deformar la postura del otro para refutarla." },
+        { "label": "C", "text": "Pendiente resbaladiza", "isCorrect": false, "explanation": "Incorrecta. Supone una cadena de consecuencias extremas sin justificación." }
+      ] },
+    { "slug": "fi-015", "subareaSlug": "quehacer-filosofico", "topic": "Ética: utilitarismo", "difficulty": "medium",
+      "prompt": "Según el utilitarismo de John Stuart Mill, una acción es correcta si:",
+      "options": [
+        { "label": "A", "text": "cumple con un deber sin importar sus consecuencias.", "isCorrect": false, "explanation": "Incorrecta. Es una postura deontológica, como la kantiana." },
+        { "label": "B", "text": "produce la mayor felicidad para el mayor número de personas.", "isCorrect": true, "explanation": "Correcta. El utilitarismo evalúa las acciones por sus consecuencias en el bienestar general." },
+        { "label": "C", "text": "beneficia solo a quien la realiza.", "isCorrect": false, "explanation": "Incorrecta. Eso corresponde al egoísmo ético." }
+      ] },
+    { "slug": "fi-016", "subareaSlug": "quehacer-filosofico", "topic": "Ética y moral", "difficulty": "easy",
+      "prompt": "¿Qué diferencia suele establecerse entre ética y moral?",
+      "options": [
+        { "label": "A", "text": "La moral es el conjunto de normas y costumbres de un grupo; la ética reflexiona críticamente sobre ellas.", "isCorrect": true, "explanation": "Correcta. La moral se vive en la práctica cotidiana; la ética la analiza y busca fundamentarla." },
+        { "label": "B", "text": "La ética solo trata de leyes escritas; la moral, de religiones.", "isCorrect": false, "explanation": "Incorrecta. Confunde la ética con el derecho y reduce la moral a la religión." },
+        { "label": "C", "text": "Son exactamente lo mismo en filosofía.", "isCorrect": false, "explanation": "Incorrecta. Aunque se relacionan, se distinguen en filosofía." }
+      ] },
+    { "slug": "fi-017", "subareaSlug": "quehacer-filosofico", "topic": "Relativismo", "difficulty": "hard",
+      "prompt": "El relativismo moral sostiene que:",
+      "options": [
+        { "label": "A", "text": "existen normas morales válidas para todas las culturas y épocas.", "isCorrect": false, "explanation": "Incorrecta. Esa es la postura universalista u objetivista." },
+        { "label": "B", "text": "lo correcto o incorrecto depende del contexto cultural o individual.", "isCorrect": true, "explanation": "Correcta. Para el relativismo no hay un criterio moral único y universal; esto plantea preguntas difíciles, como cómo criticar prácticas de otras culturas." },
+        { "label": "C", "text": "la moral es innecesaria para la convivencia.", "isCorrect": false, "explanation": "Incorrecta. El relativismo no niega la moral, sino su universalidad." }
+      ] },
+    { "slug": "fi-018", "subareaSlug": "quehacer-filosofico", "topic": "Existencialismo", "difficulty": "hard",
+      "prompt": "La afirmación de Jean-Paul Sartre «la existencia precede a la esencia» significa que:",
+      "options": [
+        { "label": "A", "text": "el ser humano primero existe y después se define a sí mismo mediante sus elecciones.", "isCorrect": true, "explanation": "Correcta. No hay una naturaleza humana fija previa; somos lo que hacemos de nosotros, de ahí nuestra libertad y responsabilidad." },
+        { "label": "B", "text": "todo está determinado desde el nacimiento.", "isCorrect": false, "explanation": "Incorrecta. Es lo opuesto a la tesis existencialista." },
+        { "label": "C", "text": "los objetos tienen libertad igual que las personas.", "isCorrect": false, "explanation": "Incorrecta. Sartre distingue a los objetos, cuya esencia es previa, de los seres humanos." }
+      ] },
+    { "slug": "fi-019", "subareaSlug": "quehacer-filosofico", "topic": "Filosofía política", "difficulty": "medium",
+      "prompt": "En la teoría del contrato social, autores como Hobbes, Locke y Rousseau explican el origen de:",
+      "options": [
+        { "label": "A", "text": "el lenguaje humano.", "isCorrect": false, "explanation": "Incorrecta. No es el objeto de esa teoría." },
+        { "label": "B", "text": "la sociedad política y la legitimidad del poder a partir de un acuerdo entre individuos.", "isCorrect": true, "explanation": "Correcta. Plantean que el poder legítimo surge del consentimiento de quienes forman la sociedad, aunque difieren en sus conclusiones." },
+        { "label": "C", "text": "la teoría de la evolución.", "isCorrect": false, "explanation": "Incorrecta. Pertenece a la biología." }
+      ] },
+    { "slug": "fi-020", "subareaSlug": "quehacer-filosofico", "topic": "Filosofía de la ciencia", "difficulty": "hard",
+      "prompt": "Según Karl Popper, una teoría es científica si:",
+      "options": [
+        { "label": "A", "text": "es aceptada por la mayoría de las personas.", "isCorrect": false, "explanation": "Incorrecta. La aceptación social no es criterio de cientificidad." },
+        { "label": "B", "text": "ha sido verificada definitivamente.", "isCorrect": false, "explanation": "Incorrecta. Popper sostiene que ninguna teoría puede verificarse de forma definitiva." },
+        { "label": "C", "text": "es falsable, es decir, puede ser refutada por la experiencia.", "isCorrect": true, "explanation": "Correcta. La falsabilidad distingue la ciencia de lo que no lo es: una teoría científica indica qué observaciones la contradirían." }
+      ] },
+    { "slug": "fi-021", "subareaSlug": "quehacer-filosofico", "topic": "Bioética", "difficulty": "medium",
+      "prompt": "El principio bioético de autonomía exige principalmente:",
+      "options": [
+        { "label": "A", "text": "que el médico decida siempre por el paciente.", "isCorrect": false, "explanation": "Incorrecta. Eso es paternalismo, contrario a la autonomía." },
+        { "label": "B", "text": "respetar la decisión informada del paciente sobre su propio tratamiento.", "isCorrect": true, "explanation": "Correcta. Se concreta en el consentimiento informado: la persona decide tras recibir información clara." },
+        { "label": "C", "text": "distribuir los recursos sanitarios de forma equitativa.", "isCorrect": false, "explanation": "Incorrecta. Ese es el principio de justicia." }
+      ] },
+    { "slug": "fi-022", "subareaSlug": "quehacer-filosofico", "topic": "Estética", "difficulty": "medium",
+      "prompt": "La pregunta «¿Qué hace que una obra sea arte?» pertenece principalmente a:",
+      "options": [
+        { "label": "A", "text": "la lógica", "isCorrect": false, "explanation": "Incorrecta. La lógica estudia la validez de los razonamientos." },
+        { "label": "B", "text": "la ontología", "isCorrect": false, "explanation": "Incorrecta. Estudia el ser en general, no específicamente el arte." },
+        { "label": "C", "text": "la estética", "isCorrect": true, "explanation": "Correcta. La estética reflexiona sobre el arte, la belleza y la experiencia sensible." }
+      ] },
+    { "slug": "fi-023", "subareaSlug": "quehacer-filosofico", "topic": "Lógica proposicional", "difficulty": "hard",
+      "prompt": "Si la proposición «Si llueve, entonces la calle se moja» es verdadera y la calle no está mojada, ¿qué se puede concluir válidamente?",
+      "options": [
+        { "label": "A", "text": "Que está lloviendo.", "isCorrect": false, "explanation": "Incorrecta. Contradice la información dada." },
+        { "label": "B", "text": "Nada; no se puede concluir.", "isCorrect": false, "explanation": "Incorrecta. Sí es posible una conclusión válida." },
+        { "label": "C", "text": "Que no llueve.", "isCorrect": true, "explanation": "Correcta. Por *modus tollens*: si $p \\rightarrow q$ y $\\neg q$, entonces $\\neg p$." }
+      ] },
+    { "slug": "fi-024", "subareaSlug": "quehacer-filosofico", "topic": "Argumentación", "difficulty": "medium",
+      "prompt": "En un ensayo filosófico, ¿qué elemento es indispensable para sostener una tesis?",
+      "options": [
+        { "label": "A", "text": "Argumentos que la justifiquen y respondan a posibles objeciones.", "isCorrect": true, "explanation": "Correcta. Una tesis filosófica se defiende con razones; considerar objeciones la fortalece." },
+        { "label": "B", "text": "Repetir la tesis varias veces para convencer.", "isCorrect": false, "explanation": "Incorrecta. La repetición no aporta justificación." },
+        { "label": "C", "text": "Evitar cualquier punto de vista contrario.", "isCorrect": false, "explanation": "Incorrecta. Ignorar las objeciones debilita la argumentación." }
+      ] }
+  ]
+}

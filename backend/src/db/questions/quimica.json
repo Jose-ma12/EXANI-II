@@ -1,0 +1,173 @@
+{
+  "areaSlug": "quimica",
+  "questions": [
+    { "slug": "qu-001", "subareaSlug": "fundamentos-generales", "topic": "Número atómico", "difficulty": "easy",
+      "prompt": "¿Qué indica el número atómico ($Z$) de un elemento?",
+      "options": [
+        { "label": "A", "text": "El número de protones en el núcleo.", "isCorrect": true, "explanation": "Correcta. $Z$ identifica al elemento; en un átomo neutro también coincide con el número de electrones." },
+        { "label": "B", "text": "La suma de protones y neutrones.", "isCorrect": false, "explanation": "Incorrecta. Eso es el número de masa ($A$)." },
+        { "label": "C", "text": "El número de neutrones.", "isCorrect": false, "explanation": "Incorrecta. Los neutrones se obtienen con $A - Z$." }
+      ] },
+    { "slug": "qu-002", "subareaSlug": "fundamentos-generales", "topic": "Partículas subatómicas", "difficulty": "easy",
+      "prompt": "¿Cuántos neutrones tiene un átomo de sodio-23 ($Z = 11$)?",
+      "options": [
+        { "label": "A", "text": "$11$", "isCorrect": false, "explanation": "Incorrecta. Es el número de protones." },
+        { "label": "B", "text": "$34$", "isCorrect": false, "explanation": "Incorrecta. Se sumaron $A$ y $Z$." },
+        { "label": "C", "text": "$12$", "isCorrect": true, "explanation": "Correcta. Neutrones $= A - Z = 23 - 11 = 12$." }
+      ] },
+    { "slug": "qu-003", "subareaSlug": "fundamentos-generales", "topic": "Masa molar", "difficulty": "easy",
+      "prompt": "¿Cuál es la masa molar del agua ($\\text{H}_2\\text{O}$)? (H = 1 g/mol, O = 16 g/mol)",
+      "options": [
+        { "label": "A", "text": "$17$ g/mol", "isCorrect": false, "explanation": "Incorrecta. Considera un solo átomo de hidrógeno." },
+        { "label": "B", "text": "$18$ g/mol", "isCorrect": true, "explanation": "Correcta. $2(1) + 16 = 18$ g/mol." },
+        { "label": "C", "text": "$32$ g/mol", "isCorrect": false, "explanation": "Incorrecta. Corresponde a dos átomos de oxígeno." }
+      ] },
+    { "slug": "qu-004", "subareaSlug": "fundamentos-generales", "topic": "Cálculo de moles", "difficulty": "medium",
+      "prompt": "¿Cuántos moles hay en 88 g de dióxido de carbono ($\\text{CO}_2$)? (C = 12 g/mol, O = 16 g/mol)",
+      "options": [
+        { "label": "A", "text": "$2$ mol", "isCorrect": true, "explanation": "Correcta. Masa molar: $12 + 2(16) = 44$ g/mol. Moles: $\\frac{88}{44} = 2$ mol." },
+        { "label": "B", "text": "$0.5$ mol", "isCorrect": false, "explanation": "Incorrecta. Se dividió la masa molar entre la masa ($\\frac{44}{88}$)." },
+        { "label": "C", "text": "$3.14$ mol", "isCorrect": false, "explanation": "Incorrecta. Se usó una masa molar errónea (28 g/mol)." }
+      ] },
+    { "slug": "qu-005", "subareaSlug": "fundamentos-generales", "topic": "Enlace iónico", "difficulty": "medium",
+      "prompt": "¿Qué tipo de enlace se forma entre el sodio y el cloro en el cloruro de sodio (NaCl)?",
+      "options": [
+        { "label": "A", "text": "Covalente no polar", "isCorrect": false, "explanation": "Incorrecta. Se presenta entre átomos con electronegatividad igual o muy similar." },
+        { "label": "B", "text": "Metálico", "isCorrect": false, "explanation": "Incorrecta. Ocurre entre átomos metálicos." },
+        { "label": "C", "text": "Iónico", "isCorrect": true, "explanation": "Correcta. El sodio (metal) cede un electrón al cloro (no metal); los iones $\\text{Na}^+$ y $\\text{Cl}^-$ se atraen electrostáticamente." }
+      ] },
+    { "slug": "qu-006", "subareaSlug": "fundamentos-generales", "topic": "Balanceo de ecuaciones", "difficulty": "medium",
+      "prompt": "¿Cuáles son los coeficientes que balancean la ecuación $\\_\\ \\text{H}_2 + \\_\\ \\text{O}_2 \\rightarrow \\_\\ \\text{H}_2\\text{O}$?",
+      "options": [
+        { "label": "A", "text": "1, 1, 1", "isCorrect": false, "explanation": "Incorrecta. Quedarían 2 oxígenos en los reactivos y solo 1 en los productos." },
+        { "label": "B", "text": "2, 1, 2", "isCorrect": true, "explanation": "Correcta. $2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}$: 4 H y 2 O de cada lado, como exige la ley de conservación de la masa." },
+        { "label": "C", "text": "1, 2, 2", "isCorrect": false, "explanation": "Incorrecta. Habría 4 O a la izquierda y solo 2 a la derecha." }
+      ] },
+    { "slug": "qu-007", "subareaSlug": "fundamentos-generales", "topic": "pH", "difficulty": "medium",
+      "prompt": "Una disolución tiene pH = 3. ¿Cómo se clasifica y cuál es su concentración de iones hidrógeno?",
+      "options": [
+        { "label": "A", "text": "Básica; $[\\text{H}^+] = 10^{3}$ mol/L", "isCorrect": false, "explanation": "Incorrecta. Un pH menor que 7 indica acidez, y el exponente es negativo." },
+        { "label": "B", "text": "Neutra; $[\\text{H}^+] = 10^{-7}$ mol/L", "isCorrect": false, "explanation": "Incorrecta. Corresponde a pH 7." },
+        { "label": "C", "text": "Ácida; $[\\text{H}^+] = 10^{-3}$ mol/L", "isCorrect": true, "explanation": "Correcta. $\\text{pH} = -\\log[\\text{H}^+]$, así que $[\\text{H}^+] = 10^{-3}$ mol/L; con pH < 7 la disolución es ácida." }
+      ] },
+    { "slug": "qu-008", "subareaSlug": "fundamentos-generales", "topic": "Tabla periódica", "difficulty": "easy",
+      "prompt": "Los elementos del grupo 18 de la tabla periódica (helio, neón, argón…) se caracterizan por:",
+      "options": [
+        { "label": "A", "text": "ser muy poco reactivos, porque tienen su capa de valencia completa.", "isCorrect": true, "explanation": "Correcta. Son los gases nobles; su configuración electrónica estable los hace casi inertes." },
+        { "label": "B", "text": "ser metales muy reactivos con el agua.", "isCorrect": false, "explanation": "Incorrecta. Describe a los metales alcalinos (grupo 1)." },
+        { "label": "C", "text": "formar con facilidad iones con carga $-1$.", "isCorrect": false, "explanation": "Incorrecta. Describe a los halógenos (grupo 17)." }
+      ] },
+    { "slug": "qu-009", "subareaSlug": "fundamentos-generales", "topic": "Electronegatividad", "difficulty": "medium",
+      "prompt": "¿Cuál es el elemento más electronegativo de la tabla periódica?",
+      "options": [
+        { "label": "A", "text": "Sodio", "isCorrect": false, "explanation": "Incorrecta. Es un metal alcalino de baja electronegatividad." },
+        { "label": "B", "text": "Flúor", "isCorrect": true, "explanation": "Correcta. La electronegatividad aumenta hacia la derecha de un periodo y hacia arriba de un grupo; el flúor ocupa esa posición." },
+        { "label": "C", "text": "Hierro", "isCorrect": false, "explanation": "Incorrecta. Es un metal de transición con electronegatividad intermedia." }
+      ] },
+    { "slug": "qu-010", "subareaSlug": "fundamentos-generales", "topic": "Número de Avogadro", "difficulty": "easy",
+      "prompt": "¿Cuántas moléculas hay aproximadamente en un mol de cualquier sustancia molecular?",
+      "options": [
+        { "label": "A", "text": "$6.022 \\times 10^{23}$", "isCorrect": true, "explanation": "Correcta. Es el número de Avogadro: la cantidad de entidades elementales en un mol." },
+        { "label": "B", "text": "$1 \\times 10^{6}$", "isCorrect": false, "explanation": "Incorrecta. Es un millón; muy lejos del valor real." },
+        { "label": "C", "text": "$3.0 \\times 10^{8}$", "isCorrect": false, "explanation": "Incorrecta. Es aproximadamente la rapidez de la luz en m/s." }
+      ] },
+    { "slug": "qu-011", "subareaSlug": "fundamentos-generales", "topic": "Molaridad", "difficulty": "medium",
+      "prompt": "Se disuelven 0.5 mol de NaCl en agua hasta formar 250 mL de disolución. ¿Cuál es su molaridad?",
+      "options": [
+        { "label": "A", "text": "$0.125$ M", "isCorrect": false, "explanation": "Incorrecta. Se multiplicó por el volumen en lugar de dividir." },
+        { "label": "B", "text": "$2$ M", "isCorrect": true, "explanation": "Correcta. $M = \\frac{n}{V} = \\frac{0.5\\ \\text{mol}}{0.250\\ \\text{L}} = 2$ mol/L." },
+        { "label": "C", "text": "$0.002$ M", "isCorrect": false, "explanation": "Incorrecta. Se usó el volumen en mililitros sin convertirlo a litros." }
+      ] },
+    { "slug": "qu-012", "subareaSlug": "fundamentos-generales", "topic": "Óxido-reducción", "difficulty": "hard",
+      "prompt": "En la reacción en la que el hierro metálico ($\\text{Fe}$) se transforma en $\\text{Fe}^{3+}$, el hierro:",
+      "options": [
+        { "label": "A", "text": "se reduce, porque gana tres electrones.", "isCorrect": false, "explanation": "Incorrecta. Ganar electrones disminuiría su número de oxidación." },
+        { "label": "B", "text": "no cambia su número de oxidación.", "isCorrect": false, "explanation": "Incorrecta. Pasa de 0 a +3." },
+        { "label": "C", "text": "se oxida, porque pierde tres electrones.", "isCorrect": true, "explanation": "Correcta. Su número de oxidación aumenta de 0 a +3; la pérdida de electrones es oxidación." }
+      ] },
+    { "slug": "qu-013", "subareaSlug": "fundamentos-generales", "topic": "Clasificación de la materia", "difficulty": "easy",
+      "prompt": "El agua de mar filtrada, en la que no se distinguen sus componentes a simple vista, es:",
+      "options": [
+        { "label": "A", "text": "un elemento", "isCorrect": false, "explanation": "Incorrecta. Contiene varias sustancias." },
+        { "label": "B", "text": "un compuesto", "isCorrect": false, "explanation": "Incorrecta. Sus componentes no están en proporción fija ni unidos químicamente." },
+        { "label": "C", "text": "una mezcla homogénea", "isCorrect": true, "explanation": "Correcta. Es una disolución de sales en agua con composición uniforme, que puede separarse por métodos físicos como la evaporación." }
+      ] },
+    { "slug": "qu-014", "subareaSlug": "fundamentos-generales", "topic": "Energía en las reacciones", "difficulty": "medium",
+      "prompt": "Una reacción con $\\Delta H < 0$ se clasifica como:",
+      "options": [
+        { "label": "A", "text": "exotérmica, porque libera calor al entorno.", "isCorrect": true, "explanation": "Correcta. El signo negativo de la entalpía indica que los productos tienen menos energía y se libera calor, como en la combustión." },
+        { "label": "B", "text": "endotérmica, porque absorbe calor.", "isCorrect": false, "explanation": "Incorrecta. Las endotérmicas tienen $\\Delta H > 0$." },
+        { "label": "C", "text": "nuclear, porque cambia los núcleos.", "isCorrect": false, "explanation": "Incorrecta. El signo de $\\Delta H$ no indica si la reacción es nuclear." }
+      ] },
+    { "slug": "qu-015", "subareaSlug": "quimica-organica", "topic": "El carbono", "difficulty": "easy",
+      "prompt": "¿Por qué el carbono puede formar una enorme variedad de compuestos orgánicos?",
+      "options": [
+        { "label": "A", "text": "Porque es un gas noble.", "isCorrect": false, "explanation": "Incorrecta. El carbono no es un gas noble." },
+        { "label": "B", "text": "Porque es tetravalente y puede unirse consigo mismo formando cadenas y anillos.", "isCorrect": true, "explanation": "Correcta. Forma cuatro enlaces covalentes y enlaces sencillos, dobles o triples con otros carbonos." },
+        { "label": "C", "text": "Porque solo forma enlaces iónicos.", "isCorrect": false, "explanation": "Incorrecta. Sus enlaces característicos son covalentes." }
+      ] },
+    { "slug": "qu-016", "subareaSlug": "quimica-organica", "topic": "Alcanos", "difficulty": "medium",
+      "prompt": "¿Cuál es la fórmula molecular del propano, un alcano de tres carbonos?",
+      "options": [
+        { "label": "A", "text": "$\\text{C}_3\\text{H}_6$", "isCorrect": false, "explanation": "Incorrecta. Corresponde a un alqueno ($\\text{C}_n\\text{H}_{2n}$)." },
+        { "label": "B", "text": "$\\text{C}_3\\text{H}_4$", "isCorrect": false, "explanation": "Incorrecta. Corresponde a un alquino ($\\text{C}_n\\text{H}_{2n-2}$)." },
+        { "label": "C", "text": "$\\text{C}_3\\text{H}_8$", "isCorrect": true, "explanation": "Correcta. Los alcanos siguen $\\text{C}_n\\text{H}_{2n+2}$: con $n = 3$, $\\text{H} = 8$." }
+      ] },
+    { "slug": "qu-017", "subareaSlug": "quimica-organica", "topic": "Grupos funcionales", "difficulty": "easy",
+      "prompt": "¿Qué grupo funcional caracteriza a los alcoholes?",
+      "options": [
+        { "label": "A", "text": "Hidroxilo ($-\\text{OH}$)", "isCorrect": true, "explanation": "Correcta. El hidroxilo unido a un carbono saturado define a los alcoholes, como el etanol." },
+        { "label": "B", "text": "Carboxilo ($-\\text{COOH}$)", "isCorrect": false, "explanation": "Incorrecta. Define a los ácidos carboxílicos." },
+        { "label": "C", "text": "Amino ($-\\text{NH}_2$)", "isCorrect": false, "explanation": "Incorrecta. Define a las aminas." }
+      ] },
+    { "slug": "qu-018", "subareaSlug": "quimica-organica", "topic": "Ácidos carboxílicos", "difficulty": "medium",
+      "prompt": "El vinagre contiene ácido acético. ¿A qué familia de compuestos orgánicos pertenece?",
+      "options": [
+        { "label": "A", "text": "Cetonas", "isCorrect": false, "explanation": "Incorrecta. Las cetonas tienen un carbonilo entre dos carbonos." },
+        { "label": "B", "text": "Ácidos carboxílicos", "isCorrect": true, "explanation": "Correcta. Su fórmula es $\\text{CH}_3\\text{COOH}$; el grupo carboxilo le da su carácter ácido." },
+        { "label": "C", "text": "Éteres", "isCorrect": false, "explanation": "Incorrecta. Los éteres tienen un oxígeno entre dos grupos alquilo ($\\text{R}-\\text{O}-\\text{R}'$)." }
+      ] },
+    { "slug": "qu-019", "subareaSlug": "quimica-organica", "topic": "Alquenos", "difficulty": "medium",
+      "prompt": "El eteno ($\\text{C}_2\\text{H}_4$), usado para madurar frutas, se caracteriza por tener:",
+      "options": [
+        { "label": "A", "text": "solo enlaces sencillos carbono-carbono.", "isCorrect": false, "explanation": "Incorrecta. Eso caracteriza al etano ($\\text{C}_2\\text{H}_6$)." },
+        { "label": "B", "text": "un enlace triple carbono-carbono.", "isCorrect": false, "explanation": "Incorrecta. Eso caracteriza al etino ($\\text{C}_2\\text{H}_2$)." },
+        { "label": "C", "text": "un enlace doble carbono-carbono.", "isCorrect": true, "explanation": "Correcta. Es el alqueno más sencillo: $\\text{CH}_2{=}\\text{CH}_2$." }
+      ] },
+    { "slug": "qu-020", "subareaSlug": "quimica-organica", "topic": "Isomería", "difficulty": "hard",
+      "prompt": "El butano y el metilpropano (isobutano) tienen la fórmula $\\text{C}_4\\text{H}_{10}$, pero distinta estructura. Son:",
+      "options": [
+        { "label": "A", "text": "isótopos", "isCorrect": false, "explanation": "Incorrecta. Los isótopos son átomos de un mismo elemento con distinto número de neutrones." },
+        { "label": "B", "text": "isómeros estructurales", "isCorrect": true, "explanation": "Correcta. Tienen la misma fórmula molecular pero distinta conectividad: uno es lineal y el otro ramificado." },
+        { "label": "C", "text": "alótropos", "isCorrect": false, "explanation": "Incorrecta. Los alótropos son formas distintas de un mismo elemento, como diamante y grafito." }
+      ] },
+    { "slug": "qu-021", "subareaSlug": "quimica-organica", "topic": "Combustión", "difficulty": "medium",
+      "prompt": "¿Cuáles son los productos de la combustión completa del metano ($\\text{CH}_4$)?",
+      "options": [
+        { "label": "A", "text": "Dióxido de carbono y agua", "isCorrect": true, "explanation": "Correcta. $\\text{CH}_4 + 2\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\text{H}_2\\text{O}$, con liberación de energía." },
+        { "label": "B", "text": "Hidrógeno y carbono sólido", "isCorrect": false, "explanation": "Incorrecta. Describe una descomposición, no una combustión." },
+        { "label": "C", "text": "Monóxido de carbono únicamente", "isCorrect": false, "explanation": "Incorrecta. El CO se forma en combustiones incompletas, con poco oxígeno." }
+      ] },
+    { "slug": "qu-022", "subareaSlug": "quimica-organica", "topic": "Esterificación", "difficulty": "hard",
+      "prompt": "¿Qué se obtiene al hacer reaccionar un ácido carboxílico con un alcohol, en presencia de un catalizador ácido?",
+      "options": [
+        { "label": "A", "text": "Una amina y dióxido de carbono", "isCorrect": false, "explanation": "Incorrecta. No se forman aminas sin una fuente de nitrógeno." },
+        { "label": "B", "text": "Un alcano y oxígeno", "isCorrect": false, "explanation": "Incorrecta. No corresponde a esta reacción." },
+        { "label": "C", "text": "Un éster y agua", "isCorrect": true, "explanation": "Correcta. Es la esterificación: $\\text{R}-\\text{COOH} + \\text{R}'-\\text{OH} \\rightarrow \\text{R}-\\text{COO}-\\text{R}' + \\text{H}_2\\text{O}$. Muchos ésteres dan aroma a las frutas." }
+      ] },
+    { "slug": "qu-023", "subareaSlug": "quimica-organica", "topic": "Polímeros", "difficulty": "medium",
+      "prompt": "El polietileno, usado en bolsas de plástico, es un polímero formado por la unión repetida de moléculas de:",
+      "options": [
+        { "label": "A", "text": "glucosa", "isCorrect": false, "explanation": "Incorrecta. La glucosa forma polímeros naturales como el almidón y la celulosa." },
+        { "label": "B", "text": "eteno (etileno)", "isCorrect": true, "explanation": "Correcta. En la polimerización por adición, el doble enlace del eteno se abre y las unidades se enlazan en largas cadenas." },
+        { "label": "C", "text": "aminoácidos", "isCorrect": false, "explanation": "Incorrecta. Los aminoácidos forman proteínas." }
+      ] },
+    { "slug": "qu-024", "subareaSlug": "quimica-organica", "topic": "Hidrocarburos aromáticos", "difficulty": "hard",
+      "prompt": "¿Qué característica tiene el benceno ($\\text{C}_6\\text{H}_6$)?",
+      "options": [
+        { "label": "A", "text": "Es una cadena lineal de seis carbonos con enlaces sencillos.", "isCorrect": false, "explanation": "Incorrecta. Eso describiría al hexano ($\\text{C}_6\\text{H}_{14}$)." },
+        { "label": "B", "text": "Es un anillo de seis carbonos con electrones deslocalizados, lo que le da gran estabilidad.", "isCorrect": true, "explanation": "Correcta. Es el compuesto aromático por excelencia; sus enlaces son equivalentes debido a la resonancia." },
+        { "label": "C", "text": "Es un alcohol muy soluble en agua.", "isCorrect": false, "explanation": "Incorrecta. No tiene grupo hidroxilo y es poco soluble en agua." }
+      ] }
+  ]
+}

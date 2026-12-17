@@ -1,0 +1,173 @@
+{
+  "areaSlug": "economia",
+  "questions": [
+    { "slug": "ec-001", "subareaSlug": "principios-economia", "topic": "Escasez", "difficulty": "easy",
+      "prompt": "¿Cuál es el problema económico fundamental que estudia la economía?",
+      "options": [
+        { "label": "A", "text": "La escasez: recursos limitados frente a necesidades ilimitadas.", "isCorrect": true, "explanation": "Correcta. Como los recursos no alcanzan para satisfacer todas las necesidades, las sociedades deben elegir qué, cómo y para quién producir." },
+        { "label": "B", "text": "La abundancia de bienes gratuitos.", "isCorrect": false, "explanation": "Incorrecta. Los bienes libres no plantean problemas de asignación." },
+        { "label": "C", "text": "La imposibilidad de producir bienes.", "isCorrect": false, "explanation": "Incorrecta. Sí se producen bienes; el problema es que los recursos son limitados." }
+      ] },
+    { "slug": "ec-002", "subareaSlug": "principios-economia", "topic": "Costo de oportunidad", "difficulty": "medium",
+      "prompt": "Lucía puede trabajar el sábado y ganar 800 pesos, o asistir a un curso gratuito. Si elige el curso, ¿cuál es su costo de oportunidad?",
+      "options": [
+        { "label": "A", "text": "Cero, porque el curso es gratuito.", "isCorrect": false, "explanation": "Incorrecta. Aunque no pague, renuncia a una alternativa con valor." },
+        { "label": "B", "text": "Los 800 pesos que deja de ganar.", "isCorrect": true, "explanation": "Correcta. El costo de oportunidad es el valor de la mejor alternativa a la que se renuncia." },
+        { "label": "C", "text": "El precio de mercado del curso.", "isCorrect": false, "explanation": "Incorrecta. El curso es gratuito; lo relevante es lo que sacrifica." }
+      ] },
+    { "slug": "ec-003", "subareaSlug": "principios-economia", "topic": "Factores de la producción", "difficulty": "easy",
+      "prompt": "¿Cuál de los siguientes es un factor de la producción?",
+      "options": [
+        { "label": "A", "text": "El precio", "isCorrect": false, "explanation": "Incorrecta. Es una variable de mercado, no un recurso productivo." },
+        { "label": "B", "text": "La inflación", "isCorrect": false, "explanation": "Incorrecta. Es un fenómeno macroeconómico." },
+        { "label": "C", "text": "El trabajo", "isCorrect": true, "explanation": "Correcta. Los factores clásicos son la tierra (recursos naturales), el trabajo y el capital; a menudo se añade la capacidad empresarial." }
+      ] },
+    { "slug": "ec-004", "subareaSlug": "principios-economia", "topic": "Frontera de posibilidades de producción", "difficulty": "medium",
+      "prompt": "Un punto ubicado dentro (por debajo) de la frontera de posibilidades de producción indica que la economía:",
+      "options": [
+        { "label": "A", "text": "produce más de lo que permiten sus recursos.", "isCorrect": false, "explanation": "Incorrecta. Eso correspondería a un punto fuera de la frontera, inalcanzable." },
+        { "label": "B", "text": "utiliza sus recursos de manera ineficiente o tiene recursos desempleados.", "isCorrect": true, "explanation": "Correcta. Podría producir más de ambos bienes con los mismos recursos." },
+        { "label": "C", "text": "es plenamente eficiente.", "isCorrect": false, "explanation": "Incorrecta. La eficiencia corresponde a los puntos sobre la frontera." }
+      ] },
+    { "slug": "ec-005", "subareaSlug": "principios-economia", "topic": "Sistemas económicos", "difficulty": "medium",
+      "prompt": "En una economía mixta:",
+      "options": [
+        { "label": "A", "text": "el Estado decide toda la producción y los precios.", "isCorrect": false, "explanation": "Incorrecta. Describe una economía de planificación central." },
+        { "label": "B", "text": "no existe ningún tipo de intervención gubernamental.", "isCorrect": false, "explanation": "Incorrecta. Describe un mercado puro, sin regulación." },
+        { "label": "C", "text": "coexisten el mercado y la intervención del Estado.", "isCorrect": true, "explanation": "Correcta. Las empresas privadas operan en mercados, y el Estado regula, provee bienes públicos y redistribuye ingresos." }
+      ] },
+    { "slug": "ec-006", "subareaSlug": "principios-economia", "topic": "Economía positiva y normativa", "difficulty": "hard",
+      "prompt": "¿Cuál de los siguientes enunciados es de economía normativa?",
+      "options": [
+        { "label": "A", "text": "El gobierno debería aumentar el salario mínimo.", "isCorrect": true, "explanation": "Correcta. Incluye un juicio de valor sobre lo que «debería» hacerse." },
+        { "label": "B", "text": "La inflación anual fue de 4.5 %.", "isCorrect": false, "explanation": "Incorrecta. Es un dato verificable (economía positiva)." },
+        { "label": "C", "text": "Si el precio sube, la cantidad demandada suele bajar.", "isCorrect": false, "explanation": "Incorrecta. Describe una relación comprobable (economía positiva)." }
+      ] },
+    { "slug": "ec-007", "subareaSlug": "principios-economia", "topic": "Bienes públicos", "difficulty": "hard",
+      "prompt": "El alumbrado público es un bien público porque:",
+      "options": [
+        { "label": "A", "text": "solo lo pueden usar quienes pagan por él.", "isCorrect": false, "explanation": "Incorrecta. Es lo contrario: no se puede excluir fácilmente a nadie." },
+        { "label": "B", "text": "es no excluyente y no rival: su uso por una persona no reduce el de otra.", "isCorrect": true, "explanation": "Correcta. Por eso los mercados tienden a ofrecerlo de forma insuficiente y suele proveerlo el Estado." },
+        { "label": "C", "text": "lo producen exclusivamente empresas privadas.", "isCorrect": false, "explanation": "Incorrecta. La naturaleza del bien no depende de quién lo produce." }
+      ] },
+    { "slug": "ec-008", "subareaSlug": "principios-economia", "topic": "Flujo circular", "difficulty": "medium",
+      "prompt": "En el modelo del flujo circular de la economía, las familias:",
+      "options": [
+        { "label": "A", "text": "venden bienes y servicios a las empresas.", "isCorrect": false, "explanation": "Incorrecta. Las empresas venden bienes; las familias los compran." },
+        { "label": "B", "text": "ofrecen factores de la producción y compran bienes y servicios.", "isCorrect": true, "explanation": "Correcta. Reciben ingresos (salarios, rentas) por sus factores y los gastan en el mercado de bienes." },
+        { "label": "C", "text": "fijan las tasas de interés del banco central.", "isCorrect": false, "explanation": "Incorrecta. Las tasas de referencia las fija el banco central." }
+      ] },
+    { "slug": "ec-009", "subareaSlug": "principios-economia", "topic": "Especialización y comercio", "difficulty": "hard",
+      "prompt": "Según la teoría de la ventaja comparativa, un país debe especializarse en el bien que:",
+      "options": [
+        { "label": "A", "text": "produce con el menor costo de oportunidad.", "isCorrect": true, "explanation": "Correcta. Aunque otro país sea más productivo en todo, ambos ganan si cada uno se especializa donde su costo de oportunidad es menor y comercian." },
+        { "label": "B", "text": "más le guste a su población.", "isCorrect": false, "explanation": "Incorrecta. La teoría se basa en costos, no en preferencias." },
+        { "label": "C", "text": "tenga el precio más alto en el mundo.", "isCorrect": false, "explanation": "Incorrecta. El precio internacional no define la ventaja comparativa." }
+      ] },
+    { "slug": "ec-010", "subareaSlug": "principios-economia", "topic": "Dinero", "difficulty": "easy",
+      "prompt": "¿Cuál de las siguientes es una función del dinero?",
+      "options": [
+        { "label": "A", "text": "Producir alimentos.", "isCorrect": false, "explanation": "Incorrecta. El dinero no es un factor productivo directo." },
+        { "label": "B", "text": "Servir como medio de cambio.", "isCorrect": true, "explanation": "Correcta. El dinero es medio de cambio, unidad de cuenta y depósito de valor; evita los problemas del trueque." },
+        { "label": "C", "text": "Eliminar la escasez.", "isCorrect": false, "explanation": "Incorrecta. El dinero no aumenta los recursos reales." }
+      ] },
+    { "slug": "ec-011", "subareaSlug": "micro-macro", "topic": "Ley de la demanda", "difficulty": "easy",
+      "prompt": "Según la ley de la demanda, si el precio de un bien aumenta y todo lo demás permanece constante:",
+      "options": [
+        { "label": "A", "text": "la cantidad demandada aumenta.", "isCorrect": false, "explanation": "Incorrecta. Contradice la ley de la demanda." },
+        { "label": "B", "text": "la cantidad demandada disminuye.", "isCorrect": true, "explanation": "Correcta. Precio y cantidad demandada tienen una relación inversa (*ceteris paribus*)." },
+        { "label": "C", "text": "la oferta desaparece.", "isCorrect": false, "explanation": "Incorrecta. La ley de la demanda no describe la oferta." }
+      ] },
+    { "slug": "ec-012", "subareaSlug": "micro-macro", "topic": "Desplazamientos de la demanda", "difficulty": "medium",
+      "prompt": "Si aumenta el ingreso de los consumidores, ¿qué ocurre con la demanda de un bien normal?",
+      "options": [
+        { "label": "A", "text": "La curva de demanda se desplaza a la derecha.", "isCorrect": true, "explanation": "Correcta. Con más ingreso se desea comprar más a cada precio; la curva completa se desplaza a la derecha." },
+        { "label": "B", "text": "Hay un movimiento a lo largo de la misma curva.", "isCorrect": false, "explanation": "Incorrecta. Los movimientos sobre la curva se deben a cambios en el precio del propio bien." },
+        { "label": "C", "text": "La curva se desplaza a la izquierda.", "isCorrect": false, "explanation": "Incorrecta. Ocurriría con un bien inferior." }
+      ] },
+    { "slug": "ec-013", "subareaSlug": "micro-macro", "topic": "Equilibrio de mercado", "difficulty": "medium",
+      "prompt": "Si $Q_d = 100 - 2P$ y $Q_s = 20 + 2P$, ¿cuál es el precio de equilibrio?",
+      "options": [
+        { "label": "A", "text": "$P = 30$", "isCorrect": false, "explanation": "Incorrecta. Con $P = 30$: $Q_d = 40$ y $Q_s = 80$; habría exceso de oferta." },
+        { "label": "B", "text": "$P = 60$", "isCorrect": false, "explanation": "Incorrecta. Es la cantidad de equilibrio, no el precio." },
+        { "label": "C", "text": "$P = 20$", "isCorrect": true, "explanation": "Correcta. En equilibrio $Q_d = Q_s$: $100 - 2P = 20 + 2P \\Rightarrow 80 = 4P \\Rightarrow P = 20$. La cantidad es $Q = 60$." }
+      ] },
+    { "slug": "ec-014", "subareaSlug": "micro-macro", "topic": "Precios máximos", "difficulty": "hard",
+      "prompt": "Si el gobierno fija un precio máximo por debajo del precio de equilibrio, es probable que se produzca:",
+      "options": [
+        { "label": "A", "text": "escasez (exceso de demanda).", "isCorrect": true, "explanation": "Correcta. A un precio más bajo, los consumidores quieren comprar más y los productores ofrecen menos." },
+        { "label": "B", "text": "excedente (exceso de oferta).", "isCorrect": false, "explanation": "Incorrecta. Es lo que provoca un precio mínimo por encima del equilibrio." },
+        { "label": "C", "text": "ningún efecto, porque el precio de mercado siempre se impone.", "isCorrect": false, "explanation": "Incorrecta. Un precio máximo efectivo sí altera el mercado." }
+      ] },
+    { "slug": "ec-015", "subareaSlug": "micro-macro", "topic": "Elasticidad", "difficulty": "hard",
+      "prompt": "El precio de un bien sube 10 % y su cantidad demandada baja 25 %. La demanda es:",
+      "options": [
+        { "label": "A", "text": "inelástica, con elasticidad de 0.4", "isCorrect": false, "explanation": "Incorrecta. Se invirtió el cociente." },
+        { "label": "B", "text": "elástica, con elasticidad (en valor absoluto) de 2.5", "isCorrect": true, "explanation": "Correcta. $|E| = \\frac{25\\%}{10\\%} = 2.5 > 1$: la cantidad responde más que proporcionalmente al precio." },
+        { "label": "C", "text": "unitaria, con elasticidad de 1", "isCorrect": false, "explanation": "Incorrecta. La elasticidad unitaria implica cambios porcentuales iguales." }
+      ] },
+    { "slug": "ec-016", "subareaSlug": "micro-macro", "topic": "Estructuras de mercado", "difficulty": "medium",
+      "prompt": "Un mercado con una sola empresa oferente de un producto sin sustitutos cercanos es un:",
+      "options": [
+        { "label": "A", "text": "oligopolio", "isCorrect": false, "explanation": "Incorrecta. En el oligopolio hay pocas empresas." },
+        { "label": "B", "text": "mercado de competencia perfecta", "isCorrect": false, "explanation": "Incorrecta. En ella hay muchos oferentes de un producto homogéneo." },
+        { "label": "C", "text": "monopolio", "isCorrect": true, "explanation": "Correcta. El monopolista es el único vendedor y tiene poder para influir en el precio." }
+      ] },
+    { "slug": "ec-017", "subareaSlug": "micro-macro", "topic": "Costos de producción", "difficulty": "medium",
+      "prompt": "La renta mensual del local de una panadería, que se paga aunque no se produzca ningún pan, es un costo:",
+      "options": [
+        { "label": "A", "text": "variable", "isCorrect": false, "explanation": "Incorrecta. Los costos variables cambian con el volumen de producción, como la harina." },
+        { "label": "B", "text": "fijo", "isCorrect": true, "explanation": "Correcta. No depende de la cantidad producida en el corto plazo." },
+        { "label": "C", "text": "marginal", "isCorrect": false, "explanation": "Incorrecta. El costo marginal es el de producir una unidad adicional." }
+      ] },
+    { "slug": "ec-018", "subareaSlug": "micro-macro", "topic": "Producto interno bruto", "difficulty": "easy",
+      "prompt": "¿Qué mide el producto interno bruto (PIB)?",
+      "options": [
+        { "label": "A", "text": "El valor de mercado de todos los bienes y servicios finales producidos en un país durante un periodo.", "isCorrect": true, "explanation": "Correcta. Se cuentan solo bienes finales para no duplicar los intermedios, y lo producido dentro del territorio." },
+        { "label": "B", "text": "El total de dinero que tienen los bancos.", "isCorrect": false, "explanation": "Incorrecta. Eso se relaciona con los agregados monetarios." },
+        { "label": "C", "text": "La cantidad de exportaciones de un país.", "isCorrect": false, "explanation": "Incorrecta. Las exportaciones netas son solo uno de los componentes del PIB." }
+      ] },
+    { "slug": "ec-019", "subareaSlug": "micro-macro", "topic": "PIB nominal y real", "difficulty": "hard",
+      "prompt": "Si el PIB nominal de un país creció 8 % en un año y la inflación fue de 5 %, el crecimiento real aproximado fue de:",
+      "options": [
+        { "label": "A", "text": "13 %", "isCorrect": false, "explanation": "Incorrecta. Se sumó la inflación en lugar de restarla." },
+        { "label": "B", "text": "8 %", "isCorrect": false, "explanation": "Incorrecta. Es el crecimiento nominal, que incluye el aumento de precios." },
+        { "label": "C", "text": "3 %", "isCorrect": true, "explanation": "Correcta. De forma aproximada, crecimiento real ≈ nominal − inflación = $8\\% - 5\\% = 3\\%$ (exactamente, $\\frac{1.08}{1.05} - 1 \\approx 2.9\\%$)." }
+      ] },
+    { "slug": "ec-020", "subareaSlug": "micro-macro", "topic": "Inflación", "difficulty": "medium",
+      "prompt": "¿Qué efecto tiene una inflación alta sobre una persona con un salario fijo?",
+      "options": [
+        { "label": "A", "text": "Aumenta su poder adquisitivo.", "isCorrect": false, "explanation": "Incorrecta. Ocurre lo contrario." },
+        { "label": "B", "text": "Reduce su poder adquisitivo, porque con el mismo ingreso compra menos bienes.", "isCorrect": true, "explanation": "Correcta. Si los precios suben y el salario no, el salario real disminuye." },
+        { "label": "C", "text": "No le afecta, porque su salario no cambia.", "isCorrect": false, "explanation": "Incorrecta. Lo que importa es lo que puede comprar con su salario." }
+      ] },
+    { "slug": "ec-021", "subareaSlug": "micro-macro", "topic": "Desempleo", "difficulty": "medium",
+      "prompt": "Una persona que dejó su empleo y está buscando uno mejor, en un proceso de transición, está en desempleo:",
+      "options": [
+        { "label": "A", "text": "friccional", "isCorrect": true, "explanation": "Correcta. Es el desempleo temporal asociado a la búsqueda y el ajuste entre trabajadores y vacantes." },
+        { "label": "B", "text": "cíclico", "isCorrect": false, "explanation": "Incorrecta. Se debe a recesiones o caídas de la actividad económica." },
+        { "label": "C", "text": "estructural", "isCorrect": false, "explanation": "Incorrecta. Se debe a desajustes duraderos entre habilidades y empleos disponibles." }
+      ] },
+    { "slug": "ec-022", "subareaSlug": "micro-macro", "topic": "Política monetaria", "difficulty": "hard",
+      "prompt": "Para combatir una inflación elevada, un banco central como el Banco de México suele:",
+      "options": [
+        { "label": "A", "text": "reducir su tasa de interés de referencia.", "isCorrect": false, "explanation": "Incorrecta. Una tasa más baja estimula el crédito y el gasto, lo que puede elevar la inflación." },
+        { "label": "B", "text": "aumentar su tasa de interés de referencia.", "isCorrect": true, "explanation": "Correcta. Encarece el crédito, desalienta el gasto y frena la presión sobre los precios." },
+        { "label": "C", "text": "imprimir más billetes para repartirlos.", "isCorrect": false, "explanation": "Incorrecta. Aumentar la oferta monetaria tiende a elevar la inflación." }
+      ] },
+    { "slug": "ec-023", "subareaSlug": "micro-macro", "topic": "Política fiscal", "difficulty": "medium",
+      "prompt": "Un gobierno que aumenta el gasto en infraestructura y reduce impuestos durante una recesión aplica una política fiscal:",
+      "options": [
+        { "label": "A", "text": "contractiva", "isCorrect": false, "explanation": "Incorrecta. Una política contractiva reduce el gasto o eleva impuestos." },
+        { "label": "B", "text": "monetaria", "isCorrect": false, "explanation": "Incorrecta. La política monetaria la conduce el banco central mediante tasas y dinero." },
+        { "label": "C", "text": "expansiva", "isCorrect": true, "explanation": "Correcta. Busca aumentar la demanda agregada para estimular la producción y el empleo." }
+      ] },
+    { "slug": "ec-024", "subareaSlug": "micro-macro", "topic": "Balanza comercial", "difficulty": "medium",
+      "prompt": "Si un país exporta bienes por 450 mil millones de dólares e importa por 480 mil millones, su balanza comercial presenta:",
+      "options": [
+        { "label": "A", "text": "un superávit de 30 mil millones.", "isCorrect": false, "explanation": "Incorrecta. Hay superávit cuando las exportaciones superan a las importaciones." },
+        { "label": "B", "text": "un déficit de 30 mil millones.", "isCorrect": true, "explanation": "Correcta. Balanza comercial = exportaciones − importaciones = $450 - 480 = -30$ mil millones." },
+        { "label": "C", "text": "un equilibrio perfecto.", "isCorrect": false, "explanation": "Incorrecta. Exportaciones e importaciones no son iguales." }
+      ] }
+  ]
+}

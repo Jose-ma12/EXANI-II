@@ -1,4 +1,6 @@
-import { query } from '../db/index.js'
+import type { AttemptDoc, OptionLabel, QuestionDoc } from '../db/collections.js'
+import { getBank, type Bank } from './bank.js'
+import { scoreItem } from './scoring.js'
 
 export type AttemptMode = 'full' | 'practice' | 'retry_wrong'
 
@@ -15,26 +17,27 @@ export interface CoverageItem {
 }
 
 export interface BuiltQuestion {
-  questionId: number
+  questionId: string
   slug: string
-  areaId: number
+  areaId: string
   areaSlug: string
   areaName: string
   areaKind: 'transversal' | 'modulo' | 'diagnostico'
   subareaName: string
   topic: string
-  passageId: number | null
+  passageId: string | null
   passageTitle: string | null
   passageText: string | null
   prompt: string
   imageUrl: string | null
-  options: { label: 'A' | 'B' | 'C'; text: string }[]
-  optionOrder: ('A' | 'B' | 'C')[]
+  options: { label: OptionLabel; text: string }[]
+  optionOrder: OptionLabel[]
 }
 
 export async function validateModuleSelection(mode: AttemptMode, moduleSlugs: string[]) {
+  const bank = await getBank()
   const unique = [...new Set(moduleSlugs)]
-  const rows = await Promise.all(unique.map((slug) => query.get(`SELECT slug, is_module, is_general, is_standalone, name, kind FROM areas WHERE slug = ?`, [slug])))
+  const rows = unique.map((slug) => bank.areaBySlug.get(slug))
   if (rows.some((r) => !r)) {
     return { ok: false as const, message: 'Uno o más módulos/áreas no existen en el catálogo.' }
   }
@@ -79,30 +82,37 @@ function pickRandom<T>(arr: T[], n: number): T[] {
   return copy.slice(0, n)
 }
 
-function shuffleOptions(): ('A' | 'B' | 'C')[] {
-  return pickRandom(['A', 'B', 'C'] as ('A' | 'B' | 'C')[], 3)
+function shuffleOptions(): OptionLabel[] {
+  return pickRandom(['A', 'B', 'C'] as OptionLabel[], 3)
 }
 
-function getAreaBySlug(slug: string) {
-  return query.get(`SELECT * FROM areas WHERE slug = ?`, [slug])
-}
+const bySlug = (a: QuestionDoc, b: QuestionDoc) => a.slug.localeCompare(b.slug, 'es', { numeric: true })
 
-type OptionRow = { question_id: number; label: 'A' | 'B' | 'C'; text: string }
-
-// One query for the options of many questions (avoids one round trip per question)
-async function getOptionsByQuestion(questionIds: number[]) {
-  const map = new Map<number, { label: 'A' | 'B' | 'C'; text: string }[]>()
-  if (questionIds.length === 0) return map
-  const rows = await query.all<OptionRow>(`SELECT question_id, label, text FROM question_options WHERE question_id = ANY(?::int[]) ORDER BY question_id, label`, [questionIds])
-  for (const r of rows) {
-    const list = map.get(r.question_id) ?? []
-    list.push({ label: r.label, text: r.text })
-    map.set(r.question_id, list)
+function toBuilt(bank: Bank, q: QuestionDoc): BuiltQuestion {
+  const area = bank.areaBySlug.get(q.area_slug)!
+  const sub = area.subareas.find((s) => s.slug === q.subarea_slug)
+  const passage = q.passage_id ? bank.passages.get(q.passage_id) : undefined
+  return {
+    questionId: q.id,
+    slug: q.slug,
+    areaId: area.slug,
+    areaSlug: area.slug,
+    areaName: area.name,
+    areaKind: area.kind,
+    subareaName: sub?.name ?? '',
+    topic: q.topic || sub?.name || '',
+    passageId: q.passage_id ?? null,
+    passageTitle: passage?.title ?? null,
+    passageText: passage?.text ?? null,
+    prompt: q.prompt,
+    imageUrl: q.image_url ?? null,
+    options: q.options.map((o) => ({ label: o.label, text: o.text })),
+    optionOrder: shuffleOptions(),
   }
-  return map
 }
 
 export async function buildAttemptQuestions(input: BuildAttemptInput): Promise<{ questions: BuiltQuestion[]; warnings: string[]; coverage: CoverageItem[] }> {
+  const bank = await getBank()
   const warnings: string[] = []
   const coverage: CoverageItem[] = []
   const selected: BuiltQuestion[] = []
@@ -119,114 +129,41 @@ export async function buildAttemptQuestions(input: BuildAttemptInput): Promise<{
   }
 
   for (const areaSlug of targetAreaSlugs) {
-    const area = await getAreaBySlug(areaSlug)
+    const area = bank.areaBySlug.get(areaSlug)
     if (!area) {
       warnings.push(`Área no encontrada: ${areaSlug}`)
       continue
     }
-    const requested = area.question_quota as number
-    const rows = await query.all(`
-      SELECT q.id, q.slug, q.area_id, q.subarea_id, q.topic, q.passage_id, q.prompt, q.image_url,
-             a.slug as area_slug, a.name as area_name, a.kind as area_kind,
-             s.name as subarea_name, p.title as passage_title, p.text as passage_text
-      FROM questions q
-      JOIN areas a ON a.id = q.area_id
-      JOIN subareas s ON s.id = q.subarea_id
-      LEFT JOIN passages p ON p.id = q.passage_id
-      WHERE q.area_id = ? AND q.status = 'active'
-      ORDER BY q.id
-    `, [area.id])
+    const requested = area.question_quota
+    const rows = [...bank.questions.values()].filter((q) => q.area_slug === area.slug && q.status === 'active').sort(bySlug)
 
     const picked = input.mode === 'full' ? pickRandom(rows, requested) : rows
     if (picked.length < requested) {
       warnings.push(`"${area.name}" tiene ${picked.length} de ${requested} reactivos disponibles. Se usarán los disponibles.`)
     }
     coverage.push({ areaSlug, requested, selected: picked.length })
-
-    const optionsByQuestion = await getOptionsByQuestion(picked.map((r) => r.id))
-    for (const row of picked) {
-      const opts = optionsByQuestion.get(row.id) ?? []
-      const optionOrder = shuffleOptions()
-      selected.push({
-        questionId: row.id,
-        slug: row.slug,
-        areaId: row.area_id,
-        areaSlug: row.area_slug,
-        areaName: row.area_name,
-        areaKind: row.area_kind,
-        subareaName: row.subarea_name,
-        topic: row.topic || row.subarea_name,
-        passageId: row.passage_id ?? null,
-        passageTitle: row.passage_title ?? null,
-        passageText: row.passage_text ?? null,
-        prompt: row.prompt,
-        imageUrl: row.image_url ?? null,
-        options: opts,
-        optionOrder,
-      })
-    }
+    for (const row of picked) selected.push(toBuilt(bank, row))
   }
 
   return { questions: selected, warnings, coverage }
 }
 
-export async function buildRetryQuestions(sourceAttemptId: string): Promise<{ questions: BuiltQuestion[]; warnings: string[]; coverage: CoverageItem[]; sourceMode: string; sourceModules: string[]; includeEnglish: boolean }> {
-  const attempt = await query.get(`SELECT * FROM exam_attempts WHERE id = ?`, [sourceAttemptId])
-  if (!attempt) throw new Error('Intento origen no encontrado')
-  const rows = await query.all(`
-    SELECT aq.question_id, aq.position
-    FROM attempt_questions aq
-    JOIN questions q ON q.id = aq.question_id
-    JOIN areas a ON a.id = q.area_id
-    WHERE aq.attempt_id = ?
-      AND a.is_diagnostic = false
-      AND (
-        aq.selected_option IS NULL
-        OR NOT EXISTS (
-          SELECT 1 FROM question_options qo
-          WHERE qo.question_id = aq.question_id AND qo.label = aq.selected_option AND qo.is_correct = true
-        )
-      )
-    ORDER BY aq.position
-  `, [sourceAttemptId])
+export async function buildRetryQuestions(attempt: AttemptDoc): Promise<{ questions: BuiltQuestion[]; warnings: string[]; coverage: CoverageItem[]; sourceMode: string; sourceModules: string[]; includeEnglish: boolean }> {
+  const bank = await getBank()
+  // Failed or unanswered, non-diagnostic questions of the source attempt, in their original order
+  const failed = [...attempt.items]
+    .sort((a, b) => a.position - b.position)
+    .filter((item) => {
+      const q = bank.questions.get(item.question_id)
+      if (!q || bank.areaBySlug.get(q.area_slug)?.is_diagnostic) return false
+      return !scoreItem(q, item.selected_option).isCorrect
+    })
 
   const warnings: string[] = []
   const coverage: CoverageItem[] = []
-  const selected: BuiltQuestion[] = []
-  const optionsByQuestion = await getOptionsByQuestion(rows.map((r) => r.question_id))
-  for (const r of rows) {
-    const row = await query.get(`
-      SELECT q.id, q.slug, q.area_id, q.subarea_id, q.topic, q.passage_id, q.prompt, q.image_url,
-             a.slug as area_slug, a.name as area_name, a.kind as area_kind,
-             s.name as subarea_name, p.title as passage_title, p.text as passage_text
-      FROM questions q
-      JOIN areas a ON a.id = q.area_id
-      JOIN subareas s ON s.id = q.subarea_id
-      LEFT JOIN passages p ON p.id = q.passage_id
-      WHERE q.id = ?
-    `, [r.question_id])
-    if (!row) continue
-    const opts = optionsByQuestion.get(row.id) ?? []
-    selected.push({
-      questionId: row.id,
-      slug: row.slug,
-      areaId: row.area_id,
-      areaSlug: row.area_slug,
-      areaName: row.area_name,
-      areaKind: row.area_kind,
-      subareaName: row.subarea_name,
-      topic: row.topic || row.subarea_name,
-      passageId: row.passage_id ?? null,
-      passageTitle: row.passage_title ?? null,
-      passageText: row.passage_text ?? null,
-      prompt: row.prompt,
-      imageUrl: row.image_url ?? null,
-      options: opts,
-      optionOrder: shuffleOptions(),
-    })
-  }
+  const selected = failed.map((item) => toBuilt(bank, bank.questions.get(item.question_id)!))
   if (selected.length === 0) warnings.push('No había preguntas falladas o sin responder para repetir.')
-  coverage.push({ areaSlug: 'retry_wrong', requested: rows.length, selected: selected.length })
+  coverage.push({ areaSlug: 'retry_wrong', requested: failed.length, selected: selected.length })
   const sourceModules: string[] = Array.isArray(attempt.selected_module_slugs) ? attempt.selected_module_slugs : []
   return { questions: selected, warnings, coverage, sourceMode: attempt.mode, sourceModules, includeEnglish: !!attempt.include_english }
 }

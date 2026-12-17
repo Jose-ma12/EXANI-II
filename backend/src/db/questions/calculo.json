@@ -1,0 +1,173 @@
+{
+  "areaSlug": "calculo",
+  "questions": [
+    { "slug": "ca-001", "subareaSlug": "calculo-diferencial", "topic": "Límites", "difficulty": "easy",
+      "prompt": "Calcula $\\displaystyle\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3}$.",
+      "options": [
+        { "label": "A", "text": "$6$", "isCorrect": true, "explanation": "Correcta. La sustitución directa da $\\frac{0}{0}$. Factorizando: $\\frac{(x-3)(x+3)}{x-3} = x + 3$ para $x \\neq 3$; entonces el límite es $3 + 3 = 6$." },
+        { "label": "B", "text": "$0$", "isCorrect": false, "explanation": "Incorrecta. Solo el numerador vale 0; la forma $\\frac{0}{0}$ es indeterminada, no cero." },
+        { "label": "C", "text": "No existe", "isCorrect": false, "explanation": "Incorrecta. La indeterminación se elimina al simplificar; el límite sí existe." }
+      ] },
+    { "slug": "ca-002", "subareaSlug": "calculo-diferencial", "topic": "Regla de la potencia", "difficulty": "easy",
+      "prompt": "¿Cuál es la derivada de $f(x) = 5x^4 - 3x + 7$?",
+      "options": [
+        { "label": "A", "text": "$20x^3 - 3 + 7$", "isCorrect": false, "explanation": "Incorrecta. La derivada de una constante (7) es 0." },
+        { "label": "B", "text": "$20x^3 - 3$", "isCorrect": true, "explanation": "Correcta. $\\frac{d}{dx}(5x^4) = 20x^3$, $\\frac{d}{dx}(-3x) = -3$ y $\\frac{d}{dx}(7) = 0$." },
+        { "label": "C", "text": "$5x^3 - 3$", "isCorrect": false, "explanation": "Incorrecta. Falta multiplicar por el exponente: $4 \\cdot 5 = 20$." }
+      ] },
+    { "slug": "ca-003", "subareaSlug": "calculo-diferencial", "topic": "Regla del producto", "difficulty": "medium",
+      "prompt": "Deriva $f(x) = x^2 \\sin x$.",
+      "options": [
+        { "label": "A", "text": "$2x \\cos x$", "isCorrect": false, "explanation": "Incorrecta. Se derivaron los factores por separado y se multiplicaron; así no se deriva un producto." },
+        { "label": "B", "text": "$2x \\sin x - x^2 \\cos x$", "isCorrect": false, "explanation": "Incorrecta. En la regla del producto los términos se suman, y la derivada de $\\sin x$ es $\\cos x$." },
+        { "label": "C", "text": "$2x \\sin x + x^2 \\cos x$", "isCorrect": true, "explanation": "Correcta. $(uv)' = u'v + uv'$ con $u = x^2$ y $v = \\sin x$: $2x \\sin x + x^2 \\cos x$." }
+      ] },
+    { "slug": "ca-004", "subareaSlug": "calculo-diferencial", "topic": "Regla de la cadena", "difficulty": "medium",
+      "prompt": "¿Cuál es la derivada de $f(x) = (3x^2 + 1)^5$?",
+      "options": [
+        { "label": "A", "text": "$30x(3x^2 + 1)^4$", "isCorrect": true, "explanation": "Correcta. Regla de la cadena: $5(3x^2 + 1)^4 \\cdot \\frac{d}{dx}(3x^2 + 1) = 5(3x^2+1)^4 \\cdot 6x = 30x(3x^2 + 1)^4$." },
+        { "label": "B", "text": "$5(3x^2 + 1)^4$", "isCorrect": false, "explanation": "Incorrecta. Falta multiplicar por la derivada de la función interior, $6x$." },
+        { "label": "C", "text": "$30x(3x^2 + 1)^5$", "isCorrect": false, "explanation": "Incorrecta. El exponente debe disminuir en 1." }
+      ] },
+    { "slug": "ca-005", "subareaSlug": "calculo-diferencial", "topic": "Recta tangente", "difficulty": "medium",
+      "prompt": "¿Cuál es la pendiente de la recta tangente a $y = x^3 - 2x$ en $x = 1$?",
+      "options": [
+        { "label": "A", "text": "$-1$", "isCorrect": false, "explanation": "Incorrecta. Es el valor de la función, $y(1) = 1 - 2 = -1$, no el de su derivada." },
+        { "label": "B", "text": "$1$", "isCorrect": true, "explanation": "Correcta. $y' = 3x^2 - 2$; en $x = 1$: $3(1) - 2 = 1$." },
+        { "label": "C", "text": "$3$", "isCorrect": false, "explanation": "Incorrecta. Omite el término $-2$ de la derivada." }
+      ] },
+    { "slug": "ca-006", "subareaSlug": "calculo-diferencial", "topic": "Límites al infinito", "difficulty": "medium",
+      "prompt": "Calcula $\\displaystyle\\lim_{x \\to \\infty} \\frac{4x^2 + 1}{2x^2 - x}$.",
+      "options": [
+        { "label": "A", "text": "$\\infty$", "isCorrect": false, "explanation": "Incorrecta. Numerador y denominador tienen el mismo grado; el cociente se estabiliza." },
+        { "label": "B", "text": "$0$", "isCorrect": false, "explanation": "Incorrecta. Sería 0 si el grado del denominador fuera mayor." },
+        { "label": "C", "text": "$2$", "isCorrect": true, "explanation": "Correcta. Al dividir entre $x^2$: $\\frac{4 + 1/x^2}{2 - 1/x} \\to \\frac{4}{2} = 2$." }
+      ] },
+    { "slug": "ca-007", "subareaSlug": "calculo-diferencial", "topic": "Máximos y mínimos", "difficulty": "hard",
+      "prompt": "¿En qué valor de $x$ tiene un mínimo local la función $f(x) = x^3 - 3x^2$?",
+      "options": [
+        { "label": "A", "text": "$x = 0$", "isCorrect": false, "explanation": "Incorrecta. Es punto crítico, pero $f''(0) = -6 < 0$: ahí hay un máximo local." },
+        { "label": "B", "text": "$x = 2$", "isCorrect": true, "explanation": "Correcta. $f'(x) = 3x^2 - 6x = 3x(x - 2) = 0 \\Rightarrow x = 0$ o $x = 2$. Como $f''(x) = 6x - 6$ y $f''(2) = 6 > 0$, en $x = 2$ hay un mínimo local." },
+        { "label": "C", "text": "$x = 3$", "isCorrect": false, "explanation": "Incorrecta. Es una raíz de $f$, pero $f'(3) = 9 \\neq 0$: no es punto crítico." }
+      ] },
+    { "slug": "ca-008", "subareaSlug": "calculo-diferencial", "topic": "Derivada de la exponencial", "difficulty": "easy",
+      "prompt": "¿Cuál es la derivada de $f(x) = e^{2x}$?",
+      "options": [
+        { "label": "A", "text": "$2e^{2x}$", "isCorrect": true, "explanation": "Correcta. Por la regla de la cadena, $\\frac{d}{dx} e^{u} = e^{u} u'$ con $u = 2x$: $e^{2x} \\cdot 2$." },
+        { "label": "B", "text": "$e^{2x}$", "isCorrect": false, "explanation": "Incorrecta. Falta el factor 2 de la derivada del exponente." },
+        { "label": "C", "text": "$2x e^{2x - 1}$", "isCorrect": false, "explanation": "Incorrecta. Se aplicó la regla de la potencia, que no corresponde a una exponencial." }
+      ] },
+    { "slug": "ca-009", "subareaSlug": "calculo-diferencial", "topic": "Derivada del logaritmo", "difficulty": "medium",
+      "prompt": "Deriva $f(x) = \\ln(x^2 + 1)$.",
+      "options": [
+        { "label": "A", "text": "$\\dfrac{1}{x^2 + 1}$", "isCorrect": false, "explanation": "Incorrecta. Falta multiplicar por la derivada del argumento, $2x$." },
+        { "label": "B", "text": "$\\dfrac{2x}{x^2 + 1}$", "isCorrect": true, "explanation": "Correcta. $\\frac{d}{dx}\\ln u = \\frac{u'}{u}$ con $u = x^2 + 1$ y $u' = 2x$." },
+        { "label": "C", "text": "$2x \\ln(x^2 + 1)$", "isCorrect": false, "explanation": "Incorrecta. Confunde la derivada con un producto que no aparece en la función." }
+      ] },
+    { "slug": "ca-010", "subareaSlug": "calculo-diferencial", "topic": "Regla del cociente", "difficulty": "hard",
+      "prompt": "¿Cuál es la derivada de $f(x) = \\dfrac{x}{x + 1}$?",
+      "options": [
+        { "label": "A", "text": "$-\\dfrac{1}{(x+1)^2}$", "isCorrect": false, "explanation": "Incorrecta. Error de signo: el numerador se invirtió ($uv' - u'v$)." },
+        { "label": "B", "text": "$\\dfrac{x}{(x+1)^2}$", "isCorrect": false, "explanation": "Incorrecta. No aplica la regla del cociente." },
+        { "label": "C", "text": "$\\dfrac{1}{(x+1)^2}$", "isCorrect": true, "explanation": "Correcta. $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2} = \\frac{1 \\cdot (x+1) - x \\cdot 1}{(x+1)^2} = \\frac{1}{(x+1)^2}$." }
+      ] },
+    { "slug": "ca-011", "subareaSlug": "calculo-diferencial", "topic": "Optimización", "difficulty": "hard",
+      "prompt": "Con 40 m de cerca se quiere delimitar un terreno rectangular de área máxima. ¿Cuál es esa área?",
+      "options": [
+        { "label": "A", "text": "$100\\ \\text{m}^2$", "isCorrect": true, "explanation": "Correcta. Si un lado mide $x$, el otro mide $20 - x$ y $A(x) = x(20 - x) = 20x - x^2$. $A'(x) = 20 - 2x = 0 \\Rightarrow x = 10$. Es un cuadrado de 10 m: $A = 100\\ \\text{m}^2$." },
+        { "label": "B", "text": "$96\\ \\text{m}^2$", "isCorrect": false, "explanation": "Incorrecta. Corresponde a $8 \\times 12$ m, que no es la dimensión óptima." },
+        { "label": "C", "text": "$400\\ \\text{m}^2$", "isCorrect": false, "explanation": "Incorrecta. Supone lados de 20 m, cuyo perímetro sería 80 m." }
+      ] },
+    { "slug": "ca-012", "subareaSlug": "calculo-diferencial", "topic": "Razón de cambio: velocidad", "difficulty": "medium",
+      "prompt": "La posición de una partícula es $s(t) = t^3 - 6t^2 + 9t$ (en metros). ¿Cuál es su velocidad en $t = 2$ s?",
+      "options": [
+        { "label": "A", "text": "$2$ m/s", "isCorrect": false, "explanation": "Incorrecta. Es la posición: $s(2) = 8 - 24 + 18 = 2$ m." },
+        { "label": "B", "text": "$0$ m/s", "isCorrect": false, "explanation": "Incorrecta. La velocidad es 0 en $t = 1$ y $t = 3$, no en $t = 2$." },
+        { "label": "C", "text": "$-3$ m/s", "isCorrect": true, "explanation": "Correcta. $v(t) = s'(t) = 3t^2 - 12t + 9$; $v(2) = 12 - 24 + 9 = -3$ m/s (se mueve en sentido negativo)." }
+      ] },
+    { "slug": "ca-013", "subareaSlug": "calculo-integral", "topic": "Integral indefinida", "difficulty": "easy",
+      "prompt": "Calcula $\\displaystyle\\int 6x^2\\,dx$.",
+      "options": [
+        { "label": "A", "text": "$12x + C$", "isCorrect": false, "explanation": "Incorrecta. Es la derivada de $6x^2$, no su integral." },
+        { "label": "B", "text": "$2x^3 + C$", "isCorrect": true, "explanation": "Correcta. $\\int x^n dx = \\frac{x^{n+1}}{n+1} + C$: $6 \\cdot \\frac{x^3}{3} = 2x^3$, más la constante." },
+        { "label": "C", "text": "$6x^3 + C$", "isCorrect": false, "explanation": "Incorrecta. Falta dividir entre el nuevo exponente, 3." }
+      ] },
+    { "slug": "ca-014", "subareaSlug": "calculo-integral", "topic": "Integral definida", "difficulty": "easy",
+      "prompt": "Evalúa $\\displaystyle\\int_0^3 2x\\,dx$.",
+      "options": [
+        { "label": "A", "text": "$6$", "isCorrect": false, "explanation": "Incorrecta. Es el valor del integrando en $x = 3$, no el área." },
+        { "label": "B", "text": "$3$", "isCorrect": false, "explanation": "Incorrecta. Es la longitud del intervalo." },
+        { "label": "C", "text": "$9$", "isCorrect": true, "explanation": "Correcta. Una antiderivada es $x^2$: $[x^2]_0^3 = 9 - 0 = 9$." }
+      ] },
+    { "slug": "ca-015", "subareaSlug": "calculo-integral", "topic": "Integrales trigonométricas", "difficulty": "easy",
+      "prompt": "¿Cuál es $\\displaystyle\\int \\cos x\\,dx$?",
+      "options": [
+        { "label": "A", "text": "$\\sin x + C$", "isCorrect": true, "explanation": "Correcta. Como $\\frac{d}{dx}\\sin x = \\cos x$, la antiderivada de $\\cos x$ es $\\sin x + C$." },
+        { "label": "B", "text": "$-\\sin x + C$", "isCorrect": false, "explanation": "Incorrecta. Su derivada es $-\\cos x$." },
+        { "label": "C", "text": "$-\\cos x + C$", "isCorrect": false, "explanation": "Incorrecta. Es la integral de $\\sin x$." }
+      ] },
+    { "slug": "ca-016", "subareaSlug": "calculo-integral", "topic": "Integral de 1/x", "difficulty": "medium",
+      "prompt": "Calcula $\\displaystyle\\int \\frac{1}{x}\\,dx$ para $x \\neq 0$.",
+      "options": [
+        { "label": "A", "text": "$-\\dfrac{1}{x^2} + C$", "isCorrect": false, "explanation": "Incorrecta. Es la derivada de $\\frac{1}{x}$, no su integral." },
+        { "label": "B", "text": "$\\ln|x| + C$", "isCorrect": true, "explanation": "Correcta. La regla de la potencia no aplica para $n = -1$; la antiderivada es $\\ln|x| + C$, pues $\\frac{d}{dx}\\ln|x| = \\frac{1}{x}$." },
+        { "label": "C", "text": "$\\dfrac{x^0}{0} + C$", "isCorrect": false, "explanation": "Incorrecta. Aplicar la regla de la potencia con $n = -1$ lleva a una división entre cero." }
+      ] },
+    { "slug": "ca-017", "subareaSlug": "calculo-integral", "topic": "Área bajo la curva", "difficulty": "medium",
+      "prompt": "¿Cuál es el área bajo la curva $y = x^2$ entre $x = 0$ y $x = 3$?",
+      "options": [
+        { "label": "A", "text": "$27$", "isCorrect": false, "explanation": "Incorrecta. Es $3^3$; falta dividir entre 3." },
+        { "label": "B", "text": "$3$", "isCorrect": false, "explanation": "Incorrecta. No corresponde a la integral de $x^2$ en el intervalo." },
+        { "label": "C", "text": "$9$", "isCorrect": true, "explanation": "Correcta. $\\int_0^3 x^2 dx = \\left[\\frac{x^3}{3}\\right]_0^3 = \\frac{27}{3} = 9$." }
+      ] },
+    { "slug": "ca-018", "subareaSlug": "calculo-integral", "topic": "Sustitución", "difficulty": "hard",
+      "prompt": "Calcula $\\displaystyle\\int 2x(x^2 + 1)^3\\,dx$.",
+      "options": [
+        { "label": "A", "text": "$\\dfrac{(x^2 + 1)^4}{4} + C$", "isCorrect": true, "explanation": "Correcta. Con $u = x^2 + 1$, $du = 2x\\,dx$: $\\int u^3 du = \\frac{u^4}{4} + C = \\frac{(x^2+1)^4}{4} + C$." },
+        { "label": "B", "text": "$(x^2 + 1)^4 + C$", "isCorrect": false, "explanation": "Incorrecta. Su derivada es $8x(x^2+1)^3$, cuatro veces el integrando." },
+        { "label": "C", "text": "$\\dfrac{x^2 (x^2 + 1)^4}{4} + C$", "isCorrect": false, "explanation": "Incorrecta. Se integró el factor $2x$ por separado, lo cual no es válido." }
+      ] },
+    { "slug": "ca-019", "subareaSlug": "calculo-integral", "topic": "Integral de la exponencial", "difficulty": "medium",
+      "prompt": "Calcula $\\displaystyle\\int e^{3x}\\,dx$.",
+      "options": [
+        { "label": "A", "text": "$3e^{3x} + C$", "isCorrect": false, "explanation": "Incorrecta. Es la derivada de $e^{3x}$." },
+        { "label": "B", "text": "$\\dfrac{e^{3x}}{3} + C$", "isCorrect": true, "explanation": "Correcta. Con $u = 3x$, $dx = \\frac{du}{3}$: $\\frac{1}{3}\\int e^u du = \\frac{e^{3x}}{3} + C$. Comprobación: su derivada es $e^{3x}$." },
+        { "label": "C", "text": "$e^{3x} + C$", "isCorrect": false, "explanation": "Incorrecta. Su derivada es $3e^{3x}$, no $e^{3x}$." }
+      ] },
+    { "slug": "ca-020", "subareaSlug": "calculo-integral", "topic": "Área entre curvas", "difficulty": "hard",
+      "prompt": "¿Cuál es el área de la región comprendida entre $y = x$ y $y = x^2$ en el intervalo $[0, 1]$?",
+      "options": [
+        { "label": "A", "text": "$\\dfrac{1}{2}$", "isCorrect": false, "explanation": "Incorrecta. Es el área bajo $y = x$ solamente." },
+        { "label": "B", "text": "$\\dfrac{5}{6}$", "isCorrect": false, "explanation": "Incorrecta. Resulta de sumar las áreas en vez de restarlas." },
+        { "label": "C", "text": "$\\dfrac{1}{6}$", "isCorrect": true, "explanation": "Correcta. En $[0,1]$, $x \\geq x^2$. Área $= \\int_0^1 (x - x^2)dx = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6}$." }
+      ] },
+    { "slug": "ca-021", "subareaSlug": "calculo-integral", "topic": "Integral definida de un polinomio", "difficulty": "medium",
+      "prompt": "Evalúa $\\displaystyle\\int_1^2 (3x^2 - 2)\\,dx$.",
+      "options": [
+        { "label": "A", "text": "$5$", "isCorrect": true, "explanation": "Correcta. Antiderivada: $x^3 - 2x$. $F(2) = 8 - 4 = 4$ y $F(1) = 1 - 2 = -1$; entonces $4 - (-1) = 5$." },
+        { "label": "B", "text": "$3$", "isCorrect": false, "explanation": "Incorrecta. Se restó $F(2) - |F(1)|$, con un error de signo." },
+        { "label": "C", "text": "$7$", "isCorrect": false, "explanation": "Incorrecta. Se integró solo $3x^2$ ($8 - 1$) y se omitió el $-2$." }
+      ] },
+    { "slug": "ca-022", "subareaSlug": "calculo-integral", "topic": "Teorema fundamental del cálculo", "difficulty": "medium",
+      "prompt": "Si $F(x) = \\displaystyle\\int_0^x t^2\\,dt$, ¿cuánto vale $F'(x)$?",
+      "options": [
+        { "label": "A", "text": "$\\dfrac{x^3}{3}$", "isCorrect": false, "explanation": "Incorrecta. Es $F(x)$ misma, no su derivada." },
+        { "label": "B", "text": "$x^2$", "isCorrect": true, "explanation": "Correcta. Por el teorema fundamental del cálculo, si $F(x) = \\int_a^x f(t)dt$, entonces $F'(x) = f(x) = x^2$." },
+        { "label": "C", "text": "$2x$", "isCorrect": false, "explanation": "Incorrecta. Es la derivada de $x^2$, un paso de más." }
+      ] },
+    { "slug": "ca-023", "subareaSlug": "calculo-integral", "topic": "Integración por partes", "difficulty": "hard",
+      "prompt": "Calcula $\\displaystyle\\int x e^x\\,dx$.",
+      "options": [
+        { "label": "A", "text": "$x e^x + C$", "isCorrect": false, "explanation": "Incorrecta. Su derivada es $e^x + x e^x$, no $x e^x$." },
+        { "label": "B", "text": "$\\dfrac{x^2}{2} e^x + C$", "isCorrect": false, "explanation": "Incorrecta. Se integró solo el factor $x$, como si $e^x$ fuera constante." },
+        { "label": "C", "text": "$x e^x - e^x + C$", "isCorrect": true, "explanation": "Correcta. Por partes con $u = x$, $dv = e^x dx$: $du = dx$, $v = e^x$. Entonces $\\int x e^x dx = x e^x - \\int e^x dx = x e^x - e^x + C$." }
+      ] },
+    { "slug": "ca-024", "subareaSlug": "calculo-integral", "topic": "Aplicación: distancia recorrida", "difficulty": "medium",
+      "prompt": "Un móvil tiene velocidad $v(t) = 4t$ m/s. ¿Qué distancia recorre entre $t = 0$ y $t = 3$ s?",
+      "options": [
+        { "label": "A", "text": "$12$ m", "isCorrect": false, "explanation": "Incorrecta. Es la velocidad en $t = 3$ s (en m/s), no la distancia." },
+        { "label": "B", "text": "$18$ m", "isCorrect": true, "explanation": "Correcta. $d = \\int_0^3 4t\\,dt = [2t^2]_0^3 = 18$ m." },
+        { "label": "C", "text": "$36$ m", "isCorrect": false, "explanation": "Incorrecta. Falta dividir entre 2 al integrar $4t$." }
+      ] }
+  ]
+}

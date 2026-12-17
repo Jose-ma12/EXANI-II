@@ -1,0 +1,215 @@
+{
+  "areaSlug": "redaccion",
+  "questions": [
+    { "slug": "ri-001", "subareaSlug": "estudio", "topic": "Acentuación", "difficulty": "easy",
+      "prompt": "Selecciona la oración con acentuación correcta.",
+      "options": [
+        { "label": "A", "text": "El investigador explicó por qué el experimento fracasó.", "isCorrect": true, "explanation": "Correcta. «Explicó» y «fracasó» son agudas terminadas en vocal; «por qué» lleva tilde porque introduce una pregunta indirecta." },
+        { "label": "B", "text": "El investigador explico porqué el experimento fracaso.", "isCorrect": false, "explanation": "Incorrecta. Faltan tildes en «explicó» y «fracasó», y «porqué» es sustantivo («el porqué»), no corresponde aquí." },
+        { "label": "C", "text": "El investigadór explicó porque el experimento fracasó.", "isCorrect": false, "explanation": "Incorrecta. «Investigador» es aguda terminada en r: no lleva tilde. «Porque» expresa causa, no pregunta indirecta." }
+      ] },
+    { "slug": "ri-002", "subareaSlug": "estudio", "topic": "Concordancia", "difficulty": "easy",
+      "prompt": "Elige la oración que presenta concordancia correcta entre sujeto y verbo.",
+      "options": [
+        { "label": "A", "text": "La mayoría de los resultados indicaron un error de medición, pero el informe lo omiten.", "isCorrect": false, "explanation": "Incorrecta. «El informe» es singular y exige «omite»." },
+        { "label": "B", "text": "El conjunto de pruebas confirma la hipótesis planteada por el equipo.", "isCorrect": true, "explanation": "Correcta. El núcleo del sujeto es «conjunto» (singular) y concuerda con «confirma»; «planteada» concuerda con «hipótesis»." },
+        { "label": "C", "text": "Las conclusiones del estudio fue presentada en el congreso.", "isCorrect": false, "explanation": "Incorrecta. «Las conclusiones» es plural: debe ser «fueron presentadas»." }
+      ] },
+    { "slug": "ri-003", "subareaSlug": "estudio", "topic": "Puntuación: coma", "difficulty": "medium",
+      "prompt": "¿Qué oración usa correctamente las comas?",
+      "options": [
+        { "label": "A", "text": "Los estudiantes, que entregaron el proyecto a tiempo, obtuvieron un punto extra.", "isCorrect": true, "explanation": "Correcta. Las comas encierran una proposición explicativa: aporta información adicional sobre todos los estudiantes mencionados." },
+        { "label": "B", "text": "Los estudiantes que entregaron el proyecto, a tiempo obtuvieron un punto extra.", "isCorrect": false, "explanation": "Incorrecta. La coma separa el complemento «a tiempo» del verbo que modifica y rompe la estructura." },
+        { "label": "C", "text": "Los estudiantes, obtuvieron un punto extra porque entregaron, el proyecto a tiempo.", "isCorrect": false, "explanation": "Incorrecta. No debe ponerse coma entre sujeto y verbo ni entre verbo y complemento directo." }
+      ] },
+    { "slug": "ri-004", "subareaSlug": "estudio", "topic": "Cohesión: conectores", "difficulty": "medium",
+      "prompt": "Completa con el conector adecuado: «La muestra era pequeña; ________, los resultados deben interpretarse con cautela».",
+      "options": [
+        { "label": "A", "text": "sin embargo", "isCorrect": false, "explanation": "Incorrecta. «Sin embargo» marca oposición, pero la segunda idea es consecuencia de la primera." },
+        { "label": "B", "text": "por consiguiente", "isCorrect": true, "explanation": "Correcta. La cautela es consecuencia del tamaño reducido de la muestra; «por consiguiente» expresa esa relación." },
+        { "label": "C", "text": "por ejemplo", "isCorrect": false, "explanation": "Incorrecta. La segunda oración no ejemplifica la primera." }
+      ] },
+    { "slug": "ri-005", "subareaSlug": "estudio", "topic": "Redundancia", "difficulty": "easy",
+      "prompt": "¿Qué oración evita la redundancia?",
+      "options": [
+        { "label": "A", "text": "Volvimos a repetir el cálculo para comprobar el resultado.", "isCorrect": false, "explanation": "Incorrecta. «Repetir» ya significa volver a hacer; «volver a repetir» es redundante." },
+        { "label": "B", "text": "El equipo subió arriba al laboratorio del tercer piso.", "isCorrect": false, "explanation": "Incorrecta. «Subir» implica ir hacia arriba; «subió arriba» es pleonasmo." },
+        { "label": "C", "text": "Repetimos el cálculo para comprobar el resultado.", "isCorrect": true, "explanation": "Correcta. Expresa la idea sin palabras innecesarias." }
+      ] },
+    { "slug": "ri-006", "subareaSlug": "estudio", "topic": "Estructura textual: orden de oraciones", "difficulty": "hard",
+      "prompt": "Ordena las oraciones para formar un párrafo coherente: (1) Por ello, conviene beber agua aun sin sentir sed. (2) El cuerpo humano pierde agua constantemente al respirar y sudar. (3) Sin embargo, la sensación de sed aparece cuando ya existe una leve deshidratación. (4) Esa pérdida debe reponerse para mantener las funciones vitales.",
+      "options": [
+        { "label": "A", "text": "2, 4, 3, 1", "isCorrect": true, "explanation": "Correcta. Se presenta el hecho (2), su necesidad (4), el contraste que plantea el problema (3) y la conclusión introducida por «Por ello» (1)." },
+        { "label": "B", "text": "1, 2, 3, 4", "isCorrect": false, "explanation": "Incorrecta. «Por ello» exige una causa previa; no puede iniciar el párrafo." },
+        { "label": "C", "text": "2, 3, 1, 4", "isCorrect": false, "explanation": "Incorrecta. «Esa pérdida» (4) debe ir inmediatamente después de mencionar la pérdida de agua (2)." }
+      ] },
+    { "slug": "ri-007", "subareaSlug": "estudio", "topic": "Uso de mayúsculas", "difficulty": "medium",
+      "prompt": "Selecciona la oración con uso correcto de mayúsculas.",
+      "options": [
+        { "label": "A", "text": "En Septiembre presentaremos el Proyecto ante la Facultad de química.", "isCorrect": false, "explanation": "Incorrecta. Los meses van con minúscula, «proyecto» es nombre común y «Química» forma parte del nombre propio de la institución." },
+        { "label": "B", "text": "En septiembre presentaremos el proyecto ante la Facultad de Química.", "isCorrect": true, "explanation": "Correcta. Mes y sustantivo común en minúscula; las palabras significativas del nombre de la institución, con mayúscula." },
+        { "label": "C", "text": "en septiembre presentaremos el proyecto ante la facultad de química.", "isCorrect": false, "explanation": "Incorrecta. La oración debe iniciar con mayúscula y el nombre de la institución también." }
+      ] },
+    { "slug": "ri-008", "subareaSlug": "estudio", "topic": "Dequeísmo", "difficulty": "medium",
+      "prompt": "¿Qué oración está libre de dequeísmo y queísmo?",
+      "options": [
+        { "label": "A", "text": "El profesor nos dijo de que el examen sería oral.", "isCorrect": false, "explanation": "Incorrecta. «Decir» se construye «decir algo»: «nos dijo que…». El «de» sobra (dequeísmo)." },
+        { "label": "B", "text": "Me acuerdo que el examen era el lunes.", "isCorrect": false, "explanation": "Incorrecta. «Acordarse» exige «de»: «me acuerdo de que…» (queísmo)." },
+        { "label": "C", "text": "Estoy seguro de que el examen será oral.", "isCorrect": true, "explanation": "Correcta. «Estar seguro de algo» requiere la preposición: «seguro de que»." }
+      ] },
+    { "slug": "ri-009", "subareaSlug": "estudio", "topic": "Precisión léxica", "difficulty": "medium",
+      "prompt": "Elige la palabra más precisa para completar: «El estudio ________ que el consumo de agua aumentó un 12 % en verano».",
+      "options": [
+        { "label": "A", "text": "cosa", "isCorrect": false, "explanation": "Incorrecta. Es un sustantivo vago y no funciona como verbo en la oración." },
+        { "label": "B", "text": "hace", "isCorrect": false, "explanation": "Incorrecta. «Hace» es un verbo comodín que no expresa la relación con el dato." },
+        { "label": "C", "text": "documenta", "isCorrect": true, "explanation": "Correcta. «Documenta» indica con precisión que el estudio registra y respalda el dato." }
+      ] },
+    { "slug": "ri-010", "subareaSlug": "estudio", "topic": "Paralelismo sintáctico", "difficulty": "hard",
+      "prompt": "¿Qué enumeración mantiene una estructura gramatical paralela?",
+      "options": [
+        { "label": "A", "text": "El curso enseña a redactar informes, a citar fuentes y a presentar resultados.", "isCorrect": true, "explanation": "Correcta. Los tres elementos siguen el mismo patrón: «a» + infinitivo + complemento." },
+        { "label": "B", "text": "El curso enseña la redacción de informes, a citar fuentes y presentando resultados.", "isCorrect": false, "explanation": "Incorrecta. Mezcla un sustantivo, un infinitivo y un gerundio." },
+        { "label": "C", "text": "El curso enseña a redactar informes, citación de fuentes y que se presenten resultados.", "isCorrect": false, "explanation": "Incorrecta. Combina infinitivo, sustantivo y una proposición con «que»." }
+      ] },
+    { "slug": "ri-011", "subareaSlug": "estudio", "topic": "Punto y coma", "difficulty": "hard",
+      "prompt": "¿En qué oración el punto y coma está bien empleado?",
+      "options": [
+        { "label": "A", "text": "Compramos; matraces, probetas y pipetas.", "isCorrect": false, "explanation": "Incorrecta. Antes de una enumeración anunciada se usan dos puntos, no punto y coma." },
+        { "label": "B", "text": "El primer grupo analizó suelos; el segundo, muestras de agua; el tercero, aire.", "isCorrect": true, "explanation": "Correcta. El punto y coma separa elementos de una serie que ya contienen comas (las comas marcan el verbo omitido)." },
+        { "label": "C", "text": "El experimento terminó; a las cinco.", "isCorrect": false, "explanation": "Incorrecta. «A las cinco» es un complemento del verbo; no debe separarse." }
+      ] },
+    { "slug": "ri-012", "subareaSlug": "estudio", "topic": "Citas y referencias", "difficulty": "medium",
+      "prompt": "Al incorporar una cita textual en un trabajo académico, ¿qué opción es adecuada?",
+      "options": [
+        { "label": "A", "text": "Copiar el fragmento sin comillas para que se integre mejor al texto propio.", "isCorrect": false, "explanation": "Incorrecta. Presentar palabras ajenas sin comillas ni referencia constituye plagio." },
+        { "label": "B", "text": "Parafrasear la idea y omitir al autor, porque ya no son sus palabras exactas.", "isCorrect": false, "explanation": "Incorrecta. La paráfrasis también exige citar la fuente, pues la idea sigue siendo del autor." },
+        { "label": "C", "text": "Escribir el fragmento entre comillas e indicar el autor y la fuente.", "isCorrect": true, "explanation": "Correcta. Las comillas señalan las palabras exactas y la referencia reconoce la autoría." }
+      ] },
+    { "slug": "ri-013", "subareaSlug": "estudio", "topic": "Uso de «haber»", "difficulty": "easy",
+      "prompt": "Selecciona la oración correcta.",
+      "options": [
+        { "label": "A", "text": "Hubieron varias dudas durante la exposición.", "isCorrect": false, "explanation": "Incorrecta. «Haber» impersonal (existencia) se usa solo en singular." },
+        { "label": "B", "text": "Hubo varias dudas durante la exposición.", "isCorrect": true, "explanation": "Correcta. Con el sentido de «existir», «haber» es impersonal: «hubo», aunque el complemento esté en plural." },
+        { "label": "C", "text": "Habían varias dudas durante la exposición.", "isCorrect": false, "explanation": "Incorrecta. Lo correcto es «había varias dudas»." }
+      ] },
+    { "slug": "ri-014", "subareaSlug": "estudio", "topic": "Ambigüedad", "difficulty": "hard",
+      "prompt": "¿Qué redacción elimina la ambigüedad de «Vendo mesa para estudiante de madera»?",
+      "options": [
+        { "label": "A", "text": "Vendo mesa de estudiante para madera.", "isCorrect": false, "explanation": "Incorrecta. Cambia el sentido y sigue siendo confusa." },
+        { "label": "B", "text": "Vendo, para estudiante, mesa, de madera.", "isCorrect": false, "explanation": "Incorrecta. Las comas son innecesarias y no resuelven la redacción." },
+        { "label": "C", "text": "Vendo mesa de madera para estudiante.", "isCorrect": true, "explanation": "Correcta. Al acercar «de madera» a «mesa», queda claro que el material corresponde a la mesa y no al estudiante." }
+      ] },
+    { "slug": "ri-015", "subareaSlug": "estudio", "topic": "Coherencia: idea que no corresponde", "difficulty": "medium",
+      "prompt": "¿Qué oración rompe la coherencia del siguiente párrafo? (1) La fotosíntesis transforma la energía luminosa en energía química. (2) Ocurre principalmente en los cloroplastos de las hojas. (3) Los volcanes activos se concentran en el Cinturón de Fuego del Pacífico. (4) Como resultado, la planta produce glucosa y libera oxígeno.",
+      "options": [
+        { "label": "A", "text": "La oración 2", "isCorrect": false, "explanation": "Incorrecta. Precisa dónde ocurre la fotosíntesis: mantiene el tema." },
+        { "label": "B", "text": "La oración 3", "isCorrect": true, "explanation": "Correcta. Introduce un tema ajeno (los volcanes) en un párrafo dedicado a la fotosíntesis." },
+        { "label": "C", "text": "La oración 4", "isCorrect": false, "explanation": "Incorrecta. Describe el resultado del proceso y se enlaza con «Como resultado»." }
+      ] },
+    { "slug": "ri-016", "subareaSlug": "participacion-social", "topic": "Registro formal", "difficulty": "easy",
+      "prompt": "Un vecino escribe al ayuntamiento para pedir la reparación de una luminaria. ¿Qué inicio es más adecuado?",
+      "options": [
+        { "label": "A", "text": "Quiubo, les escribo porque la lámpara de mi calle ya no jala.", "isCorrect": false, "explanation": "Incorrecta. El registro coloquial no corresponde a una solicitud dirigida a una autoridad." },
+        { "label": "B", "text": "Por medio de la presente, solicito la reparación de la luminaria ubicada en la calle Robles número 18.", "isCorrect": true, "explanation": "Correcta. Usa un registro formal, expresa la petición de manera directa y proporciona la ubicación exacta." },
+        { "label": "C", "text": "Ojalá algún día se dignen a arreglar la lámpara de mi calle.", "isCorrect": false, "explanation": "Incorrecta. El tono irónico y agresivo dificulta que la solicitud sea atendida." }
+      ] },
+    { "slug": "ri-017", "subareaSlug": "participacion-social", "topic": "Lenguaje respetuoso", "difficulty": "medium",
+      "prompt": "Para un reglamento escolar, ¿qué redacción es más clara y respetuosa?",
+      "options": [
+        { "label": "A", "text": "Se prohíbe estrictamente que cualquier alumno irresponsable use el celular en clase.", "isCorrect": false, "explanation": "Incorrecta. Califica a los estudiantes de «irresponsables», lo cual es ofensivo e innecesario." },
+        { "label": "B", "text": "El celular debe permanecer en silencio durante las clases, salvo autorización del docente.", "isCorrect": true, "explanation": "Correcta. Establece la norma de forma clara, impersonal y con su excepción." },
+        { "label": "C", "text": "Ni se les ocurra sacar el celular en clase.", "isCorrect": false, "explanation": "Incorrecta. Es amenazante y coloquial, impropio de un reglamento." }
+      ] },
+    { "slug": "ri-018", "subareaSlug": "participacion-social", "topic": "Puntuación en textos públicos", "difficulty": "medium",
+      "prompt": "Selecciona el aviso correctamente puntuado.",
+      "options": [
+        { "label": "A", "text": "Aviso: el servicio de agua se suspenderá el martes, de 9:00 a 14:00 horas.", "isCorrect": true, "explanation": "Correcta. Los dos puntos introducen el contenido del aviso y la coma separa el complemento de tiempo." },
+        { "label": "B", "text": "Aviso, el servicio de agua: se suspenderá el martes de 9:00, a 14:00 horas.", "isCorrect": false, "explanation": "Incorrecta. Los dos puntos separan sujeto y verbo, y la coma divide el intervalo horario." },
+        { "label": "C", "text": "Aviso el servicio de agua se suspenderá, el martes de 9:00 a 14:00 horas.", "isCorrect": false, "explanation": "Incorrecta. Falta un signo después de «Aviso» y la coma separa el verbo de su complemento." }
+      ] },
+    { "slug": "ri-019", "subareaSlug": "participacion-social", "topic": "Cohesión: referencia", "difficulty": "medium",
+      "prompt": "En «Los vecinos presentaron una queja al comité. Este respondió en una semana», ¿a quién se refiere «Este»?",
+      "options": [
+        { "label": "A", "text": "A los vecinos.", "isCorrect": false, "explanation": "Incorrecta. «Este» es singular y masculino; «vecinos» es plural." },
+        { "label": "B", "text": "A la queja.", "isCorrect": false, "explanation": "Incorrecta. «Queja» es femenino: requeriría «esta»." },
+        { "label": "C", "text": "Al comité.", "isCorrect": true, "explanation": "Correcta. «Este» retoma el último sustantivo masculino singular mencionado: «comité»." }
+      ] },
+    { "slug": "ri-020", "subareaSlug": "participacion-social", "topic": "Estructura de la carta formal", "difficulty": "easy",
+      "prompt": "¿Qué elemento debe ir al final de una carta formal de solicitud?",
+      "options": [
+        { "label": "A", "text": "Una despedida cortés, seguida del nombre y la firma del remitente.", "isCorrect": true, "explanation": "Correcta. La carta formal cierra con una fórmula de despedida («Atentamente») y los datos de quien la firma." },
+        { "label": "B", "text": "El saludo inicial dirigido al destinatario.", "isCorrect": false, "explanation": "Incorrecta. El saludo va al inicio de la carta." },
+        { "label": "C", "text": "La fecha y el lugar de redacción.", "isCorrect": false, "explanation": "Incorrecta. Normalmente se colocan en la parte superior." }
+      ] },
+    { "slug": "ri-021", "subareaSlug": "participacion-social", "topic": "Hechos y opiniones", "difficulty": "medium",
+      "prompt": "En una nota informativa sobre una marcha, ¿qué oración presenta un hecho y no una opinión?",
+      "options": [
+        { "label": "A", "text": "Fue la marcha más emotiva que ha vivido la ciudad.", "isCorrect": false, "explanation": "Incorrecta. «Más emotiva» es una valoración subjetiva." },
+        { "label": "B", "text": "Los organizadores reportaron la asistencia de unas tres mil personas.", "isCorrect": true, "explanation": "Correcta. Atribuye un dato verificable a una fuente identificada." },
+        { "label": "C", "text": "Las autoridades debieron escuchar antes a los manifestantes.", "isCorrect": false, "explanation": "Incorrecta. Expresa un juicio sobre lo que debió hacerse." }
+      ] },
+    { "slug": "ri-022", "subareaSlug": "participacion-social", "topic": "Acentuación diacrítica", "difficulty": "medium",
+      "prompt": "¿Qué oración usa correctamente la tilde diacrítica?",
+      "options": [
+        { "label": "A", "text": "Tu propuesta es buena; él mismo lo reconoció.", "isCorrect": true, "explanation": "Correcta. «Tu» es posesivo (sin tilde) y «él» es pronombre personal (con tilde)." },
+        { "label": "B", "text": "Tú propuesta es buena; el mismo lo reconoció.", "isCorrect": false, "explanation": "Incorrecta. «Tú» con tilde es pronombre, no posesivo; y «el» sin tilde es artículo." },
+        { "label": "C", "text": "Tu propuesta es buena; el mísmo lo reconoció.", "isCorrect": false, "explanation": "Incorrecta. «Mismo» es llana terminada en vocal: no lleva tilde; y falta la de «él»." }
+      ] },
+    { "slug": "ri-023", "subareaSlug": "participacion-social", "topic": "Instructivos", "difficulty": "easy",
+      "prompt": "En un instructivo para usar el contenedor de reciclaje, ¿qué forma verbal es más adecuada?",
+      "options": [
+        { "label": "A", "text": "Usted podría quizá enjuagar los envases si tiene tiempo.", "isCorrect": false, "explanation": "Incorrecta. La forma condicional y los atenuantes restan claridad a la instrucción." },
+        { "label": "B", "text": "Se enjuagaron los envases.", "isCorrect": false, "explanation": "Incorrecta. El pasado no indica una acción por realizar." },
+        { "label": "C", "text": "Enjuague los envases antes de depositarlos.", "isCorrect": true, "explanation": "Correcta. El imperativo (o el infinitivo) expresa pasos claros y directos." }
+      ] },
+    { "slug": "ri-024", "subareaSlug": "participacion-social", "topic": "Conectores de contraste", "difficulty": "medium",
+      "prompt": "Completa: «El parque es amplio; ________, carece de iluminación por las noches».",
+      "options": [
+        { "label": "A", "text": "no obstante", "isCorrect": true, "explanation": "Correcta. La segunda idea contrasta con la primera (ventaja frente a carencia); «no obstante» expresa oposición." },
+        { "label": "B", "text": "además", "isCorrect": false, "explanation": "Incorrecta. «Además» suma ideas en la misma dirección, no las contrapone." },
+        { "label": "C", "text": "es decir", "isCorrect": false, "explanation": "Incorrecta. «Es decir» introduce una reformulación de la misma idea." }
+      ] },
+    { "slug": "ri-025", "subareaSlug": "participacion-social", "topic": "Gerundio", "difficulty": "hard",
+      "prompt": "¿Qué oración emplea correctamente el gerundio?",
+      "options": [
+        { "label": "A", "text": "Se aprobó una ley regulando el uso del suelo.", "isCorrect": false, "explanation": "Incorrecta. El gerundio no debe funcionar como adjetivo; lo correcto es «que regula»." },
+        { "label": "B", "text": "Los vecinos llegaron a la reunión, aprobándose la propuesta horas después.", "isCorrect": false, "explanation": "Incorrecta. Es un gerundio de posterioridad: la aprobación ocurrió después de llegar." },
+        { "label": "C", "text": "Los vecinos recorrieron la colonia revisando el estado de las banquetas.", "isCorrect": true, "explanation": "Correcta. El gerundio expresa una acción simultánea a la del verbo principal." }
+      ] },
+    { "slug": "ri-026", "subareaSlug": "participacion-social", "topic": "Concisión", "difficulty": "medium",
+      "prompt": "¿Cuál es la versión más concisa de «Se les informa a todos los usuarios que a partir del día de mañana y en adelante el horario de atención será de 8 a 15 horas»?",
+      "options": [
+        { "label": "A", "text": "A partir de mañana, el horario de atención será de 8:00 a 15:00 horas.", "isCorrect": true, "explanation": "Correcta. Conserva toda la información y elimina expresiones redundantes como «y en adelante» y «el día de»." },
+        { "label": "B", "text": "Se les informa que el horario cambiará.", "isCorrect": false, "explanation": "Incorrecta. Es breve, pero omite información esencial: cuándo y cuál es el nuevo horario." },
+        { "label": "C", "text": "Se informa a todos y cada uno de los usuarios que a partir de mañana en adelante el horario será de 8 a 15.", "isCorrect": false, "explanation": "Incorrecta. Mantiene redundancias («todos y cada uno», «a partir de… en adelante»)." }
+      ] },
+    { "slug": "ri-027", "subareaSlug": "participacion-social", "topic": "Signos de interrogación y exclamación", "difficulty": "easy",
+      "prompt": "Selecciona la oración escrita correctamente.",
+      "options": [
+        { "label": "A", "text": "Cuándo será la próxima asamblea?", "isCorrect": false, "explanation": "Incorrecta. En español se requieren signos de apertura y de cierre." },
+        { "label": "B", "text": "Vecinos, ¿cuándo será la próxima asamblea?", "isCorrect": true, "explanation": "Correcta. El signo de apertura se coloca donde comienza la pregunta; el vocativo queda fuera y separado por coma." },
+        { "label": "C", "text": "¿Vecinos, cuando será la próxima asamblea?", "isCorrect": false, "explanation": "Incorrecta. La pregunta empieza en «cuándo», que además lleva tilde por ser interrogativo." }
+      ] },
+    { "slug": "ri-028", "subareaSlug": "participacion-social", "topic": "Lenguaje incluyente y claridad", "difficulty": "medium",
+      "prompt": "Para una convocatoria pública, ¿qué redacción es clara e incluyente sin volverse repetitiva?",
+      "options": [
+        { "label": "A", "text": "Se invita a todos los vecinos hombres a participar.", "isCorrect": false, "explanation": "Incorrecta. Excluye explícitamente a parte de la comunidad." },
+        { "label": "B", "text": "Se invita a los/as vecinos/as interesados/as que vivan en los/as edificios/as.", "isCorrect": false, "explanation": "Incorrecta. El uso excesivo de barras dificulta la lectura (y «edificios/as» es un error)." },
+        { "label": "C", "text": "Se invita a las personas que residen en la colonia a participar.", "isCorrect": true, "explanation": "Correcta. «Las personas que residen» incluye a todos sin repeticiones ni barras." }
+      ] },
+    { "slug": "ri-029", "subareaSlug": "participacion-social", "topic": "Ortografía: b/v, h", "difficulty": "easy",
+      "prompt": "Selecciona la oración sin errores ortográficos.",
+      "options": [
+        { "label": "A", "text": "Habrá una votación para elegir al nuevo representante.", "isCorrect": true, "explanation": "Correcta. «Habrá» (de haber) lleva h y b; «votación» (de votar) se escribe con v." },
+        { "label": "B", "text": "Abrá una botación para elegir al nuevo representante.", "isCorrect": false, "explanation": "Incorrecta. «Abrá» y «botación» están mal escritas." },
+        { "label": "C", "text": "Havrá una votasión para elegir al nuevo representante.", "isCorrect": false, "explanation": "Incorrecta. Las formas de «haber» se escriben con b, y «votación» lleva c." }
+      ] },
+    { "slug": "ri-030", "subareaSlug": "participacion-social", "topic": "Propósito y destinatario", "difficulty": "hard",
+      "prompt": "Un estudiante redacta un mensaje para convencer a sus compañeros de donar libros. ¿Qué cierre es más eficaz para ese propósito?",
+      "options": [
+        { "label": "A", "text": "Los libros son objetos hechos de papel y tinta.", "isCorrect": false, "explanation": "Incorrecta. Es una definición obvia que no motiva a actuar." },
+        { "label": "B", "text": "Deja tus libros en la biblioteca antes del viernes: uno solo puede acompañar a otro estudiante todo el año.", "isCorrect": true, "explanation": "Correcta. Indica qué hacer, dónde y cuándo, y ofrece una razón persuasiva centrada en el beneficio para otros." },
+        { "label": "C", "text": "Si no donas, eres egoísta.", "isCorrect": false, "explanation": "Incorrecta. La descalificación personal suele provocar rechazo en lugar de convencer." }
+      ] }
+  ]
+}

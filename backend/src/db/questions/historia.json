@@ -1,0 +1,173 @@
+{
+  "areaSlug": "historia",
+  "questions": [
+    { "slug": "hi-001", "subareaSlug": "historia-mexico", "topic": "Mesoamérica", "difficulty": "easy",
+      "prompt": "¿Qué cultura mesoamericana suele llamarse «cultura madre» por su influencia en civilizaciones posteriores?",
+      "options": [
+        { "label": "A", "text": "La olmeca", "isCorrect": true, "explanation": "Correcta. Los olmecas, en la costa del Golfo, desarrollaron rasgos como el juego de pelota, centros ceremoniales y un arte monumental que influyeron en culturas posteriores." },
+        { "label": "B", "text": "La mexica", "isCorrect": false, "explanation": "Incorrecta. Los mexicas florecieron mucho después, en el Posclásico." },
+        { "label": "C", "text": "La tolteca", "isCorrect": false, "explanation": "Incorrecta. Los toltecas pertenecen al Posclásico temprano." }
+      ] },
+    { "slug": "hi-002", "subareaSlug": "historia-mexico", "topic": "Conquista", "difficulty": "easy",
+      "prompt": "¿En qué año cayó México-Tenochtitlan ante las fuerzas encabezadas por Hernán Cortés y sus aliados indígenas?",
+      "options": [
+        { "label": "A", "text": "1492", "isCorrect": false, "explanation": "Incorrecta. Es el año del primer viaje de Colón a América." },
+        { "label": "B", "text": "1810", "isCorrect": false, "explanation": "Incorrecta. Es el año del inicio de la guerra de Independencia." },
+        { "label": "C", "text": "1521", "isCorrect": true, "explanation": "Correcta. Tenochtitlan cayó el 13 de agosto de 1521, tras un largo sitio en el que participaron miles de aliados indígenas, como los tlaxcaltecas." }
+      ] },
+    { "slug": "hi-003", "subareaSlug": "historia-mexico", "topic": "Virreinato", "difficulty": "medium",
+      "prompt": "En la Nueva España, la sociedad se organizaba en un sistema de castas que:",
+      "options": [
+        { "label": "A", "text": "otorgaba los mismos derechos a todos los habitantes.", "isCorrect": false, "explanation": "Incorrecta. El sistema era jerárquico y desigual." },
+        { "label": "B", "text": "clasificaba a las personas según su origen y mezcla étnica, con privilegios desiguales.", "isCorrect": true, "explanation": "Correcta. Los peninsulares ocupaban la cima; criollos, mestizos, indígenas, afrodescendientes y castas tenían derechos y oportunidades distintos." },
+        { "label": "C", "text": "se basaba únicamente en la riqueza de cada persona.", "isCorrect": false, "explanation": "Incorrecta. El criterio principal era el origen étnico, aunque la riqueza también influía." }
+      ] },
+    { "slug": "hi-004", "subareaSlug": "historia-mexico", "topic": "Independencia", "difficulty": "easy",
+      "prompt": "¿Qué personaje inició el movimiento de Independencia en Dolores, en septiembre de 1810?",
+      "options": [
+        { "label": "A", "text": "Agustín de Iturbide", "isCorrect": false, "explanation": "Incorrecta. Iturbide participó en la consumación de la Independencia en 1821." },
+        { "label": "B", "text": "Miguel Hidalgo y Costilla", "isCorrect": true, "explanation": "Correcta. El cura Hidalgo convocó al levantamiento el 16 de septiembre de 1810." },
+        { "label": "C", "text": "Benito Juárez", "isCorrect": false, "explanation": "Incorrecta. Juárez nació en 1806 y destacó a mediados del siglo XIX." }
+      ] },
+    { "slug": "hi-005", "subareaSlug": "historia-mexico", "topic": "Consumación de la Independencia", "difficulty": "medium",
+      "prompt": "La Independencia de México se consumó en 1821 con la entrada del Ejército Trigarante a la Ciudad de México, tras el acuerdo entre:",
+      "options": [
+        { "label": "A", "text": "Agustín de Iturbide y Vicente Guerrero, con el Plan de Iguala.", "isCorrect": true, "explanation": "Correcta. El Plan de Iguala (1821) propuso las tres garantías: religión, independencia y unión." },
+        { "label": "B", "text": "Hidalgo y Allende, con el Grito de Dolores.", "isCorrect": false, "explanation": "Incorrecta. Ambos habían sido fusilados en 1811." },
+        { "label": "C", "text": "Juárez y Maximiliano, con el Tratado de Miramar.", "isCorrect": false, "explanation": "Incorrecta. Pertenecen a la etapa de la Intervención francesa." }
+      ] },
+    { "slug": "hi-006", "subareaSlug": "historia-mexico", "topic": "Guerra con Estados Unidos", "difficulty": "medium",
+      "prompt": "¿Cuál fue una consecuencia del Tratado de Guadalupe Hidalgo (1848)?",
+      "options": [
+        { "label": "A", "text": "México recuperó el territorio de Texas.", "isCorrect": false, "explanation": "Incorrecta. Texas no volvió a México." },
+        { "label": "B", "text": "Se estableció el Segundo Imperio mexicano.", "isCorrect": false, "explanation": "Incorrecta. El Segundo Imperio surgió en 1864, con la Intervención francesa." },
+        { "label": "C", "text": "México perdió alrededor de la mitad de su territorio en favor de Estados Unidos.", "isCorrect": true, "explanation": "Correcta. Con el tratado que puso fin a la guerra de 1846-1848, México cedió territorios como Alta California y Nuevo México." }
+      ] },
+    { "slug": "hi-007", "subareaSlug": "historia-mexico", "topic": "Reforma liberal", "difficulty": "medium",
+      "prompt": "¿Cuál fue un objetivo central de las Leyes de Reforma impulsadas por los liberales encabezados por Benito Juárez?",
+      "options": [
+        { "label": "A", "text": "Separar a la Iglesia del Estado.", "isCorrect": true, "explanation": "Correcta. Establecieron, entre otras medidas, la nacionalización de bienes eclesiásticos, el matrimonio y el registro civil." },
+        { "label": "B", "text": "Restablecer la monarquía.", "isCorrect": false, "explanation": "Incorrecta. Era el proyecto de los conservadores." },
+        { "label": "C", "text": "Prohibir la educación pública.", "isCorrect": false, "explanation": "Incorrecta. Los liberales impulsaron la educación laica." }
+      ] },
+    { "slug": "hi-008", "subareaSlug": "historia-mexico", "topic": "Intervención francesa", "difficulty": "easy",
+      "prompt": "¿Qué se conmemora el 5 de mayo de 1862?",
+      "options": [
+        { "label": "A", "text": "La Independencia de México.", "isCorrect": false, "explanation": "Incorrecta. Se conmemora el 16 de septiembre." },
+        { "label": "B", "text": "La victoria del ejército mexicano, al mando de Ignacio Zaragoza, sobre el francés en Puebla.", "isCorrect": true, "explanation": "Correcta. Fue un triunfo importante durante la Intervención francesa, aunque los franceses ocuparon Puebla un año después." },
+        { "label": "C", "text": "El inicio de la Revolución mexicana.", "isCorrect": false, "explanation": "Incorrecta. La Revolución inició el 20 de noviembre de 1910." }
+      ] },
+    { "slug": "hi-009", "subareaSlug": "historia-mexico", "topic": "Porfiriato", "difficulty": "medium",
+      "prompt": "¿Qué caracterizó al periodo conocido como Porfiriato (1876-1911)?",
+      "options": [
+        { "label": "A", "text": "Una reforma agraria que repartió tierras a los campesinos.", "isCorrect": false, "explanation": "Incorrecta. Durante el Porfiriato la tierra se concentró en pocas manos." },
+        { "label": "B", "text": "La nacionalización del petróleo.", "isCorrect": false, "explanation": "Incorrecta. Ocurrió en 1938, con Lázaro Cárdenas." },
+        { "label": "C", "text": "Crecimiento económico con inversión extranjera y ferrocarriles, pero con desigualdad y falta de libertades políticas.", "isCorrect": true, "explanation": "Correcta. El lema «orden y progreso» acompañó la modernización, junto con la represión y las reelecciones de Díaz." }
+      ] },
+    { "slug": "hi-010", "subareaSlug": "historia-mexico", "topic": "Revolución mexicana", "difficulty": "medium",
+      "prompt": "El Plan de Ayala (1911), proclamado por Emiliano Zapata, exigía principalmente:",
+      "options": [
+        { "label": "A", "text": "la restitución de tierras a los pueblos y campesinos.", "isCorrect": true, "explanation": "Correcta. Resumido en el lema «Tierra y libertad», exigía devolver las tierras despojadas y repartir las de los latifundios." },
+        { "label": "B", "text": "la reelección de Porfirio Díaz.", "isCorrect": false, "explanation": "Incorrecta. Zapata se levantó contra el régimen porfirista y luego contra Madero." },
+        { "label": "C", "text": "la anexión de México a Estados Unidos.", "isCorrect": false, "explanation": "Incorrecta. No fue una demanda zapatista." }
+      ] },
+    { "slug": "hi-011", "subareaSlug": "historia-mexico", "topic": "Constitución de 1917", "difficulty": "easy",
+      "prompt": "¿En qué ciudad se promulgó la Constitución de 1917, aún vigente con reformas?",
+      "options": [
+        { "label": "A", "text": "Guadalajara", "isCorrect": false, "explanation": "Incorrecta. No fue sede del Congreso Constituyente." },
+        { "label": "B", "text": "Querétaro", "isCorrect": true, "explanation": "Correcta. El Congreso Constituyente sesionó en Querétaro y la Constitución se promulgó el 5 de febrero de 1917." },
+        { "label": "C", "text": "Veracruz", "isCorrect": false, "explanation": "Incorrecta. Veracruz fue sede temporal del gobierno carrancista, pero no del Constituyente." }
+      ] },
+    { "slug": "hi-012", "subareaSlug": "historia-mexico", "topic": "Cardenismo", "difficulty": "medium",
+      "prompt": "¿Qué presidente decretó la expropiación petrolera el 18 de marzo de 1938?",
+      "options": [
+        { "label": "A", "text": "Plutarco Elías Calles", "isCorrect": false, "explanation": "Incorrecta. Calles gobernó de 1924 a 1928." },
+        { "label": "B", "text": "Miguel Alemán", "isCorrect": false, "explanation": "Incorrecta. Gobernó de 1946 a 1952." },
+        { "label": "C", "text": "Lázaro Cárdenas", "isCorrect": true, "explanation": "Correcta. Cárdenas expropió los bienes de las compañías petroleras extranjeras tras un conflicto laboral." }
+      ] },
+    { "slug": "hi-013", "subareaSlug": "historia-mexico", "topic": "Movimiento estudiantil de 1968", "difficulty": "medium",
+      "prompt": "¿Qué ocurrió el 2 de octubre de 1968 en la Plaza de las Tres Culturas, en Tlatelolco?",
+      "options": [
+        { "label": "A", "text": "La inauguración de los Juegos Olímpicos.", "isCorrect": false, "explanation": "Incorrecta. Los Juegos iniciaron días después, el 12 de octubre." },
+        { "label": "B", "text": "La represión violenta de un mitin del movimiento estudiantil.", "isCorrect": true, "explanation": "Correcta. Fuerzas del Estado dispararon contra los asistentes al mitin; es un episodio clave de la historia política reciente." },
+        { "label": "C", "text": "La firma de un tratado comercial.", "isCorrect": false, "explanation": "Incorrecta. No corresponde a ese hecho." }
+      ] },
+    { "slug": "hi-014", "subareaSlug": "historia-mexico", "topic": "México contemporáneo", "difficulty": "hard",
+      "prompt": "¿Qué acontecimientos coincidieron el 1 de enero de 1994?",
+      "options": [
+        { "label": "A", "text": "La entrada en vigor del Tratado de Libre Comercio de América del Norte y el levantamiento del EZLN en Chiapas.", "isCorrect": true, "explanation": "Correcta. Ese día entró en vigor el TLCAN y el Ejército Zapatista de Liberación Nacional se levantó en armas." },
+        { "label": "B", "text": "La expropiación petrolera y la fundación de Pemex.", "isCorrect": false, "explanation": "Incorrecta. Ocurrieron en 1938." },
+        { "label": "C", "text": "La promulgación de la Constitución y el fin de la Revolución.", "isCorrect": false, "explanation": "Incorrecta. La Constitución es de 1917." }
+      ] },
+    { "slug": "hi-015", "subareaSlug": "historia-universal", "topic": "Caída de Roma", "difficulty": "medium",
+      "prompt": "La caída del Imperio romano de Occidente, en el año 476, suele marcar el inicio de:",
+      "options": [
+        { "label": "A", "text": "la Edad Media", "isCorrect": true, "explanation": "Correcta. Convencionalmente, la deposición del último emperador de Occidente marca el paso de la Antigüedad a la Edad Media." },
+        { "label": "B", "text": "la Edad Moderna", "isCorrect": false, "explanation": "Incorrecta. Se asocia con el siglo XV (1453 o 1492)." },
+        { "label": "C", "text": "la Revolución Industrial", "isCorrect": false, "explanation": "Incorrecta. Ocurrió en los siglos XVIII y XIX." }
+      ] },
+    { "slug": "hi-016", "subareaSlug": "historia-universal", "topic": "Renacimiento", "difficulty": "medium",
+      "prompt": "¿Qué corriente de pensamiento colocó al ser humano en el centro del interés durante el Renacimiento?",
+      "options": [
+        { "label": "A", "text": "La escolástica", "isCorrect": false, "explanation": "Incorrecta. Fue la filosofía medieval que conciliaba fe y razón." },
+        { "label": "B", "text": "El humanismo", "isCorrect": true, "explanation": "Correcta. Recuperó los clásicos grecolatinos y valoró las capacidades humanas, el arte y el conocimiento." },
+        { "label": "C", "text": "El positivismo", "isCorrect": false, "explanation": "Incorrecta. Surgió en el siglo XIX." }
+      ] },
+    { "slug": "hi-017", "subareaSlug": "historia-universal", "topic": "Reforma protestante", "difficulty": "medium",
+      "prompt": "En 1517, Martín Lutero difundió sus 95 tesis para criticar principalmente:",
+      "options": [
+        { "label": "A", "text": "la venta de indulgencias por parte de la Iglesia católica.", "isCorrect": true, "explanation": "Correcta. Esa crítica dio origen a la Reforma protestante y a la división del cristianismo occidental." },
+        { "label": "B", "text": "la monarquía absoluta francesa.", "isCorrect": false, "explanation": "Incorrecta. Lutero cuestionaba prácticas religiosas, no la monarquía francesa." },
+        { "label": "C", "text": "la conquista de América.", "isCorrect": false, "explanation": "Incorrecta. No era el tema de sus tesis." }
+      ] },
+    { "slug": "hi-018", "subareaSlug": "historia-universal", "topic": "Ilustración", "difficulty": "hard",
+      "prompt": "¿Qué pensador ilustrado propuso en *El espíritu de las leyes* la división de poderes para evitar el despotismo?",
+      "options": [
+        { "label": "A", "text": "Voltaire", "isCorrect": false, "explanation": "Incorrecta. Voltaire destacó por su defensa de la tolerancia y su crítica a la intolerancia religiosa." },
+        { "label": "B", "text": "Rousseau", "isCorrect": false, "explanation": "Incorrecta. Rousseau es conocido por *El contrato social* y la idea de soberanía popular." },
+        { "label": "C", "text": "Montesquieu", "isCorrect": true, "explanation": "Correcta. Montesquieu planteó separar los poderes legislativo, ejecutivo y judicial para que se limiten mutuamente." }
+      ] },
+    { "slug": "hi-019", "subareaSlug": "historia-universal", "topic": "Revolución francesa", "difficulty": "easy",
+      "prompt": "¿Qué documento aprobado en 1789 durante la Revolución francesa proclamó derechos como la libertad y la igualdad ante la ley?",
+      "options": [
+        { "label": "A", "text": "La Carta Magna", "isCorrect": false, "explanation": "Incorrecta. Es un documento inglés de 1215." },
+        { "label": "B", "text": "La Declaración de los Derechos del Hombre y del Ciudadano", "isCorrect": true, "explanation": "Correcta. Recogió principios ilustrados y fue un referente para constituciones posteriores." },
+        { "label": "C", "text": "El Tratado de Versalles", "isCorrect": false, "explanation": "Incorrecta. Puso fin a la Primera Guerra Mundial en 1919." }
+      ] },
+    { "slug": "hi-020", "subareaSlug": "historia-universal", "topic": "Revolución Industrial", "difficulty": "easy",
+      "prompt": "¿En qué país comenzó la Revolución Industrial a finales del siglo XVIII?",
+      "options": [
+        { "label": "A", "text": "En Gran Bretaña", "isCorrect": true, "explanation": "Correcta. Factores como el carbón, el capital comercial y las innovaciones técnicas (máquina de vapor, textiles mecanizados) impulsaron la industrialización británica." },
+        { "label": "B", "text": "En Rusia", "isCorrect": false, "explanation": "Incorrecta. Rusia se industrializó tardíamente." },
+        { "label": "C", "text": "En México", "isCorrect": false, "explanation": "Incorrecta. México se industrializó de manera más tardía." }
+      ] },
+    { "slug": "hi-021", "subareaSlug": "historia-universal", "topic": "Primera Guerra Mundial", "difficulty": "medium",
+      "prompt": "¿Qué hecho fue el detonante inmediato de la Primera Guerra Mundial en 1914?",
+      "options": [
+        { "label": "A", "text": "La invasión de Polonia por Alemania.", "isCorrect": false, "explanation": "Incorrecta. Detonó la Segunda Guerra Mundial en 1939." },
+        { "label": "B", "text": "El ataque a Pearl Harbor.", "isCorrect": false, "explanation": "Incorrecta. Ocurrió en 1941 y llevó a Estados Unidos a la Segunda Guerra Mundial." },
+        { "label": "C", "text": "El asesinato del archiduque Francisco Fernando en Sarajevo.", "isCorrect": true, "explanation": "Correcta. Activó el sistema de alianzas entre las potencias europeas, aunque las causas de fondo incluían el imperialismo y el nacionalismo." }
+      ] },
+    { "slug": "hi-022", "subareaSlug": "historia-universal", "topic": "Segunda Guerra Mundial", "difficulty": "medium",
+      "prompt": "Al terminar la Segunda Guerra Mundial, en 1945, se fundó un organismo internacional para mantener la paz y la seguridad. ¿Cuál?",
+      "options": [
+        { "label": "A", "text": "La Sociedad de Naciones", "isCorrect": false, "explanation": "Incorrecta. Se creó tras la Primera Guerra Mundial y fracasó en evitar la segunda." },
+        { "label": "B", "text": "La Organización de las Naciones Unidas (ONU)", "isCorrect": true, "explanation": "Correcta. La ONU se fundó en 1945 con la firma de la Carta de San Francisco." },
+        { "label": "C", "text": "La Unión Europea", "isCorrect": false, "explanation": "Incorrecta. Se formó décadas después, a partir de comunidades económicas europeas." }
+      ] },
+    { "slug": "hi-023", "subareaSlug": "historia-universal", "topic": "Guerra Fría", "difficulty": "hard",
+      "prompt": "¿Por qué se llamó «Guerra Fría» al conflicto entre Estados Unidos y la Unión Soviética?",
+      "options": [
+        { "label": "A", "text": "Porque se desarrolló únicamente en regiones polares.", "isCorrect": false, "explanation": "Incorrecta. El nombre no alude al clima." },
+        { "label": "B", "text": "Porque terminó en una sola batalla durante el invierno.", "isCorrect": false, "explanation": "Incorrecta. Duró décadas, desde 1947 hasta 1991 aproximadamente." },
+        { "label": "C", "text": "Porque ambas potencias se enfrentaron de forma ideológica, económica y mediante conflictos indirectos, sin una guerra directa entre ellas.", "isCorrect": true, "explanation": "Correcta. La rivalidad se expresó en la carrera armamentista y espacial y en guerras en otros países, como Corea o Vietnam." }
+      ] },
+    { "slug": "hi-024", "subareaSlug": "historia-universal", "topic": "Fin de la Guerra Fría", "difficulty": "medium",
+      "prompt": "¿Qué acontecimiento de 1989 simbolizó el fin de la división de Europa durante la Guerra Fría?",
+      "options": [
+        { "label": "A", "text": "La caída del Muro de Berlín", "isCorrect": true, "explanation": "Correcta. El muro dividía Berlín desde 1961; su caída abrió paso a la reunificación alemana en 1990." },
+        { "label": "B", "text": "La Revolución rusa", "isCorrect": false, "explanation": "Incorrecta. Ocurrió en 1917." },
+        { "label": "C", "text": "La fundación de la OTAN", "isCorrect": false, "explanation": "Incorrecta. La OTAN se fundó en 1949, al inicio de la Guerra Fría." }
+      ] }
+  ]
+}

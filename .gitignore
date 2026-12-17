@@ -30,3 +30,8 @@ frontend/vendor/
 *.log
 .DS_Store
 Thumbs.db
+
+# Credenciales de Firebase (cuentas de servicio)
+*firebase-adminsdk*.json
+serviceAccount*.json
+**/serviceAccount*.json

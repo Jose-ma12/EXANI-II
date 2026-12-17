@@ -4,7 +4,7 @@ import helmet from 'helmet'
 import cookieParser from 'cookie-parser'
 import fs from 'node:fs'
 import path from 'node:path'
-import { allowedOrigins, env, frontendDistDir, supabaseStorage, uploadsDir } from './config/env.js'
+import { allowedOrigins, env, frontendDistDir, uploadsDir } from './config/env.js'
 import { healthRoutes } from './routes/healthRoutes.js'
 import { catalogRoutes } from './routes/catalogRoutes.js'
 import { attemptRoutes } from './routes/attemptRoutes.js'
@@ -24,16 +24,16 @@ const API_INFO = {
 export function createApp() {
   const app = express()
   const isProd = env.NODE_ENV === 'production'
-  // Render/Railway terminate HTTPS in a proxy: needed for Secure cookies, req.protocol and rate-limit client IPs
+  // Render terminates HTTPS in a proxy: needed for Secure cookies, req.protocol and rate-limit client IPs
   if (isProd) app.set('trust proxy', 1)
 
-  const imageOrigins = supabaseStorage ? [new URL(supabaseStorage.url).origin] : []
   app.use(helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
     contentSecurityPolicy: {
       directives: {
-        // Local images (/uploads), inline data URIs and, if configured, the Supabase Storage origin
-        'img-src': ["'self'", 'data:', 'blob:', ...imageOrigins],
+        // KaTeX needs inline styles (allowed by helmet's default style-src) and its bundled fonts ('self').
+        // Images: local files, inline data/SVG and optional external HTTPS URLs set in a question.
+        'img-src': ["'self'", 'data:', 'blob:', 'https:'],
         // Only upgrade to HTTPS behind the production proxy; plain-HTTP local runs keep working
         'upgrade-insecure-requests': isProd ? [] : null,
       },
@@ -46,22 +46,27 @@ export function createApp() {
     if (!origin || origin === selfOrigin || allowedOrigins.includes(origin)) return cb(null, { origin: true, credentials: true })
     return cb(new Error(`Origen no permitido por CORS: ${origin}`))
   }))
+
+  // Health check first: no cookies, no session lookup, no Firestore reads
+  app.use('/api', healthRoutes)
+
   app.use(express.json({ limit: '1mb' }))
   app.use(cookieParser())
-  app.use(attachUser)
 
-  if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true })
-  app.use('/uploads', express.static(uploadsDir, {
-    dotfiles: 'deny',
-    index: false,
-    setHeaders(res) {
-      res.setHeader('X-Content-Type-Options', 'nosniff')
-    },
-  }))
+  if (fs.existsSync(uploadsDir)) {
+    app.use('/uploads', express.static(uploadsDir, {
+      dotfiles: 'deny',
+      index: false,
+      setHeaders(res) {
+        res.setHeader('X-Content-Type-Options', 'nosniff')
+      },
+    }))
+  }
 
   app.get('/api', (_req, res) => { res.json(API_INFO) })
 
-  app.use('/api', healthRoutes)
+  // Session lookup only for API routes (static files and SPA pages never touch Firestore)
+  app.use('/api', attachUser)
   app.use('/api', catalogRoutes)
   app.use('/api', authRoutes)
   app.use('/api', attemptRoutes)

@@ -1,10 +1,9 @@
 import { Router } from 'express'
-import { query } from '../db/index.js'
+import { firestoreMode } from '../db/firebase.js'
 
 export const healthRoutes = Router()
 
-healthRoutes.get('/health', async (_req, res) => {
-  const row = (await query.get<{ count: number }>(`SELECT COUNT(*) as count FROM questions WHERE status = 'active'`))!
-  const areas = (await query.get<{ count: number }>(`SELECT COUNT(*) as count FROM areas`))!
-  res.json({ ok: true, service: 'exani-backend', questionsLoaded: row.count, areasLoaded: areas.count })
+// Render pings this endpoint constantly: it reports process state only and never reads Firestore
+healthRoutes.get('/health', (_req, res) => {
+  res.json({ ok: true, service: 'exani-backend', uptimeSeconds: Math.round(process.uptime()), datastore: firestoreMode })
 })

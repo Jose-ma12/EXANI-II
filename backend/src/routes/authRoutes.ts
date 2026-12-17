@@ -1,10 +1,11 @@
 import { Router } from 'express'
 import { z } from 'zod'
-import { query, transaction } from '../db/index.js'
+import { COL, col, commitInBatches, nowIso, type UserDoc } from '../db/collections.js'
 import { env } from '../config/env.js'
-import { createSessionToken, generateFolio, hashPassword, normalizeEmail, sha256, verifyPassword } from '../utils/auth.js'
-import { attachUser, clearSessionCookieOptions, requireAuth, sessionCookieOptions } from '../middleware/auth.js'
+import { createSessionToken, hashPassword, normalizeEmail, sha256, verifyPassword } from '../utils/auth.js'
+import { attachUser, clearSessionCookieOptions, forgetSession, invalidateSessionCache, requireAuth, sessionCookieOptions } from '../middleware/auth.js'
 import { authLimiter } from '../middleware/rateLimit.js'
+import { createUser, EmailTakenError, getUserByEmail, getUserById } from '../services/users.js'
 
 export const authRoutes = Router()
 
@@ -34,7 +35,7 @@ const passwordSchema = z.object({
   newPassword: z.string().min(8).max(128),
 })
 
-function publicUser(row: any) {
+function publicUser(row: UserDoc) {
   return {
     id: row.id,
     name: row.name,
@@ -53,16 +54,15 @@ async function issueSession(res: any, userId: number) {
   const token = createSessionToken()
   const tokenHash = sha256(token)
   const expiresAt = Date.now() + env.SESSION_TTL_DAYS * 24 * 60 * 60 * 1000
-  await query.run(`INSERT INTO sessions (user_id, token_hash, expires_at) VALUES (?, ?, ?)`, [userId, tokenHash, expiresAt])
+  await col(COL.sessions).doc(tokenHash).set({ user_id: userId, token_hash: tokenHash, expires_at: expiresAt, created_at: nowIso() })
   res.cookie(env.SESSION_COOKIE_NAME, token, sessionCookieOptions())
   return token
 }
 
-function getUserById(id: number) {
-  return query.get(`SELECT * FROM users WHERE id = ?`, [id])
-}
-function getUserByEmail(email: string) {
-  return query.get(`SELECT * FROM users WHERE email = ?`, [email])
+async function revokeAllSessions(userId: number) {
+  const snap = await col(COL.sessions).where('user_id', '==', userId).get()
+  await commitInBatches(snap.docs.map((d) => ({ type: 'delete' as const, ref: d.ref })))
+  invalidateSessionCache(userId)
 }
 
 authRoutes.use('/auth', authLimiter)
@@ -70,26 +70,26 @@ authRoutes.use('/auth', authLimiter)
 authRoutes.post('/auth/register', async (req, res) => {
   const input = registerSchema.parse(req.body)
   const email = normalizeEmail(input.email)
-  const existing = await getUserByEmail(email)
-  if (existing) return res.status(409).json({ error: 'No se pudo completar el registro con esos datos.' })
-  const passwordHash = await hashPassword(input.password)
-  const folio = generateFolio()
-  // ON CONFLICT covers two simultaneous registrations with the same email
-  const user = await query.get(`
-    INSERT INTO users (name,email,folio,password_hash,role,target_career,default_module_slugs,is_active)
-    VALUES (?, ?, ?, ?, 'student', ?, ?, true)
-    ON CONFLICT DO NOTHING
-    RETURNING *
-  `, [input.name.trim(), email, folio, passwordHash, input.targetCareer?.trim() || '', input.defaultModuleSlugs ? JSON.stringify(input.defaultModuleSlugs) : null])
-  if (!user) return res.status(409).json({ error: 'No se pudo completar el registro con esos datos.' })
-  await issueSession(res, user.id)
-  return res.status(201).json({ user: publicUser(user) })
+  try {
+    const user = await createUser({
+      name: input.name.trim(),
+      email,
+      passwordHash: await hashPassword(input.password),
+      role: 'student',
+      targetCareer: input.targetCareer?.trim() || '',
+      defaultModuleSlugs: input.defaultModuleSlugs ?? null,
+    })
+    await issueSession(res, user.id)
+    return res.status(201).json({ user: publicUser(user) })
+  } catch (err) {
+    if (err instanceof EmailTakenError) return res.status(409).json({ error: 'No se pudo completar el registro con esos datos.' })
+    throw err
+  }
 })
 
 authRoutes.post('/auth/login', async (req, res) => {
   const input = loginSchema.parse(req.body)
-  const email = normalizeEmail(input.email)
-  const user = await getUserByEmail(email)
+  const user = await getUserByEmail(input.email)
   const ok = user ? await verifyPassword(input.password, user.password_hash) : false
   if (!user || !ok || !user.is_active) {
     return res.status(401).json({ error: 'Credenciales inválidas.' })
@@ -101,7 +101,9 @@ authRoutes.post('/auth/login', async (req, res) => {
 authRoutes.post('/auth/logout', async (req, res) => {
   const token = req.cookies?.[env.SESSION_COOKIE_NAME]
   if (typeof token === 'string' && token) {
-    await query.run(`DELETE FROM sessions WHERE token_hash = ?`, [sha256(token)])
+    const tokenHash = sha256(token)
+    forgetSession(tokenHash)
+    await col(COL.sessions).doc(tokenHash).delete()
   }
   res.clearCookie(env.SESSION_COOKIE_NAME, clearSessionCookieOptions())
   return res.json({ ok: true })
@@ -118,13 +120,17 @@ authRoutes.patch('/auth/profile', attachUser, requireAuth, async (req, res) => {
   const input = profileSchema.parse(req.body)
   const user = await getUserById(req.user!.id)
   if (!user) return res.status(401).json({ error: 'No autenticado.' })
-  const name = input.name?.trim() ?? user.name
-  const targetCareer = input.targetCareer?.trim() ?? (user.target_career ?? '')
-  const defaultModuleSlugs = input.defaultModuleSlugs === undefined
-    ? user.default_module_slugs
-    : input.defaultModuleSlugs
-  const updated = await query.get(`UPDATE users SET name = ?, target_career = ?, default_module_slugs = ?, updated_at = now() WHERE id = ? RETURNING *`,
-    [name, targetCareer, defaultModuleSlugs ? JSON.stringify(defaultModuleSlugs) : null, user.id])
+  const updated: UserDoc = {
+    ...user,
+    name: input.name?.trim() ?? user.name,
+    target_career: input.targetCareer?.trim() ?? (user.target_career ?? ''),
+    default_module_slugs: input.defaultModuleSlugs === undefined ? user.default_module_slugs : (input.defaultModuleSlugs ?? null),
+    updated_at: nowIso(),
+  }
+  await col(COL.users).doc(String(user.id)).update({
+    name: updated.name, target_career: updated.target_career, default_module_slugs: updated.default_module_slugs, updated_at: updated.updated_at,
+  })
+  invalidateSessionCache(user.id)
   return res.json({ user: publicUser(updated) })
 })
 
@@ -134,12 +140,10 @@ authRoutes.patch('/auth/password', attachUser, requireAuth, async (req, res) => 
   if (!user) return res.status(401).json({ error: 'No autenticado.' })
   const ok = await verifyPassword(input.currentPassword, user.password_hash)
   if (!ok) return res.status(400).json({ error: 'La contraseña actual no es correcta.' })
-  const passwordHash = await hashPassword(input.newPassword)
-  await transaction(async (tx) => {
-    await tx.run(`UPDATE users SET password_hash = ?, updated_at = now() WHERE id = ?`, [passwordHash, user.id])
-    // revoke all previous sessions, keep/regenerate current
-    await tx.run(`DELETE FROM sessions WHERE user_id = ?`, [user.id])
-  })
+  const updated = { ...user, password_hash: await hashPassword(input.newPassword), updated_at: nowIso() }
+  await col(COL.users).doc(String(user.id)).update({ password_hash: updated.password_hash, updated_at: updated.updated_at })
+  // revoke all previous sessions, keep/regenerate current
+  await revokeAllSessions(user.id)
   await issueSession(res, user.id)
-  return res.json({ ok: true, user: publicUser(await getUserById(user.id)) })
+  return res.json({ ok: true, user: publicUser(updated) })
 })

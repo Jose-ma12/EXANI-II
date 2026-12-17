@@ -21,6 +21,7 @@ export const adminService = {
   patchReport: (id: number, payload: any) => apiFetch<any>(`/api/admin/reports/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
   listUsers: () => apiFetch<any>('/api/admin/users'),
   patchUser: (id: number, payload: any) => apiFetch<any>(`/api/admin/users/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
+  uploadStatus: () => apiFetch<{ enabled: boolean; message: string | null }>('/api/admin/uploads/status'),
   uploadImage: async (file: File) => {
     const fd = new FormData()
     fd.append('image', file)

@@ -1,0 +1,173 @@
+{
+  "areaSlug": "salud",
+  "questions": [
+    { "slug": "sa-001", "subareaSlug": "proceso-salud-enfermedad", "topic": "Concepto de salud", "difficulty": "easy",
+      "prompt": "Según la definición de la Organización Mundial de la Salud, la salud es:",
+      "options": [
+        { "label": "A", "text": "la ausencia de enfermedades diagnosticadas.", "isCorrect": false, "explanation": "Incorrecta. La OMS amplía el concepto más allá de la ausencia de enfermedad." },
+        { "label": "B", "text": "un estado de completo bienestar físico, mental y social, y no solamente la ausencia de afecciones o enfermedades.", "isCorrect": true, "explanation": "Correcta. La definición de la OMS integra las dimensiones física, mental y social." },
+        { "label": "C", "text": "la capacidad de trabajar sin interrupciones.", "isCorrect": false, "explanation": "Incorrecta. Reduce la salud a la productividad." }
+      ] },
+    { "slug": "sa-002", "subareaSlug": "proceso-salud-enfermedad", "topic": "Historia natural de la enfermedad", "difficulty": "medium",
+      "prompt": "En la historia natural de la enfermedad, el periodo prepatogénico es la etapa en que:",
+      "options": [
+        { "label": "A", "text": "la persona ya presenta síntomas evidentes.", "isCorrect": false, "explanation": "Incorrecta. Los síntomas aparecen en el periodo patogénico." },
+        { "label": "B", "text": "existen factores de riesgo, pero la enfermedad aún no se ha iniciado en el organismo.", "isCorrect": true, "explanation": "Correcta. Es el momento en que interactúan agente, huésped y ambiente antes del estímulo desencadenante; ahí actúa la prevención primaria." },
+        { "label": "C", "text": "el paciente se rehabilita de las secuelas.", "isCorrect": false, "explanation": "Incorrecta. La rehabilitación corresponde al final del periodo patogénico." }
+      ] },
+    { "slug": "sa-003", "subareaSlug": "proceso-salud-enfermedad", "topic": "Factores de riesgo", "difficulty": "easy",
+      "prompt": "¿Cuál de los siguientes es un factor de riesgo modificable para enfermedades cardiovasculares?",
+      "options": [
+        { "label": "A", "text": "El tabaquismo", "isCorrect": true, "explanation": "Correcta. Fumar daña los vasos sanguíneos y puede eliminarse; por eso es modificable." },
+        { "label": "B", "text": "La edad", "isCorrect": false, "explanation": "Incorrecta. La edad no puede modificarse." },
+        { "label": "C", "text": "Los antecedentes familiares", "isCorrect": false, "explanation": "Incorrecta. La herencia es un factor no modificable." }
+      ] },
+    { "slug": "sa-004", "subareaSlug": "proceso-salud-enfermedad", "topic": "Enfermedades crónicas", "difficulty": "medium",
+      "prompt": "¿Qué característica tienen en común la diabetes tipo 2 y la hipertensión arterial?",
+      "options": [
+        { "label": "A", "text": "Son enfermedades infecciosas agudas.", "isCorrect": false, "explanation": "Incorrecta. No son causadas por microorganismos ni son agudas." },
+        { "label": "B", "text": "Se curan definitivamente con un tratamiento de una semana.", "isCorrect": false, "explanation": "Incorrecta. Requieren control a largo plazo." },
+        { "label": "C", "text": "Son enfermedades crónicas no transmisibles asociadas a estilos de vida.", "isCorrect": true, "explanation": "Correcta. Tienen evolución prolongada y se relacionan con alimentación, sedentarismo y peso corporal, entre otros factores." }
+      ] },
+    { "slug": "sa-005", "subareaSlug": "proceso-salud-enfermedad", "topic": "Índice de masa corporal", "difficulty": "medium",
+      "prompt": "Una persona pesa 81 kg y mide 1.80 m. ¿Cuál es su índice de masa corporal (IMC)?",
+      "options": [
+        { "label": "A", "text": "$45$", "isCorrect": false, "explanation": "Incorrecta. Se dividió entre la estatura sin elevarla al cuadrado ($\\frac{81}{1.8}$)." },
+        { "label": "B", "text": "$25$", "isCorrect": true, "explanation": "Correcta. $\\text{IMC} = \\frac{\\text{peso}}{\\text{estatura}^2} = \\frac{81}{(1.8)^2} = \\frac{81}{3.24} = 25\\ \\text{kg/m}^2$, en el límite entre peso normal y sobrepeso." },
+        { "label": "C", "text": "$14.6$", "isCorrect": false, "explanation": "Incorrecta. No corresponde a la fórmula del IMC." }
+      ] },
+    { "slug": "sa-006", "subareaSlug": "proceso-salud-enfermedad", "topic": "Inmunidad", "difficulty": "medium",
+      "prompt": "La inmunidad que adquiere un bebé a través de los anticuerpos de la leche materna es:",
+      "options": [
+        { "label": "A", "text": "activa natural", "isCorrect": false, "explanation": "Incorrecta. La activa natural se produce cuando el propio organismo genera anticuerpos tras una infección." },
+        { "label": "B", "text": "pasiva natural", "isCorrect": true, "explanation": "Correcta. El bebé recibe anticuerpos ya formados (pasiva) por una vía natural (lactancia); la protección es temporal." },
+        { "label": "C", "text": "activa artificial", "isCorrect": false, "explanation": "Incorrecta. Corresponde a la vacunación." }
+      ] },
+    { "slug": "sa-007", "subareaSlug": "proceso-salud-enfermedad", "topic": "Alimentación saludable", "difficulty": "easy",
+      "prompt": "Según las recomendaciones de una alimentación correcta, ¿qué característica debe tener la dieta?",
+      "options": [
+        { "label": "A", "text": "Basarse en un solo grupo de alimentos.", "isCorrect": false, "explanation": "Incorrecta. Una dieta monótona favorece deficiencias nutricionales." },
+        { "label": "B", "text": "Eliminar por completo grasas y carbohidratos.", "isCorrect": false, "explanation": "Incorrecta. Ambos son necesarios en cantidades adecuadas." },
+        { "label": "C", "text": "Ser completa, equilibrada, suficiente, variada, inocua y adecuada.", "isCorrect": true, "explanation": "Correcta. Estas características aseguran nutrientes en proporciones apropiadas, sin riesgos para la salud y acordes con la persona." }
+      ] },
+    { "slug": "sa-008", "subareaSlug": "proceso-salud-enfermedad", "topic": "Infecciones de transmisión sexual", "difficulty": "medium",
+      "prompt": "¿Cuál es el método que, usado correctamente, reduce el riesgo de transmisión de muchas infecciones de transmisión sexual?",
+      "options": [
+        { "label": "A", "text": "El preservativo (condón)", "isCorrect": true, "explanation": "Correcta. Es una barrera física que reduce el contacto con fluidos y mucosas." },
+        { "label": "B", "text": "Las pastillas anticonceptivas", "isCorrect": false, "explanation": "Incorrecta. Previenen el embarazo, pero no protegen contra infecciones." },
+        { "label": "C", "text": "El lavado posterior al contacto", "isCorrect": false, "explanation": "Incorrecta. No ofrece protección efectiva." }
+      ] },
+    { "slug": "sa-009", "subareaSlug": "proceso-salud-enfermedad", "topic": "Salud mental", "difficulty": "medium",
+      "prompt": "¿Cuál de las siguientes situaciones requiere buscar atención profesional en salud mental?",
+      "options": [
+        { "label": "A", "text": "Sentir nervios antes de un examen.", "isCorrect": false, "explanation": "Incorrecta. Es una respuesta normal y pasajera ante una situación de exigencia." },
+        { "label": "B", "text": "Tristeza persistente durante semanas, con pérdida de interés y alteraciones del sueño que afectan la vida diaria.", "isCorrect": true, "explanation": "Correcta. La persistencia y la afectación del funcionamiento cotidiano son señales de alerta, por ejemplo de un trastorno depresivo." },
+        { "label": "C", "text": "Alegrarse al recibir una buena noticia.", "isCorrect": false, "explanation": "Incorrecta. Es una emoción normal." }
+      ] },
+    { "slug": "sa-010", "subareaSlug": "proceso-salud-enfermedad", "topic": "Adicciones", "difficulty": "hard",
+      "prompt": "¿Qué caracteriza a la dependencia o adicción a una sustancia?",
+      "options": [
+        { "label": "A", "text": "El consumo ocasional en una sola ocasión.", "isCorrect": false, "explanation": "Incorrecta. Un consumo aislado no constituye dependencia." },
+        { "label": "B", "text": "La tolerancia que aparece solo con medicamentos recetados.", "isCorrect": false, "explanation": "Incorrecta. La tolerancia puede presentarse con muchas sustancias, recetadas o no." },
+        { "label": "C", "text": "El consumo compulsivo a pesar de sus consecuencias negativas, con tolerancia y síntomas de abstinencia.", "isCorrect": true, "explanation": "Correcta. La pérdida de control, la tolerancia y la abstinencia son rasgos centrales de la dependencia." }
+      ] },
+    { "slug": "sa-011", "subareaSlug": "proceso-salud-enfermedad", "topic": "Primeros auxilios", "difficulty": "hard",
+      "prompt": "Ante una persona adulta inconsciente que no respira con normalidad, tras pedir ayuda y llamar a emergencias, lo indicado es:",
+      "options": [
+        { "label": "A", "text": "darle agua para reanimarla.", "isCorrect": false, "explanation": "Incorrecta. Puede causar asfixia en una persona inconsciente." },
+        { "label": "B", "text": "esperar a que despierte sin intervenir.", "isCorrect": false, "explanation": "Incorrecta. En un paro cardiorrespiratorio cada minuto sin maniobras reduce la supervivencia." },
+        { "label": "C", "text": "iniciar compresiones torácicas de reanimación cardiopulmonar.", "isCorrect": true, "explanation": "Correcta. Las compresiones mantienen el flujo de sangre al cerebro y al corazón hasta que llegue la ayuda especializada." }
+      ] },
+    { "slug": "sa-012", "subareaSlug": "morfofisiologia", "topic": "Niveles de organización", "difficulty": "easy",
+      "prompt": "¿Cuál es el orden correcto de los niveles de organización del cuerpo humano, de menor a mayor complejidad?",
+      "options": [
+        { "label": "A", "text": "Célula, tejido, órgano, sistema, organismo", "isCorrect": true, "explanation": "Correcta. Las células forman tejidos; los tejidos, órganos; los órganos, sistemas; y estos, el organismo." },
+        { "label": "B", "text": "Órgano, célula, tejido, organismo, sistema", "isCorrect": false, "explanation": "Incorrecta. El órgano está formado por tejidos, que a su vez están formados por células." },
+        { "label": "C", "text": "Tejido, célula, sistema, órgano, organismo", "isCorrect": false, "explanation": "Incorrecta. La célula es la unidad más básica." }
+      ] },
+    { "slug": "sa-013", "subareaSlug": "morfofisiologia", "topic": "Tejidos", "difficulty": "medium",
+      "prompt": "¿Qué tipo de tejido recubre las superficies del cuerpo y reviste cavidades internas?",
+      "options": [
+        { "label": "A", "text": "Tejido nervioso", "isCorrect": false, "explanation": "Incorrecta. Transmite impulsos eléctricos." },
+        { "label": "B", "text": "Tejido muscular", "isCorrect": false, "explanation": "Incorrecta. Produce movimiento por contracción." },
+        { "label": "C", "text": "Tejido epitelial", "isCorrect": true, "explanation": "Correcta. El epitelio forma la piel y reviste órganos y cavidades, con funciones de protección, absorción y secreción." }
+      ] },
+    { "slug": "sa-014", "subareaSlug": "morfofisiologia", "topic": "Sistema inmunitario", "difficulty": "medium",
+      "prompt": "¿Qué células producen anticuerpos?",
+      "options": [
+        { "label": "A", "text": "Los linfocitos B, al diferenciarse en células plasmáticas", "isCorrect": true, "explanation": "Correcta. Al reconocer un antígeno, los linfocitos B se diferencian en células plasmáticas que secretan anticuerpos específicos." },
+        { "label": "B", "text": "Los eritrocitos", "isCorrect": false, "explanation": "Incorrecta. Transportan oxígeno." },
+        { "label": "C", "text": "Las plaquetas", "isCorrect": false, "explanation": "Incorrecta. Participan en la hemostasia." }
+      ] },
+    { "slug": "sa-015", "subareaSlug": "morfofisiologia", "topic": "Sistema linfático", "difficulty": "medium",
+      "prompt": "¿Cuál es una función del sistema linfático?",
+      "options": [
+        { "label": "A", "text": "Producir la bilis.", "isCorrect": false, "explanation": "Incorrecta. La bilis la produce el hígado." },
+        { "label": "B", "text": "Devolver a la circulación el líquido que sale de los capilares y participar en la defensa inmunitaria.", "isCorrect": true, "explanation": "Correcta. Los vasos linfáticos recogen el exceso de líquido intersticial y los ganglios filtran la linfa y alojan linfocitos." },
+        { "label": "C", "text": "Bombear la sangre arterial.", "isCorrect": false, "explanation": "Incorrecta. Esa es la función del corazón." }
+      ] },
+    { "slug": "sa-016", "subareaSlug": "morfofisiologia", "topic": "Sistema reproductor femenino", "difficulty": "medium",
+      "prompt": "¿Dónde ocurre normalmente la fecundación del óvulo en el ser humano?",
+      "options": [
+        { "label": "A", "text": "En el útero", "isCorrect": false, "explanation": "Incorrecta. En el útero se implanta el embrión, días después de la fecundación." },
+        { "label": "B", "text": "En el ovario", "isCorrect": false, "explanation": "Incorrecta. El ovario libera el ovocito." },
+        { "label": "C", "text": "En las trompas uterinas (de Falopio)", "isCorrect": true, "explanation": "Correcta. El espermatozoide se encuentra con el ovocito en el tercio externo de la trompa uterina." }
+      ] },
+    { "slug": "sa-017", "subareaSlug": "morfofisiologia", "topic": "Sistema endocrino", "difficulty": "hard",
+      "prompt": "¿Qué glándula se considera reguladora de muchas otras glándulas endocrinas mediante hormonas trópicas?",
+      "options": [
+        { "label": "A", "text": "La hipófisis", "isCorrect": true, "explanation": "Correcta. La hipófisis, controlada por el hipotálamo, secreta hormonas que regulan tiroides, suprarrenales y gónadas, entre otras." },
+        { "label": "B", "text": "La glándula salival", "isCorrect": false, "explanation": "Incorrecta. Es exocrina y participa en la digestión." },
+        { "label": "C", "text": "El timo", "isCorrect": false, "explanation": "Incorrecta. Su función principal es la maduración de linfocitos T." }
+      ] },
+    { "slug": "sa-018", "subareaSlug": "morfofisiologia", "topic": "Sistema nervioso autónomo", "difficulty": "hard",
+      "prompt": "Ante un susto repentino aumentan la frecuencia cardiaca y la dilatación de las pupilas. ¿Qué división del sistema nervioso lo provoca?",
+      "options": [
+        { "label": "A", "text": "La división parasimpática", "isCorrect": false, "explanation": "Incorrecta. Predomina en reposo y disminuye la frecuencia cardiaca." },
+        { "label": "B", "text": "La división simpática", "isCorrect": true, "explanation": "Correcta. Prepara al cuerpo para la respuesta de «lucha o huida»: acelera el corazón, dilata las pupilas y aumenta la glucosa disponible." },
+        { "label": "C", "text": "El sistema nervioso somático", "isCorrect": false, "explanation": "Incorrecta. Controla los movimientos voluntarios." }
+      ] },
+    { "slug": "sa-019", "subareaSlug": "morfofisiologia", "topic": "Piel", "difficulty": "easy",
+      "prompt": "¿Cuál es una función de la piel?",
+      "options": [
+        { "label": "A", "text": "Producir glóbulos rojos.", "isCorrect": false, "explanation": "Incorrecta. Se producen en la médula ósea roja." },
+        { "label": "B", "text": "Proteger contra agentes externos y participar en la regulación de la temperatura.", "isCorrect": true, "explanation": "Correcta. La piel es una barrera física y, mediante el sudor y los vasos sanguíneos, ayuda a regular la temperatura." },
+        { "label": "C", "text": "Digerir proteínas.", "isCorrect": false, "explanation": "Incorrecta. Es una función del aparato digestivo." }
+      ] },
+    { "slug": "sa-020", "subareaSlug": "morfofisiologia", "topic": "Articulaciones", "difficulty": "medium",
+      "prompt": "La rodilla es una articulación sinovial que permite principalmente movimientos de:",
+      "options": [
+        { "label": "A", "text": "rotación completa en todas direcciones, como el hombro.", "isCorrect": false, "explanation": "Incorrecta. Esa amplitud corresponde a articulaciones esféricas como el hombro." },
+        { "label": "B", "text": "flexión y extensión.", "isCorrect": true, "explanation": "Correcta. Funciona principalmente como una bisagra: dobla y extiende la pierna." },
+        { "label": "C", "text": "ningún tipo, porque es una articulación fija.", "isCorrect": false, "explanation": "Incorrecta. Las articulaciones fijas son, por ejemplo, las suturas del cráneo." }
+      ] },
+    { "slug": "sa-021", "subareaSlug": "morfofisiologia", "topic": "Presión arterial", "difficulty": "medium",
+      "prompt": "En una medición de presión arterial de 120/80 mmHg, ¿qué representa el valor 120?",
+      "options": [
+        { "label": "A", "text": "La presión diastólica, cuando el corazón se relaja.", "isCorrect": false, "explanation": "Incorrecta. La diastólica es el valor menor (80)." },
+        { "label": "B", "text": "La frecuencia cardiaca.", "isCorrect": false, "explanation": "Incorrecta. La frecuencia se mide en latidos por minuto." },
+        { "label": "C", "text": "La presión sistólica, durante la contracción ventricular.", "isCorrect": true, "explanation": "Correcta. La sistólica es la presión máxima en las arterias cuando los ventrículos se contraen." }
+      ] },
+    { "slug": "sa-022", "subareaSlug": "morfofisiologia", "topic": "Hígado", "difficulty": "medium",
+      "prompt": "¿Cuál de las siguientes es una función del hígado?",
+      "options": [
+        { "label": "A", "text": "Filtrar el aire que respiramos.", "isCorrect": false, "explanation": "Incorrecta. Las vías respiratorias filtran y humedecen el aire." },
+        { "label": "B", "text": "Metabolizar fármacos y toxinas, y almacenar glucógeno.", "isCorrect": true, "explanation": "Correcta. El hígado detoxifica sustancias, regula la glucosa, sintetiza proteínas plasmáticas y produce la bilis." },
+        { "label": "C", "text": "Producir insulina.", "isCorrect": false, "explanation": "Incorrecta. La insulina la produce el páncreas." }
+      ] },
+    { "slug": "sa-023", "subareaSlug": "morfofisiologia", "topic": "Órganos de los sentidos", "difficulty": "easy",
+      "prompt": "¿Qué estructura del ojo contiene los fotorreceptores (conos y bastones)?",
+      "options": [
+        { "label": "A", "text": "La retina", "isCorrect": true, "explanation": "Correcta. La retina transforma la luz en impulsos nerviosos que viajan por el nervio óptico." },
+        { "label": "B", "text": "El cristalino", "isCorrect": false, "explanation": "Incorrecta. Es una lente que enfoca la luz." },
+        { "label": "C", "text": "La córnea", "isCorrect": false, "explanation": "Incorrecta. Es la capa transparente anterior que refracta la luz." }
+      ] },
+    { "slug": "sa-024", "subareaSlug": "morfofisiologia", "topic": "Homeostasis", "difficulty": "hard",
+      "prompt": "Cuando la temperatura corporal sube, el organismo produce sudor para enfriarse. Este es un ejemplo de:",
+      "options": [
+        { "label": "A", "text": "retroalimentación positiva", "isCorrect": false, "explanation": "Incorrecta. La retroalimentación positiva amplifica el cambio en lugar de contrarrestarlo." },
+        { "label": "B", "text": "metabolismo anaerobio", "isCorrect": false, "explanation": "Incorrecta. Es un tipo de obtención de energía sin oxígeno." },
+        { "label": "C", "text": "retroalimentación negativa para mantener la homeostasis", "isCorrect": true, "explanation": "Correcta. La respuesta contrarresta el cambio (el calor) para regresar la temperatura a su valor de referencia." }
+      ] }
+  ]
+}

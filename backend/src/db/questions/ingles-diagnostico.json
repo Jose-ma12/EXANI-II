@@ -1,0 +1,237 @@
+{
+  "areaSlug": "ingles",
+  "passages": [
+    {
+      "slug": "in-p01",
+      "title": "A library without books",
+      "text": "When people hear the word \"library\", they usually think of books. But in the town of Millbrook, the most popular library does not lend a single novel. The Millbrook Tool Library lends drills, ladders, sewing machines and even camping tents.\nThe idea started three years ago, when a group of neighbours realised that most of them owned tools they used only once or twice a year. \"I bought an expensive drill to hang four pictures,\" says Clara Mendes, one of the founders. \"After that, it stayed in a box for two years.\"\nToday the library has more than 900 items and about 600 members. Members pay a small yearly fee and can borrow up to three items for one week. Volunteers check every tool when it comes back and repair it if necessary.\nThe project has had an unexpected result: people talk to each other more. \"Every Saturday someone asks how to use something, and another member offers to help,\" Clara explains. \"We wanted to save money, but we also built a community.\""
+    },
+    {
+      "slug": "in-p02",
+      "title": "An email from Toronto",
+      "text": "Hi Diego,\nThanks for your message! I'm so happy you're coming to stay with us in July. My parents are excited too, and my little brother has already cleared a shelf for your things.\nYou asked about the weather. July is usually warm here, around 25 degrees, but it can rain suddenly, so bring a light jacket. You won't need anything heavy.\nWe've planned a few things for your first week. On Saturday we're going to a baseball game, and on Sunday my aunt is having a barbecue at her lake house. During the week I have summer classes in the morning, but we can explore the city every afternoon.\nOne more thing: my mum asked if you have any food allergies. Let me know before you arrive so she can plan the meals.\nSee you soon!\nEmma"
+    },
+    {
+      "slug": "in-p03",
+      "title": "Why teenagers feel tired",
+      "text": "Many parents complain that their teenage children stay up late and are impossible to wake up in the morning. For a long time, this behaviour was seen as a sign of laziness. However, scientists now believe there is a biological explanation.\nDuring adolescence, the body starts producing melatonin, the hormone that makes us feel sleepy, about two hours later than in childhood. As a result, many teenagers do not feel tired until eleven at night or later. Since most schools start early, these students often sleep less than the eight to ten hours that experts recommend.\nLack of sleep can affect memory, concentration and mood. Some schools have tried starting classes thirty or sixty minutes later. In several studies, students in those schools slept more, arrived late less often and reported feeling more alert in class.\nOf course, changing school timetables is not always easy, because it affects transport, parents' working hours and after-school activities. Still, researchers say that small changes, such as reducing screen use at night, can also help."
+    },
+    {
+      "slug": "in-p04",
+      "title": "City Science Museum — Visitor information",
+      "text": "<table><thead><tr><th>Day</th><th>Opening hours</th><th>Notes</th></tr></thead><tbody><tr><td>Monday</td><td>Closed</td><td>—</td></tr><tr><td>Tuesday to Friday</td><td>10:00 – 18:00</td><td>Free entry for students on Wednesdays (show your student card)</td></tr><tr><td>Saturday and Sunday</td><td>9:00 – 20:00</td><td>Planetarium shows every two hours from 10:00</td></tr></tbody></table>\nTickets: adults 120 pesos; students and seniors 60 pesos; children under 6 free.\nPlease note: the last entry is one hour before closing time. Large bags must be left in the lockers next to the entrance."
+    }
+  ],
+  "questions": [
+    { "slug": "in-001", "subareaSlug": "comprension-lectora", "topic": "Main idea", "passageSlug": "in-p01", "difficulty": "easy",
+      "prompt": "What is the text mainly about?",
+      "options": [
+        { "label": "A", "text": "A library that lends tools instead of books.", "isCorrect": true, "explanation": "Correct. The whole text describes the Millbrook Tool Library, which lends drills, ladders and other items." },
+        { "label": "B", "text": "A shop that sells second-hand tools.", "isCorrect": false, "explanation": "Incorrect. The tools are borrowed, not sold." },
+        { "label": "C", "text": "A new public library with many novels.", "isCorrect": false, "explanation": "Incorrect. The text says it does not lend \"a single novel\"." }
+      ] },
+    { "slug": "in-002", "subareaSlug": "comprension-lectora", "topic": "Detail", "passageSlug": "in-p01", "difficulty": "easy",
+      "prompt": "Why did the neighbours start the project?",
+      "options": [
+        { "label": "A", "text": "Because the town had no public library.", "isCorrect": false, "explanation": "Incorrect. The text does not mention this." },
+        { "label": "B", "text": "Because they owned tools they rarely used.", "isCorrect": true, "explanation": "Correct. They \"realised that most of them owned tools they used only once or twice a year\"." },
+        { "label": "C", "text": "Because tools were impossible to buy in Millbrook.", "isCorrect": false, "explanation": "Incorrect. Clara actually bought an expensive drill." }
+      ] },
+    { "slug": "in-003", "subareaSlug": "comprension-lectora", "topic": "Rules and conditions", "passageSlug": "in-p01", "difficulty": "medium",
+      "prompt": "According to the text, what can a member do?",
+      "options": [
+        { "label": "A", "text": "Borrow up to three items for one week.", "isCorrect": true, "explanation": "Correct. The text says members \"can borrow up to three items for one week\"." },
+        { "label": "B", "text": "Keep any tool for as long as they need it.", "isCorrect": false, "explanation": "Incorrect. The loan period is one week." },
+        { "label": "C", "text": "Use the tools without paying anything.", "isCorrect": false, "explanation": "Incorrect. Members pay a small yearly fee." }
+      ] },
+    { "slug": "in-004", "subareaSlug": "comprension-lectora", "topic": "Inference", "passageSlug": "in-p01", "difficulty": "hard",
+      "prompt": "What does Clara mean when she says \"we also built a community\"?",
+      "options": [
+        { "label": "A", "text": "The volunteers constructed a new building for the library.", "isCorrect": false, "explanation": "Incorrect. \"Built\" is used figuratively; no building is mentioned." },
+        { "label": "B", "text": "The members earned money by repairing tools.", "isCorrect": false, "explanation": "Incorrect. Volunteers repair tools, but the text does not mention earnings." },
+        { "label": "C", "text": "The project created stronger relationships among neighbours.", "isCorrect": true, "explanation": "Correct. She refers to the \"unexpected result\": people talk to each other and help one another." }
+      ] },
+    { "slug": "in-005", "subareaSlug": "comprension-lectora", "topic": "Purpose of a message", "passageSlug": "in-p02", "difficulty": "easy",
+      "prompt": "Why is Emma writing to Diego?",
+      "options": [
+        { "label": "A", "text": "To cancel his visit to Toronto.", "isCorrect": false, "explanation": "Incorrect. She is happy that he is coming." },
+        { "label": "B", "text": "To answer his questions and prepare for his stay.", "isCorrect": true, "explanation": "Correct. She replies about the weather, explains the plans and asks about allergies." },
+        { "label": "C", "text": "To invite him to study at her school.", "isCorrect": false, "explanation": "Incorrect. She mentions her own summer classes, not an invitation." }
+      ] },
+    { "slug": "in-006", "subareaSlug": "comprension-lectora", "topic": "Detail", "passageSlug": "in-p02", "difficulty": "easy",
+      "prompt": "What does Emma advise Diego to bring?",
+      "options": [
+        { "label": "A", "text": "A heavy winter coat.", "isCorrect": false, "explanation": "Incorrect. She says he \"won't need anything heavy\"." },
+        { "label": "B", "text": "Camping equipment for the lake.", "isCorrect": false, "explanation": "Incorrect. This is not mentioned." },
+        { "label": "C", "text": "A light jacket.", "isCorrect": true, "explanation": "Correct. Because it can rain suddenly, she suggests a light jacket." }
+      ] },
+    { "slug": "in-007", "subareaSlug": "comprension-lectora", "topic": "Sequence of events", "passageSlug": "in-p02", "difficulty": "medium",
+      "prompt": "When will Emma and Diego explore the city during the week?",
+      "options": [
+        { "label": "A", "text": "In the afternoons.", "isCorrect": true, "explanation": "Correct. Emma has classes in the morning, \"but we can explore the city every afternoon\"." },
+        { "label": "B", "text": "On Saturday morning.", "isCorrect": false, "explanation": "Incorrect. On Saturday they are going to a baseball game." },
+        { "label": "C", "text": "Every morning before her classes.", "isCorrect": false, "explanation": "Incorrect. Her classes are in the morning." }
+      ] },
+    { "slug": "in-008", "subareaSlug": "comprension-lectora", "topic": "Inference", "passageSlug": "in-p02", "difficulty": "medium",
+      "prompt": "Why does Emma's mother want to know about food allergies?",
+      "options": [
+        { "label": "A", "text": "Because the family only eats at restaurants.", "isCorrect": false, "explanation": "Incorrect. Her mother is planning meals at home." },
+        { "label": "B", "text": "So that she can plan suitable meals before Diego arrives.", "isCorrect": true, "explanation": "Correct. Emma writes: \"Let me know before you arrive so she can plan the meals\"." },
+        { "label": "C", "text": "Because Diego's brother has an allergy.", "isCorrect": false, "explanation": "Incorrect. Diego's brother is not mentioned; the little brother is Emma's." }
+      ] },
+    { "slug": "in-009", "subareaSlug": "comprension-lectora", "topic": "Main idea", "passageSlug": "in-p03", "difficulty": "medium",
+      "prompt": "What is the main idea of the text?",
+      "options": [
+        { "label": "A", "text": "Teenagers are tired because they use their phones too much.", "isCorrect": false, "explanation": "Incorrect. Screen use is mentioned only as one small factor at the end." },
+        { "label": "B", "text": "Schools should forbid after-school activities.", "isCorrect": false, "explanation": "Incorrect. The text does not suggest this." },
+        { "label": "C", "text": "Teenagers' sleep patterns have a biological cause that schools could consider.", "isCorrect": true, "explanation": "Correct. The text explains the later release of melatonin and discusses later school start times." }
+      ] },
+    { "slug": "in-010", "subareaSlug": "comprension-lectora", "topic": "Cause and effect", "passageSlug": "in-p03", "difficulty": "medium",
+      "prompt": "According to the text, why don't many teenagers feel tired early in the evening?",
+      "options": [
+        { "label": "A", "text": "Their bodies produce melatonin later than in childhood.", "isCorrect": true, "explanation": "Correct. Melatonin starts \"about two hours later than in childhood\"." },
+        { "label": "B", "text": "They drink too much coffee at school.", "isCorrect": false, "explanation": "Incorrect. Coffee is not mentioned." },
+        { "label": "C", "text": "They sleep for ten hours every afternoon.", "isCorrect": false, "explanation": "Incorrect. The text says they often sleep less than recommended." }
+      ] },
+    { "slug": "in-011", "subareaSlug": "comprension-lectora", "topic": "Vocabulary in context", "passageSlug": "in-p03", "difficulty": "hard",
+      "prompt": "In the third paragraph, the word \"alert\" is closest in meaning to:",
+      "options": [
+        { "label": "A", "text": "worried", "isCorrect": false, "explanation": "Incorrect. The context is positive: students felt better in class." },
+        { "label": "B", "text": "awake and attentive", "isCorrect": true, "explanation": "Correct. After sleeping more, students felt more awake and able to pay attention." },
+        { "label": "C", "text": "angry", "isCorrect": false, "explanation": "Incorrect. Nothing suggests negative emotions." }
+      ] },
+    { "slug": "in-012", "subareaSlug": "comprension-lectora", "topic": "Author's view", "passageSlug": "in-p03", "difficulty": "hard",
+      "prompt": "Which statement best reflects the last paragraph?",
+      "options": [
+        { "label": "A", "text": "Changing school timetables is simple and has no consequences.", "isCorrect": false, "explanation": "Incorrect. It says it \"is not always easy\" because it affects transport and parents' work." },
+        { "label": "B", "text": "Researchers think nothing can be done about teenagers' sleep.", "isCorrect": false, "explanation": "Incorrect. They suggest that small changes can help." },
+        { "label": "C", "text": "Later start times can be difficult, but other small changes may also help.", "isCorrect": true, "explanation": "Correct. It recognises the practical problems and suggests alternatives such as reducing screen use at night." }
+      ] },
+    { "slug": "in-013", "subareaSlug": "comprension-lectora", "topic": "Reading a table", "passageSlug": "in-p04", "difficulty": "easy",
+      "prompt": "On which day is the museum closed?",
+      "options": [
+        { "label": "A", "text": "Sunday", "isCorrect": false, "explanation": "Incorrect. On weekends it opens from 9:00 to 20:00." },
+        { "label": "B", "text": "Monday", "isCorrect": true, "explanation": "Correct. The table shows \"Closed\" for Monday." },
+        { "label": "C", "text": "Wednesday", "isCorrect": false, "explanation": "Incorrect. Wednesday is open, with free entry for students." }
+      ] },
+    { "slug": "in-014", "subareaSlug": "comprension-lectora", "topic": "Applying information", "passageSlug": "in-p04", "difficulty": "medium",
+      "prompt": "A student visits on a Wednesday and shows a student card. How much does the ticket cost?",
+      "options": [
+        { "label": "A", "text": "60 pesos", "isCorrect": false, "explanation": "Incorrect. That is the usual student price, but Wednesdays are free for students." },
+        { "label": "B", "text": "120 pesos", "isCorrect": false, "explanation": "Incorrect. That is the adult price." },
+        { "label": "C", "text": "Nothing", "isCorrect": true, "explanation": "Correct. The notes say: \"Free entry for students on Wednesdays (show your student card)\"." }
+      ] },
+    { "slug": "in-015", "subareaSlug": "comprension-lectora", "topic": "Applying information", "passageSlug": "in-p04", "difficulty": "hard",
+      "prompt": "What is the latest time a visitor can enter on a Saturday?",
+      "options": [
+        { "label": "A", "text": "19:00", "isCorrect": true, "explanation": "Correct. On Saturdays the museum closes at 20:00, and the last entry is one hour before closing." },
+        { "label": "B", "text": "20:00", "isCorrect": false, "explanation": "Incorrect. That is the closing time, not the last entry." },
+        { "label": "C", "text": "17:00", "isCorrect": false, "explanation": "Incorrect. That is the last entry from Tuesday to Friday (closing at 18:00)." }
+      ] },
+    { "slug": "in-016", "subareaSlug": "redaccion-indirecta", "topic": "Present perfect", "difficulty": "easy",
+      "prompt": "Choose the correct option: \"I ________ in this city since 2019.\"",
+      "options": [
+        { "label": "A", "text": "live", "isCorrect": false, "explanation": "Incorrect. With \"since\" + a point in time, English uses the present perfect, not the present simple." },
+        { "label": "B", "text": "have lived", "isCorrect": true, "explanation": "Correct. The present perfect expresses a situation that started in the past and continues now: \"have lived … since 2019\"." },
+        { "label": "C", "text": "am living since", "isCorrect": false, "explanation": "Incorrect. It repeats \"since\" and uses the wrong tense." }
+      ] },
+    { "slug": "in-017", "subareaSlug": "redaccion-indirecta", "topic": "Past simple vs. past continuous", "difficulty": "medium",
+      "prompt": "Choose the correct option: \"While I ________ dinner, the lights went out.\"",
+      "options": [
+        { "label": "A", "text": "was cooking", "isCorrect": true, "explanation": "Correct. The past continuous describes an action in progress that was interrupted by a shorter one (the lights went out)." },
+        { "label": "B", "text": "cooked", "isCorrect": false, "explanation": "Incorrect. With \"while\", the background action normally takes the past continuous." },
+        { "label": "C", "text": "have cooked", "isCorrect": false, "explanation": "Incorrect. The present perfect does not match a finished past situation." }
+      ] },
+    { "slug": "in-018", "subareaSlug": "redaccion-indirecta", "topic": "Comparatives", "difficulty": "easy",
+      "prompt": "Choose the correct sentence.",
+      "options": [
+        { "label": "A", "text": "This book is more interesting that the film.", "isCorrect": false, "explanation": "Incorrect. Comparatives use \"than\", not \"that\"." },
+        { "label": "B", "text": "This book is interestinger than the film.", "isCorrect": false, "explanation": "Incorrect. Long adjectives form the comparative with \"more\"." },
+        { "label": "C", "text": "This book is more interesting than the film.", "isCorrect": true, "explanation": "Correct. \"Interesting\" is a long adjective: \"more interesting than\"." }
+      ] },
+    { "slug": "in-019", "subareaSlug": "redaccion-indirecta", "topic": "First conditional", "difficulty": "medium",
+      "prompt": "Complete the sentence: \"If it ________ tomorrow, we will cancel the picnic.\"",
+      "options": [
+        { "label": "A", "text": "will rain", "isCorrect": false, "explanation": "Incorrect. In the if-clause of a first conditional, English does not use \"will\"." },
+        { "label": "B", "text": "rains", "isCorrect": true, "explanation": "Correct. First conditional: if + present simple, will + base form." },
+        { "label": "C", "text": "rained", "isCorrect": false, "explanation": "Incorrect. The past simple belongs to the second conditional (\"would cancel\")." }
+      ] },
+    { "slug": "in-020", "subareaSlug": "redaccion-indirecta", "topic": "Prepositions of time", "difficulty": "easy",
+      "prompt": "Choose the correct option: \"The meeting starts ________ 9 o'clock ________ Monday.\"",
+      "options": [
+        { "label": "A", "text": "on / at", "isCorrect": false, "explanation": "Incorrect. The prepositions are reversed." },
+        { "label": "B", "text": "in / in", "isCorrect": false, "explanation": "Incorrect. \"In\" is used for months, years and parts of the day." },
+        { "label": "C", "text": "at / on", "isCorrect": true, "explanation": "Correct. We use \"at\" with clock times and \"on\" with days." }
+      ] },
+    { "slug": "in-021", "subareaSlug": "redaccion-indirecta", "topic": "Connectors", "difficulty": "medium",
+      "prompt": "Choose the best connector: \"The tickets were expensive. ________, the concert was sold out.\"",
+      "options": [
+        { "label": "A", "text": "However", "isCorrect": true, "explanation": "Correct. The second idea contrasts with the first: despite the high price, all tickets were sold." },
+        { "label": "B", "text": "Because", "isCorrect": false, "explanation": "Incorrect. \"Because\" introduces a reason and cannot start this sentence alone." },
+        { "label": "C", "text": "For example", "isCorrect": false, "explanation": "Incorrect. The second sentence is not an example of the first." }
+      ] },
+    { "slug": "in-022", "subareaSlug": "redaccion-indirecta", "topic": "Modal verbs", "difficulty": "medium",
+      "prompt": "Choose the correct option: \"You ________ wear a helmet when you ride a motorcycle. It's the law.\"",
+      "options": [
+        { "label": "A", "text": "might", "isCorrect": false, "explanation": "Incorrect. \"Might\" expresses possibility, not obligation." },
+        { "label": "B", "text": "must", "isCorrect": true, "explanation": "Correct. \"Must\" expresses a strong obligation, such as a legal rule." },
+        { "label": "C", "text": "don't have to", "isCorrect": false, "explanation": "Incorrect. It means the action is not necessary, which contradicts \"It's the law\"." }
+      ] },
+    { "slug": "in-023", "subareaSlug": "redaccion-indirecta", "topic": "Relative pronouns", "difficulty": "medium",
+      "prompt": "Choose the correct option: \"The woman ________ lives next door is a doctor.\"",
+      "options": [
+        { "label": "A", "text": "which", "isCorrect": false, "explanation": "Incorrect. \"Which\" is used for things, not people." },
+        { "label": "B", "text": "whose", "isCorrect": false, "explanation": "Incorrect. \"Whose\" expresses possession." },
+        { "label": "C", "text": "who", "isCorrect": true, "explanation": "Correct. \"Who\" introduces a relative clause about a person and acts as its subject." }
+      ] },
+    { "slug": "in-024", "subareaSlug": "redaccion-indirecta", "topic": "Quantifiers", "difficulty": "medium",
+      "prompt": "Choose the correct option: \"There isn't ________ milk left, so I'll buy some.\"",
+      "options": [
+        { "label": "A", "text": "much", "isCorrect": true, "explanation": "Correct. \"Milk\" is uncountable; in negative sentences we use \"much\"." },
+        { "label": "B", "text": "many", "isCorrect": false, "explanation": "Incorrect. \"Many\" is used with countable plural nouns." },
+        { "label": "C", "text": "a few", "isCorrect": false, "explanation": "Incorrect. \"A few\" is used with countable nouns." }
+      ] },
+    { "slug": "in-025", "subareaSlug": "redaccion-indirecta", "topic": "Passive voice", "difficulty": "hard",
+      "prompt": "Choose the passive form of \"The city council built the bridge in 1998.\"",
+      "options": [
+        { "label": "A", "text": "The bridge has built by the city council in 1998.", "isCorrect": false, "explanation": "Incorrect. The passive needs \"be\" + past participle; \"has built\" is active." },
+        { "label": "B", "text": "The bridge was built by the city council in 1998.", "isCorrect": true, "explanation": "Correct. Past simple passive: was/were + past participle (built), with the agent introduced by \"by\"." },
+        { "label": "C", "text": "The bridge built the city council in 1998.", "isCorrect": false, "explanation": "Incorrect. It changes the meaning: the bridge would be the one doing the action." }
+      ] },
+    { "slug": "in-026", "subareaSlug": "redaccion-indirecta", "topic": "Reported speech", "difficulty": "hard",
+      "prompt": "Mark said: \"I am tired.\" Which is the correct reported version?",
+      "options": [
+        { "label": "A", "text": "Mark said that he was tired.", "isCorrect": true, "explanation": "Correct. In reported speech after \"said\", the present simple usually moves back to the past (am → was) and the pronoun changes (I → he)." },
+        { "label": "B", "text": "Mark said that I am tired.", "isCorrect": false, "explanation": "Incorrect. The pronoun must change to refer to Mark." },
+        { "label": "C", "text": "Mark said that he is being tired.", "isCorrect": false, "explanation": "Incorrect. \"Is being tired\" is not natural and the tense is not backshifted." }
+      ] },
+    { "slug": "in-027", "subareaSlug": "redaccion-indirecta", "topic": "Gerunds and infinitives", "difficulty": "medium",
+      "prompt": "Choose the correct option: \"She enjoys ________ in the mountains.\"",
+      "options": [
+        { "label": "A", "text": "to hike", "isCorrect": false, "explanation": "Incorrect. \"Enjoy\" is not followed by the infinitive." },
+        { "label": "B", "text": "hike", "isCorrect": false, "explanation": "Incorrect. The base form cannot follow \"enjoys\"." },
+        { "label": "C", "text": "hiking", "isCorrect": true, "explanation": "Correct. \"Enjoy\" is followed by the -ing form (gerund)." }
+      ] },
+    { "slug": "in-028", "subareaSlug": "redaccion-indirecta", "topic": "Word order in questions", "difficulty": "easy",
+      "prompt": "Which question is correct?",
+      "options": [
+        { "label": "A", "text": "Where you did go last weekend?", "isCorrect": false, "explanation": "Incorrect. The auxiliary must come before the subject." },
+        { "label": "B", "text": "Where did you go last weekend?", "isCorrect": true, "explanation": "Correct. Wh-word + auxiliary (did) + subject + base verb." },
+        { "label": "C", "text": "Where did you went last weekend?", "isCorrect": false, "explanation": "Incorrect. After \"did\", the main verb goes in the base form (go)." }
+      ] },
+    { "slug": "in-029", "subareaSlug": "redaccion-indirecta", "topic": "Formal register", "difficulty": "medium",
+      "prompt": "You are writing an email to apply for a summer job. Which opening is most appropriate?",
+      "options": [
+        { "label": "A", "text": "Hey guys! I want the job, give it to me.", "isCorrect": false, "explanation": "Incorrect. It is too informal and sounds rude in a job application." },
+        { "label": "B", "text": "Dear Ms. Taylor, I am writing to apply for the position of summer assistant.", "isCorrect": true, "explanation": "Correct. It uses a formal greeting and clearly states the purpose of the email." },
+        { "label": "C", "text": "Yo, what's up? Is the job still free?", "isCorrect": false, "explanation": "Incorrect. Slang is not appropriate in formal writing." }
+      ] },
+    { "slug": "in-030", "subareaSlug": "redaccion-indirecta", "topic": "Future forms", "difficulty": "medium",
+      "prompt": "Choose the correct option: \"Look at those dark clouds! It ________ rain.\"",
+      "options": [
+        { "label": "A", "text": "is going to", "isCorrect": true, "explanation": "Correct. \"Be going to\" is used for predictions based on present evidence (the dark clouds)." },
+        { "label": "B", "text": "rains", "isCorrect": false, "explanation": "Incorrect. The present simple does not express this kind of prediction." },
+        { "label": "C", "text": "is raining to", "isCorrect": false, "explanation": "Incorrect. This structure does not exist in English." }
+      ] }
+  ]
+}

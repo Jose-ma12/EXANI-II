@@ -1,0 +1,173 @@
+{
+  "areaSlug": "administracion",
+  "questions": [
+    { "slug": "ad-001", "subareaSlug": "fundamentos", "topic": "Concepto de administración", "difficulty": "easy",
+      "prompt": "¿Cuál es la definición más adecuada de administración?",
+      "options": [
+        { "label": "A", "text": "El proceso de planear, organizar, dirigir y controlar recursos para lograr objetivos de forma eficiente y eficaz.", "isCorrect": true, "explanation": "Correcta. Integra el proceso administrativo, el uso de recursos y la orientación a objetivos, con eficiencia (recursos) y eficacia (resultados)." },
+        { "label": "B", "text": "La actividad de llevar la contabilidad de una empresa.", "isCorrect": false, "explanation": "Incorrecta. La contabilidad es una disciplina auxiliar, no el concepto de administración." },
+        { "label": "C", "text": "La venta de productos para obtener ganancias.", "isCorrect": false, "explanation": "Incorrecta. Describe una función comercial, no la administración en general." }
+      ] },
+    { "slug": "ad-002", "subareaSlug": "fundamentos", "topic": "Eficiencia y eficacia", "difficulty": "medium",
+      "prompt": "Una empresa logra su meta de ventas, pero gasta el doble del presupuesto previsto. Se puede afirmar que fue:",
+      "options": [
+        { "label": "A", "text": "eficiente, pero no eficaz.", "isCorrect": false, "explanation": "Incorrecta. Invierte los conceptos." },
+        { "label": "B", "text": "eficaz, pero no eficiente.", "isCorrect": true, "explanation": "Correcta. Eficacia es alcanzar el objetivo (lo logró); eficiencia es hacerlo con el mejor uso de recursos (gastó de más)." },
+        { "label": "C", "text": "eficiente y eficaz.", "isCorrect": false, "explanation": "Incorrecta. El sobrecosto indica falta de eficiencia." }
+      ] },
+    { "slug": "ad-003", "subareaSlug": "fundamentos", "topic": "Administración científica", "difficulty": "medium",
+      "prompt": "¿Qué autor se asocia con la administración científica, basada en el estudio de tiempos y movimientos?",
+      "options": [
+        { "label": "A", "text": "Henri Fayol", "isCorrect": false, "explanation": "Incorrecta. Fayol desarrolló la teoría clásica, centrada en la estructura y los principios generales de la administración." },
+        { "label": "B", "text": "Elton Mayo", "isCorrect": false, "explanation": "Incorrecta. Mayo se asocia con la escuela de las relaciones humanas." },
+        { "label": "C", "text": "Frederick W. Taylor", "isCorrect": true, "explanation": "Correcta. Taylor propuso estudiar científicamente las tareas para encontrar el método más eficiente de realizarlas." }
+      ] },
+    { "slug": "ad-004", "subareaSlug": "fundamentos", "topic": "Relaciones humanas", "difficulty": "medium",
+      "prompt": "Los experimentos de Hawthorne contribuyeron a la escuela de las relaciones humanas al mostrar que:",
+      "options": [
+        { "label": "A", "text": "la productividad depende solo de las condiciones físicas del trabajo.", "isCorrect": false, "explanation": "Incorrecta. Los estudios mostraron lo contrario: los factores físicos no lo explicaban todo." },
+        { "label": "B", "text": "los factores sociales y psicológicos influyen en la productividad de los trabajadores.", "isCorrect": true, "explanation": "Correcta. La atención recibida, las relaciones de grupo y la motivación afectaban el desempeño." },
+        { "label": "C", "text": "los salarios altos son el único motivador del personal.", "isCorrect": false, "explanation": "Incorrecta. Esa visión corresponde al «hombre económico» de la escuela clásica." }
+      ] },
+    { "slug": "ad-005", "subareaSlug": "fundamentos", "topic": "Principios de Fayol", "difficulty": "hard",
+      "prompt": "Según el principio de unidad de mando de Fayol:",
+      "options": [
+        { "label": "A", "text": "cada empleado debe recibir órdenes de un solo jefe.", "isCorrect": true, "explanation": "Correcta. Recibir instrucciones de varios superiores genera confusión y conflictos de autoridad." },
+        { "label": "B", "text": "todas las decisiones deben tomarlas los empleados por votación.", "isCorrect": false, "explanation": "Incorrecta. No corresponde a ningún principio de Fayol." },
+        { "label": "C", "text": "cada departamento debe tener los mismos objetivos que la competencia.", "isCorrect": false, "explanation": "Incorrecta. El principio se refiere a la autoridad interna, no a la competencia." }
+      ] },
+    { "slug": "ad-006", "subareaSlug": "fundamentos", "topic": "Tipos de empresa", "difficulty": "easy",
+      "prompt": "Una empresa cuyo capital pertenece al Estado y que presta un servicio público se clasifica como empresa:",
+      "options": [
+        { "label": "A", "text": "privada", "isCorrect": false, "explanation": "Incorrecta. Su capital pertenece a particulares." },
+        { "label": "B", "text": "pública", "isCorrect": true, "explanation": "Correcta. Por el origen de su capital, la empresa pública pertenece al Estado y suele atender necesidades colectivas." },
+        { "label": "C", "text": "transnacional", "isCorrect": false, "explanation": "Incorrecta. Esta clasificación alude a operar en varios países, no al origen estatal del capital." }
+      ] },
+    { "slug": "ad-007", "subareaSlug": "fundamentos", "topic": "Áreas funcionales", "difficulty": "easy",
+      "prompt": "¿Qué área funcional de una empresa se encarga del reclutamiento, la selección y la capacitación del personal?",
+      "options": [
+        { "label": "A", "text": "Finanzas", "isCorrect": false, "explanation": "Incorrecta. Gestiona los recursos monetarios." },
+        { "label": "B", "text": "Mercadotecnia", "isCorrect": false, "explanation": "Incorrecta. Se ocupa del mercado, los productos y la promoción." },
+        { "label": "C", "text": "Recursos humanos", "isCorrect": true, "explanation": "Correcta. Recursos humanos administra al personal: reclutamiento, selección, capacitación y relaciones laborales." }
+      ] },
+    { "slug": "ad-008", "subareaSlug": "fundamentos", "topic": "Teoría de sistemas", "difficulty": "hard",
+      "prompt": "Desde el enfoque de sistemas, una organización se concibe como:",
+      "options": [
+        { "label": "A", "text": "un conjunto de partes interrelacionadas que recibe insumos del entorno, los transforma y entrega resultados.", "isCorrect": true, "explanation": "Correcta. La organización es un sistema abierto: entradas, procesos, salidas y retroalimentación en interacción con su ambiente." },
+        { "label": "B", "text": "una estructura cerrada que no depende de su entorno.", "isCorrect": false, "explanation": "Incorrecta. El enfoque de sistemas subraya precisamente la interacción con el entorno." },
+        { "label": "C", "text": "un grupo de personas sin objetivos comunes.", "isCorrect": false, "explanation": "Incorrecta. Todo sistema organizacional se orienta a objetivos." }
+      ] },
+    { "slug": "ad-009", "subareaSlug": "fundamentos", "topic": "Niveles administrativos", "difficulty": "medium",
+      "prompt": "¿Qué nivel administrativo define la misión y las estrategias generales de largo plazo?",
+      "options": [
+        { "label": "A", "text": "El nivel operativo", "isCorrect": false, "explanation": "Incorrecta. Supervisa tareas diarias y concretas." },
+        { "label": "B", "text": "El nivel medio o táctico", "isCorrect": false, "explanation": "Incorrecta. Traduce las estrategias en planes de área." },
+        { "label": "C", "text": "La alta dirección o nivel estratégico", "isCorrect": true, "explanation": "Correcta. La alta dirección fija el rumbo de la organización y las decisiones de mayor alcance." }
+      ] },
+    { "slug": "ad-010", "subareaSlug": "fundamentos", "topic": "Responsabilidad social", "difficulty": "medium",
+      "prompt": "¿Qué acción ejemplifica la responsabilidad social empresarial?",
+      "options": [
+        { "label": "A", "text": "Reducir salarios para aumentar utilidades a corto plazo.", "isCorrect": false, "explanation": "Incorrecta. Afecta a los trabajadores en lugar de considerar su bienestar." },
+        { "label": "B", "text": "Implementar un programa para reducir residuos y apoyar a la comunidad local.", "isCorrect": true, "explanation": "Correcta. La responsabilidad social implica asumir voluntariamente compromisos con el ambiente, los trabajadores y la sociedad." },
+        { "label": "C", "text": "Ocultar información sobre los riesgos de un producto.", "isCorrect": false, "explanation": "Incorrecta. Es una práctica antiética." }
+      ] },
+    { "slug": "ad-011", "subareaSlug": "proceso-administrativo", "topic": "Planeación: misión y visión", "difficulty": "easy",
+      "prompt": "¿Qué diferencia hay entre la misión y la visión de una organización?",
+      "options": [
+        { "label": "A", "text": "La misión describe la razón de ser actual; la visión, lo que se aspira a ser en el futuro.", "isCorrect": true, "explanation": "Correcta. La misión responde a «¿quiénes somos y qué hacemos?»; la visión, a «¿qué queremos llegar a ser?»." },
+        { "label": "B", "text": "La misión enumera las ventas; la visión, los gastos.", "isCorrect": false, "explanation": "Incorrecta. Ambas son declaraciones de propósito, no datos financieros." },
+        { "label": "C", "text": "Son sinónimos y se usan de manera indistinta.", "isCorrect": false, "explanation": "Incorrecta. Tienen funciones distintas en la planeación estratégica." }
+      ] },
+    { "slug": "ad-012", "subareaSlug": "proceso-administrativo", "topic": "Objetivos SMART", "difficulty": "medium",
+      "prompt": "¿Cuál de los siguientes objetivos está mejor formulado?",
+      "options": [
+        { "label": "A", "text": "Mejorar mucho la empresa.", "isCorrect": false, "explanation": "Incorrecta. Es vago: no es medible ni tiene plazo." },
+        { "label": "B", "text": "Aumentar las ventas en línea un 15 % durante el próximo semestre.", "isCorrect": true, "explanation": "Correcta. Es específico (ventas en línea), medible (15 %), alcanzable, relevante y con plazo (un semestre)." },
+        { "label": "C", "text": "Ser los mejores del mundo algún día.", "isCorrect": false, "explanation": "Incorrecta. Es aspiracional, no medible y sin plazo." }
+      ] },
+    { "slug": "ad-013", "subareaSlug": "proceso-administrativo", "topic": "Análisis FODA", "difficulty": "medium",
+      "prompt": "En un análisis FODA, la llegada de un competidor extranjero con precios bajos se clasifica como:",
+      "options": [
+        { "label": "A", "text": "una debilidad", "isCorrect": false, "explanation": "Incorrecta. Las debilidades son factores internos de la empresa." },
+        { "label": "B", "text": "una fortaleza", "isCorrect": false, "explanation": "Incorrecta. Las fortalezas son ventajas internas." },
+        { "label": "C", "text": "una amenaza", "isCorrect": true, "explanation": "Correcta. Es un factor externo que puede afectar negativamente a la empresa." }
+      ] },
+    { "slug": "ad-014", "subareaSlug": "proceso-administrativo", "topic": "Tipos de planes", "difficulty": "medium",
+      "prompt": "Un documento que establece cuánto dinero se asignará a cada departamento durante el año es:",
+      "options": [
+        { "label": "A", "text": "un presupuesto", "isCorrect": true, "explanation": "Correcta. El presupuesto es un plan expresado en términos numéricos, generalmente monetarios, para un periodo determinado." },
+        { "label": "B", "text": "una política", "isCorrect": false, "explanation": "Incorrecta. Una política es una guía general para la toma de decisiones." },
+        { "label": "C", "text": "un procedimiento", "isCorrect": false, "explanation": "Incorrecta. Un procedimiento detalla la secuencia de pasos de una actividad." }
+      ] },
+    { "slug": "ad-015", "subareaSlug": "proceso-administrativo", "topic": "Organización: organigrama", "difficulty": "easy",
+      "prompt": "¿Qué representa un organigrama?",
+      "options": [
+        { "label": "A", "text": "El flujo de efectivo mensual de la empresa.", "isCorrect": false, "explanation": "Incorrecta. Eso es un estado financiero." },
+        { "label": "B", "text": "La estructura de la organización, sus áreas y las líneas de autoridad.", "isCorrect": true, "explanation": "Correcta. El organigrama muestra gráficamente los puestos, las unidades y sus relaciones jerárquicas." },
+        { "label": "C", "text": "La secuencia de pasos para fabricar un producto.", "isCorrect": false, "explanation": "Incorrecta. Eso es un diagrama de flujo del proceso." }
+      ] },
+    { "slug": "ad-016", "subareaSlug": "proceso-administrativo", "topic": "Departamentalización", "difficulty": "medium",
+      "prompt": "Una cadena de tiendas organiza sus áreas en «Región Norte», «Región Centro» y «Región Sur». ¿Qué tipo de departamentalización usa?",
+      "options": [
+        { "label": "A", "text": "Por producto", "isCorrect": false, "explanation": "Incorrecta. Agruparía por líneas de productos." },
+        { "label": "B", "text": "Funcional", "isCorrect": false, "explanation": "Incorrecta. Agruparía por funciones como finanzas o ventas." },
+        { "label": "C", "text": "Geográfica o territorial", "isCorrect": true, "explanation": "Correcta. Agrupa las actividades según la zona donde opera la empresa." }
+      ] },
+    { "slug": "ad-017", "subareaSlug": "proceso-administrativo", "topic": "Tramo de control", "difficulty": "hard",
+      "prompt": "Si una empresa amplía el tramo de control de sus gerentes (más subordinados por jefe), lo más probable es que:",
+      "options": [
+        { "label": "A", "text": "su estructura se vuelva más plana, con menos niveles jerárquicos.", "isCorrect": true, "explanation": "Correcta. Si cada jefe supervisa a más personas, se necesitan menos jefes y menos niveles: la estructura se aplana." },
+        { "label": "B", "text": "aumente el número de niveles jerárquicos.", "isCorrect": false, "explanation": "Incorrecta. Ocurre al reducir el tramo de control." },
+        { "label": "C", "text": "desaparezca la necesidad de supervisión.", "isCorrect": false, "explanation": "Incorrecta. La supervisión continúa, solo que distribuida de otra forma." }
+      ] },
+    { "slug": "ad-018", "subareaSlug": "proceso-administrativo", "topic": "Delegación", "difficulty": "medium",
+      "prompt": "Al delegar una tarea, ¿qué conserva el gerente?",
+      "options": [
+        { "label": "A", "text": "Nada: transfiere toda la responsabilidad al subordinado.", "isCorrect": false, "explanation": "Incorrecta. La responsabilidad final no se delega por completo." },
+        { "label": "B", "text": "Solo la autoridad, pero no la responsabilidad.", "isCorrect": false, "explanation": "Incorrecta. Es al revés: se delega autoridad, pero se conserva la responsabilidad final." },
+        { "label": "C", "text": "La responsabilidad final por los resultados.", "isCorrect": true, "explanation": "Correcta. El gerente otorga autoridad para actuar, pero sigue respondiendo ante sus superiores por el resultado." }
+      ] },
+    { "slug": "ad-019", "subareaSlug": "proceso-administrativo", "topic": "Dirección: liderazgo", "difficulty": "medium",
+      "prompt": "Un líder que consulta al equipo, fomenta la participación y toma decisiones considerando sus opiniones tiene un estilo:",
+      "options": [
+        { "label": "A", "text": "autocrático", "isCorrect": false, "explanation": "Incorrecta. El líder autocrático decide solo y espera obediencia." },
+        { "label": "B", "text": "democrático o participativo", "isCorrect": true, "explanation": "Correcta. Involucra al equipo en el proceso de decisión." },
+        { "label": "C", "text": "laissez-faire", "isCorrect": false, "explanation": "Incorrecta. Este estilo delega casi todo y apenas interviene." }
+      ] },
+    { "slug": "ad-020", "subareaSlug": "proceso-administrativo", "topic": "Motivación: Maslow", "difficulty": "medium",
+      "prompt": "Según la jerarquía de necesidades de Maslow, ¿qué necesidad se encuentra en la cima de la pirámide?",
+      "options": [
+        { "label": "A", "text": "Seguridad", "isCorrect": false, "explanation": "Incorrecta. Es el segundo nivel, después de las fisiológicas." },
+        { "label": "B", "text": "Fisiológicas", "isCorrect": false, "explanation": "Incorrecta. Son la base de la pirámide." },
+        { "label": "C", "text": "Autorrealización", "isCorrect": true, "explanation": "Correcta. La autorrealización (desarrollar el propio potencial) ocupa la cima, tras las fisiológicas, de seguridad, sociales y de estima." }
+      ] },
+    { "slug": "ad-021", "subareaSlug": "proceso-administrativo", "topic": "Motivación: Herzberg", "difficulty": "hard",
+      "prompt": "Según Herzberg, un buen salario y condiciones de trabajo adecuadas son factores:",
+      "options": [
+        { "label": "A", "text": "higiénicos: evitan la insatisfacción, pero por sí solos no motivan.", "isCorrect": true, "explanation": "Correcta. Herzberg distingue factores higiénicos (salario, condiciones) de los motivadores (logro, reconocimiento, responsabilidad)." },
+        { "label": "B", "text": "motivadores: generan la mayor satisfacción.", "isCorrect": false, "explanation": "Incorrecta. Los motivadores son intrínsecos al trabajo, como el logro." },
+        { "label": "C", "text": "irrelevantes para el desempeño.", "isCorrect": false, "explanation": "Incorrecta. Su ausencia provoca insatisfacción." }
+      ] },
+    { "slug": "ad-022", "subareaSlug": "proceso-administrativo", "topic": "Comunicación organizacional", "difficulty": "easy",
+      "prompt": "Cuando un gerente envía instrucciones a su equipo, la comunicación es:",
+      "options": [
+        { "label": "A", "text": "ascendente", "isCorrect": false, "explanation": "Incorrecta. Va de los subordinados hacia los superiores." },
+        { "label": "B", "text": "horizontal", "isCorrect": false, "explanation": "Incorrecta. Ocurre entre personas del mismo nivel." },
+        { "label": "C", "text": "descendente", "isCorrect": true, "explanation": "Correcta. Fluye de los niveles superiores hacia los inferiores." }
+      ] },
+    { "slug": "ad-023", "subareaSlug": "proceso-administrativo", "topic": "Control", "difficulty": "medium",
+      "prompt": "¿Cuál es la secuencia básica del proceso de control?",
+      "options": [
+        { "label": "A", "text": "Establecer estándares, medir el desempeño, compararlo con los estándares y aplicar medidas correctivas.", "isCorrect": true, "explanation": "Correcta. Es el ciclo clásico de control: sin estándares no hay contra qué comparar, y sin corrección el control no sirve." },
+        { "label": "B", "text": "Contratar, capacitar y despedir.", "isCorrect": false, "explanation": "Incorrecta. Son actividades de recursos humanos." },
+        { "label": "C", "text": "Vender, cobrar y facturar.", "isCorrect": false, "explanation": "Incorrecta. Son operaciones comerciales." }
+      ] },
+    { "slug": "ad-024", "subareaSlug": "proceso-administrativo", "topic": "Tipos de control", "difficulty": "hard",
+      "prompt": "Revisar la calidad de la materia prima antes de iniciar la producción es un ejemplo de control:",
+      "options": [
+        { "label": "A", "text": "posterior o de retroalimentación", "isCorrect": false, "explanation": "Incorrecta. Se aplica después de terminar la actividad." },
+        { "label": "B", "text": "preventivo o anticipado", "isCorrect": true, "explanation": "Correcta. Se aplica antes de que inicie el proceso para prevenir problemas." },
+        { "label": "C", "text": "concurrente", "isCorrect": false, "explanation": "Incorrecta. Se aplica mientras la actividad se realiza." }
+      ] }
+  ]
+}
