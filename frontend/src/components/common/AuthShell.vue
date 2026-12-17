@@ -8,14 +8,11 @@ defineProps<{ eyebrow: string; title: string; subtitle: string }>()
       <!-- El logotipo cubre toda la tarjeta; el formulario flota encima -->
       <img src="/jaguar-bg.png" alt="" aria-hidden="true" class="auth-bg-image" />
 
-      <!--
-        The glass panel is always dark, so it carries the `dark` class: every `dark:`
-        utility inside (labels, inputs, PasswordField, errors) applies in both themes.
-      -->
-      <section class="auth-form dark">
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-400">{{ eyebrow }}</p>
-        <h1 class="mt-2 text-2xl font-bold text-slate-100">{{ title }}</h1>
-        <p class="mt-1 text-sm text-slate-300">{{ subtitle }}</p>
+      <!-- Translucent layer so the form stays legible without hiding the jaguar -->
+      <section class="auth-form">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">{{ eyebrow }}</p>
+        <h1 class="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-100">{{ title }}</h1>
+        <p class="mt-1 text-sm text-slate-700 dark:text-slate-300">{{ subtitle }}</p>
         <div class="mt-6">
           <slot />
         </div>
@@ -57,13 +54,24 @@ defineProps<{ eyebrow: string; title: string; subtitle: string }>()
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
+  margin: 0 auto;
   padding: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 1rem;
-  background: rgba(11, 17, 32, 0.72);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.auth-form :deep(input) {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+:where(.dark) .auth-form {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(11, 18, 32, 0.58);
+}
+:where(.dark) .auth-form :deep(input) {
+  background-color: rgba(11, 18, 32, 0.78);
 }
 @media (max-width: 640px) {
   .auth-card {
