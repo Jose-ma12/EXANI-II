@@ -1,0 +1,215 @@
+{
+  "areaSlug": "matematica",
+  "questions": [
+    { "slug": "pm-001", "subareaSlug": "comprension-matematica", "topic": "Fracciones", "difficulty": "easy",
+      "prompt": "¿Cuál es el resultado de $\\frac{3}{4} + \\frac{5}{6}$?",
+      "options": [
+        { "label": "A", "text": "$\\frac{19}{12}$", "isCorrect": true, "explanation": "Correcta. El mínimo común denominador es 12: $\\frac{3}{4} = \\frac{9}{12}$ y $\\frac{5}{6} = \\frac{10}{12}$; entonces $\\frac{9}{12} + \\frac{10}{12} = \\frac{19}{12}$." },
+        { "label": "B", "text": "$\\frac{8}{10}$", "isCorrect": false, "explanation": "Incorrecta. Resulta de sumar numeradores y denominadores por separado, lo cual no es válido." },
+        { "label": "C", "text": "$\\frac{15}{24}$", "isCorrect": false, "explanation": "Incorrecta. Corresponde a multiplicar las fracciones ($\\frac{3 \\cdot 5}{4 \\cdot 6}$), no a sumarlas." }
+      ] },
+    { "slug": "pm-002", "subareaSlug": "comprension-matematica", "topic": "Porcentajes", "difficulty": "easy",
+      "prompt": "¿Cuánto es el 30 % de 250?",
+      "options": [
+        { "label": "A", "text": "$7.5$", "isCorrect": false, "explanation": "Incorrecta. Se obtiene al multiplicar $250 \\times 0.03$, es decir, el 3 %." },
+        { "label": "B", "text": "$75$", "isCorrect": true, "explanation": "Correcta. $30\\% = 0.30$, y $0.30 \\times 250 = 75$." },
+        { "label": "C", "text": "$220$", "isCorrect": false, "explanation": "Incorrecta. Es $250 - 30$: se restó 30 unidades en lugar de calcular el porcentaje." }
+      ] },
+    { "slug": "pm-003", "subareaSlug": "comprension-matematica", "topic": "Jerarquía de operaciones", "difficulty": "medium",
+      "prompt": "Calcula $8 - 2 \\times 3 + 4^2 \\div 2$.",
+      "options": [
+        { "label": "A", "text": "$26$", "isCorrect": false, "explanation": "Incorrecta. Resulta de operar de izquierda a derecha sin respetar la jerarquía: $(8-2) \\times 3 + 16 \\div 2$." },
+        { "label": "B", "text": "$2$", "isCorrect": false, "explanation": "Incorrecta. Omite el término $4^2 \\div 2$." },
+        { "label": "C", "text": "$10$", "isCorrect": true, "explanation": "Correcta. Primero la potencia: $4^2 = 16$. Luego producto y cociente: $2 \\times 3 = 6$ y $16 \\div 2 = 8$. Finalmente $8 - 6 + 8 = 10$." }
+      ] },
+    { "slug": "pm-004", "subareaSlug": "comprension-matematica", "topic": "Ecuaciones lineales", "difficulty": "medium",
+      "prompt": "Resuelve $5x - 7 = 2x + 8$.",
+      "options": [
+        { "label": "A", "text": "$x = 5$", "isCorrect": true, "explanation": "Correcta. Restando $2x$ en ambos lados: $3x - 7 = 8$. Sumando 7: $3x = 15$. Dividiendo entre 3: $x = 5$. Comprobación: $5(5) - 7 = 18 = 2(5) + 8$." },
+        { "label": "B", "text": "$x = 15$", "isCorrect": false, "explanation": "Incorrecta. Es el valor de $3x$; falta dividir entre 3." },
+        { "label": "C", "text": "$x = \\frac{1}{3}$", "isCorrect": false, "explanation": "Incorrecta. Proviene de agrupar mal los términos ($7x = \\ldots$)." }
+      ] },
+    { "slug": "pm-005", "subareaSlug": "comprension-matematica", "topic": "Pendiente de una recta", "difficulty": "medium",
+      "prompt": "¿Cuál es la pendiente de la recta que pasa por los puntos $(1, 2)$ y $(4, 11)$?",
+      "options": [
+        { "label": "A", "text": "$\\frac{1}{3}$", "isCorrect": false, "explanation": "Incorrecta. Es el cociente invertido: $\\frac{\\Delta x}{\\Delta y}$." },
+        { "label": "B", "text": "$3$", "isCorrect": true, "explanation": "Correcta. $m = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{11 - 2}{4 - 1} = \\frac{9}{3} = 3$." },
+        { "label": "C", "text": "$9$", "isCorrect": false, "explanation": "Incorrecta. Es solo el cambio en $y$; falta dividir entre el cambio en $x$." }
+      ] },
+    { "slug": "pm-006", "subareaSlug": "comprension-matematica", "topic": "Evaluación de funciones", "difficulty": "medium",
+      "prompt": "Si $f(x) = 2x^2 - 3x + 1$, ¿cuánto vale $f(-2)$?",
+      "options": [
+        { "label": "A", "text": "$3$", "isCorrect": false, "explanation": "Incorrecta. Se tomó $-3(-2) = -6$; el producto de dos negativos es positivo." },
+        { "label": "B", "text": "$-1$", "isCorrect": false, "explanation": "Incorrecta. Se calculó $2(-2)^2$ como $-8$; el cuadrado de un negativo es positivo." },
+        { "label": "C", "text": "$15$", "isCorrect": true, "explanation": "Correcta. $f(-2) = 2(4) - 3(-2) + 1 = 8 + 6 + 1 = 15$." }
+      ] },
+    { "slug": "pm-007", "subareaSlug": "comprension-matematica", "topic": "Medidas de tendencia central", "difficulty": "easy",
+      "prompt": "¿Cuál es la media aritmética de los datos 4, 7, 7, 9 y 13?",
+      "options": [
+        { "label": "A", "text": "$8$", "isCorrect": true, "explanation": "Correcta. Suma: $4 + 7 + 7 + 9 + 13 = 40$; hay 5 datos, así que la media es $\\frac{40}{5} = 8$." },
+        { "label": "B", "text": "$7$", "isCorrect": false, "explanation": "Incorrecta. 7 es la mediana y la moda, no la media." },
+        { "label": "C", "text": "$9$", "isCorrect": false, "explanation": "Incorrecta. No corresponde a ninguna medida de tendencia central de estos datos." }
+      ] },
+    { "slug": "pm-008", "subareaSlug": "comprension-matematica", "topic": "Probabilidad clásica", "difficulty": "easy",
+      "prompt": "Al lanzar un dado de seis caras, ¿cuál es la probabilidad de obtener un número par mayor que 2?",
+      "options": [
+        { "label": "A", "text": "$\\frac{1}{2}$", "isCorrect": false, "explanation": "Incorrecta. Es la probabilidad de obtener cualquier número par (2, 4 o 6)." },
+        { "label": "B", "text": "$\\frac{1}{3}$", "isCorrect": true, "explanation": "Correcta. Los casos favorables son 4 y 6: 2 de 6 posibles, y $\\frac{2}{6} = \\frac{1}{3}$." },
+        { "label": "C", "text": "$\\frac{2}{3}$", "isCorrect": false, "explanation": "Incorrecta. Corresponde a los números mayores que 2 (3, 4, 5, 6), sin exigir que sean pares." }
+      ] },
+    { "slug": "pm-009", "subareaSlug": "comprension-matematica", "topic": "Área del círculo", "difficulty": "easy",
+      "prompt": "¿Cuál es el área de un círculo de radio $3$ cm?",
+      "options": [
+        { "label": "A", "text": "$6\\pi\\ \\text{cm}^2$", "isCorrect": false, "explanation": "Incorrecta. $2\\pi r = 6\\pi$ es el perímetro (en cm), no el área." },
+        { "label": "B", "text": "$3\\pi\\ \\text{cm}^2$", "isCorrect": false, "explanation": "Incorrecta. Falta elevar el radio al cuadrado." },
+        { "label": "C", "text": "$9\\pi\\ \\text{cm}^2$", "isCorrect": true, "explanation": "Correcta. $A = \\pi r^2 = \\pi (3)^2 = 9\\pi\\ \\text{cm}^2$." }
+      ] },
+    { "slug": "pm-010", "subareaSlug": "comprension-matematica", "topic": "Teorema de Pitágoras", "difficulty": "medium",
+      "prompt": "Los catetos de un triángulo rectángulo miden 9 cm y 12 cm. ¿Cuánto mide la hipotenusa?",
+      "options": [
+        { "label": "A", "text": "$15$ cm", "isCorrect": true, "explanation": "Correcta. $c = \\sqrt{9^2 + 12^2} = \\sqrt{81 + 144} = \\sqrt{225} = 15$ cm." },
+        { "label": "B", "text": "$21$ cm", "isCorrect": false, "explanation": "Incorrecta. Es la suma de los catetos; la hipotenusa no se obtiene sumando." },
+        { "label": "C", "text": "$\\sqrt{63}$ cm", "isCorrect": false, "explanation": "Incorrecta. Resulta de restar los cuadrados ($144 - 81$), procedimiento que se usa para hallar un cateto." }
+      ] },
+    { "slug": "pm-011", "subareaSlug": "comprension-matematica", "topic": "Leyes de los exponentes", "difficulty": "medium",
+      "prompt": "Simplifica $\\dfrac{2^5 \\cdot 2^{-2}}{2^2}$.",
+      "options": [
+        { "label": "A", "text": "$8$", "isCorrect": false, "explanation": "Incorrecta. $8 = 2^3$ es el numerador; falta dividir entre $2^2$." },
+        { "label": "B", "text": "$2$", "isCorrect": true, "explanation": "Correcta. Numerador: $2^{5 + (-2)} = 2^3$. Cociente: $2^{3 - 2} = 2^1 = 2$." },
+        { "label": "C", "text": "$\\frac{1}{2}$", "isCorrect": false, "explanation": "Incorrecta. Equivale a $2^{-1}$; hay un error de signo al restar exponentes." }
+      ] },
+    { "slug": "pm-012", "subareaSlug": "comprension-matematica", "topic": "Factorización", "difficulty": "medium",
+      "prompt": "¿Cuál es la factorización de $x^2 - 5x + 6$?",
+      "options": [
+        { "label": "A", "text": "$(x + 2)(x + 3)$", "isCorrect": false, "explanation": "Incorrecta. Al desarrollarlo se obtiene $x^2 + 5x + 6$: el término lineal tiene signo contrario." },
+        { "label": "B", "text": "$(x - 1)(x - 6)$", "isCorrect": false, "explanation": "Incorrecta. Su producto es 6, pero su suma es $-7$, no $-5$." },
+        { "label": "C", "text": "$(x - 2)(x - 3)$", "isCorrect": true, "explanation": "Correcta. Se buscan dos números cuyo producto sea 6 y cuya suma sea $-5$: $-2$ y $-3$. Comprobación: $(x-2)(x-3) = x^2 - 5x + 6$." }
+      ] },
+    { "slug": "pm-013", "subareaSlug": "comprension-matematica", "topic": "Proporcionalidad inversa", "difficulty": "medium",
+      "prompt": "Tres pintores terminan una barda en 8 días. Si trabajan al mismo ritmo, ¿en cuántos días la terminarían 6 pintores?",
+      "options": [
+        { "label": "A", "text": "4 días", "isCorrect": true, "explanation": "Correcta. Es proporcionalidad inversa: el trabajo total es $3 \\times 8 = 24$ jornadas; con 6 pintores, $\\frac{24}{6} = 4$ días." },
+        { "label": "B", "text": "16 días", "isCorrect": false, "explanation": "Incorrecta. Se aplicó proporcionalidad directa: más pintores no tardan más." },
+        { "label": "C", "text": "6 días", "isCorrect": false, "explanation": "Incorrecta. No se sigue de ninguna relación proporcional entre los datos." }
+      ] },
+    { "slug": "pm-014", "subareaSlug": "comprension-matematica", "topic": "Sistemas de ecuaciones", "difficulty": "hard",
+      "prompt": "Si $x + y = 10$ y $x - y = 4$, ¿cuál es el valor de $x \\cdot y$?",
+      "options": [
+        { "label": "A", "text": "$24$", "isCorrect": false, "explanation": "Incorrecta. Corresponde a $x = 6$, $y = 4$, que no cumple $x - y = 4$." },
+        { "label": "B", "text": "$40$", "isCorrect": false, "explanation": "Incorrecta. Es el producto de los términos independientes ($10 \\times 4$)." },
+        { "label": "C", "text": "$21$", "isCorrect": true, "explanation": "Correcta. Sumando las ecuaciones: $2x = 14$, así que $x = 7$; luego $y = 10 - 7 = 3$. Entonces $x \\cdot y = 21$." }
+      ] },
+    { "slug": "pm-015", "subareaSlug": "comprension-matematica", "topic": "Funciones a partir de tablas", "difficulty": "medium",
+      "prompt": "¿Qué función describe los valores de la tabla? <table><thead><tr><th>$x$</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody><tr><td>$y$</td><td>1</td><td>3</td><td>5</td><td>7</td></tr></tbody></table>",
+      "options": [
+        { "label": "A", "text": "$y = x + 2$", "isCorrect": false, "explanation": "Incorrecta. Para $x = 0$ daría $y = 2$, pero la tabla indica 1." },
+        { "label": "B", "text": "$y = 2x + 1$", "isCorrect": true, "explanation": "Correcta. $y$ aumenta 2 por cada unidad de $x$ (pendiente 2) y vale 1 cuando $x = 0$ (ordenada al origen). Comprobación: $x = 3 \\Rightarrow 2(3) + 1 = 7$." },
+        { "label": "C", "text": "$y = 3x$", "isCorrect": false, "explanation": "Incorrecta. Para $x = 0$ daría 0, y para $x = 1$ daría 3, pero en $x = 2$ daría 6 y no 5." }
+      ] },
+    { "slug": "pm-016", "subareaSlug": "comprension-matematica", "topic": "Probabilidad de eventos compuestos", "difficulty": "hard",
+      "prompt": "Se lanzan dos monedas al aire. ¿Cuál es la probabilidad de obtener al menos un sol?",
+      "options": [
+        { "label": "A", "text": "$\\frac{1}{2}$", "isCorrect": false, "explanation": "Incorrecta. Es la probabilidad de obtener exactamente un sol (SA o AS)." },
+        { "label": "B", "text": "$\\frac{1}{4}$", "isCorrect": false, "explanation": "Incorrecta. Es la probabilidad de obtener dos soles o de no obtener ninguno." },
+        { "label": "C", "text": "$\\frac{3}{4}$", "isCorrect": true, "explanation": "Correcta. El espacio muestral es {SS, SA, AS, AA}. El complemento de «al menos un sol» es AA, con probabilidad $\\frac{1}{4}$; por tanto $1 - \\frac{1}{4} = \\frac{3}{4}$." }
+      ] },
+    { "slug": "pm-017", "subareaSlug": "comprension-matematica", "topic": "Ángulos", "difficulty": "easy",
+      "prompt": "¿Cuánto mide el ángulo suplementario de uno de $65^\\circ$?",
+      "options": [
+        { "label": "A", "text": "$115^\\circ$", "isCorrect": true, "explanation": "Correcta. Dos ángulos suplementarios suman $180^\\circ$: $180^\\circ - 65^\\circ = 115^\\circ$." },
+        { "label": "B", "text": "$25^\\circ$", "isCorrect": false, "explanation": "Incorrecta. Es el complementario, que completa $90^\\circ$." },
+        { "label": "C", "text": "$295^\\circ$", "isCorrect": false, "explanation": "Incorrecta. Es lo que falta para $360^\\circ$ (ángulo conjugado)." }
+      ] },
+    { "slug": "pm-018", "subareaSlug": "comprension-matematica", "topic": "Ecuaciones cuadráticas", "difficulty": "medium",
+      "prompt": "¿Cuáles son las soluciones de $x^2 - 9 = 0$?",
+      "options": [
+        { "label": "A", "text": "$x = 9$ y $x = -9$", "isCorrect": false, "explanation": "Incorrecta. Al sustituir 9: $81 - 9 \\neq 0$." },
+        { "label": "B", "text": "$x = 3$ y $x = -3$", "isCorrect": true, "explanation": "Correcta. $x^2 = 9 \\Rightarrow x = \\pm\\sqrt{9} = \\pm 3$; también puede verse como $(x-3)(x+3) = 0$." },
+        { "label": "C", "text": "Solo $x = 3$", "isCorrect": false, "explanation": "Incorrecta. Omite la raíz negativa: $(-3)^2 = 9$ también cumple." }
+      ] },
+    { "slug": "pm-019", "subareaSlug": "matematizacion", "topic": "Descuentos", "difficulty": "easy",
+      "prompt": "Un teléfono cuesta 4 500 pesos y tiene un descuento del 20 %. ¿Cuál es su precio final?",
+      "options": [
+        { "label": "A", "text": "900 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el monto del descuento, no el precio final." },
+        { "label": "B", "text": "4 480 pesos", "isCorrect": false, "explanation": "Incorrecta. Se restaron 20 pesos en lugar del 20 %." },
+        { "label": "C", "text": "3 600 pesos", "isCorrect": true, "explanation": "Correcta. Descuento: $0.20 \\times 4500 = 900$. Precio final: $4500 - 900 = 3600$ pesos; equivale a pagar el 80 %: $0.80 \\times 4500$." }
+      ] },
+    { "slug": "pm-020", "subareaSlug": "matematizacion", "topic": "Descuentos sucesivos", "difficulty": "medium",
+      "prompt": "Una tienda rebaja un artículo de 1 000 pesos un 20 % y, sobre el nuevo precio, aplica otro 10 %. ¿Cuánto se paga?",
+      "options": [
+        { "label": "A", "text": "700 pesos", "isCorrect": false, "explanation": "Incorrecta. Supone que los descuentos se suman (30 %), pero el segundo se aplica sobre un precio ya rebajado." },
+        { "label": "B", "text": "720 pesos", "isCorrect": true, "explanation": "Correcta. Primer descuento: $1000 \\times 0.80 = 800$. Segundo: $800 \\times 0.90 = 720$ pesos." },
+        { "label": "C", "text": "780 pesos", "isCorrect": false, "explanation": "Incorrecta. No corresponde a la aplicación correcta de los porcentajes." }
+      ] },
+    { "slug": "pm-021", "subareaSlug": "matematizacion", "topic": "Modelos lineales", "difficulty": "medium",
+      "prompt": "Un taxi cobra 35 pesos de banderazo más 12 pesos por kilómetro. ¿Cuánto cuesta un viaje de 8 km?",
+      "options": [
+        { "label": "A", "text": "131 pesos", "isCorrect": true, "explanation": "Correcta. El modelo es $C = 35 + 12k$. Para $k = 8$: $C = 35 + 96 = 131$ pesos." },
+        { "label": "B", "text": "376 pesos", "isCorrect": false, "explanation": "Incorrecta. Se multiplicó el banderazo por los kilómetros: $(35 + 12) \\times 8$." },
+        { "label": "C", "text": "96 pesos", "isCorrect": false, "explanation": "Incorrecta. Omite el banderazo de 35 pesos." }
+      ] },
+    { "slug": "pm-022", "subareaSlug": "matematizacion", "topic": "Velocidad y tiempo", "difficulty": "easy",
+      "prompt": "Un autobús recorre 240 km en 3 horas. Si mantiene la misma velocidad, ¿cuánto tardará en recorrer 400 km?",
+      "options": [
+        { "label": "A", "text": "4 h 30 min", "isCorrect": false, "explanation": "Incorrecta. A 80 km/h, en 4.5 h recorrería 360 km." },
+        { "label": "B", "text": "6 horas", "isCorrect": false, "explanation": "Incorrecta. En 6 h recorrería 480 km." },
+        { "label": "C", "text": "5 horas", "isCorrect": true, "explanation": "Correcta. Velocidad: $\\frac{240}{3} = 80$ km/h. Tiempo: $t = \\frac{400}{80} = 5$ horas." }
+      ] },
+    { "slug": "pm-023", "subareaSlug": "matematizacion", "topic": "Promedios", "difficulty": "hard",
+      "prompt": "Ana obtuvo 7, 8 y 9 en tres exámenes. ¿Qué calificación necesita en el cuarto para que su promedio sea 8.5?",
+      "options": [
+        { "label": "A", "text": "$8.5$", "isCorrect": false, "explanation": "Incorrecta. Con 8.5, el promedio sería $\\frac{32.5}{4} = 8.125$." },
+        { "label": "B", "text": "$10$", "isCorrect": true, "explanation": "Correcta. Para promediar 8.5 en 4 exámenes la suma debe ser $4 \\times 8.5 = 34$. Ya tiene $7 + 8 + 9 = 24$, así que necesita $34 - 24 = 10$." },
+        { "label": "C", "text": "$9$", "isCorrect": false, "explanation": "Incorrecta. Con 9 el promedio sería $\\frac{33}{4} = 8.25$." }
+      ] },
+    { "slug": "pm-024", "subareaSlug": "matematizacion", "topic": "Perímetro y área", "difficulty": "medium",
+      "prompt": "Un jardín rectangular tiene 36 m de perímetro y su largo es el doble de su ancho. ¿Cuál es su área?",
+      "options": [
+        { "label": "A", "text": "$81\\ \\text{m}^2$", "isCorrect": false, "explanation": "Incorrecta. Corresponde a un cuadrado de 9 m de lado, que no cumple la condición del largo." },
+        { "label": "B", "text": "$72\\ \\text{m}^2$", "isCorrect": true, "explanation": "Correcta. Si el ancho es $a$, el largo es $2a$: $2(a + 2a) = 36 \\Rightarrow 6a = 36 \\Rightarrow a = 6$. Largo: 12 m. Área: $6 \\times 12 = 72\\ \\text{m}^2$." },
+        { "label": "C", "text": "$36\\ \\text{m}^2$", "isCorrect": false, "explanation": "Incorrecta. Confunde el perímetro con el área." }
+      ] },
+    { "slug": "pm-025", "subareaSlug": "matematizacion", "topic": "Crecimiento exponencial", "difficulty": "hard",
+      "prompt": "Un cultivo inicia con 500 bacterias y su población se duplica cada 3 horas. ¿Cuántas bacterias habrá después de 12 horas?",
+      "options": [
+        { "label": "A", "text": "$8\\,000$", "isCorrect": true, "explanation": "Correcta. En 12 h hay $\\frac{12}{3} = 4$ duplicaciones: $500 \\cdot 2^4 = 500 \\cdot 16 = 8\\,000$." },
+        { "label": "B", "text": "$4\\,000$", "isCorrect": false, "explanation": "Incorrecta. Considera solo 3 duplicaciones ($500 \\cdot 2^3$)." },
+        { "label": "C", "text": "$2\\,000$", "isCorrect": false, "explanation": "Incorrecta. Multiplica 500 por 4, como si el crecimiento fuera lineal." }
+      ] },
+    { "slug": "pm-026", "subareaSlug": "matematizacion", "topic": "Probabilidad con frecuencias", "difficulty": "medium",
+      "prompt": "En un grupo de 40 estudiantes, 18 prefieren futbol, 12 basquetbol y el resto voleibol. Si se elige un estudiante al azar, ¿cuál es la probabilidad de que prefiera voleibol?",
+      "options": [
+        { "label": "A", "text": "$\\frac{1}{3}$", "isCorrect": false, "explanation": "Incorrecta. Se dividió 10 entre 30 en lugar de entre el total de 40." },
+        { "label": "B", "text": "$\\frac{5}{9}$", "isCorrect": false, "explanation": "Incorrecta. Se comparó con quienes prefieren futbol ($\\frac{10}{18}$)." },
+        { "label": "C", "text": "$\\frac{1}{4}$", "isCorrect": true, "explanation": "Correcta. Prefieren voleibol $40 - 18 - 12 = 10$ estudiantes. Probabilidad: $\\frac{10}{40} = \\frac{1}{4}$." }
+      ] },
+    { "slug": "pm-027", "subareaSlug": "matematizacion", "topic": "Desigualdades", "difficulty": "hard",
+      "prompt": "El plan A de telefonía cuesta 200 pesos al mes más 2 pesos por minuto; el plan B cuesta 350 pesos fijos. ¿A partir de cuántos minutos al mes conviene el plan B?",
+      "options": [
+        { "label": "A", "text": "Más de 75 minutos", "isCorrect": true, "explanation": "Correcta. B conviene si $200 + 2m > 350 \\Rightarrow 2m > 150 \\Rightarrow m > 75$. En 75 minutos ambos cuestan 350 pesos." },
+        { "label": "B", "text": "Más de 175 minutos", "isCorrect": false, "explanation": "Incorrecta. Resulta de dividir 350 entre 2 sin restar el cargo fijo del plan A." },
+        { "label": "C", "text": "Más de 150 minutos", "isCorrect": false, "explanation": "Incorrecta. 150 es la diferencia en pesos ($350 - 200$), no la cantidad de minutos." }
+      ] },
+    { "slug": "pm-028", "subareaSlug": "matematizacion", "topic": "Escalas", "difficulty": "medium",
+      "prompt": "En un mapa con escala 1 : 50 000, dos pueblos están separados por 6 cm. ¿Cuál es la distancia real?",
+      "options": [
+        { "label": "A", "text": "300 m", "isCorrect": false, "explanation": "Incorrecta. Hay un error en la conversión de unidades ($300\\,000$ cm son 3 000 m)." },
+        { "label": "B", "text": "3 km", "isCorrect": true, "explanation": "Correcta. $6 \\times 50\\,000 = 300\\,000$ cm. Como $1\\text{ km} = 100\\,000$ cm, la distancia es 3 km." },
+        { "label": "C", "text": "30 km", "isCorrect": false, "explanation": "Incorrecta. Equivaldría a $3\\,000\\,000$ cm, diez veces más." }
+      ] },
+    { "slug": "pm-029", "subareaSlug": "matematizacion", "topic": "Razones", "difficulty": "easy",
+      "prompt": "Una receta usa 3 tazas de harina por cada 2 de leche. Si se usan 9 tazas de harina, ¿cuántas de leche se necesitan?",
+      "options": [
+        { "label": "A", "text": "6 tazas", "isCorrect": true, "explanation": "Correcta. La harina se triplicó ($9 = 3 \\times 3$), así que la leche también: $2 \\times 3 = 6$ tazas." },
+        { "label": "B", "text": "8 tazas", "isCorrect": false, "explanation": "Incorrecta. Se sumó la diferencia ($9 - 3 = 6$) a la leche en lugar de mantener la razón." },
+        { "label": "C", "text": "4.5 tazas", "isCorrect": false, "explanation": "Incorrecta. Resulta de dividir $9$ entre 2, sin considerar la razón 3 : 2." }
+      ] },
+    { "slug": "pm-030", "subareaSlug": "matematizacion", "topic": "Volumen", "difficulty": "hard",
+      "prompt": "Un tinaco cilíndrico mide 1 m de radio y 2 m de altura. ¿Cuántos litros caben aproximadamente? (Usa $\\pi \\approx 3.1416$ y $1\\ \\text{m}^3 = 1000$ L.)",
+      "options": [
+        { "label": "A", "text": "Aproximadamente 628 L", "isCorrect": false, "explanation": "Incorrecta. Hay un error de conversión: se dividió entre 10 de más." },
+        { "label": "B", "text": "Aproximadamente 12 566 L", "isCorrect": false, "explanation": "Incorrecta. Corresponde a intercambiar radio y altura: $\\pi \\times 2^2 \\times 1 \\approx 12.566\\ \\text{m}^3$." },
+        { "label": "C", "text": "Aproximadamente 6 283 L", "isCorrect": true, "explanation": "Correcta. $V = \\pi r^2 h = 3.1416 \\times 1^2 \\times 2 \\approx 6.283\\ \\text{m}^3$, que equivale a unos $6\\,283$ L." }
+      ] }
+  ]
+}

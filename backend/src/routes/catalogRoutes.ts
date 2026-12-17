@@ -1,15 +1,14 @@
 import { Router } from 'express'
-import { sqlite } from '../db/index.js'
+import { getBank } from '../services/bank.js'
 
 export const catalogRoutes = Router()
 
-catalogRoutes.get('/catalog', (_req, res) => {
-  const areas = sqlite.prepare(`SELECT * FROM areas ORDER BY sort_order, id`).all() as any[]
-  const subareas = sqlite.prepare(`SELECT * FROM subareas ORDER BY area_id, sort_order, id`).all() as any[]
-  const counts = sqlite.prepare(`SELECT area_id, COUNT(*) as available FROM questions WHERE status = 'active' GROUP BY area_id`).all() as any[]
-  const countMap = new Map<number, number>(counts.map((c) => [c.area_id, c.available]))
+// Served entirely from the in-memory bank: zero Firestore reads per request
+catalogRoutes.get('/catalog', async (_req, res) => {
+  const bank = await getBank()
+  const countMap = bank.activeCountByArea()
 
-  const payload = areas.map((a) => ({
+  const payload = bank.areas.map((a) => ({
     id: a.slug,
     slug: a.slug,
     name: a.name,
@@ -20,8 +19,8 @@ catalogRoutes.get('/catalog', (_req, res) => {
     isDiagnostic: !!a.is_diagnostic,
     questionQuota: a.question_quota,
     description: a.description,
-    availableQuestions: countMap.get(a.id) ?? 0,
-    breakdown: subareas.filter((s) => s.area_id === a.id).map((s) => ({ label: s.name, slug: s.slug, count: s.question_quota })),
+    availableQuestions: countMap.get(a.slug) ?? 0,
+    breakdown: a.subareas.map((s) => ({ label: s.name, slug: s.slug, count: s.question_quota })),
   }))
 
   res.json({

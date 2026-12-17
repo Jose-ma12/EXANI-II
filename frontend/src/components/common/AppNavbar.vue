@@ -1,75 +1,122 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
-import { GraduationCap, LogOut, Moon, Sun, UserRound } from '@lucide/vue'
+import { ChevronDown, GraduationCap, LogOut, Moon, Sun } from '@lucide/vue'
 import { useAuthStore } from '../../stores/authStore'
 import { useExamStore } from '../../stores/examStore'
+import { roleLabel, userInitials } from '../../utils/user'
 
 const auth = useAuthStore()
 const exam = useExamStore()
 const route = useRoute()
 const router = useRouter()
 
+const menuOpen = ref(false)
+const menuRoot = ref<HTMLElement | null>(null)
+
 const isExamActive = computed(() => route.name === 'exam' && !!exam.attempt && (exam.attempt.status === 'active' || exam.attempt.status === 'paused'))
+const initials = computed(() => userInitials(auth.user?.name))
+
+const links = computed(() => [
+  { to: '/', label: 'Inicio', exact: true },
+  { to: '/historial', label: 'Historial', exact: false },
+  { to: '/perfil', label: 'Perfil', exact: false },
+  ...(auth.isEditor ? [{ to: '/admin', label: 'Admin', exact: false }] : []),
+])
+
+// Guests only ever see the link to the opposite auth screen (keeping ?redirect)
+const guestLink = computed(() => route.name === 'login'
+  ? { to: { name: 'register', query: route.query }, label: 'Crear cuenta' }
+  : { to: { name: 'login', query: route.name === 'register' ? route.query : {} }, label: 'Iniciar sesión' })
 
 async function logout() {
+  menuOpen.value = false
   exam.clearForLogout()
   await auth.logout()
-  await router.push('/')
+  await router.push({ name: 'login' })
 }
+
+function onDocumentClick(e: MouseEvent) {
+  if (menuOpen.value && menuRoot.value && !menuRoot.value.contains(e.target as Node)) menuOpen.value = false
+}
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape') menuOpen.value = false
+}
+onMounted(() => {
+  document.addEventListener('click', onDocumentClick)
+  document.addEventListener('keydown', onKeydown)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('click', onDocumentClick)
+  document.removeEventListener('keydown', onKeydown)
+})
+watch(() => route.fullPath, () => { menuOpen.value = false })
 </script>
 
 <template>
-  <header class="border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-      <div class="flex items-center gap-3">
-        <RouterLink to="/" class="flex items-center gap-3">
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
+    <div class="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-6">
+        <RouterLink :to="auth.isAuthenticated ? '/' : { name: 'login' }" class="flex items-center gap-3">
           <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-700 text-white">
             <GraduationCap class="h-5 w-5" />
           </div>
-          <div class="leading-tight">
+          <div class="hidden leading-tight sm:block">
             <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">Práctica EXANI-II</p>
             <p class="text-sm font-bold text-slate-900 dark:text-slate-100">Simulador</p>
           </div>
         </RouterLink>
-        <nav v-if="!isExamActive" class="ml-2 hidden items-center gap-1 md:flex">
-          <RouterLink to="/" class="nav-link" active-class="nav-link-active">Inicio</RouterLink>
-          <RouterLink v-if="auth.isAuthenticated" to="/historial" class="nav-link" active-class="nav-link-active">Historial</RouterLink>
-          <RouterLink v-if="auth.isAuthenticated" to="/perfil" class="nav-link" active-class="nav-link-active">Perfil</RouterLink>
-          <RouterLink v-if="auth.isEditor" to="/admin" class="nav-link" active-class="nav-link-active">Admin</RouterLink>
+        <nav v-if="auth.isAuthenticated && !isExamActive" class="hidden items-center gap-5 md:flex" aria-label="Principal">
+          <RouterLink v-for="l in links" :key="l.to" :to="l.to" class="nav-link" :exact-active-class="l.exact ? 'nav-link-active' : ''" :active-class="l.exact ? '' : 'nav-link-active'">{{ l.label }}</RouterLink>
         </nav>
       </div>
 
       <div class="flex items-center gap-2">
-        <button type="button" class="icon-btn" :title="exam.darkMode ? 'Modo claro' : 'Modo oscuro'" @click="exam.toggleDarkMode()">
+        <button type="button" class="icon-btn" :aria-label="exam.darkMode ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'" :title="exam.darkMode ? 'Modo claro' : 'Modo oscuro'" @click="exam.toggleDarkMode()">
           <Sun v-if="exam.darkMode" class="h-4 w-4" />
           <Moon v-else class="h-4 w-4" />
         </button>
 
-        <template v-if="!isExamActive">
-          <template v-if="auth.isAuthenticated">
-            <RouterLink to="/perfil" class="hidden items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 sm:inline-flex">
-              <UserRound class="h-4 w-4" />
-              <span class="max-w-[140px] truncate">{{ auth.user?.name }}</span>
-            </RouterLink>
-            <button type="button" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800" @click="logout">
-              <LogOut class="h-4 w-4" /><span class="hidden sm:inline">Salir</span>
-            </button>
-          </template>
-          <template v-else>
-            <RouterLink to="/login" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Iniciar sesión</RouterLink>
-            <RouterLink to="/registro" class="rounded-lg bg-teal-700 px-3 py-2 text-sm font-semibold text-white hover:bg-teal-800">Crear cuenta</RouterLink>
-          </template>
-        </template>
-        <span v-else class="rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">Examen en curso</span>
+        <span v-if="isExamActive" class="rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">Examen en curso</span>
+
+        <div v-else-if="auth.isAuthenticated" ref="menuRoot" class="relative">
+          <button
+            type="button"
+            class="flex items-center gap-2 rounded-xl border border-slate-200 py-1 pl-1 pr-2 text-left hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+            aria-haspopup="menu"
+            :aria-expanded="menuOpen"
+            @click="menuOpen = !menuOpen"
+          >
+            <span class="avatar">{{ initials }}</span>
+            <span class="hidden max-w-[160px] leading-tight sm:block">
+              <span class="block truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{{ auth.user?.name }}</span>
+              <span class="block text-[11px] text-slate-500 dark:text-slate-400">{{ roleLabel(auth.user?.role) }}</span>
+            </span>
+            <ChevronDown class="h-4 w-4 text-slate-500 transition" :class="menuOpen ? 'rotate-180' : ''" />
+          </button>
+
+          <div v-if="menuOpen" role="menu" class="absolute right-0 mt-2 w-64 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900">
+            <div class="flex items-center gap-3 border-b border-slate-100 px-4 py-3 dark:border-slate-800">
+              <span class="avatar">{{ initials }}</span>
+              <div class="min-w-0">
+                <p class="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{{ auth.user?.name }}</p>
+                <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ auth.user?.email }} · {{ roleLabel(auth.user?.role) }}</p>
+              </div>
+            </div>
+            <div class="py-1">
+              <button type="button" role="menuitem" class="menu-item w-full text-rose-700 dark:text-rose-300" @click="logout"><LogOut class="h-4 w-4" />Cerrar sesión</button>
+            </div>
+          </div>
+        </div>
+
+        <RouterLink v-else :to="guestLink.to" class="whitespace-nowrap rounded-lg bg-teal-700 px-3 py-2 text-sm font-semibold text-white hover:bg-teal-800">{{ guestLink.label }}</RouterLink>
       </div>
     </div>
-    <nav v-if="!isExamActive && auth.isAuthenticated" class="border-t border-slate-100 px-4 py-2 dark:border-slate-800 md:hidden">
-      <div class="mx-auto flex max-w-7xl gap-2 overflow-x-auto">
-        <RouterLink to="/" class="nav-link" active-class="nav-link-active">Inicio</RouterLink>
-        <RouterLink to="/historial" class="nav-link" active-class="nav-link-active">Historial</RouterLink>
-        <RouterLink to="/perfil" class="nav-link" active-class="nav-link-active">Perfil</RouterLink>
-        <RouterLink v-if="auth.isEditor" to="/admin" class="nav-link" active-class="nav-link-active">Admin</RouterLink>
+
+    <!-- Móvil: los enlaces principales siguen visibles en una segunda fila -->
+    <nav v-if="auth.isAuthenticated && !isExamActive" class="border-t border-slate-100 px-4 dark:border-slate-800 md:hidden" aria-label="Principal (móvil)">
+      <div class="mx-auto flex max-w-[1320px] gap-5 overflow-x-auto">
+        <RouterLink v-for="l in links" :key="l.to" :to="l.to" class="nav-link whitespace-nowrap py-2" :exact-active-class="l.exact ? 'nav-link-active' : ''" :active-class="l.exact ? '' : 'nav-link-active'">{{ l.label }}</RouterLink>
       </div>
     </nav>
   </header>
@@ -77,7 +124,10 @@ async function logout() {
 
 <style scoped>
 @reference "../../style.css";
-.nav-link { @apply rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white; }
-.nav-link-active { @apply bg-teal-50 text-teal-800 dark:bg-teal-950/30 dark:text-teal-300; }
-.icon-btn { @apply inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200; }
+/* Discreet text links: they must not compete with the solid action button */
+.nav-link { @apply border-b-2 border-transparent py-1 text-sm font-medium text-slate-600 transition hover:text-slate-900 dark:text-slate-300 dark:hover:text-white; }
+.nav-link-active { @apply border-teal-600 text-slate-900 dark:border-teal-400 dark:text-white; }
+.icon-btn { @apply inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700; }
+.avatar { @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-xs font-bold text-white dark:bg-teal-600; }
+.menu-item { @apply flex items-center gap-2.5 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800; }
 </style>

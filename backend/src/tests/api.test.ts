@@ -1,7 +1,8 @@
-import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import request from 'supertest'
 
-process.env.DATABASE_URL = ':memory:'
+// In-memory Firestore: the tests never touch a real Firebase project
+process.env.FIRESTORE_IN_MEMORY = 'true'
 process.env.NODE_ENV = 'test'
 process.env.ADMIN_API_KEY = 'test-admin-key'
 process.env.SESSION_COOKIE_NAME = 'exani_session_test'
@@ -12,22 +13,33 @@ process.env.SEED_STUDENT_EMAIL = 'student@test.local'
 process.env.SEED_STUDENT_PASSWORD = 'Test-Student-Pass-9'
 
 const { createApp } = await import('../app.js')
-const { initDb, sqlite } = await import('../db/index.js')
+const { db } = await import('../db/firebase.js')
 const { runSeed } = await import('../db/seed.js')
+const { loadQuestionBank } = await import('../db/questionBank.js')
+const { uploadQuestionBank } = await import('../services/bankSeeder.js')
+const { getBank } = await import('../services/bank.js')
+const { invalidateSessionCache } = await import('../middleware/auth.js')
+const { env } = await import('../config/env.js')
+const memory = db as unknown as import('../db/memoryFirestore.js').MemoryFirestore
 
 const app = createApp()
 
-function resetData() {
-  sqlite.exec(`
-    DELETE FROM attempt_questions;
-    DELETE FROM exam_attempts;
-    DELETE FROM question_reports;
-    DELETE FROM sessions;
-    DELETE FROM users;
-  `)
-  // reseed users only
-  runSeed()
+async function resetData() {
+  // user data only; the catalog and the question bank stay loaded
+  for (const name of ['users', 'user_emails', 'sessions', 'attempts', 'question_reports', 'counters']) memory.store.collections.delete(name)
+  invalidateSessionCache()
+  await runSeed()
+  await loadCorrectLabels()
 }
+
+// Correct answers, refreshed before each test so correctLabel() can stay synchronous
+const correctLabels = new Map<string, string>()
+async function loadCorrectLabels() {
+  correctLabels.clear()
+  for (const q of (await getBank()).questions.values()) correctLabels.set(q.slug, q.options.find((o) => o.is_correct)!.label)
+}
+
+const attemptRef = (id: string) => db.collection('attempts').doc(id)
 
 async function registerAgent(name: string, email: string, password: string) {
   const agent = request.agent(app)
@@ -41,22 +53,39 @@ async function loginAgent(email: string, password: string) {
   return { agent, res }
 }
 
-beforeAll(() => {
-  initDb()
-  runSeed()
+beforeAll(async () => {
+  await runSeed()
+  const bank = loadQuestionBank()
+  expect(bank.errors).toEqual([])
+  await uploadQuestionBank(bank)
 })
 
-beforeEach(() => {
-  resetData()
+beforeEach(async () => {
+  await resetData()
+})
+
+afterAll(() => {
+  memory.clear()
 })
 
 describe('catalog & health', () => {
-  it('GET /api/health returns counts', async () => {
+  it('GET /api/health answers without reading Firestore', async () => {
+    const before = memory.readCount
     const res = await request(app).get('/api/health')
     expect(res.status).toBe(200)
     expect(res.body.ok).toBe(true)
-    expect(res.body.questionsLoaded).toBeGreaterThanOrEqual(18)
-    expect(res.body.areasLoaded).toBeGreaterThanOrEqual(22)
+    expect(res.body.datastore).toBe('memory')
+    expect(memory.readCount).toBe(before)
+  })
+
+  it('catalog and exam building are served from the in-memory bank', async () => {
+    await request(app).get('/api/catalog')
+    const before = memory.readCount
+    const res = await request(app).get('/api/catalog')
+    expect(memory.readCount).toBe(before)
+    for (const m of [...res.body.areas, res.body.englishArea, ...res.body.modules]) {
+      expect(m.availableQuestions).toBeGreaterThanOrEqual(m.questionQuota)
+    }
   })
 
   it('GET /api/catalog returns areas, modules and availability', async () => {
@@ -218,7 +247,7 @@ describe('attempt lifecycle & security (anti-fuga)', () => {
     const { agent } = await registerAgent('S3', 's3@test.local', 'Password123!')
     const create = await agent.post('/api/attempts').send({ folio: 'T7', mode: 'full', selectedModuleSlugs: ['calculo', 'fisica'], includeEnglish: false })
     const id = create.body.attempt.id
-    sqlite.prepare(`UPDATE exam_attempts SET expires_at = ? WHERE id = ?`).run(Date.now() - 1000, id)
+    await attemptRef(id).update({ expires_at: Date.now() - 1000 })
     const get = await agent.get(`/api/attempts/${id}`)
     expect(get.status).toBe(200)
     expect(['expired', 'completed']).toContain(get.body.attempt.status)
@@ -299,14 +328,15 @@ const PNG_1X1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUl
 const LEAK_KEYS = /"(correctOption|isCorrect|explanation|explanations|is_correct)"/
 
 function correctLabel(slug: string) {
-  return (sqlite.prepare(`SELECT qo.label FROM question_options qo JOIN questions q ON q.id = qo.question_id WHERE q.slug = ? AND qo.is_correct = 1`).get(slug) as { label: string }).label
+  return correctLabels.get(slug)!
 }
 function wrongLabel(slug: string) {
   return ['A', 'B', 'C'].find((l) => l !== correctLabel(slug))!
 }
 async function makeEditor(email: string) {
   const { agent, res } = await registerAgent('Editor', email, 'Password123!')
-  sqlite.prepare(`UPDATE users SET role = 'editor' WHERE id = ?`).run(res.body.user.id)
+  await db.collection('users').doc(String(res.body.user.id)).update({ role: 'editor' })
+  invalidateSessionCache(res.body.user.id)
   return agent
 }
 
@@ -329,6 +359,13 @@ describe('auth hardening', () => {
     expect(cookie).not.toMatch(/Secure/i)
   })
 
+  it('concurrent registrations with the same email create a single account', async () => {
+    const results = await Promise.all([1, 2, 3].map((n) => request(app).post('/api/auth/register').send({ name: `Twin ${n}`, email: 'Twin@Test.local', password: 'Password123!' })))
+    expect(results.map((r) => r.status).sort()).toEqual([201, 409, 409])
+    const users = await db.collection('users').where('email', '==', 'twin@test.local').get()
+    expect(users.size).toBe(1)
+  })
+
   it('register ignores role escalation and rejects duplicated emails', async () => {
     const res = await request(app).post('/api/auth/register').send({ name: 'Eve', email: 'eve@test.local', password: 'Password123!', role: 'admin' })
     expect(res.status).toBe(201)
@@ -346,7 +383,8 @@ describe('auth hardening', () => {
 
   it('inactive users get a generic login error and lose their sessions', async () => {
     const { agent, res } = await registerAgent('Gus', 'gus@test.local', 'Password123!')
-    sqlite.prepare(`UPDATE users SET is_active = 0 WHERE id = ?`).run(res.body.user.id)
+    await db.collection('users').doc(String(res.body.user.id)).update({ is_active: false })
+    invalidateSessionCache(res.body.user.id)
     expect((await agent.get('/api/auth/me')).status).toBe(401)
     const login = await request(app).post('/api/auth/login').send({ email: 'gus@test.local', password: 'Password123!' })
     const unknown = await request(app).post('/api/auth/login').send({ email: 'nobody@test.local', password: 'Password123!' })
@@ -440,7 +478,7 @@ describe('anti-leak on the full payload', () => {
     const patch = await agent.patch(`/api/attempts/${id}/answers/${qid}`).send({ selectedOption: 'B' })
     expect(JSON.stringify(patch.body)).not.toMatch(LEAK_KEYS)
 
-    sqlite.prepare(`UPDATE exam_attempts SET status = 'paused' WHERE id = ?`).run(id)
+    await attemptRef(id).update({ status: 'paused' })
     const pausedGet = await agent.get(`/api/attempts/${id}`)
     expect(pausedGet.body.attempt.status).toBe('paused')
     expect(JSON.stringify(pausedGet.body)).not.toMatch(LEAK_KEYS)
@@ -457,8 +495,8 @@ describe('anti-leak on the full payload', () => {
     await agent.patch(`/api/attempts/${id}/answers/${qid}`).send({ selectedOption: 'C' })
     const flag = await agent.patch(`/api/attempts/${id}/answers/${qid}`).send({ isFlagged: true })
     expect(flag.body.selectedOption).toBe('C')
-    const rows = sqlite.prepare(`SELECT COUNT(*) as c FROM attempt_questions WHERE attempt_id = ?`).get(id) as { c: number }
-    expect(rows.c).toBe(create.body.questions.length)
+    const items = (await attemptRef(id).get()).get('items') as unknown[]
+    expect(items.length).toBe(create.body.questions.length)
   })
 })
 
@@ -598,5 +636,23 @@ describe('reports & uploads (extra)', () => {
     expect(imp.body.inserted).toBe(1)
     const passages = (await editor.get('/api/admin/passages')).body.items
     expect(passages.find((p: any) => p.slug === 'p-nueva')?.questionCount).toBe(1)
+  })
+})
+
+describe('production uploads', () => {
+  it('disables file uploads in production with a clear JSON message', async () => {
+    const editor = await makeEditor('produp@test.local')
+    const original = env.NODE_ENV
+    ;(env as { NODE_ENV: string }).NODE_ENV = 'production'
+    try {
+      const status = await editor.get('/api/admin/uploads/status')
+      expect(status.body.enabled).toBe(false)
+      const up = await editor.post('/api/admin/uploads').attach('image', PNG_1X1, { filename: 'a.png', contentType: 'image/png' })
+      expect(up.status).toBe(501)
+      expect(up.body.error).toMatch(/LaTeX/)
+    } finally {
+      ;(env as { NODE_ENV: string }).NODE_ENV = original
+    }
+    expect((await editor.get('/api/admin/uploads/status')).body.enabled).toBe(true)
   })
 })

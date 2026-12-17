@@ -56,6 +56,13 @@ export const importQuestionSchema = z.object({
   }
 })
 
+export const passageInputSchema = z.object({
+  slug: z.string().min(1),
+  title: z.string().optional().nullable(),
+  text: z.string().min(1),
+  areaSlug: z.string().min(1),
+})
+
 export const importBatchSchema = z.object({
   questions: z.array(importQuestionSchema).min(1),
 })
@@ -70,3 +77,4 @@ export const reportSchema = z.object({
 export type CreateAttemptInput = z.infer<typeof createAttemptSchema>
 export type SaveAnswerInput = z.infer<typeof saveAnswerSchema>
 export type ImportQuestionInput = z.infer<typeof importQuestionSchema>
+export type PassageInput = z.infer<typeof passageInputSchema>

@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction, CookieOptions } from 'express'
 import { env } from '../config/env.js'
-import { sqlite } from '../db/index.js'
+import { COL, col, type SessionDoc } from '../db/collections.js'
+import { getUserById } from '../services/users.js'
 import { timingSafeEqual } from 'node:crypto'
 import { sha256 } from '../utils/auth.js'
 
@@ -32,27 +33,47 @@ export function clearSessionCookieOptions(): CookieOptions {
   return rest
 }
 
-function getUserBySessionToken(token: string): AuthUser | undefined {
-  const tokenHash = sha256(token)
-  const row = sqlite.prepare(`
-    SELECT u.id, u.email, u.name, u.folio, u.role, u.is_active as isActive, s.expires_at as expiresAt
-    FROM sessions s
-    JOIN users u ON u.id = s.user_id
-    WHERE s.token_hash = ?
-  `).get(tokenHash) as any
-  if (!row) return undefined
-  if (Number(row.expiresAt) <= Date.now()) {
-    sqlite.prepare(`DELETE FROM sessions WHERE token_hash = ?`).run(tokenHash)
-    return undefined
-  }
-  if (!row.isActive) return undefined
-  return { id: row.id, email: row.email, name: row.name, folio: row.folio, role: row.role, isActive: !!row.isActive }
+// Short-lived cache of session -> user. Without it every API request costs 2 Firestore reads
+// (session + user), which would exhaust the Spark daily quota during exams.
+const SESSION_CACHE_MS = 60_000
+const sessionCache = new Map<string, { user: AuthUser; sessionExpiresAt: number; cachedUntil: number }>()
+
+/** Drops cached sessions of one user (role/activation/password changes) or of everyone. */
+export function invalidateSessionCache(userId?: number) {
+  if (userId === undefined) return sessionCache.clear()
+  for (const [hash, entry] of sessionCache) if (entry.user.id === userId) sessionCache.delete(hash)
 }
 
-export function attachUser(req: Request, _res: Response, next: NextFunction) {
+export function forgetSession(tokenHash: string) {
+  sessionCache.delete(tokenHash)
+}
+
+async function getUserBySessionToken(token: string): Promise<AuthUser | undefined> {
+  const tokenHash = sha256(token)
+  const now = Date.now()
+  const cached = sessionCache.get(tokenHash)
+  if (cached && cached.cachedUntil > now && cached.sessionExpiresAt > now) return cached.user
+
+  sessionCache.delete(tokenHash)
+  const ref = col(COL.sessions).doc(tokenHash)
+  const snap = await ref.get()
+  if (!snap.exists) return undefined
+  const session = snap.data() as SessionDoc
+  if (Number(session.expires_at) <= now) {
+    await ref.delete()
+    return undefined
+  }
+  const row = await getUserById(session.user_id)
+  if (!row || !row.is_active) return undefined
+  const user: AuthUser = { id: row.id, email: row.email, name: row.name, folio: row.folio, role: row.role, isActive: !!row.is_active }
+  sessionCache.set(tokenHash, { user, sessionExpiresAt: Number(session.expires_at), cachedUntil: now + SESSION_CACHE_MS })
+  return user
+}
+
+export async function attachUser(req: Request, _res: Response, next: NextFunction) {
   const token = req.cookies?.[env.SESSION_COOKIE_NAME]
   if (typeof token === 'string' && token.length > 10) {
-    const user = getUserBySessionToken(token)
+    const user = await getUserBySessionToken(token)
     if (user) { req.user = user; req.sessionToken = token }
   }
   next()

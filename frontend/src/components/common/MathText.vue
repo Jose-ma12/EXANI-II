@@ -84,11 +84,40 @@ function renderWithKatex(raw: string): string {
     .join('')
 }
 
+// Raw HTML is only honored inside complete <table>…</table> or <svg>…</svg> blocks (clean tables and simple
+// diagrams in questions). Everything else is escaped as plain text, as before.
+const HTML_BLOCK = /<(table|svg)\b[\s\S]*?<\/\1>/gi
+
+function renderMathInBlock(block: string): string {
+  return block.replace(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g, (_m, display: string | undefined, inline: string | undefined) => {
+    try {
+      return katex.renderToString(display ?? inline ?? '', { displayMode: !!display, throwOnError: false, strict: 'ignore', output: 'htmlAndMathml' })
+    } catch {
+      return escapeHtml(display ?? inline ?? '')
+    }
+  })
+}
+
+function renderContent(raw: string): string {
+  let out = ''
+  let last = 0
+  for (const match of raw.matchAll(HTML_BLOCK)) {
+    out += renderWithKatex(raw.slice(last, match.index))
+    out += `<div class="math-block">${renderMathInBlock(match[0])}</div>`
+    last = match.index! + match[0].length
+  }
+  return out + renderWithKatex(raw.slice(last))
+}
+
 const rendered = computed(() => {
-  const html = renderWithKatex(props.text || '')
+  const html = renderContent(props.text || '')
   return DOMPurify.sanitize(html, {
-    USE_PROFILES: { html: true, svg: true, mathMl: true },
+    USE_PROFILES: { html: true, svg: true, svgFilters: false, mathMl: true },
     ADD_ATTR: ['class', 'style', 'aria-hidden', 'xmlns', 'encoding'],
+    // Executable or externally-loading elements are never allowed; on* attributes are always stripped
+    FORBID_TAGS: ['script', 'foreignObject', 'style', 'iframe', 'object', 'embed', 'form', 'input', 'button', 'textarea', 'select',
+      'a', 'img', 'image', 'use', 'animate', 'animateMotion', 'animateTransform', 'set', 'link', 'meta'],
+    FORBID_ATTR: ['href', 'xlink:href', 'src', 'srcset', 'action', 'formaction'],
   })
 })
 </script>
@@ -106,5 +135,29 @@ const rendered = computed(() => {
 }
 .math-text :deep(em) {
   font-style: italic;
+}
+.math-text :deep(.math-block) {
+  margin: 0.75rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.math-text :deep(table) {
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.math-text :deep(th),
+.math-text :deep(td) {
+  border: 1px solid rgb(148 163 184 / 0.6);
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+.math-text :deep(th) {
+  font-weight: 600;
+  background: rgb(148 163 184 / 0.15);
+}
+.math-text :deep(svg) {
+  max-width: 100%;
+  height: auto;
 }
 </style>

@@ -7,7 +7,7 @@ const router = createRouter({
   history: createWebHistory(),
   scrollBehavior() { return { top: 0 } },
   routes: [
-    { path: '/', name: 'setup', component: SetupView },
+    { path: '/', name: 'setup', component: SetupView, meta: { requiresAuth: true } },
     { path: '/login', name: 'login', component: () => import('../views/LoginView.vue'), meta: { guestOnly: true } },
     { path: '/registro', name: 'register', component: () => import('../views/RegisterView.vue'), meta: { guestOnly: true } },
     { path: '/perfil', name: 'profile', component: () => import('../views/ProfileView.vue'), meta: { requiresAuth: true } },
@@ -34,7 +34,8 @@ router.beforeEach(async (to) => {
   const isAuth = auth.isAuthenticated
   const roles = (to.meta.roles as string[] | undefined) || null
   if (to.meta.requiresAuth && !isAuth) {
-    return { name: 'login', query: { redirect: to.fullPath } }
+    // "/" is the default destination after login, so it needs no redirect param
+    return to.fullPath === '/' ? { name: 'login' } : { name: 'login', query: { redirect: to.fullPath } }
   }
   if (to.meta.guestOnly && isAuth) return { name: 'setup' }
   if (roles && (!auth.user || !roles.includes(auth.user.role))) return { name: 'setup' }

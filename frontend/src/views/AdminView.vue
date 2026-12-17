@@ -54,6 +54,12 @@ async function refresh() {
 }
 onMounted(refresh)
 
+// En producción el servidor no guarda archivos: se muestra un aviso junto al control de imagen
+const uploadNotice = ref<string | null>(null)
+onMounted(async () => {
+  try { const s = await adminService.uploadStatus(); uploadNotice.value = s.enabled ? null : s.message } catch { /* sin aviso */ }
+})
+
 function emptyQuestion() {
   return { slug:'', areaSlug:'matematica', subareaSlug:'comprension-matematica', topic:'', passageSlug:'', prompt:'', imageUrl:'', difficulty:'medium', status:'draft',
     options:[{label:'A',text:'',isCorrect:true,explanation:''},{label:'B',text:'',isCorrect:false,explanation:''},{label:'C',text:'',isCorrect:false,explanation:''}] }
@@ -206,6 +212,7 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
             <label class="block text-sm"><span class="mb-1 block">URL de imagen (opcional)</span><input v-model="editor.imageUrl" class="field" /></label>
             <label class="block text-sm"><span class="mb-1 block">Subir imagen</span><input type="file" accept="image/png,image/jpeg,image/webp" class="block text-sm" @change="onUpload" /></label>
           </div>
+          <p v-if="uploadNotice" class="mt-1 text-xs text-amber-700 dark:text-amber-300">{{ uploadNotice }}</p>
           <div class="mt-4 space-y-3">
             <div v-for="opt in editor.options" :key="opt.label" class="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
               <div class="flex items-center gap-3 text-sm"><span class="font-semibold">{{ opt.label }}</span><label class="inline-flex items-center gap-1"><input type="radio" name="correct" :checked="opt.isCorrect" @change="editor.options.forEach((o:any)=>o.isCorrect=false); opt.isCorrect=true" /> Correcta</label></div>

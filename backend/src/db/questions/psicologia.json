@@ -1,0 +1,173 @@
+{
+  "areaSlug": "psicologia",
+  "questions": [
+    { "slug": "ps-001", "subareaSlug": "bases-biopsicosociales", "topic": "Neurotransmisores", "difficulty": "medium",
+      "prompt": "¿Qué neurotransmisor se asocia principalmente con los circuitos de recompensa y motivación del cerebro?",
+      "options": [
+        { "label": "A", "text": "Dopamina", "isCorrect": true, "explanation": "Correcta. La dopamina participa en el sistema de recompensa, la motivación y el control del movimiento." },
+        { "label": "B", "text": "Acetilcolina", "isCorrect": false, "explanation": "Incorrecta. Participa sobre todo en la contracción muscular y en la memoria." },
+        { "label": "C", "text": "GABA", "isCorrect": false, "explanation": "Incorrecta. Es el principal neurotransmisor inhibidor del sistema nervioso central." }
+      ] },
+    { "slug": "ps-002", "subareaSlug": "bases-biopsicosociales", "topic": "Lóbulos cerebrales", "difficulty": "medium",
+      "prompt": "¿Qué lóbulo cerebral participa principalmente en la planeación, la toma de decisiones y el control de impulsos?",
+      "options": [
+        { "label": "A", "text": "El lóbulo occipital", "isCorrect": false, "explanation": "Incorrecta. Procesa la información visual." },
+        { "label": "B", "text": "El lóbulo frontal", "isCorrect": true, "explanation": "Correcta. La corteza prefrontal regula las funciones ejecutivas: planear, decidir e inhibir conductas." },
+        { "label": "C", "text": "El lóbulo temporal", "isCorrect": false, "explanation": "Incorrecta. Participa en la audición, el lenguaje y la memoria." }
+      ] },
+    { "slug": "ps-003", "subareaSlug": "bases-biopsicosociales", "topic": "Sistema límbico", "difficulty": "medium",
+      "prompt": "¿Qué estructura del sistema límbico desempeña un papel central en el procesamiento del miedo?",
+      "options": [
+        { "label": "A", "text": "El cerebelo", "isCorrect": false, "explanation": "Incorrecta. Coordina el movimiento y el equilibrio; no pertenece al sistema límbico." },
+        { "label": "B", "text": "El bulbo raquídeo", "isCorrect": false, "explanation": "Incorrecta. Regula funciones vitales como la respiración." },
+        { "label": "C", "text": "La amígdala", "isCorrect": true, "explanation": "Correcta. La amígdala evalúa estímulos amenazantes y activa respuestas emocionales, especialmente de miedo." }
+      ] },
+    { "slug": "ps-004", "subareaSlug": "bases-biopsicosociales", "topic": "Memoria", "difficulty": "medium",
+      "prompt": "¿Qué estructura cerebral es fundamental para formar nuevos recuerdos declarativos a largo plazo?",
+      "options": [
+        { "label": "A", "text": "El hipocampo", "isCorrect": true, "explanation": "Correcta. Las lesiones del hipocampo dificultan consolidar nuevos recuerdos de hechos y experiencias." },
+        { "label": "B", "text": "La médula espinal", "isCorrect": false, "explanation": "Incorrecta. Conduce información entre el encéfalo y el cuerpo." },
+        { "label": "C", "text": "La hipófisis", "isCorrect": false, "explanation": "Incorrecta. Es una glándula endocrina." }
+      ] },
+    { "slug": "ps-005", "subareaSlug": "bases-biopsicosociales", "topic": "Sensación y percepción", "difficulty": "easy",
+      "prompt": "¿Cuál es la diferencia entre sensación y percepción?",
+      "options": [
+        { "label": "A", "text": "Son el mismo proceso con distinto nombre.", "isCorrect": false, "explanation": "Incorrecta. La psicología las distingue." },
+        { "label": "B", "text": "La percepción ocurre en los receptores y la sensación en el cerebro.", "isCorrect": false, "explanation": "Incorrecta. Invierte los procesos." },
+        { "label": "C", "text": "La sensación es la captación del estímulo por los sentidos; la percepción, su organización e interpretación.", "isCorrect": true, "explanation": "Correcta. Por eso una misma imagen puede percibirse de formas distintas, como en las ilusiones ópticas." }
+      ] },
+    { "slug": "ps-006", "subareaSlug": "bases-biopsicosociales", "topic": "Herencia y ambiente", "difficulty": "medium",
+      "prompt": "Los estudios con gemelos idénticos criados por separado se usan para investigar:",
+      "options": [
+        { "label": "A", "text": "la influencia relativa de la herencia y del ambiente en la conducta.", "isCorrect": true, "explanation": "Correcta. Al compartir genes pero no ambiente, sus semejanzas y diferencias ayudan a estimar ambas influencias." },
+        { "label": "B", "text": "únicamente las enfermedades infecciosas.", "isCorrect": false, "explanation": "Incorrecta. Se usan para muchos rasgos psicológicos." },
+        { "label": "C", "text": "la eficacia de los medicamentos.", "isCorrect": false, "explanation": "Incorrecta. Eso se estudia con ensayos clínicos." }
+      ] },
+    { "slug": "ps-007", "subareaSlug": "bases-biopsicosociales", "topic": "Desarrollo cognitivo", "difficulty": "medium",
+      "prompt": "Según Piaget, un niño que entiende que la cantidad de agua no cambia al pasarla a un vaso más alto ha adquirido:",
+      "options": [
+        { "label": "A", "text": "el egocentrismo", "isCorrect": false, "explanation": "Incorrecta. El egocentrismo es la dificultad para adoptar otros puntos de vista, típica de la etapa preoperacional." },
+        { "label": "B", "text": "la noción de conservación", "isCorrect": true, "explanation": "Correcta. La conservación aparece en la etapa de operaciones concretas, alrededor de los 7 años." },
+        { "label": "C", "text": "el pensamiento simbólico únicamente", "isCorrect": false, "explanation": "Incorrecta. El pensamiento simbólico es anterior y no basta para comprender la conservación." }
+      ] },
+    { "slug": "ps-008", "subareaSlug": "bases-biopsicosociales", "topic": "Desarrollo psicosocial", "difficulty": "hard",
+      "prompt": "Según Erik Erikson, la crisis central de la adolescencia es:",
+      "options": [
+        { "label": "A", "text": "confianza frente a desconfianza.", "isCorrect": false, "explanation": "Incorrecta. Corresponde al primer año de vida." },
+        { "label": "B", "text": "integridad frente a desesperación.", "isCorrect": false, "explanation": "Incorrecta. Corresponde a la vejez." },
+        { "label": "C", "text": "identidad frente a confusión de roles.", "isCorrect": true, "explanation": "Correcta. En la adolescencia la persona explora quién es, sus valores y su lugar en la sociedad." }
+      ] },
+    { "slug": "ps-009", "subareaSlug": "bases-biopsicosociales", "topic": "Estrés", "difficulty": "medium",
+      "prompt": "¿Qué hormona liberan las glándulas suprarrenales de manera sostenida ante el estrés prolongado?",
+      "options": [
+        { "label": "A", "text": "Cortisol", "isCorrect": true, "explanation": "Correcta. El cortisol moviliza energía; en niveles crónicamente elevados afecta el sueño, la inmunidad y el estado de ánimo." },
+        { "label": "B", "text": "Melatonina", "isCorrect": false, "explanation": "Incorrecta. La produce la glándula pineal y regula el ciclo sueño-vigilia." },
+        { "label": "C", "text": "Insulina", "isCorrect": false, "explanation": "Incorrecta. La produce el páncreas y regula la glucosa." }
+      ] },
+    { "slug": "ps-010", "subareaSlug": "bases-biopsicosociales", "topic": "Sueño", "difficulty": "medium",
+      "prompt": "¿En qué fase del sueño ocurren con mayor frecuencia los sueños vívidos?",
+      "options": [
+        { "label": "A", "text": "En la fase de sueño profundo (ondas lentas)", "isCorrect": false, "explanation": "Incorrecta. En esa fase predominan la recuperación física y una baja actividad onírica vívida." },
+        { "label": "B", "text": "En la fase de movimientos oculares rápidos (MOR o REM)", "isCorrect": true, "explanation": "Correcta. En la fase MOR la actividad cerebral es intensa y los músculos están relajados." },
+        { "label": "C", "text": "Solo durante la vigilia relajada", "isCorrect": false, "explanation": "Incorrecta. La vigilia no es una fase del sueño." }
+      ] },
+    { "slug": "ps-011", "subareaSlug": "bases-biopsicosociales", "topic": "Conformidad", "difficulty": "hard",
+      "prompt": "En los experimentos de Solomon Asch, muchos participantes dieron respuestas evidentemente incorrectas sobre la longitud de unas líneas porque:",
+      "options": [
+        { "label": "A", "text": "tenían problemas de visión.", "isCorrect": false, "explanation": "Incorrecta. Cuando respondían solos, casi siempre acertaban." },
+        { "label": "B", "text": "estaban bajo los efectos de un fármaco.", "isCorrect": false, "explanation": "Incorrecta. No se administró ninguna sustancia." },
+        { "label": "C", "text": "se conformaron a la respuesta unánime del grupo.", "isCorrect": true, "explanation": "Correcta. Los demás integrantes eran cómplices; la presión del grupo llevó a muchas personas a seguir la respuesta mayoritaria." }
+      ] },
+    { "slug": "ps-012", "subareaSlug": "bases-biopsicosociales", "topic": "Obediencia a la autoridad", "difficulty": "hard",
+      "prompt": "¿Qué mostraron los experimentos de Stanley Milgram sobre la obediencia?",
+      "options": [
+        { "label": "A", "text": "Que muchas personas siguen órdenes de una autoridad aun cuando implican dañar a otros.", "isCorrect": true, "explanation": "Correcta. Una alta proporción de participantes continuó administrando lo que creían descargas eléctricas al recibir instrucciones del experimentador. Sus métodos también abrieron debates éticos." },
+        { "label": "B", "text": "Que nadie obedece órdenes contrarias a su conciencia.", "isCorrect": false, "explanation": "Incorrecta. Los resultados mostraron lo contrario." },
+        { "label": "C", "text": "Que la obediencia depende solo del nivel educativo.", "isCorrect": false, "explanation": "Incorrecta. El estudio destacó factores situacionales." }
+      ] },
+    { "slug": "ps-013", "subareaSlug": "bases-biopsicosociales", "topic": "Inteligencias múltiples", "difficulty": "medium",
+      "prompt": "La teoría de las inteligencias múltiples de Howard Gardner propone que:",
+      "options": [
+        { "label": "A", "text": "la inteligencia es un único factor medible con una sola prueba.", "isCorrect": false, "explanation": "Incorrecta. Es justamente la visión que Gardner cuestiona." },
+        { "label": "B", "text": "existen varias capacidades relativamente independientes, como la lingüística, la musical o la interpersonal.", "isCorrect": true, "explanation": "Correcta. Gardner amplió el concepto de inteligencia más allá de lo verbal y lo lógico-matemático." },
+        { "label": "C", "text": "la inteligencia está determinada solo por el ambiente.", "isCorrect": false, "explanation": "Incorrecta. La teoría no niega factores biológicos." }
+      ] },
+    { "slug": "ps-014", "subareaSlug": "bases-biopsicosociales", "topic": "Emociones", "difficulty": "medium",
+      "prompt": "Según la investigación de Paul Ekman, ¿qué se observó sobre las expresiones faciales de emociones básicas como la alegría o el miedo?",
+      "options": [
+        { "label": "A", "text": "Que se reconocen de forma muy similar en culturas muy distintas.", "isCorrect": true, "explanation": "Correcta. Ekman encontró un reconocimiento transcultural amplio de ciertas emociones básicas, aunque las normas sociales modulan su expresión." },
+        { "label": "B", "text": "Que cada cultura tiene expresiones completamente diferentes y sin relación.", "isCorrect": false, "explanation": "Incorrecta. Contradice sus hallazgos principales." },
+        { "label": "C", "text": "Que solo los adultos pueden expresar emociones.", "isCorrect": false, "explanation": "Incorrecta. Los bebés también muestran expresiones emocionales." }
+      ] },
+    { "slug": "ps-015", "subareaSlug": "aportaciones-psicologia", "topic": "Condicionamiento clásico", "difficulty": "medium",
+      "prompt": "En el experimento de Pavlov, después del condicionamiento, el sonido de la campana que provoca salivación es:",
+      "options": [
+        { "label": "A", "text": "un estímulo incondicionado", "isCorrect": false, "explanation": "Incorrecta. El estímulo incondicionado es la comida, que provoca salivación sin aprendizaje." },
+        { "label": "B", "text": "un reforzador negativo", "isCorrect": false, "explanation": "Incorrecta. Es un concepto del condicionamiento operante." },
+        { "label": "C", "text": "un estímulo condicionado", "isCorrect": true, "explanation": "Correcta. La campana era neutra; al asociarse repetidamente con la comida, llegó a provocar la respuesta por sí sola." }
+      ] },
+    { "slug": "ps-016", "subareaSlug": "aportaciones-psicologia", "topic": "Condicionamiento operante", "difficulty": "hard",
+      "prompt": "Un estudiante entrega sus tareas a tiempo para que el profesor deje de llamarle la atención. Desde el condicionamiento operante de Skinner, la conducta se mantiene por:",
+      "options": [
+        { "label": "A", "text": "castigo positivo", "isCorrect": false, "explanation": "Incorrecta. El castigo disminuye una conducta; aquí la conducta aumenta." },
+        { "label": "B", "text": "reforzamiento negativo", "isCorrect": true, "explanation": "Correcta. Se retira un estímulo desagradable (los llamados de atención), lo que aumenta la probabilidad de la conducta." },
+        { "label": "C", "text": "extinción", "isCorrect": false, "explanation": "Incorrecta. La extinción ocurre cuando una conducta deja de reforzarse y disminuye." }
+      ] },
+    { "slug": "ps-017", "subareaSlug": "aportaciones-psicologia", "topic": "Aprendizaje social", "difficulty": "medium",
+      "prompt": "El experimento del muñeco Bobo de Albert Bandura demostró que los niños:",
+      "options": [
+        { "label": "A", "text": "pueden aprender conductas observando a un modelo.", "isCorrect": true, "explanation": "Correcta. Los niños imitaron la conducta agresiva que habían visto, lo que apoya la teoría del aprendizaje social u observacional." },
+        { "label": "B", "text": "solo aprenden mediante premios directos.", "isCorrect": false, "explanation": "Incorrecta. El experimento mostró aprendizaje sin reforzamiento directo." },
+        { "label": "C", "text": "no son influidos por los adultos.", "isCorrect": false, "explanation": "Incorrecta. Mostró lo contrario." }
+      ] },
+    { "slug": "ps-018", "subareaSlug": "aportaciones-psicologia", "topic": "Psicoanálisis", "difficulty": "medium",
+      "prompt": "En la teoría de Sigmund Freud, ¿qué instancia psíquica busca la satisfacción inmediata de los impulsos?",
+      "options": [
+        { "label": "A", "text": "El superyó", "isCorrect": false, "explanation": "Incorrecta. Representa las normas morales interiorizadas." },
+        { "label": "B", "text": "El yo", "isCorrect": false, "explanation": "Incorrecta. Media entre los impulsos, la moral y la realidad." },
+        { "label": "C", "text": "El ello", "isCorrect": true, "explanation": "Correcta. El ello se rige por el principio del placer y busca la gratificación inmediata." }
+      ] },
+    { "slug": "ps-019", "subareaSlug": "aportaciones-psicologia", "topic": "Humanismo", "difficulty": "medium",
+      "prompt": "La terapia centrada en la persona, de Carl Rogers, se basa en que el terapeuta muestre:",
+      "options": [
+        { "label": "A", "text": "aceptación incondicional, empatía y autenticidad.", "isCorrect": true, "explanation": "Correcta. Rogers sostenía que, en ese clima, la persona desarrolla su tendencia natural al crecimiento." },
+        { "label": "B", "text": "una actitud directiva que imponga soluciones.", "isCorrect": false, "explanation": "Incorrecta. Su enfoque es no directivo." },
+        { "label": "C", "text": "interpretaciones de los sueños como técnica principal.", "isCorrect": false, "explanation": "Incorrecta. Es una técnica psicoanalítica." }
+      ] },
+    { "slug": "ps-020", "subareaSlug": "aportaciones-psicologia", "topic": "Psicología cognitiva", "difficulty": "medium",
+      "prompt": "La terapia cognitivo-conductual parte de la idea de que:",
+      "options": [
+        { "label": "A", "text": "las emociones dependen únicamente de factores genéticos.", "isCorrect": false, "explanation": "Incorrecta. Este enfoque subraya el papel de los pensamientos." },
+        { "label": "B", "text": "la forma de interpretar los hechos influye en las emociones y conductas, y puede modificarse.", "isCorrect": true, "explanation": "Correcta. Trabaja identificando pensamientos distorsionados y cambiando hábitos de conducta." },
+        { "label": "C", "text": "el pasado infantil es lo único relevante en la terapia.", "isCorrect": false, "explanation": "Incorrecta. Es una visión cercana al psicoanálisis clásico." }
+      ] },
+    { "slug": "ps-021", "subareaSlug": "aportaciones-psicologia", "topic": "Psicología de la Gestalt", "difficulty": "hard",
+      "prompt": "La frase «el todo es más que la suma de sus partes» resume el enfoque de la psicología de la Gestalt, que estudió principalmente:",
+      "options": [
+        { "label": "A", "text": "los reflejos condicionados.", "isCorrect": false, "explanation": "Incorrecta. Son el objeto del condicionamiento clásico." },
+        { "label": "B", "text": "la percepción como organización de patrones completos.", "isCorrect": true, "explanation": "Correcta. Formuló principios como proximidad, semejanza y cierre, que explican cómo agrupamos los estímulos." },
+        { "label": "C", "text": "los neurotransmisores del cerebro.", "isCorrect": false, "explanation": "Incorrecta. Es campo de la neurociencia." }
+      ] },
+    { "slug": "ps-022", "subareaSlug": "aportaciones-psicologia", "topic": "Métodos de investigación", "difficulty": "hard",
+      "prompt": "¿Qué método permite establecer relaciones de causa y efecto en psicología?",
+      "options": [
+        { "label": "A", "text": "La observación naturalista", "isCorrect": false, "explanation": "Incorrecta. Describe conductas, pero no controla variables." },
+        { "label": "B", "text": "El método experimental, manipulando una variable independiente con grupos de control", "isCorrect": true, "explanation": "Correcta. Al manipular una variable y controlar las demás, se puede atribuir el efecto a la variable manipulada." },
+        { "label": "C", "text": "El estudio correlacional", "isCorrect": false, "explanation": "Incorrecta. Muestra asociaciones, pero no demuestra causalidad." }
+      ] },
+    { "slug": "ps-023", "subareaSlug": "aportaciones-psicologia", "topic": "Psicología positiva", "difficulty": "easy",
+      "prompt": "¿Qué estudia principalmente la psicología positiva?",
+      "options": [
+        { "label": "A", "text": "Exclusivamente los trastornos mentales graves.", "isCorrect": false, "explanation": "Incorrecta. Se enfoca en el bienestar, aunque no niega los trastornos." },
+        { "label": "B", "text": "Las fortalezas, el bienestar y las condiciones que favorecen el florecimiento humano.", "isCorrect": true, "explanation": "Correcta. Investiga temas como la gratitud, el optimismo, la resiliencia y el sentido de vida." },
+        { "label": "C", "text": "El funcionamiento de las neuronas aisladas.", "isCorrect": false, "explanation": "Incorrecta. Es campo de la neurobiología." }
+      ] },
+    { "slug": "ps-024", "subareaSlug": "aportaciones-psicologia", "topic": "Ética en psicología", "difficulty": "medium",
+      "prompt": "¿Qué principio ético es indispensable antes de que una persona participe en una investigación psicológica?",
+      "options": [
+        { "label": "A", "text": "El consentimiento informado.", "isCorrect": true, "explanation": "Correcta. El participante debe conocer los objetivos, riesgos y su derecho a retirarse, y aceptar voluntariamente." },
+        { "label": "B", "text": "El pago obligatorio de una cuota.", "isCorrect": false, "explanation": "Incorrecta. No es un principio ético de la investigación." },
+        { "label": "C", "text": "La difusión pública de sus datos personales.", "isCorrect": false, "explanation": "Incorrecta. La confidencialidad es, justamente, una obligación ética." }
+      ] }
+  ]
+}

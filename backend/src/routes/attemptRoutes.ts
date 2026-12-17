@@ -1,9 +1,11 @@
 import { Router } from 'express'
 import { randomUUID } from 'node:crypto'
-import { sqlite } from '../db/index.js'
+import { COL, col, type AttemptDoc, type OptionLabel } from '../db/collections.js'
+import { db } from '../db/firebase.js'
 import { createAttemptSchema, saveAnswerSchema } from '../schemas/examSchemas.js'
-import { buildAttemptQuestions, buildRetryQuestions, validateModuleSelection } from '../services/examBuilder.js'
-import { scoreAttempt } from '../services/scoring.js'
+import { buildAttemptQuestions, buildRetryQuestions, validateModuleSelection, type BuiltQuestion } from '../services/examBuilder.js'
+import { getBank } from '../services/bank.js'
+import { scoreAttempt, scoreItem } from '../services/scoring.js'
 import { requireAuth } from '../middleware/auth.js'
 import { attemptLimiter } from '../middleware/rateLimit.js'
 
@@ -12,68 +14,58 @@ attemptRoutes.use('/attempts', requireAuth, attemptLimiter)
 
 function nowMs() { return Date.now() }
 
-function getAttemptRow(id: string) {
-  return sqlite.prepare(`SELECT * FROM exam_attempts WHERE id = ?`).get(id) as any
+const isClosed = (a: AttemptDoc) => a.status === 'completed' || a.status === 'expired'
+
+async function getAttemptRow(id: string) {
+  const snap = await col(COL.attempts).doc(id).get()
+  return snap.exists ? (snap.data() as AttemptDoc) : undefined
 }
 
-function ensureOwner(attempt: any, userId: number) {
-  return attempt && Number(attempt.user_id) === Number(userId)
+function ensureOwner(attempt: AttemptDoc | undefined, userId: number): attempt is AttemptDoc {
+  return !!attempt && Number(attempt.user_id) === Number(userId)
 }
 
-function maybeExpireAttempt(attempt: any) {
+async function maybeExpireAttempt(attempt: AttemptDoc | undefined) {
   if (!attempt) return attempt
   if ((attempt.status === 'in_progress' || attempt.status === 'paused') && attempt.expires_at && nowMs() >= Number(attempt.expires_at)) {
-    finalizeAttempt(attempt.id, 'expired')
-    return getAttemptRow(attempt.id)
+    return finalizeAttempt(attempt.id, 'expired')
   }
   return attempt
 }
 
-function buildAttemptResponse(attempt: any, options: { includeReport?: boolean }) {
-  const rows = sqlite.prepare(`
-    SELECT aq.position, aq.selected_option, aq.is_flagged, aq.option_order,
-           q.slug, q.topic, q.prompt, q.image_url,
-           a.slug as area_slug, a.name as area_name, a.kind as area_kind,
-           s.name as subarea_name,
-           p.slug as passage_slug, p.title as passage_title, p.text as passage_text
-    FROM attempt_questions aq
-    JOIN questions q ON q.id = aq.question_id
-    JOIN areas a ON a.id = q.area_id
-    JOIN subareas s ON s.id = q.subarea_id
-    LEFT JOIN passages p ON p.id = q.passage_id
-    WHERE aq.attempt_id = ?
-    ORDER BY aq.position
-  `).all(attempt.id) as any[]
+async function buildAttemptResponse(attempt: AttemptDoc, options: { includeReport?: boolean }) {
+  const bank = await getBank()
+  const items = [...attempt.items].sort((a, b) => a.position - b.position).filter((i) => bank.questions.has(i.question_id))
 
-  const optsStmt = sqlite.prepare(`SELECT label, text FROM question_options WHERE question_id = (SELECT id FROM questions WHERE slug = ?) ORDER BY label`)
-  const questions = rows.map((r) => {
-    const opts = optsStmt.all(r.slug) as any[]
-    const order = JSON.parse(r.option_order) as ('A' | 'B' | 'C')[]
-    const ordered = order.map((label) => {
-      const o = opts.find((x) => x.label === label)
-      return { id: label, text: o?.text ?? '' }
-    })
+  const questions = items.map((item) => {
+    const q = bank.questions.get(item.question_id)!
+    const area = bank.areaBySlug.get(q.area_slug)!
+    const sub = area.subareas.find((s) => s.slug === q.subarea_slug)
+    const passage = q.passage_id ? bank.passages.get(q.passage_id) : undefined
+    // Only id and text: correctness and explanations never leave the server while the attempt is open
+    const ordered = item.option_order.map((label) => ({ id: label, text: q.options.find((o) => o.label === label)?.text ?? '' }))
     return {
-      id: r.slug,
-      areaId: r.area_slug,
-      areaName: r.area_name,
-      areaKind: r.area_kind,
-      subject: r.area_name,
-      topic: r.topic || r.subarea_name,
-      passageId: r.passage_slug ?? undefined,
-      passageText: r.passage_text ?? undefined,
-      passageTitle: r.passage_title ?? undefined,
-      prompt: r.prompt,
+      id: q.slug,
+      areaId: area.slug,
+      areaName: area.name,
+      areaKind: area.kind,
+      subject: area.name,
+      topic: q.topic || sub?.name || '',
+      passageId: passage?.slug ?? undefined,
+      passageText: passage?.text ?? undefined,
+      passageTitle: passage?.title ?? undefined,
+      prompt: q.prompt,
       options: ordered,
-      imageUrl: r.image_url ?? undefined,
+      imageUrl: q.image_url ?? undefined,
     }
   })
 
-  const answers: Record<string, 'A' | 'B' | 'C' | null> = {}
+  const answers: Record<string, OptionLabel | null> = {}
   const flagged: Record<string, boolean> = {}
-  for (const r of rows) {
-    answers[r.slug] = (r.selected_option ?? null) as any
-    flagged[r.slug] = !!r.is_flagged
+  for (const item of items) {
+    const slug = bank.questions.get(item.question_id)!.slug
+    answers[slug] = item.selected_option ?? null
+    flagged[slug] = !!item.is_flagged
   }
 
   const response: any = {
@@ -83,7 +75,7 @@ function buildAttemptResponse(attempt: any, options: { includeReport?: boolean }
       folio: attempt.folio,
       mode: attempt.mode,
       status: attempt.status,
-      selectedModuleSlugs: JSON.parse(attempt.selected_module_slugs || '[]'),
+      selectedModuleSlugs: attempt.selected_module_slugs ?? [],
       includeEnglish: !!attempt.include_english,
       durationSeconds: attempt.duration_seconds,
       startedAt: attempt.started_at,
@@ -101,124 +93,122 @@ function buildAttemptResponse(attempt: any, options: { includeReport?: boolean }
     flagged,
   }
 
-  if (options.includeReport && (attempt.status === 'completed' || attempt.status === 'expired')) {
-    response.report = scoreAttempt(attempt.id)
+  if (options.includeReport && isClosed(attempt)) {
+    response.report = scoreAttempt(attempt, bank)
   }
   return response
 }
 
-function finalizeAttempt(attemptId: string, status: 'completed' | 'expired') {
-  const attempt = getAttemptRow(attemptId)
-  if (!attempt) throw new Error('Intento no encontrado')
-  if (attempt.status === 'completed' || attempt.status === 'expired') return getAttemptRow(attemptId)
-  const result = scoreAttempt(attemptId)
-  sqlite.prepare(`
-    UPDATE exam_attempts
-    SET status = ?, submitted_at = ?, raw_score = ?, max_evaluable_score = ?, estimated_index = ?, english_score = ?, english_total = ?, english_level = ?
-    WHERE id = ?
-  `).run(
-    status,
-    nowMs(),
-    result.totalCorrect,
-    result.totalEvaluable,
-    result.estimatedIndex,
-    result.englishDiagnostic?.correct ?? null,
-    result.englishDiagnostic?.total ?? null,
-    result.englishLevel,
-    attemptId,
-  )
-  return getAttemptRow(attemptId)
+// Transaction so two concurrent submits/expirations of the same attempt score it only once
+async function finalizeAttempt(attemptId: string, status: 'completed' | 'expired') {
+  const bank = await getBank()
+  return db.runTransaction(async (tx) => {
+    const ref = col(COL.attempts).doc(attemptId)
+    const snap = await tx.get(ref)
+    if (!snap.exists) throw new Error('Intento no encontrado')
+    const attempt = snap.data() as AttemptDoc
+    if (isClosed(attempt)) return attempt
+    const result = scoreAttempt(attempt, bank)
+    const patch = {
+      status,
+      submitted_at: nowMs(),
+      raw_score: result.totalCorrect,
+      max_evaluable_score: result.totalEvaluable,
+      estimated_index: result.estimatedIndex,
+      english_score: result.englishDiagnostic?.correct ?? null,
+      english_total: result.englishDiagnostic?.total ?? null,
+      english_level: result.englishLevel,
+    }
+    tx.update(ref, patch)
+    return { ...attempt, ...patch } as AttemptDoc
+  })
 }
 
-function computeMetrics(userId: number) {
-  const attempts = sqlite.prepare(`SELECT * FROM exam_attempts WHERE user_id = ? ORDER BY started_at DESC`).all(userId) as any[]
-  const completed = attempts.filter((a) => a.status === 'completed' || a.status === 'expired')
+async function computeMetrics(attempts: AttemptDoc[]) {
+  const bank = await getBank()
+  const completed = attempts.filter(isClosed)
   const totalCompleted = completed.length
   const scored = completed.filter((a) => typeof a.estimated_index === 'number')
   const averageIndex = scored.length ? Math.round(scored.reduce((s, a) => s + Number(a.estimated_index), 0) / scored.length) : null
   const bestIndex = scored.length ? Math.max(...scored.map((a) => Number(a.estimated_index))) : null
 
-  // accuracy by area/subarea across completed attempts
-  const rows = sqlite.prepare(`
-    SELECT a.slug as area_slug, a.name as area_name, a.kind as area_kind, s.name as subarea_name,
-           SUM(CASE WHEN qo.is_correct = 1 AND aq.selected_option = qo.label THEN 1 ELSE 0 END) as correct,
-           COUNT(*) as total
-    FROM attempt_questions aq
-    JOIN exam_attempts ea ON ea.id = aq.attempt_id
-    JOIN questions q ON q.id = aq.question_id
-    JOIN areas a ON a.id = q.area_id
-    JOIN subareas s ON s.id = q.subarea_id
-    LEFT JOIN question_options qo ON qo.question_id = q.id AND qo.is_correct = 1
-    WHERE ea.user_id = ? AND (ea.status = 'completed' OR ea.status = 'expired') AND a.is_diagnostic = 0
-    GROUP BY a.slug, a.name, a.kind, s.name
-  `).all(userId) as any[]
+  // accuracy by area/subarea across completed attempts (diagnostic English excluded)
+  const groups = new Map<string, { area_slug: string; area_name: string; area_kind: string; subarea_name: string; correct: number; total: number }>()
+  for (const a of completed) {
+    for (const item of a.items) {
+      const q = bank.questions.get(item.question_id)
+      const area = q ? bank.areaBySlug.get(q.area_slug) : undefined
+      if (!q || !area || area.is_diagnostic) continue
+      const subName = area.subareas.find((s) => s.slug === q.subarea_slug)?.name ?? ''
+      const key = `${area.slug}|${subName}`
+      const g = groups.get(key) ?? { area_slug: area.slug, area_name: area.name, area_kind: area.kind, subarea_name: subName, correct: 0, total: 0 }
+      g.total += 1
+      if (scoreItem(q, item.selected_option).isCorrect) g.correct += 1
+      groups.set(key, g)
+    }
+  }
 
   const byAreaMap = new Map<string, any>()
   const accuracyBySubarea: any[] = []
-  for (const r of rows) {
-    const total = Number(r.total) || 0
-    const correct = Number(r.correct) || 0
-    const percent = total ? (correct / total) * 100 : 0
-    accuracyBySubarea.push({ areaSlug: r.area_slug, areaName: r.area_name, subareaName: r.subarea_name, correct, total, percent })
+  for (const r of groups.values()) {
+    const percent = r.total ? (r.correct / r.total) * 100 : 0
+    accuracyBySubarea.push({ areaSlug: r.area_slug, areaName: r.area_name, subareaName: r.subarea_name, correct: r.correct, total: r.total, percent })
     const prev = byAreaMap.get(r.area_slug) || { areaSlug: r.area_slug, areaName: r.area_name, kind: r.area_kind, correct: 0, total: 0 }
-    prev.correct += correct; prev.total += total; byAreaMap.set(r.area_slug, prev)
+    prev.correct += r.correct; prev.total += r.total; byAreaMap.set(r.area_slug, prev)
   }
   const accuracyByArea = [...byAreaMap.values()].map((a) => ({ ...a, percent: a.total ? (a.correct / a.total) * 100 : 0 }))
 
   return { totalCompleted, averageIndex, bestIndex, accuracyByArea, accuracyBySubarea }
 }
 
-attemptRoutes.get('/attempts', (req, res) => {
+attemptRoutes.get('/attempts', async (req, res) => {
   const userId = req.user!.id
-  const rows = sqlite.prepare(`SELECT * FROM exam_attempts WHERE user_id = ? ORDER BY started_at DESC LIMIT 200`).all(userId) as any[]
-  const attempts = rows.map((a) => ({
+  // Single-field query (no composite index needed); sorted in memory
+  const snap = await col(COL.attempts).where('user_id', '==', userId).get()
+  const all = snap.docs.map((d) => d.data() as AttemptDoc).sort((a, b) => b.started_at - a.started_at)
+  const attempts = all.slice(0, 200).map((a) => ({
     id: a.id, folio: a.folio, mode: a.mode, status: a.status,
-    selectedModuleSlugs: JSON.parse(a.selected_module_slugs || '[]'),
+    selectedModuleSlugs: a.selected_module_slugs ?? [],
     includeEnglish: !!a.include_english,
     startedAt: a.started_at, expiresAt: a.expires_at, submittedAt: a.submitted_at,
     rawScore: a.raw_score, maxEvaluableScore: a.max_evaluable_score, estimatedIndex: a.estimated_index,
     englishScore: a.english_score, englishTotal: a.english_total, englishLevel: a.english_level,
   }))
-  res.json({ attempts, metrics: computeMetrics(userId) })
+  res.json({ attempts, metrics: await computeMetrics(all) })
 })
 
-attemptRoutes.post('/attempts', (req, res) => {
+attemptRoutes.post('/attempts', async (req, res) => {
   const parsed = createAttemptSchema.safeParse(req.body)
   if (!parsed.success) return res.status(400).json({ error: 'Payload inválido', details: parsed.error.flatten() })
   const input = parsed.data
   const user = req.user!
-  const userRow = sqlite.prepare(`SELECT folio FROM users WHERE id = ?`).get(user.id) as any
 
-  let questions
+  let questions: BuiltQuestion[]
   let warnings: string[] = []
   let coverage: any[] = []
   let selectedModuleSlugs = input.selectedModuleSlugs
   let includeEnglish = input.includeEnglish
-  let mode = input.mode
+  const mode = input.mode
 
   if (input.mode === 'retry_wrong') {
     if (!input.sourceAttemptId) return res.status(400).json({ error: 'sourceAttemptId es requerido para retry_wrong' })
-    const source = getAttemptRow(input.sourceAttemptId)
-    if (!source || !ensureOwner(source, user.id)) return res.status(404).json({ error: 'Intento origen no encontrado' })
-    const checkedSource = maybeExpireAttempt(source)
-    if (checkedSource.status !== 'completed' && checkedSource.status !== 'expired') {
+    const source = await getAttemptRow(input.sourceAttemptId)
+    if (!ensureOwner(source, user.id)) return res.status(404).json({ error: 'Intento origen no encontrado' })
+    const checkedSource = (await maybeExpireAttempt(source))!
+    if (!isClosed(checkedSource)) {
       return res.status(409).json({ error: 'Solo puedes reintentar las incorrectas de un intento finalizado.' })
     }
-    try {
-      const built = buildRetryQuestions(input.sourceAttemptId)
-      questions = built.questions
-      warnings = built.warnings
-      coverage = built.coverage
-      selectedModuleSlugs = built.sourceModules
-      includeEnglish = built.includeEnglish
-    } catch (e: any) {
-      return res.status(404).json({ error: e?.message || 'Intento origen no encontrado' })
-    }
+    const built = await buildRetryQuestions(checkedSource)
+    questions = built.questions
+    warnings = built.warnings
+    coverage = built.coverage
+    selectedModuleSlugs = built.sourceModules
+    includeEnglish = built.includeEnglish
   } else {
-    const validation = validateModuleSelection(input.mode, selectedModuleSlugs)
+    const validation = await validateModuleSelection(input.mode, selectedModuleSlugs)
     if (!validation.ok) return res.status(400).json({ error: validation.message })
     selectedModuleSlugs = validation.normalized
-    const built = buildAttemptQuestions({ mode: input.mode, selectedModuleSlugs, includeEnglish })
+    const built = await buildAttemptQuestions({ mode: input.mode, selectedModuleSlugs, includeEnglish })
     questions = built.questions
     warnings = built.warnings
     coverage = built.coverage
@@ -232,62 +222,66 @@ attemptRoutes.post('/attempts', (req, res) => {
   const startedAt = nowMs()
   const durationSeconds = input.mode === 'full' ? 270 * 60 : (input.durationSeconds ?? null)
   const expiresAt = durationSeconds ? startedAt + durationSeconds * 1000 : null
-  const folio = userRow?.folio || input.folio || 'EXA-LOCAL'
+  // The session already carries the user's folio (no extra read)
+  const folio = user.folio || input.folio || 'EXA-LOCAL'
 
-  const tx = sqlite.transaction(() => {
-    sqlite.prepare(`
-      INSERT INTO exam_attempts (id, user_id, folio, mode, selected_module_slugs, include_english, status, duration_seconds, started_at, expires_at, config_json)
-      VALUES (?, ?, ?, ?, ?, ?, 'in_progress', ?, ?, ?, ?)
-    `).run(id, user.id, folio, mode, JSON.stringify(selectedModuleSlugs), includeEnglish ? 1 : 0, durationSeconds, startedAt, expiresAt, JSON.stringify(input.config ?? {}))
+  const attempt: AttemptDoc = {
+    id, user_id: user.id, folio, mode, selected_module_slugs: selectedModuleSlugs, include_english: includeEnglish,
+    status: 'in_progress', duration_seconds: durationSeconds, started_at: startedAt, expires_at: expiresAt, submitted_at: null,
+    raw_score: null, max_evaluable_score: null, estimated_index: null, english_score: null, english_total: null, english_level: null,
+    config_json: input.config ?? {},
+    items: questions.map((q, idx) => ({
+      question_id: q.questionId, position: idx + 1, option_order: q.optionOrder, selected_option: null, is_flagged: false, updated_at: startedAt,
+    })),
+  }
+  await col(COL.attempts).doc(id).set(attempt)
 
-    const insertAQ = sqlite.prepare(`INSERT INTO attempt_questions (attempt_id, question_id, position, option_order, selected_option, is_flagged, updated_at) VALUES (?, ?, ?, ?, NULL, 0, ?)`)
-    questions.forEach((q, idx) => {
-      insertAQ.run(id, q.questionId, idx + 1, JSON.stringify(q.optionOrder), startedAt)
-    })
-  })
-  tx()
-
-  const attempt = getAttemptRow(id)
-  const response = buildAttemptResponse(attempt, { includeReport: false })
+  const response = await buildAttemptResponse(attempt, { includeReport: false })
   res.status(201).json({ ...response, warnings, coverage })
 })
 
-attemptRoutes.get('/attempts/:id', (req, res) => {
-  const attempt = maybeExpireAttempt(getAttemptRow(req.params.id))
-  if (!attempt || !ensureOwner(attempt, req.user!.id)) return res.status(404).json({ error: 'Intento no encontrado' })
-  const includeReport = attempt.status === 'completed' || attempt.status === 'expired'
-  res.json(buildAttemptResponse(attempt, { includeReport }))
+attemptRoutes.get('/attempts/:id', async (req, res) => {
+  const attempt = await maybeExpireAttempt(await getAttemptRow(req.params.id))
+  if (!ensureOwner(attempt, req.user!.id)) return res.status(404).json({ error: 'Intento no encontrado' })
+  res.json(await buildAttemptResponse(attempt, { includeReport: isClosed(attempt) }))
 })
 
-attemptRoutes.patch('/attempts/:id/answers/:questionId', (req, res) => {
-  const attempt = maybeExpireAttempt(getAttemptRow(req.params.id))
-  if (!attempt || !ensureOwner(attempt, req.user!.id)) return res.status(404).json({ error: 'Intento no encontrado' })
-  if (attempt.status === 'completed' || attempt.status === 'expired') {
+attemptRoutes.patch('/attempts/:id/answers/:questionId', async (req, res) => {
+  const attempt = await maybeExpireAttempt(await getAttemptRow(req.params.id))
+  if (!ensureOwner(attempt, req.user!.id)) return res.status(404).json({ error: 'Intento no encontrado' })
+  if (isClosed(attempt)) {
     return res.status(409).json({ error: 'El intento ya está cerrado o expirado.' })
   }
   const parsed = saveAnswerSchema.safeParse(req.body)
   if (!parsed.success) return res.status(400).json({ error: 'Payload inválido', details: parsed.error.flatten() })
 
-  const q = sqlite.prepare(`SELECT id FROM questions WHERE slug = ?`).get(req.params.questionId) as any
+  const q = (await getBank()).questionBySlug.get(req.params.questionId)
   if (!q) return res.status(404).json({ error: 'Pregunta no encontrada' })
-  const aq = sqlite.prepare(`SELECT * FROM attempt_questions WHERE attempt_id = ? AND question_id = ?`).get(attempt.id, q.id) as any
-  if (!aq) return res.status(404).json({ error: 'La pregunta no pertenece a este intento' })
 
-  const nextSelected = parsed.data.selectedOption !== undefined ? parsed.data.selectedOption : aq.selected_option
-  const nextFlagged = parsed.data.isFlagged !== undefined ? (parsed.data.isFlagged ? 1 : 0) : aq.is_flagged
-  // Idempotent UPSERT-style update
-  sqlite.prepare(`UPDATE attempt_questions SET selected_option = ?, is_flagged = ?, updated_at = ? WHERE attempt_id = ? AND question_id = ?`)
-    .run(nextSelected, nextFlagged, nowMs(), attempt.id, q.id)
+  // Idempotent update inside a transaction: re-reads the attempt so a concurrent submit is never overwritten
+  const result = await db.runTransaction(async (tx) => {
+    const ref = col(COL.attempts).doc(attempt.id)
+    const snap = await tx.get(ref)
+    const current = snap.data() as AttemptDoc | undefined
+    if (!current || isClosed(current)) return { closed: true as const }
+    const item = current.items.find((i) => i.question_id === q.id)
+    if (!item) return { missing: true as const }
+    item.selected_option = parsed.data.selectedOption !== undefined ? (parsed.data.selectedOption ?? null) : item.selected_option
+    item.is_flagged = parsed.data.isFlagged !== undefined ? parsed.data.isFlagged : !!item.is_flagged
+    item.updated_at = nowMs()
+    tx.update(ref, { items: current.items })
+    return { item }
+  })
+  if ('closed' in result) return res.status(409).json({ error: 'El intento ya está cerrado o expirado.' })
+  if ('missing' in result) return res.status(404).json({ error: 'La pregunta no pertenece a este intento' })
 
-  res.json({ ok: true, questionId: req.params.questionId, selectedOption: nextSelected, isFlagged: !!nextFlagged })
+  res.json({ ok: true, questionId: req.params.questionId, selectedOption: result.item.selected_option, isFlagged: !!result.item.is_flagged })
 })
 
-attemptRoutes.post('/attempts/:id/submit', (req, res) => {
-  const attempt = maybeExpireAttempt(getAttemptRow(req.params.id))
-  if (!attempt || !ensureOwner(attempt, req.user!.id)) return res.status(404).json({ error: 'Intento no encontrado' })
-  const closed = attempt.status === 'completed' || attempt.status === 'expired'
-    ? attempt
-    : finalizeAttempt(attempt.id, 'completed')
-  const response = buildAttemptResponse(closed, { includeReport: true })
+attemptRoutes.post('/attempts/:id/submit', async (req, res) => {
+  const attempt = await maybeExpireAttempt(await getAttemptRow(req.params.id))
+  if (!ensureOwner(attempt, req.user!.id)) return res.status(404).json({ error: 'Intento no encontrado' })
+  const closed = isClosed(attempt) ? attempt : await finalizeAttempt(attempt.id, 'completed')
+  const response = await buildAttemptResponse(closed, { includeReport: true })
   res.json({ ok: true, ...response })
 })

@@ -1,0 +1,173 @@
+{
+  "areaSlug": "mate-financieras",
+  "questions": [
+    { "slug": "mf-001", "subareaSlug": "elementos-financieros-basicos", "topic": "Impuestos al consumo", "difficulty": "easy",
+      "prompt": "Un producto cuesta 2 500 pesos antes de impuestos. Si se le aplica un IVA del 16 %, ¿cuál es el precio final?",
+      "options": [
+        { "label": "A", "text": "2 900 pesos", "isCorrect": true, "explanation": "Correcta. IVA: $0.16 \\times 2500 = 400$. Precio final: $2500 + 400 = 2900$ pesos, o directamente $2500 \\times 1.16$." },
+        { "label": "B", "text": "400 pesos", "isCorrect": false, "explanation": "Incorrecta. Es solo el monto del impuesto." },
+        { "label": "C", "text": "2 516 pesos", "isCorrect": false, "explanation": "Incorrecta. Se sumaron 16 pesos en lugar del 16 %." }
+      ] },
+    { "slug": "mf-002", "subareaSlug": "elementos-financieros-basicos", "topic": "Interés compuesto", "difficulty": "medium",
+      "prompt": "Se invierten 10 000 pesos al 10 % anual con capitalización anual. ¿Cuál es el monto al cabo de 2 años?",
+      "options": [
+        { "label": "A", "text": "12 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el resultado con interés simple; no considera los intereses sobre intereses." },
+        { "label": "B", "text": "12 100 pesos", "isCorrect": true, "explanation": "Correcta. $M = C(1 + i)^n = 10000(1.10)^2 = 10000 \\times 1.21 = 12100$ pesos." },
+        { "label": "C", "text": "11 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el monto después de un solo año." }
+      ] },
+    { "slug": "mf-003", "subareaSlug": "elementos-financieros-basicos", "topic": "Valor presente", "difficulty": "medium",
+      "prompt": "¿Cuánto se debe invertir hoy al 10 % anual para tener 11 000 pesos dentro de un año?",
+      "options": [
+        { "label": "A", "text": "9 900 pesos", "isCorrect": false, "explanation": "Incorrecta. Se restó el 10 % de 11 000, pero el interés se calcula sobre el capital inicial." },
+        { "label": "B", "text": "11 000 pesos", "isCorrect": false, "explanation": "Incorrecta. No descuenta el interés que generará la inversión." },
+        { "label": "C", "text": "10 000 pesos", "isCorrect": true, "explanation": "Correcta. $C = \\frac{M}{1 + i} = \\frac{11000}{1.10} = 10000$ pesos." }
+      ] },
+    { "slug": "mf-004", "subareaSlug": "elementos-financieros-basicos", "topic": "Tasa efectiva", "difficulty": "hard",
+      "prompt": "Una tasa nominal del 12 % anual capitalizable mensualmente equivale a una tasa efectiva anual de aproximadamente:",
+      "options": [
+        { "label": "A", "text": "$12\\%$", "isCorrect": false, "explanation": "Incorrecta. Ignora el efecto de la capitalización mensual." },
+        { "label": "B", "text": "$12.68\\%$", "isCorrect": true, "explanation": "Correcta. Tasa mensual: $\\frac{12\\%}{12} = 1\\%$. Efectiva: $(1.01)^{12} - 1 \\approx 0.1268 = 12.68\\%$." },
+        { "label": "C", "text": "$144\\%$", "isCorrect": false, "explanation": "Incorrecta. Se multiplicó 12 por 12." }
+      ] },
+    { "slug": "mf-005", "subareaSlug": "elementos-financieros-basicos", "topic": "Tasa real", "difficulty": "hard",
+      "prompt": "Una inversión rinde 9 % anual y la inflación del periodo es de 4 %. ¿Cuál es aproximadamente el rendimiento real?",
+      "options": [
+        { "label": "A", "text": "Alrededor de 5 %", "isCorrect": true, "explanation": "Correcta. De forma aproximada, $9\\% - 4\\% = 5\\%$; con la fórmula exacta, $\\frac{1.09}{1.04} - 1 \\approx 4.8\\%$." },
+        { "label": "B", "text": "13 %", "isCorrect": false, "explanation": "Incorrecta. La inflación reduce el rendimiento real, no lo aumenta." },
+        { "label": "C", "text": "9 %", "isCorrect": false, "explanation": "Incorrecta. Es el rendimiento nominal." }
+      ] },
+    { "slug": "mf-006", "subareaSlug": "elementos-financieros-basicos", "topic": "Tasas proporcionales", "difficulty": "easy",
+      "prompt": "Una tasa de interés simple del 24 % anual equivale a una tasa mensual de:",
+      "options": [
+        { "label": "A", "text": "$24\\%$", "isCorrect": false, "explanation": "Incorrecta. Confunde la tasa anual con la mensual." },
+        { "label": "B", "text": "$12\\%$", "isCorrect": false, "explanation": "Incorrecta. Correspondería a una tasa semestral." },
+        { "label": "C", "text": "$2\\%$", "isCorrect": true, "explanation": "Correcta. En interés simple, las tasas son proporcionales: $\\frac{24\\%}{12} = 2\\%$ mensual." }
+      ] },
+    { "slug": "mf-007", "subareaSlug": "elementos-financieros-basicos", "topic": "Conceptos básicos", "difficulty": "easy",
+      "prompt": "En matemáticas financieras, el monto es:",
+      "options": [
+        { "label": "A", "text": "la suma del capital y los intereses generados.", "isCorrect": true, "explanation": "Correcta. $M = C + I$: es el valor acumulado al final del plazo." },
+        { "label": "B", "text": "el porcentaje que se cobra por un préstamo.", "isCorrect": false, "explanation": "Incorrecta. Esa es la tasa de interés." },
+        { "label": "C", "text": "el tiempo que dura la inversión.", "isCorrect": false, "explanation": "Incorrecta. Ese es el plazo." }
+      ] },
+    { "slug": "mf-008", "subareaSlug": "elementos-financieros-basicos", "topic": "Depreciación en línea recta", "difficulty": "medium",
+      "prompt": "Una máquina cuesta 50 000 pesos, tiene una vida útil de 5 años y un valor de rescate de 10 000 pesos. ¿Cuál es su depreciación anual en línea recta?",
+      "options": [
+        { "label": "A", "text": "10 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Divide el costo entre 5 sin restar el valor de rescate." },
+        { "label": "B", "text": "8 000 pesos", "isCorrect": true, "explanation": "Correcta. $D = \\frac{\\text{costo} - \\text{rescate}}{\\text{vida útil}} = \\frac{50000 - 10000}{5} = 8000$ pesos por año." },
+        { "label": "C", "text": "12 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Se sumó el valor de rescate al costo." }
+      ] },
+    { "slug": "mf-009", "subareaSlug": "elementos-financieros-basicos", "topic": "Anualidades", "difficulty": "easy",
+      "prompt": "¿Qué es una anualidad en matemáticas financieras?",
+      "options": [
+        { "label": "A", "text": "Un pago único que se realiza al final de un año.", "isCorrect": false, "explanation": "Incorrecta. Una anualidad implica varios pagos." },
+        { "label": "B", "text": "El impuesto anual sobre una propiedad.", "isCorrect": false, "explanation": "Incorrecta. No es un concepto fiscal." },
+        { "label": "C", "text": "Una serie de pagos iguales realizados a intervalos de tiempo iguales.", "isCorrect": true, "explanation": "Correcta. Los pagos pueden ser mensuales, bimestrales, anuales, etc.; el nombre no exige periodicidad anual." }
+      ] },
+    { "slug": "mf-010", "subareaSlug": "elementos-financieros-basicos", "topic": "Capitalización mensual", "difficulty": "medium",
+      "prompt": "Se depositan 5 000 pesos al 1 % mensual con capitalización mensual. ¿Cuál es el monto aproximado a los 3 meses?",
+      "options": [
+        { "label": "A", "text": "5 150.00 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el resultado con interés simple." },
+        { "label": "B", "text": "5 151.51 pesos", "isCorrect": true, "explanation": "Correcta. $M = 5000(1.01)^3 = 5000 \\times 1.030301 \\approx 5151.51$ pesos." },
+        { "label": "C", "text": "5 300.00 pesos", "isCorrect": false, "explanation": "Incorrecta. Supone una tasa del 2 % mensual simple." }
+      ] },
+    { "slug": "mf-011", "subareaSlug": "elementos-financieros-basicos", "topic": "Regla del 72", "difficulty": "medium",
+      "prompt": "Según la regla del 72, ¿en cuántos años se duplica aproximadamente una inversión al 8 % anual compuesto?",
+      "options": [
+        { "label": "A", "text": "En unos 9 años", "isCorrect": true, "explanation": "Correcta. $\\frac{72}{8} = 9$ años. Comprobación: $(1.08)^9 \\approx 2.0$." },
+        { "label": "B", "text": "En unos 12.5 años", "isCorrect": false, "explanation": "Incorrecta. Corresponde a duplicar con interés simple ($\\frac{100}{8}$)." },
+        { "label": "C", "text": "En unos 5 años", "isCorrect": false, "explanation": "Incorrecta. En 5 años crece aproximadamente 47 %." }
+      ] },
+    { "slug": "mf-012", "subareaSlug": "elementos-financieros-basicos", "topic": "Amortización", "difficulty": "hard",
+      "prompt": "En un crédito con pagos fijos mensuales (amortización francesa), durante los primeros meses:",
+      "options": [
+        { "label": "A", "text": "la mayor parte de cada pago abona al capital.", "isCorrect": false, "explanation": "Incorrecta. Al inicio el saldo es alto y el interés absorbe una parte mayor." },
+        { "label": "B", "text": "una mayor proporción de cada pago corresponde a intereses.", "isCorrect": true, "explanation": "Correcta. El interés se calcula sobre el saldo insoluto; al disminuir el saldo, aumenta la parte que abona al capital." },
+        { "label": "C", "text": "no se pagan intereses.", "isCorrect": false, "explanation": "Incorrecta. Cada pago incluye interés sobre el saldo pendiente." }
+      ] },
+    { "slug": "mf-013", "subareaSlug": "elementos-financieros-basicos", "topic": "Costo anual total", "difficulty": "medium",
+      "prompt": "Para comparar créditos en México, el indicador que incluye tasa de interés, comisiones y otros cargos es el:",
+      "options": [
+        { "label": "A", "text": "Costo Anual Total (CAT)", "isCorrect": true, "explanation": "Correcta. El CAT expresa en un solo porcentaje anual el costo total de financiamiento, por lo que permite comparar ofertas." },
+        { "label": "B", "text": "Índice Nacional de Precios al Consumidor", "isCorrect": false, "explanation": "Incorrecta. Mide la inflación." },
+        { "label": "C", "text": "Producto Interno Bruto", "isCorrect": false, "explanation": "Incorrecta. Mide la producción de un país." }
+      ] },
+    { "slug": "mf-014", "subareaSlug": "elementos-financieros-basicos", "topic": "Monto de una anualidad", "difficulty": "hard",
+      "prompt": "Se depositan 1 000 pesos al final de cada año durante 3 años en una cuenta que paga 10 % anual compuesto. ¿Cuánto hay al final del tercer año?",
+      "options": [
+        { "label": "A", "text": "3 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Solo suma los depósitos, sin intereses." },
+        { "label": "B", "text": "3 300 pesos", "isCorrect": false, "explanation": "Incorrecta. Aplica 10 % al total, como si todo se hubiera depositado desde el inicio." },
+        { "label": "C", "text": "3 310 pesos", "isCorrect": true, "explanation": "Correcta. El primer depósito crece 2 años: $1000(1.1)^2 = 1210$; el segundo, 1 año: $1100$; el tercero no genera interés: $1000$. Total: $3310$ pesos." }
+      ] },
+    { "slug": "mf-015", "subareaSlug": "interes-simple", "topic": "Cálculo del interés", "difficulty": "easy",
+      "prompt": "¿Qué interés simple generan 20 000 pesos al 6 % anual durante 2 años?",
+      "options": [
+        { "label": "A", "text": "1 200 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el interés de un solo año." },
+        { "label": "B", "text": "2 400 pesos", "isCorrect": true, "explanation": "Correcta. $I = Cit = 20000 \\times 0.06 \\times 2 = 2400$ pesos." },
+        { "label": "C", "text": "24 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Hay un error al convertir el porcentaje a decimal." }
+      ] },
+    { "slug": "mf-016", "subareaSlug": "interes-simple", "topic": "Monto con interés simple", "difficulty": "easy",
+      "prompt": "Un préstamo de 8 000 pesos cobra 2 % de interés simple mensual. ¿Cuánto se pagará en total al cabo de 5 meses?",
+      "options": [
+        { "label": "A", "text": "8 800 pesos", "isCorrect": true, "explanation": "Correcta. $I = 8000 \\times 0.02 \\times 5 = 800$. Monto: $8000 + 800 = 8800$ pesos." },
+        { "label": "B", "text": "800 pesos", "isCorrect": false, "explanation": "Incorrecta. Es solo el interés." },
+        { "label": "C", "text": "8 160 pesos", "isCorrect": false, "explanation": "Incorrecta. Considera el interés de un solo mes." }
+      ] },
+    { "slug": "mf-017", "subareaSlug": "interes-simple", "topic": "Cálculo de la tasa", "difficulty": "medium",
+      "prompt": "Un capital de 15 000 pesos se convirtió en 16 800 pesos en un año con interés simple. ¿Cuál fue la tasa anual?",
+      "options": [
+        { "label": "A", "text": "$18\\%$", "isCorrect": false, "explanation": "Incorrecta. Se confundió el interés de 1 800 pesos con un porcentaje." },
+        { "label": "B", "text": "$10.7\\%$", "isCorrect": false, "explanation": "Incorrecta. Se dividió el interés entre el monto final ($\\frac{1800}{16800}$)." },
+        { "label": "C", "text": "$12\\%$", "isCorrect": true, "explanation": "Correcta. $I = 16800 - 15000 = 1800$. Entonces $i = \\frac{I}{Ct} = \\frac{1800}{15000 \\times 1} = 0.12 = 12\\%$." }
+      ] },
+    { "slug": "mf-018", "subareaSlug": "interes-simple", "topic": "Cálculo del tiempo", "difficulty": "medium",
+      "prompt": "¿En cuánto tiempo 10 000 pesos generan 1 500 pesos de interés simple al 10 % anual?",
+      "options": [
+        { "label": "A", "text": "15 meses", "isCorrect": false, "explanation": "Incorrecta. En 15 meses se generarían 1 250 pesos." },
+        { "label": "B", "text": "18 meses", "isCorrect": true, "explanation": "Correcta. $t = \\frac{I}{Ci} = \\frac{1500}{10000 \\times 0.10} = 1.5$ años, es decir, 18 meses." },
+        { "label": "C", "text": "1.5 meses", "isCorrect": false, "explanation": "Incorrecta. El resultado está en años, no en meses." }
+      ] },
+    { "slug": "mf-019", "subareaSlug": "interes-simple", "topic": "Cálculo del capital", "difficulty": "medium",
+      "prompt": "¿Qué capital produce 900 pesos de interés simple en 6 meses al 3 % mensual?",
+      "options": [
+        { "label": "A", "text": "5 000 pesos", "isCorrect": true, "explanation": "Correcta. $C = \\frac{I}{it} = \\frac{900}{0.03 \\times 6} = \\frac{900}{0.18} = 5000$ pesos." },
+        { "label": "B", "text": "30 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Se dividió solo entre la tasa mensual, sin el tiempo." },
+        { "label": "C", "text": "162 pesos", "isCorrect": false, "explanation": "Incorrecta. Se multiplicó en lugar de dividir." }
+      ] },
+    { "slug": "mf-020", "subareaSlug": "interes-simple", "topic": "Interés por días", "difficulty": "hard",
+      "prompt": "¿Qué interés simple generan 36 500 pesos al 10 % anual durante 73 días, considerando un año de 365 días?",
+      "options": [
+        { "label": "A", "text": "3 650 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el interés de un año completo." },
+        { "label": "B", "text": "7 300 pesos", "isCorrect": false, "explanation": "Incorrecta. No corresponde a la fracción de año." },
+        { "label": "C", "text": "730 pesos", "isCorrect": true, "explanation": "Correcta. $I = 36500 \\times 0.10 \\times \\frac{73}{365} = 3650 \\times 0.2 = 730$ pesos." }
+      ] },
+    { "slug": "mf-021", "subareaSlug": "interes-simple", "topic": "Valor presente con interés simple", "difficulty": "medium",
+      "prompt": "Dentro de un año se deben pagar 11 200 pesos. Con interés simple del 12 % anual, ¿cuál es su valor presente?",
+      "options": [
+        { "label": "A", "text": "9 856 pesos", "isCorrect": false, "explanation": "Incorrecta. Se restó el 12 % de 11 200, lo cual no es equivalente." },
+        { "label": "B", "text": "10 000 pesos", "isCorrect": true, "explanation": "Correcta. $C = \\frac{M}{1 + it} = \\frac{11200}{1.12} = 10000$ pesos." },
+        { "label": "C", "text": "12 544 pesos", "isCorrect": false, "explanation": "Incorrecta. Se calculó un monto futuro." }
+      ] },
+    { "slug": "mf-022", "subareaSlug": "interes-simple", "topic": "Descuento comercial", "difficulty": "hard",
+      "prompt": "Un pagaré de 10 000 pesos vence en 3 meses y se descuenta hoy con un descuento comercial simple del 2 % mensual. ¿Cuánto se recibe?",
+      "options": [
+        { "label": "A", "text": "9 400 pesos", "isCorrect": true, "explanation": "Correcta. Descuento: $D = 10000 \\times 0.02 \\times 3 = 600$. Valor líquido: $10000 - 600 = 9400$ pesos." },
+        { "label": "B", "text": "9 800 pesos", "isCorrect": false, "explanation": "Incorrecta. Aplica el descuento de un solo mes." },
+        { "label": "C", "text": "10 600 pesos", "isCorrect": false, "explanation": "Incorrecta. Suma el descuento en lugar de restarlo." }
+      ] },
+    { "slug": "mf-023", "subareaSlug": "interes-simple", "topic": "Simple frente a compuesto", "difficulty": "hard",
+      "prompt": "Con la misma tasa anual y un plazo mayor de un año, ¿qué genera más intereses?",
+      "options": [
+        { "label": "A", "text": "El interés simple, porque se calcula sobre el monto acumulado.", "isCorrect": false, "explanation": "Incorrecta. El interés simple se calcula siempre sobre el capital inicial." },
+        { "label": "B", "text": "Ambos generan siempre lo mismo.", "isCorrect": false, "explanation": "Incorrecta. Solo coinciden cuando el plazo es exactamente un periodo de capitalización." },
+        { "label": "C", "text": "El interés compuesto, porque los intereses también generan intereses.", "isCorrect": true, "explanation": "Correcta. Por ejemplo, con 10 % anual en 2 años, 1 000 pesos producen 200 de interés simple y 210 de interés compuesto." }
+      ] },
+    { "slug": "mf-024", "subareaSlug": "interes-simple", "topic": "Interés por meses", "difficulty": "medium",
+      "prompt": "¿Qué interés simple generan 6 000 pesos al 18 % anual durante 4 meses?",
+      "options": [
+        { "label": "A", "text": "1 080 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el interés de un año completo." },
+        { "label": "B", "text": "4 320 pesos", "isCorrect": false, "explanation": "Incorrecta. Se multiplicó por 4 años en lugar de 4 meses." },
+        { "label": "C", "text": "360 pesos", "isCorrect": true, "explanation": "Correcta. $I = 6000 \\times 0.18 \\times \\frac{4}{12} = 1080 \\times \\frac{1}{3} = 360$ pesos." }
+      ] }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "areaSlug": "prob-estadistica",
+  "questions": [
+    { "slug": "pe-001", "subareaSlug": "estadistica", "topic": "Mediana", "difficulty": "easy",
+      "prompt": "¿Cuál es la mediana de los datos 3, 8, 5, 12, 7 y 10?",
+      "options": [
+        { "label": "A", "text": "$7.5$", "isCorrect": true, "explanation": "Correcta. Ordenados: 3, 5, 7, 8, 10, 12. Con un número par de datos, la mediana es el promedio de los dos centrales: $\\frac{7 + 8}{2} = 7.5$." },
+        { "label": "B", "text": "$5$", "isCorrect": false, "explanation": "Incorrecta. Se tomó el tercer dato de la lista sin ordenar." },
+        { "label": "C", "text": "$8$", "isCorrect": false, "explanation": "Incorrecta. 8 es solo el cuarto dato ordenado; con un número par de datos, la mediana promedia los dos centrales y no tiene que ser uno de ellos." }
+      ] },
+    { "slug": "pe-002", "subareaSlug": "estadistica", "topic": "Moda", "difficulty": "easy",
+      "prompt": "¿Cuál es la moda del conjunto 2, 4, 4, 6, 6, 6, 9?",
+      "options": [
+        { "label": "A", "text": "$4$", "isCorrect": false, "explanation": "Incorrecta. El 4 aparece dos veces; el 6, tres." },
+        { "label": "B", "text": "$6$", "isCorrect": true, "explanation": "Correcta. La moda es el valor con mayor frecuencia: el 6 aparece tres veces." },
+        { "label": "C", "text": "$5.29$", "isCorrect": false, "explanation": "Incorrecta. Es aproximadamente la media, no la moda." }
+      ] },
+    { "slug": "pe-003", "subareaSlug": "estadistica", "topic": "Rango", "difficulty": "easy",
+      "prompt": "¿Cuál es el rango de los datos 12, 25, 7, 18 y 30?",
+      "options": [
+        { "label": "A", "text": "$18$", "isCorrect": false, "explanation": "Incorrecta. 18 es la mediana." },
+        { "label": "B", "text": "$5$", "isCorrect": false, "explanation": "Incorrecta. Es la cantidad de datos." },
+        { "label": "C", "text": "$23$", "isCorrect": true, "explanation": "Correcta. Rango = valor máximo − valor mínimo = $30 - 7 = 23$." }
+      ] },
+    { "slug": "pe-004", "subareaSlug": "estadistica", "topic": "Varianza", "difficulty": "hard",
+      "prompt": "¿Cuál es la varianza poblacional de los datos 2, 4 y 6?",
+      "options": [
+        { "label": "A", "text": "$\\frac{8}{3}$", "isCorrect": true, "explanation": "Correcta. Media: 4. Desviaciones al cuadrado: $(2-4)^2 = 4$, $0$, $(6-4)^2 = 4$. Varianza poblacional: $\\frac{4 + 0 + 4}{3} = \\frac{8}{3} \\approx 2.67$." },
+        { "label": "B", "text": "$4$", "isCorrect": false, "explanation": "Incorrecta. Es la varianza muestral (se divide entre $n - 1 = 2$), no la poblacional." },
+        { "label": "C", "text": "$2$", "isCorrect": false, "explanation": "Incorrecta. Es la desviación estándar muestral, no la varianza poblacional." }
+      ] },
+    { "slug": "pe-005", "subareaSlug": "estadistica", "topic": "Desviación estándar", "difficulty": "medium",
+      "prompt": "Dos grupos tienen el mismo promedio (8.0), pero el grupo A tiene una desviación estándar de 0.5 y el B de 1.8. ¿Qué se puede concluir?",
+      "options": [
+        { "label": "A", "text": "Las calificaciones del grupo A están más concentradas alrededor del promedio.", "isCorrect": true, "explanation": "Correcta. Una desviación estándar menor indica menor dispersión: los datos de A se alejan menos de la media." },
+        { "label": "B", "text": "El grupo B obtuvo mejores calificaciones.", "isCorrect": false, "explanation": "Incorrecta. Ambos tienen el mismo promedio; la desviación no indica qué grupo es mejor." },
+        { "label": "C", "text": "Ambos grupos tienen exactamente las mismas calificaciones.", "isCorrect": false, "explanation": "Incorrecta. Desviaciones distintas implican distribuciones distintas." }
+      ] },
+    { "slug": "pe-006", "subareaSlug": "estadistica", "topic": "Frecuencia relativa", "difficulty": "easy",
+      "prompt": "En una encuesta a 60 personas, 12 eligieron la opción «transporte público». ¿Cuál es la frecuencia relativa de esa opción?",
+      "options": [
+        { "label": "A", "text": "$12$", "isCorrect": false, "explanation": "Incorrecta. Es la frecuencia absoluta." },
+        { "label": "B", "text": "$0.20$", "isCorrect": true, "explanation": "Correcta. Frecuencia relativa $= \\frac{12}{60} = 0.20$, es decir, 20 %." },
+        { "label": "C", "text": "$5$", "isCorrect": false, "explanation": "Incorrecta. Es el cociente invertido ($\\frac{60}{12}$)." }
+      ] },
+    { "slug": "pe-007", "subareaSlug": "estadistica", "topic": "Tipos de variables", "difficulty": "easy",
+      "prompt": "La variable «número de hermanos de un estudiante» es:",
+      "options": [
+        { "label": "A", "text": "cualitativa nominal", "isCorrect": false, "explanation": "Incorrecta. Se expresa con números que cuentan, no con categorías." },
+        { "label": "B", "text": "cuantitativa continua", "isCorrect": false, "explanation": "Incorrecta. No puede tomar valores intermedios como 2.5 hermanos." },
+        { "label": "C", "text": "cuantitativa discreta", "isCorrect": true, "explanation": "Correcta. Toma valores enteros que resultan de contar (0, 1, 2, …)." }
+      ] },
+    { "slug": "pe-008", "subareaSlug": "estadistica", "topic": "Población y muestra", "difficulty": "easy",
+      "prompt": "Para conocer la opinión de los 20 000 estudiantes de una universidad, se encuesta a 500 elegidos al azar. Los 500 estudiantes constituyen:",
+      "options": [
+        { "label": "A", "text": "la población", "isCorrect": false, "explanation": "Incorrecta. La población son los 20 000 estudiantes." },
+        { "label": "B", "text": "una muestra", "isCorrect": true, "explanation": "Correcta. Es un subconjunto de la población que se estudia para inferir características del total." },
+        { "label": "C", "text": "un parámetro", "isCorrect": false, "explanation": "Incorrecta. Un parámetro es un valor numérico que describe a la población." }
+      ] },
+    { "slug": "pe-009", "subareaSlug": "estadistica", "topic": "Media ponderada", "difficulty": "medium",
+      "prompt": "En un curso, el examen vale 60 % y los proyectos 40 %. Si un estudiante obtuvo 9 en el examen y 8 en proyectos, ¿cuál es su calificación final?",
+      "options": [
+        { "label": "A", "text": "$8.5$", "isCorrect": false, "explanation": "Incorrecta. Es el promedio simple, que no considera los pesos." },
+        { "label": "B", "text": "$8.6$", "isCorrect": true, "explanation": "Correcta. $0.60 \\times 9 + 0.40 \\times 8 = 5.4 + 3.2 = 8.6$." },
+        { "label": "C", "text": "$8.4$", "isCorrect": false, "explanation": "Incorrecta. Se invirtieron los pesos ($0.40 \\times 9 + 0.60 \\times 8$)." }
+      ] },
+    { "slug": "pe-010", "subareaSlug": "estadistica", "topic": "Cuartiles", "difficulty": "medium",
+      "prompt": "¿Qué medida coincide con el segundo cuartil ($Q_2$) de un conjunto de datos?",
+      "options": [
+        { "label": "A", "text": "La mediana", "isCorrect": true, "explanation": "Correcta. $Q_2$ deja por debajo el 50 % de los datos, igual que la mediana (y el percentil 50)." },
+        { "label": "B", "text": "La media", "isCorrect": false, "explanation": "Incorrecta. La media solo coincide con la mediana en distribuciones simétricas." },
+        { "label": "C", "text": "La moda", "isCorrect": false, "explanation": "Incorrecta. La moda es el valor más frecuente." }
+      ] },
+    { "slug": "pe-011", "subareaSlug": "estadistica", "topic": "Asimetría", "difficulty": "hard",
+      "prompt": "En una distribución de ingresos, la media es mucho mayor que la mediana. Esto sugiere que la distribución:",
+      "options": [
+        { "label": "A", "text": "es perfectamente simétrica.", "isCorrect": false, "explanation": "Incorrecta. En una simétrica, media y mediana coinciden." },
+        { "label": "B", "text": "tiene asimetría negativa (cola a la izquierda).", "isCorrect": false, "explanation": "Incorrecta. En ese caso la media suele ser menor que la mediana." },
+        { "label": "C", "text": "tiene asimetría positiva: pocos valores muy altos elevan la media.", "isCorrect": true, "explanation": "Correcta. Unos cuantos ingresos muy altos jalan la media hacia la derecha, mientras la mediana no se ve tan afectada." }
+      ] },
+    { "slug": "pe-012", "subareaSlug": "estadistica", "topic": "Correlación", "difficulty": "medium",
+      "prompt": "Entre las horas de uso del celular antes de dormir y las horas de sueño se obtiene un coeficiente de correlación $r = -0.9$. Esto indica:",
+      "options": [
+        { "label": "A", "text": "una relación lineal fuerte y negativa: a más uso del celular, menos horas de sueño.", "isCorrect": true, "explanation": "Correcta. El signo negativo indica relación inversa y el valor cercano a $-1$, que es fuerte. La correlación, por sí sola, no prueba causalidad." },
+        { "label": "B", "text": "que no hay relación entre las variables.", "isCorrect": false, "explanation": "Incorrecta. Correspondería a un $r$ cercano a 0." },
+        { "label": "C", "text": "una relación positiva débil.", "isCorrect": false, "explanation": "Incorrecta. El valor es negativo y alto en magnitud." }
+      ] },
+    { "slug": "pe-013", "subareaSlug": "probabilidad", "topic": "Evento complementario", "difficulty": "easy",
+      "prompt": "La probabilidad de que llueva mañana es 0.35. ¿Cuál es la probabilidad de que no llueva?",
+      "options": [
+        { "label": "A", "text": "$0.35$", "isCorrect": false, "explanation": "Incorrecta. Es la probabilidad de que llueva." },
+        { "label": "B", "text": "$0.65$", "isCorrect": true, "explanation": "Correcta. $P(\\bar{A}) = 1 - P(A) = 1 - 0.35 = 0.65$." },
+        { "label": "C", "text": "$1.35$", "isCorrect": false, "explanation": "Incorrecta. Ninguna probabilidad puede ser mayor que 1." }
+      ] },
+    { "slug": "pe-014", "subareaSlug": "probabilidad", "topic": "Suma de dos dados", "difficulty": "medium",
+      "prompt": "Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea 7?",
+      "options": [
+        { "label": "A", "text": "$\\frac{1}{6}$", "isCorrect": true, "explanation": "Correcta. Hay 36 resultados posibles y 6 suman 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). $\\frac{6}{36} = \\frac{1}{6}$." },
+        { "label": "B", "text": "$\\frac{1}{11}$", "isCorrect": false, "explanation": "Incorrecta. Supone que las 11 sumas posibles (2 a 12) son igualmente probables." },
+        { "label": "C", "text": "$\\frac{7}{36}$", "isCorrect": false, "explanation": "Incorrecta. Hay 6 combinaciones favorables, no 7." }
+      ] },
+    { "slug": "pe-015", "subareaSlug": "probabilidad", "topic": "Eventos independientes", "difficulty": "medium",
+      "prompt": "Si $A$ y $B$ son independientes, con $P(A) = 0.3$ y $P(B) = 0.5$, ¿cuánto vale $P(A \\cap B)$?",
+      "options": [
+        { "label": "A", "text": "$0.8$", "isCorrect": false, "explanation": "Incorrecta. Se sumaron las probabilidades." },
+        { "label": "B", "text": "$0.2$", "isCorrect": false, "explanation": "Incorrecta. Se restaron las probabilidades." },
+        { "label": "C", "text": "$0.15$", "isCorrect": true, "explanation": "Correcta. Para eventos independientes, $P(A \\cap B) = P(A) \\cdot P(B) = 0.3 \\times 0.5 = 0.15$." }
+      ] },
+    { "slug": "pe-016", "subareaSlug": "probabilidad", "topic": "Regla de la suma", "difficulty": "medium",
+      "prompt": "Si $P(A) = 0.4$, $P(B) = 0.5$ y $P(A \\cap B) = 0.2$, ¿cuánto vale $P(A \\cup B)$?",
+      "options": [
+        { "label": "A", "text": "$0.9$", "isCorrect": false, "explanation": "Incorrecta. No se restó la intersección, que se cuenta dos veces." },
+        { "label": "B", "text": "$0.7$", "isCorrect": true, "explanation": "Correcta. $P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = 0.4 + 0.5 - 0.2 = 0.7$." },
+        { "label": "C", "text": "$0.2$", "isCorrect": false, "explanation": "Incorrecta. Es la intersección." }
+      ] },
+    { "slug": "pe-017", "subareaSlug": "probabilidad", "topic": "Extracción sin reemplazo", "difficulty": "hard",
+      "prompt": "Una urna tiene 5 esferas rojas y 3 azules. Se sacan dos sin reemplazo. ¿Cuál es la probabilidad de que ambas sean rojas?",
+      "options": [
+        { "label": "A", "text": "$\\frac{25}{64}$", "isCorrect": false, "explanation": "Incorrecta. Corresponde a extracciones con reemplazo ($\\frac{5}{8} \\cdot \\frac{5}{8}$)." },
+        { "label": "B", "text": "$\\frac{5}{8}$", "isCorrect": false, "explanation": "Incorrecta. Es solo la probabilidad de la primera extracción." },
+        { "label": "C", "text": "$\\frac{5}{14}$", "isCorrect": true, "explanation": "Correcta. $P = \\frac{5}{8} \\cdot \\frac{4}{7} = \\frac{20}{56} = \\frac{5}{14}$: tras sacar una roja quedan 4 rojas de 7 esferas." }
+      ] },
+    { "slug": "pe-018", "subareaSlug": "probabilidad", "topic": "Permutaciones", "difficulty": "easy",
+      "prompt": "¿De cuántas maneras distintas pueden acomodarse 4 libros diferentes en un estante?",
+      "options": [
+        { "label": "A", "text": "$24$", "isCorrect": true, "explanation": "Correcta. Son permutaciones de 4 elementos: $4! = 4 \\times 3 \\times 2 \\times 1 = 24$." },
+        { "label": "B", "text": "$16$", "isCorrect": false, "explanation": "Incorrecta. Es $4^2$, que no corresponde a ordenar los libros." },
+        { "label": "C", "text": "$4$", "isCorrect": false, "explanation": "Incorrecta. Es solo el número de libros." }
+      ] },
+    { "slug": "pe-019", "subareaSlug": "probabilidad", "topic": "Combinaciones", "difficulty": "medium",
+      "prompt": "¿Cuántos comités de 3 personas pueden formarse con 6 candidatos, si el orden no importa?",
+      "options": [
+        { "label": "A", "text": "$120$", "isCorrect": false, "explanation": "Incorrecta. Son las permutaciones ($6 \\cdot 5 \\cdot 4$), que sí consideran el orden." },
+        { "label": "B", "text": "$20$", "isCorrect": true, "explanation": "Correcta. $\\binom{6}{3} = \\frac{6!}{3!\\,3!} = \\frac{720}{36} = 20$." },
+        { "label": "C", "text": "$18$", "isCorrect": false, "explanation": "Incorrecta. Es $6 \\times 3$, sin sustento combinatorio." }
+      ] },
+    { "slug": "pe-020", "subareaSlug": "probabilidad", "topic": "Probabilidad condicional", "difficulty": "hard",
+      "prompt": "De una baraja inglesa de 52 cartas se extrae una carta y se sabe que es una figura (J, Q o K). ¿Cuál es la probabilidad de que sea un rey?",
+      "options": [
+        { "label": "A", "text": "$\\frac{1}{13}$", "isCorrect": false, "explanation": "Incorrecta. Es la probabilidad de rey sin la condición ($\\frac{4}{52}$)." },
+        { "label": "B", "text": "$\\frac{3}{13}$", "isCorrect": false, "explanation": "Incorrecta. Es la probabilidad de sacar una figura." },
+        { "label": "C", "text": "$\\frac{1}{3}$", "isCorrect": true, "explanation": "Correcta. Hay 12 figuras (4 de cada tipo) y 4 son reyes: $P(\\text{rey} \\mid \\text{figura}) = \\frac{4}{12} = \\frac{1}{3}$." }
+      ] },
+    { "slug": "pe-021", "subareaSlug": "probabilidad", "topic": "Distribución binomial", "difficulty": "hard",
+      "prompt": "Se lanza una moneda justa 3 veces. ¿Cuál es la probabilidad de obtener exactamente 2 águilas?",
+      "options": [
+        { "label": "A", "text": "$\\frac{3}{8}$", "isCorrect": true, "explanation": "Correcta. $P = \\binom{3}{2}(0.5)^2(0.5)^1 = 3 \\times \\frac{1}{8} = \\frac{3}{8}$ (casos AAS, ASA, SAA)." },
+        { "label": "B", "text": "$\\frac{1}{4}$", "isCorrect": false, "explanation": "Incorrecta. Es $(0.5)^2$, sin considerar la tercera moneda ni los distintos órdenes." },
+        { "label": "C", "text": "$\\frac{2}{3}$", "isCorrect": false, "explanation": "Incorrecta. Divide 2 entre 3 lanzamientos." }
+      ] },
+    { "slug": "pe-022", "subareaSlug": "probabilidad", "topic": "Valor esperado", "difficulty": "hard",
+      "prompt": "En un juego se ganan 10 pesos con probabilidad 0.2 y se pierden 2 pesos con probabilidad 0.8. ¿Cuál es el valor esperado por jugada?",
+      "options": [
+        { "label": "A", "text": "Ganar 8 pesos", "isCorrect": false, "explanation": "Incorrecta. Resta las cantidades sin ponderar por sus probabilidades." },
+        { "label": "B", "text": "Ganar 0.40 pesos", "isCorrect": true, "explanation": "Correcta. $E = 10(0.2) + (-2)(0.8) = 2 - 1.6 = 0.4$ pesos por jugada en promedio." },
+        { "label": "C", "text": "Perder 1.60 pesos", "isCorrect": false, "explanation": "Incorrecta. Considera solo la parte de las pérdidas." }
+      ] },
+    { "slug": "pe-023", "subareaSlug": "probabilidad", "topic": "Eventos mutuamente excluyentes", "difficulty": "medium",
+      "prompt": "Al lanzar un dado una vez, ¿qué par de eventos son mutuamente excluyentes?",
+      "options": [
+        { "label": "A", "text": "«Sale par» y «sale mayor que 3».", "isCorrect": false, "explanation": "Incorrecta. Pueden ocurrir juntos: 4 y 6 cumplen ambos." },
+        { "label": "B", "text": "«Sale 2» y «sale 5».", "isCorrect": true, "explanation": "Correcta. En un solo lanzamiento no pueden ocurrir ambos: su intersección es vacía." },
+        { "label": "C", "text": "«Sale número primo» y «sale impar».", "isCorrect": false, "explanation": "Incorrecta. 3 y 5 son primos e impares a la vez." }
+      ] },
+    { "slug": "pe-024", "subareaSlug": "probabilidad", "topic": "Ley de los grandes números", "difficulty": "medium",
+      "prompt": "Si se lanza una moneda justa miles de veces, ¿qué se espera de la proporción de soles?",
+      "options": [
+        { "label": "A", "text": "Que sea exactamente 0.5 después de 10 lanzamientos.", "isCorrect": false, "explanation": "Incorrecta. En pocos lanzamientos la proporción puede variar bastante." },
+        { "label": "B", "text": "Que se aleje cada vez más de 0.5.", "isCorrect": false, "explanation": "Incorrecta. Ocurre lo contrario." },
+        { "label": "C", "text": "Que tienda a acercarse a 0.5 conforme aumenta el número de lanzamientos.", "isCorrect": true, "explanation": "Correcta. Por la ley de los grandes números, la frecuencia relativa se aproxima a la probabilidad teórica." }
+      ] }
+  ]
+}

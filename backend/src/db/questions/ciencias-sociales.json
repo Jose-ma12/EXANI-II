@@ -1,0 +1,173 @@
+{
+  "areaSlug": "ciencias-sociales",
+  "questions": [
+    { "slug": "cs-001", "subareaSlug": "construccion-conocimiento", "topic": "Ciencias sociales", "difficulty": "easy",
+      "prompt": "¿Cuál es el objeto de estudio general de las ciencias sociales?",
+      "options": [
+        { "label": "A", "text": "El comportamiento de la materia inerte.", "isCorrect": false, "explanation": "Incorrecta. Es objeto de las ciencias naturales, como la física." },
+        { "label": "B", "text": "Los seres humanos en sociedad: sus relaciones, instituciones y procesos colectivos.", "isCorrect": true, "explanation": "Correcta. Disciplinas como la sociología, la economía o la antropología estudian la vida social desde distintos enfoques." },
+        { "label": "C", "text": "Exclusivamente los fenómenos astronómicos.", "isCorrect": false, "explanation": "Incorrecta. Son objeto de la astronomía." }
+      ] },
+    { "slug": "cs-002", "subareaSlug": "construccion-conocimiento", "topic": "Disciplinas sociales", "difficulty": "easy",
+      "prompt": "¿Qué disciplina estudia la diversidad cultural de los grupos humanos, sus costumbres y formas de vida?",
+      "options": [
+        { "label": "A", "text": "La antropología", "isCorrect": true, "explanation": "Correcta. La antropología estudia al ser humano en sus dimensiones culturales, sociales y biológicas." },
+        { "label": "B", "text": "La geología", "isCorrect": false, "explanation": "Incorrecta. Estudia la composición y la estructura de la Tierra." },
+        { "label": "C", "text": "La astronomía", "isCorrect": false, "explanation": "Incorrecta. Estudia los cuerpos celestes." }
+      ] },
+    { "slug": "cs-003", "subareaSlug": "construccion-conocimiento", "topic": "Métodos cualitativos", "difficulty": "medium",
+      "prompt": "Una investigadora convive durante meses con una comunidad pesquera para comprender sus prácticas desde dentro. ¿Qué técnica utiliza?",
+      "options": [
+        { "label": "A", "text": "Encuesta estadística por teléfono", "isCorrect": false, "explanation": "Incorrecta. Es una técnica cuantitativa a distancia." },
+        { "label": "B", "text": "Experimento de laboratorio", "isCorrect": false, "explanation": "Incorrecta. No se manipulan variables en un ambiente controlado." },
+        { "label": "C", "text": "Observación participante (etnografía)", "isCorrect": true, "explanation": "Correcta. La investigadora se integra en la vida cotidiana del grupo para interpretar sus significados." }
+      ] },
+    { "slug": "cs-004", "subareaSlug": "construccion-conocimiento", "topic": "Métodos cuantitativos", "difficulty": "medium",
+      "prompt": "¿Qué técnica es más adecuada para conocer el porcentaje de jóvenes de un estado que usa transporte público?",
+      "options": [
+        { "label": "A", "text": "Una encuesta aplicada a una muestra representativa.", "isCorrect": true, "explanation": "Correcta. Permite obtener datos numéricos y generalizarlos a la población con un margen de error conocido." },
+        { "label": "B", "text": "Una entrevista a profundidad con una sola persona.", "isCorrect": false, "explanation": "Incorrecta. Aporta comprensión detallada, pero no permite estimar porcentajes." },
+        { "label": "C", "text": "La lectura de una novela ambientada en el estado.", "isCorrect": false, "explanation": "Incorrecta. No es una fuente de datos sistemáticos." }
+      ] },
+    { "slug": "cs-005", "subareaSlug": "construccion-conocimiento", "topic": "Fuentes históricas", "difficulty": "medium",
+      "prompt": "Para un historiador que estudia la Revolución mexicana, una carta escrita por un soldado en 1914 es una fuente:",
+      "options": [
+        { "label": "A", "text": "secundaria", "isCorrect": false, "explanation": "Incorrecta. Las secundarias interpretan los hechos a partir de otras fuentes, como un libro de texto actual." },
+        { "label": "B", "text": "primaria", "isCorrect": true, "explanation": "Correcta. Fue producida por un testigo directo en la época estudiada." },
+        { "label": "C", "text": "ficticia", "isCorrect": false, "explanation": "Incorrecta. Es un documento real de la época." }
+      ] },
+    { "slug": "cs-006", "subareaSlug": "construccion-conocimiento", "topic": "Objetividad", "difficulty": "hard",
+      "prompt": "En la investigación social, ¿por qué se recomienda contrastar varias fuentes sobre un mismo hecho?",
+      "options": [
+        { "label": "A", "text": "Para elegir solo la que confirme la opinión del investigador.", "isCorrect": false, "explanation": "Incorrecta. Eso sería un sesgo de confirmación." },
+        { "label": "B", "text": "Porque cualquier fuente es falsa.", "isCorrect": false, "explanation": "Incorrecta. Las fuentes no son falsas por definición; requieren evaluación crítica." },
+        { "label": "C", "text": "Para reducir sesgos y construir una interpretación mejor fundamentada.", "isCorrect": true, "explanation": "Correcta. Comparar fuentes con perspectivas distintas permite detectar contradicciones y matizar conclusiones." }
+      ] },
+    { "slug": "cs-007", "subareaSlug": "construccion-conocimiento", "topic": "Sentido común y conocimiento científico", "difficulty": "medium",
+      "prompt": "¿En qué se diferencia el conocimiento científico social del sentido común?",
+      "options": [
+        { "label": "A", "text": "En que el científico se basa en métodos sistemáticos y verificables.", "isCorrect": true, "explanation": "Correcta. El sentido común surge de la experiencia cotidiana; el científico exige evidencia, método y revisión crítica." },
+        { "label": "B", "text": "En que el científico nunca puede equivocarse.", "isCorrect": false, "explanation": "Incorrecta. La ciencia es revisable y corrige sus errores." },
+        { "label": "C", "text": "En que el sentido común siempre es falso.", "isCorrect": false, "explanation": "Incorrecta. Puede acertar, pero no está sistemáticamente comprobado." }
+      ] },
+    { "slug": "cs-008", "subareaSlug": "construccion-conocimiento", "topic": "Positivismo", "difficulty": "hard",
+      "prompt": "Augusto Comte, considerado fundador de la sociología, propuso estudiar la sociedad:",
+      "options": [
+        { "label": "A", "text": "solo a partir de textos religiosos.", "isCorrect": false, "explanation": "Incorrecta. Comte consideraba superada la etapa teológica." },
+        { "label": "B", "text": "aplicando métodos semejantes a los de las ciencias naturales, basados en la observación.", "isCorrect": true, "explanation": "Correcta. Es la base del positivismo: conocimiento a partir de hechos observables." },
+        { "label": "C", "text": "rechazando cualquier observación empírica.", "isCorrect": false, "explanation": "Incorrecta. Es lo contrario a su propuesta." }
+      ] },
+    { "slug": "cs-009", "subareaSlug": "construccion-conocimiento", "topic": "Interdisciplina", "difficulty": "medium",
+      "prompt": "Para estudiar la migración de jóvenes del campo a la ciudad, ¿por qué conviene un enfoque interdisciplinario?",
+      "options": [
+        { "label": "A", "text": "Porque el fenómeno tiene dimensiones económicas, culturales, demográficas y políticas.", "isCorrect": true, "explanation": "Correcta. Integrar economía, sociología, geografía y otras disciplinas da una explicación más completa." },
+        { "label": "B", "text": "Porque así se evita usar datos.", "isCorrect": false, "explanation": "Incorrecta. La interdisciplina también usa datos." },
+        { "label": "C", "text": "Porque una sola disciplina siempre es suficiente.", "isCorrect": false, "explanation": "Incorrecta. Contradice la idea de interdisciplina." }
+      ] },
+    { "slug": "cs-010", "subareaSlug": "construccion-conocimiento", "topic": "Hipótesis", "difficulty": "medium",
+      "prompt": "¿Cuál de los siguientes enunciados es una hipótesis de investigación social?",
+      "options": [
+        { "label": "A", "text": "La juventud es una etapa de la vida.", "isCorrect": false, "explanation": "Incorrecta. Es una definición general, no una relación por comprobar." },
+        { "label": "B", "text": "¿Cuántos jóvenes viven en la ciudad?", "isCorrect": false, "explanation": "Incorrecta. Es una pregunta, no una afirmación tentativa." },
+        { "label": "C", "text": "En los municipios con más becas escolares, la tasa de deserción en bachillerato es menor.", "isCorrect": true, "explanation": "Correcta. Plantea una relación tentativa entre variables que puede contrastarse con datos." }
+      ] },
+    { "slug": "cs-011", "subareaSlug": "construccion-conocimiento", "topic": "Ética en la investigación social", "difficulty": "medium",
+      "prompt": "Al entrevistar a víctimas de violencia para un estudio, ¿qué práctica es éticamente indispensable?",
+      "options": [
+        { "label": "A", "text": "Publicar sus nombres para dar credibilidad al estudio.", "isCorrect": false, "explanation": "Incorrecta. Puede ponerlas en riesgo y viola su privacidad." },
+        { "label": "B", "text": "Obtener su consentimiento informado y proteger su identidad.", "isCorrect": true, "explanation": "Correcta. La confidencialidad y la participación voluntaria protegen a las personas estudiadas." },
+        { "label": "C", "text": "Presionarlas para que respondan todas las preguntas.", "isCorrect": false, "explanation": "Incorrecta. Las personas deben poder negarse o retirarse." }
+      ] },
+    { "slug": "cs-012", "subareaSlug": "construccion-conocimiento", "topic": "Interpretación de datos", "difficulty": "hard",
+      "prompt": "Un estudio encuentra que las colonias con más parques tienen menos delitos. ¿Qué conclusión es más prudente?",
+      "options": [
+        { "label": "A", "text": "Construir parques elimina por completo la delincuencia.", "isCorrect": false, "explanation": "Incorrecta. Es una generalización absoluta y causal que el dato no respalda." },
+        { "label": "B", "text": "Los parques aumentan los delitos.", "isCorrect": false, "explanation": "Incorrecta. Contradice la relación observada." },
+        { "label": "C", "text": "Hay una asociación, pero pueden intervenir otros factores, como el nivel de ingresos o la iluminación.", "isCorrect": true, "explanation": "Correcta. Correlación no implica causalidad; hay que considerar variables que influyan en ambos fenómenos." }
+      ] },
+    { "slug": "cs-013", "subareaSlug": "fenomenos-sociales", "topic": "Socialización", "difficulty": "easy",
+      "prompt": "¿Cuál es el principal agente de socialización durante la primera infancia?",
+      "options": [
+        { "label": "A", "text": "La familia", "isCorrect": true, "explanation": "Correcta. En la familia se aprenden el lenguaje, los hábitos y los primeros valores y normas." },
+        { "label": "B", "text": "El lugar de trabajo", "isCorrect": false, "explanation": "Incorrecta. Influye en etapas posteriores de la vida." },
+        { "label": "C", "text": "Los partidos políticos", "isCorrect": false, "explanation": "Incorrecta. Su influencia es más tardía e indirecta." }
+      ] },
+    { "slug": "cs-014", "subareaSlug": "fenomenos-sociales", "topic": "Estratificación social", "difficulty": "medium",
+      "prompt": "La movilidad social ascendente ocurre cuando una persona:",
+      "options": [
+        { "label": "A", "text": "cambia de ciudad sin modificar su situación económica.", "isCorrect": false, "explanation": "Incorrecta. Es movilidad geográfica, no social." },
+        { "label": "B", "text": "mejora su posición socioeconómica respecto a la de su familia de origen.", "isCorrect": true, "explanation": "Correcta. Por ejemplo, alcanzar mayor nivel educativo e ingresos que los padres." },
+        { "label": "C", "text": "pierde su empleo y su patrimonio.", "isCorrect": false, "explanation": "Incorrecta. Eso sería movilidad descendente." }
+      ] },
+    { "slug": "cs-015", "subareaSlug": "fenomenos-sociales", "topic": "Globalización", "difficulty": "medium",
+      "prompt": "¿Qué rasgo caracteriza a la globalización?",
+      "options": [
+        { "label": "A", "text": "El aislamiento total de los países.", "isCorrect": false, "explanation": "Incorrecta. Es lo contrario a la globalización." },
+        { "label": "B", "text": "La desaparición de todas las culturas locales.", "isCorrect": false, "explanation": "Incorrecta. Las culturas locales se transforman y se mezclan, pero no desaparecen todas." },
+        { "label": "C", "text": "La creciente interconexión económica, tecnológica y cultural entre países.", "isCorrect": true, "explanation": "Correcta. Se manifiesta en el comercio internacional, los flujos financieros, internet y la circulación de productos culturales." }
+      ] },
+    { "slug": "cs-016", "subareaSlug": "fenomenos-sociales", "topic": "Migración", "difficulty": "medium",
+      "prompt": "Los factores que impulsan a una persona a salir de su lugar de origen, como la falta de empleo o la violencia, se denominan:",
+      "options": [
+        { "label": "A", "text": "factores de expulsión", "isCorrect": true, "explanation": "Correcta. Los factores de expulsión empujan a salir; los de atracción, como mejores salarios, atraen hacia el destino." },
+        { "label": "B", "text": "factores de atracción", "isCorrect": false, "explanation": "Incorrecta. Son características del lugar de destino." },
+        { "label": "C", "text": "factores de natalidad", "isCorrect": false, "explanation": "Incorrecta. Se refieren a los nacimientos." }
+      ] },
+    { "slug": "cs-017", "subareaSlug": "fenomenos-sociales", "topic": "Democracia", "difficulty": "easy",
+      "prompt": "¿Qué elemento es indispensable en un sistema democrático?",
+      "options": [
+        { "label": "A", "text": "Elecciones libres y periódicas, con respeto a derechos y libertades.", "isCorrect": true, "explanation": "Correcta. La democracia requiere que la ciudadanía elija a sus gobernantes y que existan contrapesos y libertades." },
+        { "label": "B", "text": "Un gobernante vitalicio que no rinde cuentas.", "isCorrect": false, "explanation": "Incorrecta. Describe un régimen autoritario." },
+        { "label": "C", "text": "La prohibición de partidos de oposición.", "isCorrect": false, "explanation": "Incorrecta. La pluralidad política es esencial en la democracia." }
+      ] },
+    { "slug": "cs-018", "subareaSlug": "fenomenos-sociales", "topic": "Transición demográfica", "difficulty": "hard",
+      "prompt": "Un país cuya natalidad y mortalidad descienden durante décadas, mientras aumenta la esperanza de vida, tenderá a:",
+      "options": [
+        { "label": "A", "text": "rejuvenecer su población.", "isCorrect": false, "explanation": "Incorrecta. Con menos nacimientos, la proporción de jóvenes disminuye." },
+        { "label": "B", "text": "envejecer su población, con mayor proporción de adultos mayores.", "isCorrect": true, "explanation": "Correcta. La pirámide de población se estrecha en la base y se ensancha en la cima, lo que plantea retos en pensiones y salud." },
+        { "label": "C", "text": "duplicar su población cada diez años.", "isCorrect": false, "explanation": "Incorrecta. Con baja natalidad el crecimiento es lento." }
+      ] },
+    { "slug": "cs-019", "subareaSlug": "fenomenos-sociales", "topic": "Desigualdad", "difficulty": "hard",
+      "prompt": "Si el coeficiente de Gini de un país pasa de 0.48 a 0.42, se puede afirmar que:",
+      "options": [
+        { "label": "A", "text": "la desigualdad en la distribución del ingreso disminuyó.", "isCorrect": true, "explanation": "Correcta. El índice va de 0 (igualdad perfecta) a 1 (máxima desigualdad); un valor menor indica menos desigualdad." },
+        { "label": "B", "text": "la economía creció exactamente 6 %.", "isCorrect": false, "explanation": "Incorrecta. El Gini no mide el crecimiento económico." },
+        { "label": "C", "text": "la desigualdad aumentó.", "isCorrect": false, "explanation": "Incorrecta. La desigualdad aumentaría si el coeficiente subiera." }
+      ] },
+    { "slug": "cs-020", "subareaSlug": "fenomenos-sociales", "topic": "Movimientos sociales", "difficulty": "medium",
+      "prompt": "¿Qué caracteriza a un movimiento social?",
+      "options": [
+        { "label": "A", "text": "Es una acción individual y aislada.", "isCorrect": false, "explanation": "Incorrecta. Los movimientos sociales son colectivos." },
+        { "label": "B", "text": "Es una acción colectiva organizada que busca promover o resistir un cambio social.", "isCorrect": true, "explanation": "Correcta. Por ejemplo, los movimientos ambientalistas o por los derechos de las mujeres." },
+        { "label": "C", "text": "Es una institución del gobierno.", "isCorrect": false, "explanation": "Incorrecta. Suelen surgir desde la sociedad civil." }
+      ] },
+    { "slug": "cs-021", "subareaSlug": "fenomenos-sociales", "topic": "Diversidad cultural", "difficulty": "medium",
+      "prompt": "Reconocer y valorar que en México conviven pueblos con lenguas y tradiciones distintas expresa una postura de:",
+      "options": [
+        { "label": "A", "text": "etnocentrismo", "isCorrect": false, "explanation": "Incorrecta. El etnocentrismo juzga a otras culturas desde la propia, considerándola superior." },
+        { "label": "B", "text": "interculturalidad", "isCorrect": true, "explanation": "Correcta. Implica respeto, diálogo e intercambio en condiciones de igualdad entre culturas." },
+        { "label": "C", "text": "segregación", "isCorrect": false, "explanation": "Incorrecta. La segregación separa y excluye a grupos." }
+      ] },
+    { "slug": "cs-022", "subareaSlug": "fenomenos-sociales", "topic": "Urbanización", "difficulty": "medium",
+      "prompt": "¿Qué problema suele acompañar a un crecimiento urbano acelerado y sin planeación?",
+      "options": [
+        { "label": "A", "text": "La ausencia total de empleo industrial.", "isCorrect": false, "explanation": "Incorrecta. Las ciudades suelen concentrar empleos industriales y de servicios." },
+        { "label": "B", "text": "La disminución automática de la contaminación.", "isCorrect": false, "explanation": "Incorrecta. Suele aumentar la contaminación." },
+        { "label": "C", "text": "Asentamientos irregulares con servicios básicos insuficientes.", "isCorrect": true, "explanation": "Correcta. La demanda de vivienda y servicios supera la capacidad de planeación, y surgen zonas sin agua, drenaje o transporte adecuados." }
+      ] },
+    { "slug": "cs-023", "subareaSlug": "fenomenos-sociales", "topic": "Medios y opinión pública", "difficulty": "hard",
+      "prompt": "Cuando los algoritmos de redes sociales muestran a cada usuario contenidos que confirman sus ideas previas, puede producirse:",
+      "options": [
+        { "label": "A", "text": "una «burbuja de filtro» que limita la exposición a puntos de vista distintos.", "isCorrect": true, "explanation": "Correcta. Este efecto puede reforzar la polarización y dificultar el diálogo público informado." },
+        { "label": "B", "text": "una mayor diversidad de opiniones en cada usuario.", "isCorrect": false, "explanation": "Incorrecta. Es lo contrario del efecto descrito." },
+        { "label": "C", "text": "la desaparición de la desinformación.", "isCorrect": false, "explanation": "Incorrecta. Estas dinámicas pueden incluso facilitar su difusión." }
+      ] },
+    { "slug": "cs-024", "subareaSlug": "fenomenos-sociales", "topic": "Desarrollo sustentable", "difficulty": "medium",
+      "prompt": "El desarrollo sustentable busca:",
+      "options": [
+        { "label": "A", "text": "maximizar la producción presente sin considerar sus efectos futuros.", "isCorrect": false, "explanation": "Incorrecta. Contradice la idea de sustentabilidad." },
+        { "label": "B", "text": "satisfacer las necesidades del presente sin comprometer las de las generaciones futuras.", "isCorrect": true, "explanation": "Correcta. Integra las dimensiones económica, social y ambiental." },
+        { "label": "C", "text": "detener por completo toda actividad económica.", "isCorrect": false, "explanation": "Incorrecta. Propone transformar el desarrollo, no eliminarlo." }
+      ] }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "areaSlug": "ciencias-experimentales",
+  "questions": [
+    { "slug": "ce-001", "subareaSlug": "quimica", "topic": "Cambios físicos y químicos", "difficulty": "easy",
+      "prompt": "¿Cuál de los siguientes procesos es un cambio químico?",
+      "options": [
+        { "label": "A", "text": "La oxidación de un clavo de hierro expuesto a la humedad.", "isCorrect": true, "explanation": "Correcta. Se forma una sustancia nueva (óxido de hierro) con propiedades distintas a las del hierro." },
+        { "label": "B", "text": "La fusión de un cubo de hielo.", "isCorrect": false, "explanation": "Incorrecta. Es un cambio de estado; la sustancia sigue siendo agua." },
+        { "label": "C", "text": "Disolver azúcar en agua.", "isCorrect": false, "explanation": "Incorrecta. Es una mezcla; el azúcar puede recuperarse por evaporación." }
+      ] },
+    { "slug": "ce-002", "subareaSlug": "quimica", "topic": "Estados de agregación", "difficulty": "easy",
+      "prompt": "¿Cómo se llama el paso directo de una sustancia del estado sólido al gaseoso, como ocurre con el hielo seco?",
+      "options": [
+        { "label": "A", "text": "Evaporación", "isCorrect": false, "explanation": "Incorrecta. Es el paso de líquido a gas." },
+        { "label": "B", "text": "Sublimación", "isCorrect": true, "explanation": "Correcta. El $\\text{CO}_2$ sólido (hielo seco) pasa directamente a gas a presión atmosférica." },
+        { "label": "C", "text": "Condensación", "isCorrect": false, "explanation": "Incorrecta. Es el paso de gas a líquido." }
+      ] },
+    { "slug": "ce-003", "subareaSlug": "quimica", "topic": "Métodos de separación", "difficulty": "medium",
+      "prompt": "¿Qué método es más adecuado para separar el agua de la sal disuelta en ella y recuperar el agua?",
+      "options": [
+        { "label": "A", "text": "Filtración", "isCorrect": false, "explanation": "Incorrecta. La sal disuelta atraviesa el filtro." },
+        { "label": "B", "text": "Imantación", "isCorrect": false, "explanation": "Incorrecta. La sal no es magnética." },
+        { "label": "C", "text": "Destilación", "isCorrect": true, "explanation": "Correcta. El agua se evapora, se condensa y se recoge aparte, mientras la sal queda en el recipiente." }
+      ] },
+    { "slug": "ce-004", "subareaSlug": "quimica", "topic": "Modelos atómicos", "difficulty": "medium",
+      "prompt": "El experimento de la lámina de oro de Rutherford llevó a concluir que el átomo:",
+      "options": [
+        { "label": "A", "text": "tiene un núcleo pequeño, denso y con carga positiva, rodeado principalmente de espacio vacío.", "isCorrect": true, "explanation": "Correcta. La mayoría de las partículas alfa atravesaron la lámina, pero unas pocas rebotaron, lo que reveló un núcleo concentrado." },
+        { "label": "B", "text": "es una esfera maciza e indivisible.", "isCorrect": false, "explanation": "Incorrecta. Es la idea de Dalton, que el experimento contradijo." },
+        { "label": "C", "text": "tiene sus electrones dentro de una masa positiva uniforme, como un pudín.", "isCorrect": false, "explanation": "Incorrecta. Es el modelo de Thomson, que Rutherford refutó." }
+      ] },
+    { "slug": "ce-005", "subareaSlug": "quimica", "topic": "Ácidos y bases", "difficulty": "medium",
+      "prompt": "Al mezclar un ácido con una base en proporciones adecuadas, ocurre una reacción de neutralización que produce:",
+      "options": [
+        { "label": "A", "text": "un metal y oxígeno", "isCorrect": false, "explanation": "Incorrecta. No corresponde a la neutralización." },
+        { "label": "B", "text": "una sal y agua", "isCorrect": true, "explanation": "Correcta. Por ejemplo, $\\text{HCl} + \\text{NaOH} \\rightarrow \\text{NaCl} + \\text{H}_2\\text{O}$." },
+        { "label": "C", "text": "un hidrocarburo", "isCorrect": false, "explanation": "Incorrecta. No se forman compuestos orgánicos en esta reacción." }
+      ] },
+    { "slug": "ce-006", "subareaSlug": "quimica", "topic": "Ley de conservación de la masa", "difficulty": "medium",
+      "prompt": "Si 10 g de reactivos reaccionan por completo en un recipiente cerrado, ¿cuál será la masa total de los productos?",
+      "options": [
+        { "label": "A", "text": "Menos de 10 g, porque parte de la materia se destruye.", "isCorrect": false, "explanation": "Incorrecta. En una reacción química la materia no se destruye." },
+        { "label": "B", "text": "Más de 10 g, porque se forman sustancias nuevas.", "isCorrect": false, "explanation": "Incorrecta. Formar sustancias nuevas no crea materia." },
+        { "label": "C", "text": "10 g, por la ley de conservación de la masa.", "isCorrect": true, "explanation": "Correcta. Lavoisier mostró que en un sistema cerrado la masa total se conserva: los átomos solo se reorganizan." }
+      ] },
+    { "slug": "ce-007", "subareaSlug": "quimica", "topic": "Velocidad de reacción", "difficulty": "hard",
+      "prompt": "¿Por qué una pastilla efervescente se disuelve más rápido si se tritura antes de echarla al agua?",
+      "options": [
+        { "label": "A", "text": "Porque aumenta la superficie de contacto entre los reactivos.", "isCorrect": true, "explanation": "Correcta. Al haber más partículas expuestas, ocurren más colisiones por unidad de tiempo y la reacción se acelera." },
+        { "label": "B", "text": "Porque cambia la fórmula química de la pastilla.", "isCorrect": false, "explanation": "Incorrecta. Triturar es un cambio físico." },
+        { "label": "C", "text": "Porque disminuye la temperatura del agua.", "isCorrect": false, "explanation": "Incorrecta. Triturar no enfría el agua; además, una temperatura menor haría más lenta la reacción." }
+      ] },
+    { "slug": "ce-008", "subareaSlug": "quimica", "topic": "Enlace covalente", "difficulty": "medium",
+      "prompt": "En la molécula de agua, los átomos de hidrógeno y oxígeno están unidos mediante enlaces:",
+      "options": [
+        { "label": "A", "text": "iónicos, porque transfieren electrones por completo.", "isCorrect": false, "explanation": "Incorrecta. El agua está formada por no metales que comparten electrones." },
+        { "label": "B", "text": "covalentes polares, porque comparten electrones de forma desigual.", "isCorrect": true, "explanation": "Correcta. El oxígeno es más electronegativo y atrae más los electrones; eso hace polar a la molécula." },
+        { "label": "C", "text": "metálicos, porque forman un mar de electrones.", "isCorrect": false, "explanation": "Incorrecta. El enlace metálico se da entre metales." }
+      ] },
+    { "slug": "ce-009", "subareaSlug": "fisica", "topic": "Movimiento rectilíneo uniforme", "difficulty": "easy",
+      "prompt": "Un ciclista avanza a 5 m/s constantes. ¿Qué distancia recorre en 2 minutos?",
+      "options": [
+        { "label": "A", "text": "$10$ m", "isCorrect": false, "explanation": "Incorrecta. Se usaron 2 segundos en lugar de 2 minutos." },
+        { "label": "B", "text": "$600$ m", "isCorrect": true, "explanation": "Correcta. $t = 2\\ \\text{min} = 120$ s; $d = vt = 5 \\times 120 = 600$ m." },
+        { "label": "C", "text": "$24$ m", "isCorrect": false, "explanation": "Incorrecta. Se dividió el tiempo entre la velocidad." }
+      ] },
+    { "slug": "ce-010", "subareaSlug": "fisica", "topic": "Primera ley de Newton", "difficulty": "easy",
+      "prompt": "Cuando un autobús frena de golpe, los pasajeros se inclinan hacia adelante. ¿Qué ley lo explica?",
+      "options": [
+        { "label": "A", "text": "La ley de la inercia (primera ley de Newton).", "isCorrect": true, "explanation": "Correcta. Los cuerpos tienden a conservar su estado de movimiento; los pasajeros siguen avanzando mientras el autobús se detiene." },
+        { "label": "B", "text": "La ley de Ohm.", "isCorrect": false, "explanation": "Incorrecta. Se refiere a circuitos eléctricos." },
+        { "label": "C", "text": "La ley de la gravitación universal.", "isCorrect": false, "explanation": "Incorrecta. Describe la atracción entre masas." }
+      ] },
+    { "slug": "ce-011", "subareaSlug": "fisica", "topic": "Presión", "difficulty": "medium",
+      "prompt": "¿Por qué un cuchillo afilado corta mejor que uno sin filo, aplicando la misma fuerza?",
+      "options": [
+        { "label": "A", "text": "Porque el cuchillo afilado pesa más.", "isCorrect": false, "explanation": "Incorrecta. El peso no cambia al afilar." },
+        { "label": "B", "text": "Porque la fuerza se concentra en un área menor y la presión aumenta.", "isCorrect": true, "explanation": "Correcta. $P = \\frac{F}{A}$: con la misma fuerza y menor área, la presión es mayor." },
+        { "label": "C", "text": "Porque reduce la fuerza necesaria a cero.", "isCorrect": false, "explanation": "Incorrecta. Siempre se requiere una fuerza para cortar." }
+      ] },
+    { "slug": "ce-012", "subareaSlug": "fisica", "topic": "Principio de Arquímedes", "difficulty": "medium",
+      "prompt": "Según el principio de Arquímedes, un cuerpo sumergido en un fluido recibe un empuje igual a:",
+      "options": [
+        { "label": "A", "text": "su propio volumen.", "isCorrect": false, "explanation": "Incorrecta. El empuje es una fuerza, no un volumen." },
+        { "label": "B", "text": "la masa total del recipiente.", "isCorrect": false, "explanation": "Incorrecta. No depende del recipiente." },
+        { "label": "C", "text": "el peso del fluido que desaloja.", "isCorrect": true, "explanation": "Correcta. Si ese empuje supera el peso del cuerpo, este flota; por eso los barcos de acero pueden flotar." }
+      ] },
+    { "slug": "ce-013", "subareaSlug": "fisica", "topic": "Calor y temperatura", "difficulty": "medium",
+      "prompt": "Al tocar al mismo tiempo una mesa metálica y una de madera, ambas a temperatura ambiente, el metal se siente más frío porque:",
+      "options": [
+        { "label": "A", "text": "el metal está realmente a menor temperatura.", "isCorrect": false, "explanation": "Incorrecta. Ambas mesas están a la misma temperatura ambiente." },
+        { "label": "B", "text": "el metal conduce mejor el calor y lo retira más rápido de la mano.", "isCorrect": true, "explanation": "Correcta. La sensación térmica depende de la rapidez con que se transfiere el calor, no solo de la temperatura." },
+        { "label": "C", "text": "la madera produce calor propio.", "isCorrect": false, "explanation": "Incorrecta. La madera no genera calor; es mala conductora." }
+      ] },
+    { "slug": "ce-014", "subareaSlug": "fisica", "topic": "Conversión de energía", "difficulty": "easy",
+      "prompt": "En un panel solar fotovoltaico, ¿qué transformación de energía ocurre principalmente?",
+      "options": [
+        { "label": "A", "text": "Energía luminosa a energía eléctrica.", "isCorrect": true, "explanation": "Correcta. Las celdas fotovoltaicas convierten la radiación solar directamente en corriente eléctrica." },
+        { "label": "B", "text": "Energía química a energía nuclear.", "isCorrect": false, "explanation": "Incorrecta. No ocurre en un panel solar." },
+        { "label": "C", "text": "Energía eléctrica a energía luminosa.", "isCorrect": false, "explanation": "Incorrecta. Es lo que ocurre en un foco, el proceso inverso." }
+      ] },
+    { "slug": "ce-015", "subareaSlug": "fisica", "topic": "Espectro electromagnético", "difficulty": "medium",
+      "prompt": "¿Qué tipo de radiación electromagnética se usa en las radiografías médicas?",
+      "options": [
+        { "label": "A", "text": "Ondas de radio", "isCorrect": false, "explanation": "Incorrecta. Tienen longitudes de onda muy largas y se usan en comunicaciones." },
+        { "label": "B", "text": "Luz infrarroja", "isCorrect": false, "explanation": "Incorrecta. Se asocia con el calor y los controles remotos." },
+        { "label": "C", "text": "Rayos X", "isCorrect": true, "explanation": "Correcta. Por su alta energía atraviesan los tejidos blandos y son absorbidos en mayor medida por los huesos." }
+      ] },
+    { "slug": "ce-016", "subareaSlug": "fisica", "topic": "Electrostática", "difficulty": "hard",
+      "prompt": "Al frotar un globo contra el cabello, el globo queda con carga negativa. ¿Qué ocurrió?",
+      "options": [
+        { "label": "A", "text": "El globo recibió protones del cabello.", "isCorrect": false, "explanation": "Incorrecta. Los protones están en el núcleo y no se transfieren por frotamiento." },
+        { "label": "B", "text": "El globo ganó electrones del cabello.", "isCorrect": true, "explanation": "Correcta. Por frotamiento se transfieren electrones; el cuerpo que los gana queda negativo y el otro, positivo." },
+        { "label": "C", "text": "El globo creó cargas eléctricas nuevas.", "isCorrect": false, "explanation": "Incorrecta. La carga se conserva: solo se redistribuye." }
+      ] },
+    { "slug": "ce-017", "subareaSlug": "biologia", "topic": "Niveles de organización", "difficulty": "easy",
+      "prompt": "Un conjunto de poblaciones de distintas especies que interactúan en un mismo lugar forma:",
+      "options": [
+        { "label": "A", "text": "un organismo", "isCorrect": false, "explanation": "Incorrecta. Un organismo es un solo ser vivo." },
+        { "label": "B", "text": "una población", "isCorrect": false, "explanation": "Incorrecta. Una población incluye individuos de una misma especie." },
+        { "label": "C", "text": "una comunidad", "isCorrect": true, "explanation": "Correcta. La comunidad reúne las poblaciones de diferentes especies; si se incluye el medio físico, se habla de ecosistema." }
+      ] },
+    { "slug": "ce-018", "subareaSlug": "biologia", "topic": "ADN", "difficulty": "easy",
+      "prompt": "¿Cuál es la función principal del ADN?",
+      "options": [
+        { "label": "A", "text": "Almacenar la información genética hereditaria.", "isCorrect": true, "explanation": "Correcta. Contiene las instrucciones para formar proteínas y se transmite a la descendencia." },
+        { "label": "B", "text": "Transportar oxígeno en la sangre.", "isCorrect": false, "explanation": "Incorrecta. Esa es la función de la hemoglobina." },
+        { "label": "C", "text": "Producir energía directamente para la célula.", "isCorrect": false, "explanation": "Incorrecta. La energía se obtiene principalmente en la respiración celular." }
+      ] },
+    { "slug": "ce-019", "subareaSlug": "biologia", "topic": "Nutrición autótrofa", "difficulty": "easy",
+      "prompt": "¿Qué distingue a un organismo autótrofo de uno heterótrofo?",
+      "options": [
+        { "label": "A", "text": "El autótrofo necesita comer a otros seres vivos.", "isCorrect": false, "explanation": "Incorrecta. Describe a los heterótrofos." },
+        { "label": "B", "text": "El autótrofo produce su propio alimento a partir de sustancias inorgánicas.", "isCorrect": true, "explanation": "Correcta. Las plantas y algas lo hacen mediante fotosíntesis; algunas bacterias, mediante quimiosíntesis." },
+        { "label": "C", "text": "El autótrofo no necesita energía.", "isCorrect": false, "explanation": "Incorrecta. Todos los seres vivos requieren energía." }
+      ] },
+    { "slug": "ce-020", "subareaSlug": "biologia", "topic": "Reproducción", "difficulty": "medium",
+      "prompt": "¿Qué ventaja evolutiva ofrece la reproducción sexual frente a la asexual?",
+      "options": [
+        { "label": "A", "text": "Produce descendientes idénticos a los progenitores.", "isCorrect": false, "explanation": "Incorrecta. Eso caracteriza a la reproducción asexual." },
+        { "label": "B", "text": "Es siempre más rápida.", "isCorrect": false, "explanation": "Incorrecta. La asexual suele ser más rápida." },
+        { "label": "C", "text": "Genera variabilidad genética, lo que favorece la adaptación a cambios del ambiente.", "isCorrect": true, "explanation": "Correcta. La combinación de material genético de dos progenitores produce descendientes distintos entre sí." }
+      ] },
+    { "slug": "ce-021", "subareaSlug": "biologia", "topic": "Vacunas", "difficulty": "medium",
+      "prompt": "¿Cómo protege una vacuna contra una enfermedad infecciosa?",
+      "options": [
+        { "label": "A", "text": "Estimula al sistema inmunitario a generar memoria contra un antígeno, sin causar la enfermedad.", "isCorrect": true, "explanation": "Correcta. Ante una exposición posterior, la respuesta inmunitaria es más rápida y eficaz." },
+        { "label": "B", "text": "Destruye directamente a todos los microorganismos del cuerpo.", "isCorrect": false, "explanation": "Incorrecta. Las vacunas no actúan como antimicrobianos." },
+        { "label": "C", "text": "Sustituye a los glóbulos blancos.", "isCorrect": false, "explanation": "Incorrecta. Al contrario, los entrena." }
+      ] },
+    { "slug": "ce-022", "subareaSlug": "biologia", "topic": "Ciclo del carbono", "difficulty": "medium",
+      "prompt": "¿Qué proceso retira dióxido de carbono de la atmósfera dentro del ciclo del carbono?",
+      "options": [
+        { "label": "A", "text": "La combustión de combustibles fósiles", "isCorrect": false, "explanation": "Incorrecta. Libera $\\text{CO}_2$ a la atmósfera." },
+        { "label": "B", "text": "La fotosíntesis", "isCorrect": true, "explanation": "Correcta. Plantas, algas y cianobacterias fijan el $\\text{CO}_2$ en compuestos orgánicos." },
+        { "label": "C", "text": "La respiración de los animales", "isCorrect": false, "explanation": "Incorrecta. La respiración libera $\\text{CO}_2$." }
+      ] },
+    { "slug": "ce-023", "subareaSlug": "biologia", "topic": "Adaptaciones", "difficulty": "medium",
+      "prompt": "Los cactus tienen hojas transformadas en espinas y tallos que almacenan agua. Estas características son:",
+      "options": [
+        { "label": "A", "text": "adaptaciones a ambientes áridos.", "isCorrect": true, "explanation": "Correcta. Las espinas reducen la pérdida de agua y protegen de herbívoros; el tallo almacena agua y realiza la fotosíntesis." },
+        { "label": "B", "text": "enfermedades causadas por hongos.", "isCorrect": false, "explanation": "Incorrecta. Son rasgos normales de la especie." },
+        { "label": "C", "text": "cambios que cada cactus adquiere por voluntad propia.", "isCorrect": false, "explanation": "Incorrecta. Las adaptaciones surgen por selección natural a lo largo de generaciones." }
+      ] },
+    { "slug": "ce-024", "subareaSlug": "biologia", "topic": "Método científico", "difficulty": "hard",
+      "prompt": "Un estudiante quiere saber si la luz afecta el crecimiento de frijoles. Siembra dos grupos iguales: uno a la luz y otro en oscuridad, con la misma agua y tierra. ¿Cuál es la variable independiente?",
+      "options": [
+        { "label": "A", "text": "El crecimiento de las plantas", "isCorrect": false, "explanation": "Incorrecta. Es la variable dependiente: lo que se mide." },
+        { "label": "B", "text": "La cantidad de agua", "isCorrect": false, "explanation": "Incorrecta. Es una variable controlada, que se mantiene igual." },
+        { "label": "C", "text": "La presencia o ausencia de luz", "isCorrect": true, "explanation": "Correcta. Es la variable que el investigador manipula para observar su efecto en el crecimiento." }
+      ] }
+  ]
+}

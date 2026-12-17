@@ -7,3 +7,8 @@ data/*.db*
 *.bak
 uploads/*
 !uploads/.gitkeep
+
+# Credenciales de Firebase (cuentas de servicio)
+*firebase-adminsdk*.json
+serviceAccount*.json
+*.db*

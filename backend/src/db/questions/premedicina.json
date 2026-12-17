@@ -1,0 +1,341 @@
+{
+  "areaSlug": "premedicina",
+  "questions": [
+    { "slug": "pr-001", "subareaSlug": "salud-publica", "topic": "Incidencia y prevalencia", "difficulty": "easy",
+      "prompt": "En epidemiología, ¿qué mide la incidencia de una enfermedad?",
+      "options": [
+        { "label": "A", "text": "El número total de personas enfermas en un momento dado.", "isCorrect": false, "explanation": "Incorrecta. Esa es la prevalencia, que incluye casos nuevos y antiguos." },
+        { "label": "B", "text": "Los casos nuevos que aparecen en una población durante un periodo determinado.", "isCorrect": true, "explanation": "Correcta. La incidencia cuantifica la aparición de casos nuevos en un intervalo de tiempo y refleja el riesgo de enfermar." },
+        { "label": "C", "text": "La proporción de enfermos que fallecen por la enfermedad.", "isCorrect": false, "explanation": "Incorrecta. Eso corresponde a la letalidad." }
+      ] },
+    { "slug": "pr-002", "subareaSlug": "salud-publica", "topic": "Niveles de prevención", "difficulty": "easy",
+      "prompt": "La vacunación contra el sarampión en niños sanos es un ejemplo de prevención:",
+      "options": [
+        { "label": "A", "text": "primaria", "isCorrect": true, "explanation": "Correcta. La prevención primaria actúa antes de que aparezca la enfermedad, para evitarla; la vacunación es su ejemplo clásico." },
+        { "label": "B", "text": "secundaria", "isCorrect": false, "explanation": "Incorrecta. La secundaria busca detectar la enfermedad en etapas tempranas (tamizaje)." },
+        { "label": "C", "text": "terciaria", "isCorrect": false, "explanation": "Incorrecta. La terciaria limita secuelas y rehabilita cuando la enfermedad ya está establecida." }
+      ] },
+    { "slug": "pr-003", "subareaSlug": "salud-publica", "topic": "Tríada epidemiológica", "difficulty": "medium",
+      "prompt": "¿Qué elementos conforman la tríada epidemiológica clásica?",
+      "options": [
+        { "label": "A", "text": "Diagnóstico, tratamiento y rehabilitación.", "isCorrect": false, "explanation": "Incorrecta. Son etapas de la atención clínica, no componentes del modelo causal." },
+        { "label": "B", "text": "Virus, bacterias y hongos.", "isCorrect": false, "explanation": "Incorrecta. Son tipos de agentes, que constituyen solo uno de los tres elementos." },
+        { "label": "C", "text": "Agente, huésped y ambiente.", "isCorrect": true, "explanation": "Correcta. El modelo explica la enfermedad por la interacción entre un agente causal, un huésped susceptible y un ambiente que favorece su encuentro." }
+      ] },
+    { "slug": "pr-004", "subareaSlug": "salud-publica", "topic": "Cálculo de prevalencia", "difficulty": "medium",
+      "prompt": "En una comunidad de 5 000 habitantes hay 150 personas con diabetes. ¿Cuál es la prevalencia?",
+      "options": [
+        { "label": "A", "text": "$3\\%$", "isCorrect": true, "explanation": "Correcta. Prevalencia $= \\frac{150}{5000} = 0.03$, es decir, 3 % (30 casos por cada 1 000 habitantes)." },
+        { "label": "B", "text": "$0.3\\%$", "isCorrect": false, "explanation": "Incorrecta. Hay un error al convertir a porcentaje (se dividió entre 10 de más)." },
+        { "label": "C", "text": "$33\\%$", "isCorrect": false, "explanation": "Incorrecta. Se invirtió el cociente o se calculó $\\frac{5000}{150}$." }
+      ] },
+    { "slug": "pr-005", "subareaSlug": "salud-publica", "topic": "Inmunidad colectiva", "difficulty": "medium",
+      "prompt": "¿Qué significa que una población alcance inmunidad colectiva (de rebaño) frente a una enfermedad?",
+      "options": [
+        { "label": "A", "text": "Que todas las personas recibieron la vacuna sin excepción.", "isCorrect": false, "explanation": "Incorrecta. No se requiere el 100 %; basta un porcentaje suficiente de inmunes." },
+        { "label": "B", "text": "Que el agente desapareció del planeta.", "isCorrect": false, "explanation": "Incorrecta. Eso sería la erradicación, un objetivo distinto." },
+        { "label": "C", "text": "Que una proporción suficiente es inmune y la transmisión se reduce, protegiendo también a quienes no lo son.", "isCorrect": true, "explanation": "Correcta. Si muchas personas son inmunes, el agente encuentra pocos huéspedes susceptibles y las cadenas de contagio se interrumpen." }
+      ] },
+    { "slug": "pr-006", "subareaSlug": "salud-publica", "topic": "Enfermedades transmitidas por vector", "difficulty": "easy",
+      "prompt": "¿Qué medida es más eficaz para prevenir el dengue en una comunidad?",
+      "options": [
+        { "label": "A", "text": "Eliminar recipientes con agua estancada donde se cría el mosquito *Aedes aegypti*.", "isCorrect": true, "explanation": "Correcta. El dengue se transmite por la picadura del mosquito *Aedes*, que deposita sus huevos en agua acumulada; eliminar criaderos corta la transmisión." },
+        { "label": "B", "text": "Tomar antibióticos al inicio de la temporada de lluvias.", "isCorrect": false, "explanation": "Incorrecta. El dengue es causado por un virus; los antibióticos no actúan sobre virus." },
+        { "label": "C", "text": "Evitar el contacto físico con personas enfermas.", "isCorrect": false, "explanation": "Incorrecta. El dengue no se transmite de persona a persona por contacto directo." }
+      ] },
+    { "slug": "pr-007", "subareaSlug": "salud-publica", "topic": "Tamizaje", "difficulty": "medium",
+      "prompt": "La prueba de Papanicolaou en mujeres sin síntomas corresponde a:",
+      "options": [
+        { "label": "A", "text": "prevención primaria, porque evita la infección por el virus del papiloma humano.", "isCorrect": false, "explanation": "Incorrecta. La prueba no impide la infección; la vacuna sí sería prevención primaria." },
+        { "label": "B", "text": "prevención secundaria, porque busca detectar lesiones en etapas tempranas.", "isCorrect": true, "explanation": "Correcta. Es un tamizaje: detecta alteraciones celulares antes de que haya síntomas, lo que permite tratarlas a tiempo." },
+        { "label": "C", "text": "rehabilitación, porque trata las secuelas del cáncer.", "isCorrect": false, "explanation": "Incorrecta. Se aplica a mujeres sin enfermedad diagnosticada." }
+      ] },
+    { "slug": "pr-008", "subareaSlug": "salud-publica", "topic": "Determinantes sociales de la salud", "difficulty": "medium",
+      "prompt": "¿Cuál de los siguientes es un determinante social de la salud?",
+      "options": [
+        { "label": "A", "text": "El grupo sanguíneo de una persona.", "isCorrect": false, "explanation": "Incorrecta. Es una característica biológica, no social." },
+        { "label": "B", "text": "La mutación de un gen específico.", "isCorrect": false, "explanation": "Incorrecta. Es un factor genético individual." },
+        { "label": "C", "text": "El acceso a agua potable y saneamiento en la vivienda.", "isCorrect": true, "explanation": "Correcta. Los determinantes sociales son las condiciones en que las personas nacen, viven y trabajan, como la vivienda, la educación o el acceso a servicios básicos." }
+      ] },
+    { "slug": "pr-009", "subareaSlug": "salud-publica", "topic": "Endemia, epidemia y pandemia", "difficulty": "easy",
+      "prompt": "Una enfermedad que se propaga a muchos países de varios continentes y afecta a gran número de personas se denomina:",
+      "options": [
+        { "label": "A", "text": "endemia", "isCorrect": false, "explanation": "Incorrecta. La endemia es la presencia habitual de una enfermedad en una zona determinada." },
+        { "label": "B", "text": "pandemia", "isCorrect": true, "explanation": "Correcta. La pandemia es una epidemia de extensión mundial o muy amplia." },
+        { "label": "C", "text": "brote aislado", "isCorrect": false, "explanation": "Incorrecta. Un brote es localizado y limitado en el tiempo." }
+      ] },
+    { "slug": "pr-010", "subareaSlug": "salud-publica", "topic": "Higiene de manos", "difficulty": "medium",
+      "prompt": "¿Por qué el lavado de manos con agua y jabón reduce la transmisión de muchas infecciones?",
+      "options": [
+        { "label": "A", "text": "Porque fortalece el sistema inmunitario de la piel.", "isCorrect": false, "explanation": "Incorrecta. El lavado no modifica la respuesta inmunitaria." },
+        { "label": "B", "text": "Porque el jabón actúa como antibiótico dentro del organismo.", "isCorrect": false, "explanation": "Incorrecta. El jabón actúa sobre la superficie de la piel, no dentro del cuerpo." },
+        { "label": "C", "text": "Porque remueve y desactiva microorganismos de la piel antes de que lleguen a mucosas u objetos.", "isCorrect": true, "explanation": "Correcta. El jabón desprende la suciedad y daña la envoltura lipídica de muchos microorganismos, y el enjuague los arrastra; así se interrumpe la transmisión por contacto y por vía fecal-oral." }
+      ] },
+    { "slug": "pr-011", "subareaSlug": "anatomia-fisiologia", "topic": "Circulación sistémica", "difficulty": "easy",
+      "prompt": "¿Qué cavidad del corazón bombea sangre oxigenada hacia la arteria aorta?",
+      "options": [
+        { "label": "A", "text": "Ventrículo izquierdo", "isCorrect": true, "explanation": "Correcta. El ventrículo izquierdo, con la pared más gruesa, impulsa la sangre oxigenada a la aorta y de ahí a todo el cuerpo." },
+        { "label": "B", "text": "Ventrículo derecho", "isCorrect": false, "explanation": "Incorrecta. Envía sangre desoxigenada a los pulmones por la arteria pulmonar." },
+        { "label": "C", "text": "Aurícula derecha", "isCorrect": false, "explanation": "Incorrecta. Recibe la sangre desoxigenada que regresa del cuerpo por las venas cavas." }
+      ] },
+    { "slug": "pr-012", "subareaSlug": "anatomia-fisiologia", "topic": "Circulación pulmonar", "difficulty": "medium",
+      "prompt": "¿Qué vasos transportan sangre oxigenada desde los pulmones hasta el corazón?",
+      "options": [
+        { "label": "A", "text": "Las arterias pulmonares", "isCorrect": false, "explanation": "Incorrecta. Llevan sangre desoxigenada del corazón a los pulmones." },
+        { "label": "B", "text": "Las venas pulmonares", "isCorrect": true, "explanation": "Correcta. Son las únicas venas que transportan sangre oxigenada; desembocan en la aurícula izquierda." },
+        { "label": "C", "text": "Las venas cavas", "isCorrect": false, "explanation": "Incorrecta. Devuelven sangre desoxigenada del cuerpo a la aurícula derecha." }
+      ] },
+    { "slug": "pr-013", "subareaSlug": "anatomia-fisiologia", "topic": "Intercambio gaseoso", "difficulty": "easy",
+      "prompt": "¿En qué estructura del aparato respiratorio ocurre el intercambio de oxígeno y dióxido de carbono con la sangre?",
+      "options": [
+        { "label": "A", "text": "En la tráquea", "isCorrect": false, "explanation": "Incorrecta. La tráquea solo conduce el aire." },
+        { "label": "B", "text": "En los bronquios", "isCorrect": false, "explanation": "Incorrecta. Son vías de conducción, sin intercambio significativo." },
+        { "label": "C", "text": "En los alvéolos", "isCorrect": true, "explanation": "Correcta. Los alvéolos tienen paredes muy delgadas rodeadas de capilares; ahí los gases se difunden según sus gradientes de presión." }
+      ] },
+    { "slug": "pr-014", "subareaSlug": "anatomia-fisiologia", "topic": "Regulación de la glucosa", "difficulty": "medium",
+      "prompt": "¿Qué hormona, secretada por las células beta del páncreas, disminuye la glucosa en sangre?",
+      "options": [
+        { "label": "A", "text": "Glucagón", "isCorrect": false, "explanation": "Incorrecta. Lo secretan las células alfa y eleva la glucosa." },
+        { "label": "B", "text": "Insulina", "isCorrect": true, "explanation": "Correcta. La insulina facilita la entrada de glucosa a músculo y tejido adiposo y favorece su almacenamiento como glucógeno." },
+        { "label": "C", "text": "Adrenalina", "isCorrect": false, "explanation": "Incorrecta. La produce la médula suprarrenal y tiende a elevar la glucosa." }
+      ] },
+    { "slug": "pr-015", "subareaSlug": "anatomia-fisiologia", "topic": "Función renal", "difficulty": "medium",
+      "prompt": "¿En qué parte de la nefrona se filtra la sangre para formar el filtrado inicial?",
+      "options": [
+        { "label": "A", "text": "En el glomérulo", "isCorrect": true, "explanation": "Correcta. En el glomérulo, la presión sanguínea empuja agua y solutos pequeños hacia la cápsula de Bowman." },
+        { "label": "B", "text": "En el asa de Henle", "isCorrect": false, "explanation": "Incorrecta. Participa en la concentración de la orina, no en la filtración inicial." },
+        { "label": "C", "text": "En la vejiga", "isCorrect": false, "explanation": "Incorrecta. La vejiga solo almacena la orina." }
+      ] },
+    { "slug": "pr-016", "subareaSlug": "anatomia-fisiologia", "topic": "Conducción nerviosa", "difficulty": "medium",
+      "prompt": "¿Cuál es la principal función de la vaina de mielina en los axones?",
+      "options": [
+        { "label": "A", "text": "Producir neurotransmisores.", "isCorrect": false, "explanation": "Incorrecta. Los neurotransmisores se sintetizan en la neurona y se liberan en las terminales sinápticas." },
+        { "label": "B", "text": "Aumentar la velocidad de conducción del impulso nervioso.", "isCorrect": true, "explanation": "Correcta. La mielina aísla el axón y permite la conducción saltatoria entre nodos de Ranvier, mucho más rápida." },
+        { "label": "C", "text": "Recibir estímulos de otras neuronas.", "isCorrect": false, "explanation": "Incorrecta. Esa función corresponde principalmente a las dendritas." }
+      ] },
+    { "slug": "pr-017", "subareaSlug": "anatomia-fisiologia", "topic": "Sistema esquelético", "difficulty": "easy",
+      "prompt": "¿Cuál es el hueso más largo del cuerpo humano?",
+      "options": [
+        { "label": "A", "text": "La tibia", "isCorrect": false, "explanation": "Incorrecta. Es larga, pero más corta que el fémur." },
+        { "label": "B", "text": "El húmero", "isCorrect": false, "explanation": "Incorrecta. Es el hueso más largo del miembro superior." },
+        { "label": "C", "text": "El fémur", "isCorrect": true, "explanation": "Correcta. El fémur, en el muslo, es el hueso más largo y uno de los más resistentes del cuerpo." }
+      ] },
+    { "slug": "pr-018", "subareaSlug": "anatomia-fisiologia", "topic": "Absorción de nutrientes", "difficulty": "easy",
+      "prompt": "¿En qué órgano se absorbe la mayor parte de los nutrientes de los alimentos?",
+      "options": [
+        { "label": "A", "text": "Intestino delgado", "isCorrect": true, "explanation": "Correcta. Sus vellosidades y microvellosidades aumentan enormemente la superficie de absorción." },
+        { "label": "B", "text": "Estómago", "isCorrect": false, "explanation": "Incorrecta. Digiere parcialmente, pero absorbe poco (por ejemplo, agua y alcohol)." },
+        { "label": "C", "text": "Intestino grueso", "isCorrect": false, "explanation": "Incorrecta. Absorbe principalmente agua y electrolitos." }
+      ] },
+    { "slug": "pr-019", "subareaSlug": "anatomia-fisiologia", "topic": "Hormona antidiurética", "difficulty": "hard",
+      "prompt": "Una persona deshidratada libera más hormona antidiurética (ADH). ¿Qué efecto produce esta hormona?",
+      "options": [
+        { "label": "A", "text": "Aumenta la producción de orina diluida.", "isCorrect": false, "explanation": "Incorrecta. Es el efecto contrario; ocurre cuando falta ADH." },
+        { "label": "B", "text": "Aumenta la reabsorción de agua en los túbulos colectores y produce orina más concentrada.", "isCorrect": true, "explanation": "Correcta. La ADH aumenta la permeabilidad al agua (acuaporinas) en el túbulo colector, de modo que se conserva agua y la orina se concentra." },
+        { "label": "C", "text": "Estimula la filtración glomerular de glucosa.", "isCorrect": false, "explanation": "Incorrecta. La ADH regula el agua, no la filtración de glucosa." }
+      ] },
+    { "slug": "pr-020", "subareaSlug": "anatomia-fisiologia", "topic": "Componentes de la sangre", "difficulty": "easy",
+      "prompt": "¿Qué componente de la sangre transporta la mayor parte del oxígeno?",
+      "options": [
+        { "label": "A", "text": "Las plaquetas", "isCorrect": false, "explanation": "Incorrecta. Participan en la coagulación." },
+        { "label": "B", "text": "Los leucocitos", "isCorrect": false, "explanation": "Incorrecta. Defienden al organismo contra infecciones." },
+        { "label": "C", "text": "Los eritrocitos, mediante la hemoglobina", "isCorrect": true, "explanation": "Correcta. La hemoglobina de los glóbulos rojos se une al oxígeno en los pulmones y lo libera en los tejidos." }
+      ] },
+    { "slug": "pr-021", "subareaSlug": "anatomia-fisiologia", "topic": "Sistema nervioso central", "difficulty": "medium",
+      "prompt": "Un paciente con una lesión en el cerebelo presentará principalmente:",
+      "options": [
+        { "label": "A", "text": "falta de coordinación de los movimientos y alteraciones del equilibrio.", "isCorrect": true, "explanation": "Correcta. El cerebelo ajusta y coordina los movimientos y mantiene el equilibrio y la postura." },
+        { "label": "B", "text": "pérdida total de la visión.", "isCorrect": false, "explanation": "Incorrecta. La visión se procesa principalmente en el lóbulo occipital." },
+        { "label": "C", "text": "incapacidad para producir saliva.", "isCorrect": false, "explanation": "Incorrecta. No es una función del cerebelo." }
+      ] },
+    { "slug": "pr-022", "subareaSlug": "anatomia-fisiologia", "topic": "Mecánica respiratoria", "difficulty": "medium",
+      "prompt": "¿Qué ocurre con el diafragma durante la inspiración?",
+      "options": [
+        { "label": "A", "text": "Se relaja y asciende, lo que reduce el volumen torácico.", "isCorrect": false, "explanation": "Incorrecta. Eso describe la espiración en reposo." },
+        { "label": "B", "text": "Se contrae y desciende, lo que aumenta el volumen torácico y permite la entrada de aire.", "isCorrect": true, "explanation": "Correcta. Al aumentar el volumen torácico, la presión intrapulmonar baja por debajo de la atmosférica y el aire entra." },
+        { "label": "C", "text": "Permanece inmóvil; solo trabajan los pulmones.", "isCorrect": false, "explanation": "Incorrecta. Los pulmones no tienen músculo propio para expandirse; dependen del diafragma y de los intercostales." }
+      ] },
+    { "slug": "pr-023", "subareaSlug": "anatomia-fisiologia", "topic": "Sistema de conducción cardiaca", "difficulty": "medium",
+      "prompt": "¿Qué estructura actúa como marcapasos natural del corazón?",
+      "options": [
+        { "label": "A", "text": "El nodo auriculoventricular", "isCorrect": false, "explanation": "Incorrecta. Retrasa el impulso entre aurículas y ventrículos, pero no lo inicia normalmente." },
+        { "label": "B", "text": "La válvula mitral", "isCorrect": false, "explanation": "Incorrecta. Es una válvula, no tejido de conducción." },
+        { "label": "C", "text": "El nodo sinoauricular", "isCorrect": true, "explanation": "Correcta. Ubicado en la aurícula derecha, genera espontáneamente los impulsos que marcan el ritmo cardiaco." }
+      ] },
+    { "slug": "pr-024", "subareaSlug": "anatomia-fisiologia", "topic": "Digestión de lípidos", "difficulty": "medium",
+      "prompt": "¿Cuál es la función de la bilis en la digestión?",
+      "options": [
+        { "label": "A", "text": "Emulsionar las grasas para facilitar la acción de las lipasas.", "isCorrect": true, "explanation": "Correcta. La bilis, producida por el hígado y almacenada en la vesícula, fragmenta las grasas en gotas pequeñas y aumenta su superficie para las enzimas." },
+        { "label": "B", "text": "Digerir proteínas en el estómago.", "isCorrect": false, "explanation": "Incorrecta. Las proteínas se digieren por la pepsina y las proteasas pancreáticas." },
+        { "label": "C", "text": "Absorber el agua en el colon.", "isCorrect": false, "explanation": "Incorrecta. La absorción de agua en el colon no depende de la bilis." }
+      ] },
+    { "slug": "pr-025", "subareaSlug": "anatomia-fisiologia", "topic": "Grupos sanguíneos", "difficulty": "hard",
+      "prompt": "¿Por qué el grupo O negativo se considera donador universal de concentrado de eritrocitos?",
+      "options": [
+        { "label": "A", "text": "Porque su plasma contiene anticuerpos anti-A y anti-B que protegen al receptor.", "isCorrect": false, "explanation": "Incorrecta. Esos anticuerpos están en el plasma; precisamente por eso se transfunden eritrocitos y no plasma." },
+        { "label": "B", "text": "Porque sus eritrocitos tienen todos los antígenos posibles.", "isCorrect": false, "explanation": "Incorrecta. Es al revés: el grupo AB positivo tiene los antígenos A, B y Rh." },
+        { "label": "C", "text": "Porque sus eritrocitos carecen de antígenos A, B y Rh(D), y no provocan aglutinación con los anticuerpos del receptor.", "isCorrect": true, "explanation": "Correcta. Al no tener esos antígenos de superficie, los anticuerpos del receptor no los reconocen como extraños." }
+      ] },
+    { "slug": "pr-026", "subareaSlug": "anatomia-fisiologia", "topic": "Glándula tiroides", "difficulty": "hard",
+      "prompt": "¿Qué cuadro es más compatible con hipotiroidismo?",
+      "options": [
+        { "label": "A", "text": "Pérdida de peso, intolerancia al calor y taquicardia.", "isCorrect": false, "explanation": "Incorrecta. Son signos típicos de hipertiroidismo (metabolismo acelerado)." },
+        { "label": "B", "text": "Cansancio, aumento de peso e intolerancia al frío.", "isCorrect": true, "explanation": "Correcta. Las hormonas tiroideas regulan el metabolismo basal; su déficit lo enlentece y causa fatiga, aumento de peso y sensación de frío." },
+        { "label": "C", "text": "Sed intensa, orina abundante y glucosa elevada.", "isCorrect": false, "explanation": "Incorrecta. Sugiere diabetes mellitus." }
+      ] },
+    { "slug": "pr-027", "subareaSlug": "anatomia-fisiologia", "topic": "Contracción muscular", "difficulty": "hard",
+      "prompt": "En el músculo esquelético, ¿qué ion liberado por el retículo sarcoplásmico desencadena la contracción?",
+      "options": [
+        { "label": "A", "text": "Calcio ($\\text{Ca}^{2+}$)", "isCorrect": true, "explanation": "Correcta. El $\\text{Ca}^{2+}$ se une a la troponina, desplaza a la tropomiosina y deja libres los sitios de unión de la actina para la miosina." },
+        { "label": "B", "text": "Cloruro ($\\text{Cl}^{-}$)", "isCorrect": false, "explanation": "Incorrecta. No es el ion que desencadena el acoplamiento excitación-contracción." },
+        { "label": "C", "text": "Bicarbonato ($\\text{HCO}_3^{-}$)", "isCorrect": false, "explanation": "Incorrecta. Participa en el equilibrio ácido-base, no en la contracción." }
+      ] },
+    { "slug": "pr-028", "subareaSlug": "anatomia-fisiologia", "topic": "Signos vitales", "difficulty": "easy",
+      "prompt": "¿Cuál es el rango habitual de frecuencia cardiaca en reposo de un adulto sano?",
+      "options": [
+        { "label": "A", "text": "De 30 a 50 latidos por minuto", "isCorrect": false, "explanation": "Incorrecta. Valores por debajo de 60 se consideran bradicardia, salvo excepciones como algunos atletas." },
+        { "label": "B", "text": "De 60 a 100 latidos por minuto", "isCorrect": true, "explanation": "Correcta. Es el intervalo de referencia habitual para un adulto en reposo." },
+        { "label": "C", "text": "De 120 a 160 latidos por minuto", "isCorrect": false, "explanation": "Incorrecta. En reposo, más de 100 latidos por minuto se considera taquicardia." }
+      ] },
+    { "slug": "pr-029", "subareaSlug": "biologia-celular-microbiologia", "topic": "Células procariotas", "difficulty": "easy",
+      "prompt": "¿Qué característica distingue a una célula procariota de una eucariota?",
+      "options": [
+        { "label": "A", "text": "La procariota carece de núcleo delimitado por membrana.", "isCorrect": true, "explanation": "Correcta. En procariotas (bacterias y arqueas), el material genético está en el citoplasma, en una región llamada nucleoide." },
+        { "label": "B", "text": "La procariota no tiene ribosomas.", "isCorrect": false, "explanation": "Incorrecta. Todas las células tienen ribosomas; los procariotas tienen ribosomas 70S." },
+        { "label": "C", "text": "La procariota no tiene membrana plasmática.", "isCorrect": false, "explanation": "Incorrecta. Toda célula está delimitada por una membrana plasmática." }
+      ] },
+    { "slug": "pr-030", "subareaSlug": "biologia-celular-microbiologia", "topic": "Organelos", "difficulty": "easy",
+      "prompt": "¿En qué organelo se produce la mayor parte del ATP mediante respiración aerobia?",
+      "options": [
+        { "label": "A", "text": "Aparato de Golgi", "isCorrect": false, "explanation": "Incorrecta. Modifica y empaca proteínas." },
+        { "label": "B", "text": "Mitocondria", "isCorrect": true, "explanation": "Correcta. En la mitocondria ocurren el ciclo de Krebs y la fosforilación oxidativa, que generan la mayor parte del ATP." },
+        { "label": "C", "text": "Lisosoma", "isCorrect": false, "explanation": "Incorrecta. Realiza la digestión intracelular." }
+      ] },
+    { "slug": "pr-031", "subareaSlug": "biologia-celular-microbiologia", "topic": "Antibióticos y virus", "difficulty": "medium",
+      "prompt": "¿Por qué no se recomiendan los antibióticos para tratar un resfriado común?",
+      "options": [
+        { "label": "A", "text": "Porque los resfriados son causados por hongos.", "isCorrect": false, "explanation": "Incorrecta. El resfriado común es de origen viral." },
+        { "label": "B", "text": "Porque los antibióticos solo funcionan en niños.", "isCorrect": false, "explanation": "Incorrecta. Su eficacia no depende de la edad sino del tipo de microorganismo." },
+        { "label": "C", "text": "Porque el resfriado es causado por virus, sobre los que los antibióticos no actúan.", "isCorrect": true, "explanation": "Correcta. Los antibióticos atacan estructuras bacterianas (pared, ribosomas 70S) que los virus no tienen; usarlos sin necesidad favorece la resistencia." }
+      ] },
+    { "slug": "pr-032", "subareaSlug": "biologia-celular-microbiologia", "topic": "Tinción de Gram", "difficulty": "hard",
+      "prompt": "En la tinción de Gram, las bacterias grampositivas se tiñen de color violeta porque:",
+      "options": [
+        { "label": "A", "text": "tienen una pared celular con una capa gruesa de peptidoglucano que retiene el colorante.", "isCorrect": true, "explanation": "Correcta. La gruesa capa de peptidoglucano retiene el complejo cristal violeta-yodo tras la decoloración con alcohol." },
+        { "label": "B", "text": "carecen de pared celular.", "isCorrect": false, "explanation": "Incorrecta. Sin pared, no retendrían el colorante (como ocurre con los micoplasmas)." },
+        { "label": "C", "text": "tienen una membrana externa rica en lípidos.", "isCorrect": false, "explanation": "Incorrecta. Esa es característica de las gramnegativas, que pierden el violeta y se tiñen de rosa con safranina." }
+      ] },
+    { "slug": "pr-033", "subareaSlug": "biologia-celular-microbiologia", "topic": "Síntesis de proteínas", "difficulty": "easy",
+      "prompt": "¿Qué estructuras celulares realizan la síntesis de proteínas?",
+      "options": [
+        { "label": "A", "text": "Los centriolos", "isCorrect": false, "explanation": "Incorrecta. Participan en la organización del huso mitótico." },
+        { "label": "B", "text": "Las vacuolas", "isCorrect": false, "explanation": "Incorrecta. Almacenan sustancias." },
+        { "label": "C", "text": "Los ribosomas", "isCorrect": true, "explanation": "Correcta. Los ribosomas traducen el ARN mensajero y unen aminoácidos para formar proteínas." }
+      ] },
+    { "slug": "pr-034", "subareaSlug": "biologia-celular-microbiologia", "topic": "Mitosis", "difficulty": "medium",
+      "prompt": "¿Cuál es el resultado de la mitosis en una célula humana somática?",
+      "options": [
+        { "label": "A", "text": "Cuatro células haploides genéticamente distintas.", "isCorrect": false, "explanation": "Incorrecta. Es el resultado de la meiosis." },
+        { "label": "B", "text": "Dos células diploides genéticamente idénticas a la original.", "isCorrect": true, "explanation": "Correcta. La mitosis reparte copias idénticas de los 46 cromosomas en dos células hijas, lo que permite el crecimiento y la reparación de tejidos." },
+        { "label": "C", "text": "Dos células haploides.", "isCorrect": false, "explanation": "Incorrecta. La mitosis conserva el número cromosómico." }
+      ] },
+    { "slug": "pr-035", "subareaSlug": "biologia-celular-microbiologia", "topic": "Virus", "difficulty": "medium",
+      "prompt": "¿Por qué los virus se consideran parásitos intracelulares obligados?",
+      "options": [
+        { "label": "A", "text": "Porque solo pueden replicarse dentro de una célula huésped, usando su maquinaria.", "isCorrect": true, "explanation": "Correcta. Los virus no tienen metabolismo propio ni ribosomas; dependen de la célula que infectan para producir nuevas partículas virales." },
+        { "label": "B", "text": "Porque tienen núcleo y mitocondrias propios.", "isCorrect": false, "explanation": "Incorrecta. Los virus carecen de estructuras celulares." },
+        { "label": "C", "text": "Porque se reproducen por fisión binaria.", "isCorrect": false, "explanation": "Incorrecta. La fisión binaria es la reproducción de las bacterias." }
+      ] },
+    { "slug": "pr-036", "subareaSlug": "biologia-celular-microbiologia", "topic": "Resistencia a antibióticos", "difficulty": "hard",
+      "prompt": "¿Cómo se explica la aparición de bacterias resistentes cuando un antibiótico se usa de forma incorrecta?",
+      "options": [
+        { "label": "A", "text": "El antibiótico enseña a las bacterias a defenderse durante el tratamiento.", "isCorrect": false, "explanation": "Incorrecta. Las bacterias no «aprenden»; es una idea lamarckiana." },
+        { "label": "B", "text": "El paciente se vuelve resistente al antibiótico.", "isCorrect": false, "explanation": "Incorrecta. La resistencia es de las bacterias, no del paciente." },
+        { "label": "C", "text": "Las bacterias con mutaciones que les dan resistencia sobreviven y se multiplican: es selección natural.", "isCorrect": true, "explanation": "Correcta. El antibiótico elimina a las sensibles; si el tratamiento es incompleto o innecesario, las resistentes que ya existían predominan y transmiten esa característica." }
+      ] },
+    { "slug": "pr-037", "subareaSlug": "biologia-celular-microbiologia", "topic": "Hongos", "difficulty": "medium",
+      "prompt": "¿Qué compuesto forma la pared celular de los hongos?",
+      "options": [
+        { "label": "A", "text": "Celulosa", "isCorrect": false, "explanation": "Incorrecta. Es el componente de la pared de las plantas." },
+        { "label": "B", "text": "Quitina", "isCorrect": true, "explanation": "Correcta. La pared celular fúngica está formada principalmente por quitina, el mismo polisacárido del exoesqueleto de los artrópodos." },
+        { "label": "C", "text": "Peptidoglucano", "isCorrect": false, "explanation": "Incorrecta. Es propio de la pared bacteriana." }
+      ] },
+    { "slug": "pr-038", "subareaSlug": "biologia-celular-microbiologia", "topic": "Ósmosis", "difficulty": "hard",
+      "prompt": "¿Qué le ocurre a un eritrocito colocado en una solución hipotónica?",
+      "options": [
+        { "label": "A", "text": "Se arruga (crenación) porque pierde agua.", "isCorrect": false, "explanation": "Incorrecta. Eso ocurre en una solución hipertónica." },
+        { "label": "B", "text": "Conserva su forma porque no hay movimiento neto de agua.", "isCorrect": false, "explanation": "Incorrecta. Eso ocurre en una solución isotónica." },
+        { "label": "C", "text": "Se hincha y puede romperse (hemólisis) porque entra agua.", "isCorrect": true, "explanation": "Correcta. En un medio hipotónico hay menos solutos fuera de la célula; el agua entra por ósmosis hasta que la célula puede romperse." }
+      ] },
+    { "slug": "pr-039", "subareaSlug": "bioquimica-biologia-molecular", "topic": "Complementariedad de bases", "difficulty": "medium",
+      "prompt": "Si en una molécula de ADN de doble cadena el 30 % de las bases son adenina, ¿qué porcentaje corresponde a guanina?",
+      "options": [
+        { "label": "A", "text": "$30\\%$", "isCorrect": false, "explanation": "Incorrecta. Ese es el porcentaje de timina, que se aparea con la adenina." },
+        { "label": "B", "text": "$20\\%$", "isCorrect": true, "explanation": "Correcta. A = T = 30 %, así que A + T = 60 %. Queda 40 % para G + C, y como G = C, guanina = 20 %." },
+        { "label": "C", "text": "$40\\%$", "isCorrect": false, "explanation": "Incorrecta. Es la suma de guanina y citosina juntas." }
+      ] },
+    { "slug": "pr-040", "subareaSlug": "bioquimica-biologia-molecular", "topic": "Transcripción", "difficulty": "easy",
+      "prompt": "¿En qué consiste la transcripción en una célula eucariota?",
+      "options": [
+        { "label": "A", "text": "En sintetizar una proteína a partir de ARN mensajero.", "isCorrect": false, "explanation": "Incorrecta. Eso es la traducción, que ocurre en los ribosomas." },
+        { "label": "B", "text": "En duplicar el ADN antes de la división celular.", "isCorrect": false, "explanation": "Incorrecta. Eso es la replicación." },
+        { "label": "C", "text": "En sintetizar ARN a partir de un molde de ADN, en el núcleo.", "isCorrect": true, "explanation": "Correcta. La ARN polimerasa copia la información de un gen en una molécula de ARN." }
+      ] },
+    { "slug": "pr-041", "subareaSlug": "bioquimica-biologia-molecular", "topic": "Enzimas", "difficulty": "medium",
+      "prompt": "¿Cómo aceleran las enzimas las reacciones químicas?",
+      "options": [
+        { "label": "A", "text": "Disminuyendo la energía de activación de la reacción.", "isCorrect": true, "explanation": "Correcta. Las enzimas estabilizan el estado de transición, de modo que se requiere menos energía para que la reacción ocurra; no se consumen en el proceso." },
+        { "label": "B", "text": "Aumentando la temperatura del organismo.", "isCorrect": false, "explanation": "Incorrecta. Actúan a temperatura corporal sin elevarla." },
+        { "label": "C", "text": "Cambiando el equilibrio final de la reacción.", "isCorrect": false, "explanation": "Incorrecta. Aceleran la llegada al equilibrio, pero no lo modifican." }
+      ] },
+    { "slug": "pr-042", "subareaSlug": "bioquimica-biologia-molecular", "topic": "Carbohidratos", "difficulty": "easy",
+      "prompt": "¿Qué polisacárido usan los animales para almacenar glucosa en el hígado y los músculos?",
+      "options": [
+        { "label": "A", "text": "Almidón", "isCorrect": false, "explanation": "Incorrecta. Es la reserva de glucosa en las plantas." },
+        { "label": "B", "text": "Celulosa", "isCorrect": false, "explanation": "Incorrecta. Es un polisacárido estructural de las plantas." },
+        { "label": "C", "text": "Glucógeno", "isCorrect": true, "explanation": "Correcta. El glucógeno es un polímero ramificado de glucosa que se almacena en el hígado y el músculo y se moviliza cuando se necesita energía." }
+      ] },
+    { "slug": "pr-043", "subareaSlug": "bioquimica-biologia-molecular", "topic": "Proteínas", "difficulty": "easy",
+      "prompt": "¿Qué tipo de enlace une a los aminoácidos para formar proteínas?",
+      "options": [
+        { "label": "A", "text": "Enlace peptídico", "isCorrect": true, "explanation": "Correcta. Se forma entre el grupo carboxilo de un aminoácido y el grupo amino del siguiente, con liberación de una molécula de agua." },
+        { "label": "B", "text": "Enlace glucosídico", "isCorrect": false, "explanation": "Incorrecta. Une monosacáridos." },
+        { "label": "C", "text": "Enlace fosfodiéster", "isCorrect": false, "explanation": "Incorrecta. Une nucleótidos en los ácidos nucleicos." }
+      ] },
+    { "slug": "pr-044", "subareaSlug": "bioquimica-biologia-molecular", "topic": "Código genético", "difficulty": "medium",
+      "prompt": "¿Qué codón del ARN mensajero suele indicar el inicio de la traducción?",
+      "options": [
+        { "label": "A", "text": "UAA", "isCorrect": false, "explanation": "Incorrecta. Es un codón de terminación." },
+        { "label": "B", "text": "AUG", "isCorrect": true, "explanation": "Correcta. AUG codifica metionina y es el codón de inicio más común." },
+        { "label": "C", "text": "UGA", "isCorrect": false, "explanation": "Incorrecta. Es otro codón de terminación." }
+      ] },
+    { "slug": "pr-045", "subareaSlug": "bioquimica-biologia-molecular", "topic": "Glucólisis", "difficulty": "medium",
+      "prompt": "¿Dónde ocurre la glucólisis y cuál es su producto final principal?",
+      "options": [
+        { "label": "A", "text": "En la mitocondria; produce dióxido de carbono y agua.", "isCorrect": false, "explanation": "Incorrecta. El $\\text{CO}_2$ y el agua se generan en etapas posteriores (Krebs y cadena respiratoria)." },
+        { "label": "B", "text": "En el citoplasma; produce piruvato.", "isCorrect": true, "explanation": "Correcta. En el citosol, una glucosa se transforma en dos moléculas de piruvato, con ganancia neta de 2 ATP y 2 NADH." },
+        { "label": "C", "text": "En el núcleo; produce ADN.", "isCorrect": false, "explanation": "Incorrecta. La glucólisis es una vía metabólica, no de síntesis de ácidos nucleicos." }
+      ] },
+    { "slug": "pr-046", "subareaSlug": "bioquimica-biologia-molecular", "topic": "Lípidos de membrana", "difficulty": "medium",
+      "prompt": "¿Por qué los fosfolípidos forman espontáneamente bicapas en medio acuoso?",
+      "options": [
+        { "label": "A", "text": "Porque son totalmente solubles en agua.", "isCorrect": false, "explanation": "Incorrecta. Si lo fueran, se dispersarían sin formar estructuras." },
+        { "label": "B", "text": "Porque tienen una cabeza hidrofílica y colas hidrofóbicas que se orientan para evitar el agua.", "isCorrect": true, "explanation": "Correcta. Son anfipáticos: las cabezas polares quedan hacia el agua y las colas apolares hacia el interior de la bicapa." },
+        { "label": "C", "text": "Porque se unen covalentemente a las proteínas de membrana.", "isCorrect": false, "explanation": "Incorrecta. La bicapa se forma por interacciones no covalentes." }
+      ] },
+    { "slug": "pr-047", "subareaSlug": "bioquimica-biologia-molecular", "topic": "Transcripción: complementariedad", "difficulty": "hard",
+      "prompt": "Si la cadena molde de ADN es 3'-TACGGA-5', ¿cuál es el ARN mensajero transcrito?",
+      "options": [
+        { "label": "A", "text": "5'-ATGCCT-3'", "isCorrect": false, "explanation": "Incorrecta. Contiene timina; en el ARN la timina se sustituye por uracilo." },
+        { "label": "B", "text": "5'-UACGGA-3'", "isCorrect": false, "explanation": "Incorrecta. Copia la secuencia sin aplicar la complementariedad." },
+        { "label": "C", "text": "5'-AUGCCU-3'", "isCorrect": true, "explanation": "Correcta. Se aparea cada base: T→A, A→U, C→G, G→C. La cadena resultante es antiparalela: 5'-AUGCCU-3' (inicia con el codón AUG)." }
+      ] },
+    { "slug": "pr-048", "subareaSlug": "bioquimica-biologia-molecular", "topic": "Desnaturalización", "difficulty": "medium",
+      "prompt": "¿Por qué una fiebre muy alta y prolongada puede afectar el funcionamiento de las enzimas?",
+      "options": [
+        { "label": "A", "text": "Porque el calor puede alterar su estructura tridimensional (desnaturalización) y su sitio activo.", "isCorrect": true, "explanation": "Correcta. Las enzimas son proteínas; el calor excesivo rompe interacciones débiles que mantienen su forma, y sin la forma adecuada el sitio activo deja de reconocer al sustrato." },
+        { "label": "B", "text": "Porque el calor convierte las enzimas en carbohidratos.", "isCorrect": false, "explanation": "Incorrecta. El calor no transforma una proteína en otro tipo de biomolécula." },
+        { "label": "C", "text": "Porque las enzimas solo funcionan por debajo de 0 °C.", "isCorrect": false, "explanation": "Incorrecta. Las enzimas humanas funcionan óptimamente cerca de 37 °C." }
+      ] }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "areaSlug": "derecho",
+  "questions": [
+    { "slug": "de-001", "subareaSlug": "nociones-derecho", "topic": "Concepto de derecho", "difficulty": "easy",
+      "prompt": "¿Qué rasgo distingue a las normas jurídicas de las normas morales?",
+      "options": [
+        { "label": "A", "text": "Las jurídicas son coercibles: su cumplimiento puede exigirse mediante la fuerza del Estado.", "isCorrect": true, "explanation": "Correcta. La coercibilidad es característica del derecho; las normas morales dependen de la conciencia de cada persona." },
+        { "label": "B", "text": "Las jurídicas solo se aplican dentro de la familia.", "isCorrect": false, "explanation": "Incorrecta. Las normas jurídicas rigen a toda la sociedad." },
+        { "label": "C", "text": "Las jurídicas no se escriben en ningún documento.", "isCorrect": false, "explanation": "Incorrecta. En sistemas como el mexicano, la mayoría de las normas jurídicas están escritas en leyes y códigos." }
+      ] },
+    { "slug": "de-002", "subareaSlug": "nociones-derecho", "topic": "Características de la norma jurídica", "difficulty": "medium",
+      "prompt": "Que una norma jurídica obligue a todas las personas que se encuentran en el supuesto que prevé corresponde a su carácter:",
+      "options": [
+        { "label": "A", "text": "unilateral", "isCorrect": false, "explanation": "Incorrecta. La unilateralidad es propia de las normas morales." },
+        { "label": "B", "text": "general", "isCorrect": true, "explanation": "Correcta. La generalidad significa que la norma se aplica a todos los que se ubiquen en la hipótesis que regula, sin distinción de personas." },
+        { "label": "C", "text": "interior", "isCorrect": false, "explanation": "Incorrecta. La interioridad caracteriza a la moral; el derecho regula la conducta externa." }
+      ] },
+    { "slug": "de-003", "subareaSlug": "nociones-derecho", "topic": "Fuentes del derecho", "difficulty": "medium",
+      "prompt": "¿Cuál es la fuente formal del derecho que consiste en el proceso de creación de leyes por el Poder Legislativo?",
+      "options": [
+        { "label": "A", "text": "La costumbre", "isCorrect": false, "explanation": "Incorrecta. La costumbre surge de prácticas reiteradas que la sociedad considera obligatorias." },
+        { "label": "B", "text": "La jurisprudencia", "isCorrect": false, "explanation": "Incorrecta. Proviene de la interpretación reiterada de los tribunales." },
+        { "label": "C", "text": "La legislación", "isCorrect": true, "explanation": "Correcta. La legislación es el proceso formal de iniciativa, discusión, aprobación, promulgación y publicación de leyes." }
+      ] },
+    { "slug": "de-004", "subareaSlug": "nociones-derecho", "topic": "Jerarquía normativa", "difficulty": "medium",
+      "prompt": "En el sistema jurídico mexicano, ¿qué ordenamiento ocupa la cúspide de la jerarquía normativa, junto con los tratados internacionales de derechos humanos?",
+      "options": [
+        { "label": "A", "text": "La Constitución Política de los Estados Unidos Mexicanos", "isCorrect": true, "explanation": "Correcta. La Constitución es la ley suprema (artículo 133) y, junto con los derechos humanos de los tratados internacionales, forma el parámetro de regularidad constitucional." },
+        { "label": "B", "text": "El reglamento de tránsito de cada municipio", "isCorrect": false, "explanation": "Incorrecta. Los reglamentos están subordinados a las leyes y a la Constitución." },
+        { "label": "C", "text": "El Código Civil de cada estado", "isCorrect": false, "explanation": "Incorrecta. Es una ley ordinaria, subordinada a la Constitución." }
+      ] },
+    { "slug": "de-005", "subareaSlug": "nociones-derecho", "topic": "Persona jurídica", "difficulty": "medium",
+      "prompt": "Una sociedad anónima con registro legal es un ejemplo de:",
+      "options": [
+        { "label": "A", "text": "persona física", "isCorrect": false, "explanation": "Incorrecta. La persona física es el ser humano individual." },
+        { "label": "B", "text": "persona moral", "isCorrect": true, "explanation": "Correcta. Las personas morales son entidades formadas por personas o bienes a las que la ley reconoce derechos y obligaciones propios." },
+        { "label": "C", "text": "objeto de derecho", "isCorrect": false, "explanation": "Incorrecta. La sociedad es sujeto, no objeto, de derechos." }
+      ] },
+    { "slug": "de-006", "subareaSlug": "nociones-derecho", "topic": "Capacidad jurídica", "difficulty": "hard",
+      "prompt": "Un niño de 10 años puede heredar bienes, pero no puede venderlos por sí mismo. Esto se debe a que tiene:",
+      "options": [
+        { "label": "A", "text": "capacidad de goce, pero no capacidad de ejercicio.", "isCorrect": true, "explanation": "Correcta. La capacidad de goce es la aptitud para ser titular de derechos; la de ejercicio, para ejercerlos personalmente, y en general se adquiere con la mayoría de edad." },
+        { "label": "B", "text": "capacidad de ejercicio, pero no capacidad de goce.", "isCorrect": false, "explanation": "Incorrecta. Si pudiera ejercer sus derechos, podría vender por sí mismo." },
+        { "label": "C", "text": "ninguna capacidad jurídica.", "isCorrect": false, "explanation": "Incorrecta. Toda persona tiene capacidad de goce; por eso puede heredar." }
+      ] },
+    { "slug": "de-007", "subareaSlug": "nociones-derecho", "topic": "Derecho objetivo y subjetivo", "difficulty": "hard",
+      "prompt": "La facultad de una persona para exigir el pago de un préstamo que hizo es un ejemplo de:",
+      "options": [
+        { "label": "A", "text": "derecho objetivo", "isCorrect": false, "explanation": "Incorrecta. El derecho objetivo es el conjunto de normas vigentes." },
+        { "label": "B", "text": "derecho subjetivo", "isCorrect": true, "explanation": "Correcta. El derecho subjetivo es la facultad que la norma otorga a una persona para exigir una conducta de otra." },
+        { "label": "C", "text": "derecho natural", "isCorrect": false, "explanation": "Incorrecta. Se refiere a principios considerados inherentes a la naturaleza humana, no a una facultad concreta derivada de un contrato." }
+      ] },
+    { "slug": "de-008", "subareaSlug": "nociones-derecho", "topic": "Derecho público y privado", "difficulty": "medium",
+      "prompt": "¿Qué rama pertenece al derecho privado?",
+      "options": [
+        { "label": "A", "text": "Derecho penal", "isCorrect": false, "explanation": "Incorrecta. Es derecho público: el Estado persigue y sanciona los delitos." },
+        { "label": "B", "text": "Derecho administrativo", "isCorrect": false, "explanation": "Incorrecta. Regula la administración pública; es derecho público." },
+        { "label": "C", "text": "Derecho civil", "isCorrect": true, "explanation": "Correcta. El derecho civil regula relaciones entre particulares en un plano de igualdad (personas, bienes, contratos, familia)." }
+      ] },
+    { "slug": "de-009", "subareaSlug": "nociones-derecho", "topic": "Vigencia de la ley", "difficulty": "medium",
+      "prompt": "El principio de irretroactividad de la ley establece que:",
+      "options": [
+        { "label": "A", "text": "ninguna ley se aplicará en perjuicio de persona alguna respecto de hechos ocurridos antes de su entrada en vigor.", "isCorrect": true, "explanation": "Correcta. Así lo dispone el artículo 14 constitucional: la ley no puede aplicarse retroactivamente en perjuicio de una persona." },
+        { "label": "B", "text": "las leyes pierden vigencia después de diez años.", "isCorrect": false, "explanation": "Incorrecta. Las leyes rigen hasta que se abrogan o derogan." },
+        { "label": "C", "text": "una ley nueva anula todas las anteriores sobre cualquier tema.", "isCorrect": false, "explanation": "Incorrecta. Solo deroga lo que contradice o lo que expresamente señale." }
+      ] },
+    { "slug": "de-010", "subareaSlug": "nociones-derecho", "topic": "Abrogación y derogación", "difficulty": "hard",
+      "prompt": "Cuando una ley nueva deja sin efecto solo algunos artículos de una ley anterior, se dice que estos fueron:",
+      "options": [
+        { "label": "A", "text": "abrogados", "isCorrect": false, "explanation": "Incorrecta. La abrogación deja sin efecto una ley de manera total." },
+        { "label": "B", "text": "promulgados", "isCorrect": false, "explanation": "Incorrecta. La promulgación es el acto por el que el Ejecutivo ordena la publicación de una ley." },
+        { "label": "C", "text": "derogados", "isCorrect": true, "explanation": "Correcta. La derogación es la supresión parcial de una ley; la abrogación, la total." }
+      ] },
+    { "slug": "de-011", "subareaSlug": "ramas-derecho", "topic": "Derecho constitucional: división de poderes", "difficulty": "easy",
+      "prompt": "Según la Constitución mexicana, el Supremo Poder de la Federación se divide para su ejercicio en:",
+      "options": [
+        { "label": "A", "text": "Legislativo, Ejecutivo y Judicial.", "isCorrect": true, "explanation": "Correcta. El artículo 49 constitucional establece esa división para evitar la concentración del poder." },
+        { "label": "B", "text": "Federal, Estatal y Municipal.", "isCorrect": false, "explanation": "Incorrecta. Son órdenes de gobierno, no la división de poderes." },
+        { "label": "C", "text": "Civil, Penal y Laboral.", "isCorrect": false, "explanation": "Incorrecta. Son ramas del derecho." }
+      ] },
+    { "slug": "de-012", "subareaSlug": "ramas-derecho", "topic": "Derechos humanos", "difficulty": "medium",
+      "prompt": "¿Qué artículo de la Constitución mexicana establece que todas las personas gozarán de los derechos humanos reconocidos en ella y en los tratados internacionales de los que México sea parte?",
+      "options": [
+        { "label": "A", "text": "Artículo 123", "isCorrect": false, "explanation": "Incorrecta. Regula el trabajo y la previsión social." },
+        { "label": "B", "text": "Artículo 1", "isCorrect": true, "explanation": "Correcta. El artículo 1o., reformado en 2011, reconoce los derechos humanos de la Constitución y de los tratados internacionales." },
+        { "label": "C", "text": "Artículo 27", "isCorrect": false, "explanation": "Incorrecta. Regula la propiedad de tierras y aguas." }
+      ] },
+    { "slug": "de-013", "subareaSlug": "ramas-derecho", "topic": "Juicio de amparo", "difficulty": "hard",
+      "prompt": "¿Cuál es la finalidad principal del juicio de amparo?",
+      "options": [
+        { "label": "A", "text": "Cobrar deudas entre particulares.", "isCorrect": false, "explanation": "Incorrecta. Para eso existen los juicios civiles o mercantiles." },
+        { "label": "B", "text": "Proteger a las personas contra normas, actos u omisiones de autoridad que violen sus derechos humanos.", "isCorrect": true, "explanation": "Correcta. El amparo es el medio de control constitucional para restituir derechos vulnerados por autoridades (artículos 103 y 107 constitucionales)." },
+        { "label": "C", "text": "Elegir a los integrantes del Congreso.", "isCorrect": false, "explanation": "Incorrecta. Las elecciones se rigen por la materia electoral." }
+      ] },
+    { "slug": "de-014", "subareaSlug": "ramas-derecho", "topic": "Derecho penal: delito", "difficulty": "medium",
+      "prompt": "En el derecho penal, el principio «no hay delito ni pena sin ley» significa que:",
+      "options": [
+        { "label": "A", "text": "solo puede sancionarse una conducta si una ley previa la tipifica como delito y señala su pena.", "isCorrect": true, "explanation": "Correcta. Es el principio de legalidad penal: el delito y la pena deben estar establecidos en una ley anterior al hecho." },
+        { "label": "B", "text": "el juez puede crear delitos según su criterio.", "isCorrect": false, "explanation": "Incorrecta. Contradice el principio de legalidad." },
+        { "label": "C", "text": "las faltas morales se castigan con prisión.", "isCorrect": false, "explanation": "Incorrecta. Las faltas morales no son delitos si no están tipificadas." }
+      ] },
+    { "slug": "de-015", "subareaSlug": "ramas-derecho", "topic": "Derecho penal: presunción de inocencia", "difficulty": "medium",
+      "prompt": "En el sistema penal acusatorio mexicano, la presunción de inocencia implica que:",
+      "options": [
+        { "label": "A", "text": "el acusado debe demostrar que es inocente.", "isCorrect": false, "explanation": "Incorrecta. Invierte la carga de la prueba." },
+        { "label": "B", "text": "toda persona se considera inocente mientras no se declare su responsabilidad mediante sentencia del juez.", "isCorrect": true, "explanation": "Correcta. La carga de la prueba corresponde a la parte acusadora; así lo reconoce el artículo 20 constitucional." },
+        { "label": "C", "text": "nadie puede ser juzgado por ningún delito.", "isCorrect": false, "explanation": "Incorrecta. La presunción no impide el juicio, sino que garantiza un trato de inocente durante él." }
+      ] },
+    { "slug": "de-016", "subareaSlug": "ramas-derecho", "topic": "Derecho civil: contratos", "difficulty": "medium",
+      "prompt": "¿Cuáles son los elementos de existencia de un contrato en el derecho civil mexicano?",
+      "options": [
+        { "label": "A", "text": "El consentimiento y el objeto que pueda ser materia del contrato.", "isCorrect": true, "explanation": "Correcta. Sin el acuerdo de voluntades y sin un objeto posible, el contrato no existe." },
+        { "label": "B", "text": "La firma ante notario y el pago de impuestos.", "isCorrect": false, "explanation": "Incorrecta. La formalidad notarial solo es exigible en ciertos actos y no es un elemento de existencia general." },
+        { "label": "C", "text": "La presencia de testigos y un abogado.", "isCorrect": false, "explanation": "Incorrecta. No son requisitos generales de existencia." }
+      ] },
+    { "slug": "de-017", "subareaSlug": "ramas-derecho", "topic": "Derecho civil: compraventa", "difficulty": "easy",
+      "prompt": "En un contrato de compraventa, la obligación principal del comprador es:",
+      "options": [
+        { "label": "A", "text": "entregar la cosa vendida.", "isCorrect": false, "explanation": "Incorrecta. Esa es la obligación del vendedor." },
+        { "label": "B", "text": "pagar el precio cierto y en dinero.", "isCorrect": true, "explanation": "Correcta. En la compraventa, uno transfiere la propiedad de una cosa y el otro se obliga a pagar un precio cierto y en dinero." },
+        { "label": "C", "text": "devolver la cosa al terminar el plazo.", "isCorrect": false, "explanation": "Incorrecta. Describe un arrendamiento o un préstamo, no una compraventa." }
+      ] },
+    { "slug": "de-018", "subareaSlug": "ramas-derecho", "topic": "Derecho laboral", "difficulty": "medium",
+      "prompt": "¿Qué artículo constitucional es la base del derecho del trabajo en México?",
+      "options": [
+        { "label": "A", "text": "Artículo 3", "isCorrect": false, "explanation": "Incorrecta. Regula el derecho a la educación." },
+        { "label": "B", "text": "Artículo 14", "isCorrect": false, "explanation": "Incorrecta. Establece garantías de legalidad y debido proceso." },
+        { "label": "C", "text": "Artículo 123", "isCorrect": true, "explanation": "Correcta. El artículo 123 consagra el derecho al trabajo digno y regula jornada, salario, descanso y seguridad social; la Ley Federal del Trabajo lo desarrolla." }
+      ] },
+    { "slug": "de-019", "subareaSlug": "ramas-derecho", "topic": "Derecho mercantil", "difficulty": "medium",
+      "prompt": "¿Cuál es un título de crédito regulado por el derecho mercantil?",
+      "options": [
+        { "label": "A", "text": "El acta de nacimiento", "isCorrect": false, "explanation": "Incorrecta. Es un documento del registro civil." },
+        { "label": "B", "text": "El pagaré", "isCorrect": true, "explanation": "Correcta. El pagaré es un título de crédito: contiene la promesa incondicional de pagar una suma de dinero." },
+        { "label": "C", "text": "El testamento", "isCorrect": false, "explanation": "Incorrecta. Pertenece al derecho civil sucesorio." }
+      ] },
+    { "slug": "de-020", "subareaSlug": "ramas-derecho", "topic": "Derecho administrativo", "difficulty": "medium",
+      "prompt": "Una multa impuesta por una autoridad municipal por incumplir un reglamento de construcción es un acto regulado por el derecho:",
+      "options": [
+        { "label": "A", "text": "administrativo", "isCorrect": true, "explanation": "Correcta. El derecho administrativo regula la actuación de la administración pública y sus relaciones con los particulares, incluidas las sanciones administrativas." },
+        { "label": "B", "text": "mercantil", "isCorrect": false, "explanation": "Incorrecta. Regula los actos de comercio." },
+        { "label": "C", "text": "internacional privado", "isCorrect": false, "explanation": "Incorrecta. Resuelve conflictos de leyes con elementos extranjeros." }
+      ] },
+    { "slug": "de-021", "subareaSlug": "ramas-derecho", "topic": "Derecho fiscal", "difficulty": "hard",
+      "prompt": "Según el artículo 31, fracción IV, de la Constitución, las contribuciones deben ser:",
+      "options": [
+        { "label": "A", "text": "voluntarias y secretas.", "isCorrect": false, "explanation": "Incorrecta. Las contribuciones son obligatorias y deben establecerse en ley." },
+        { "label": "B", "text": "proporcionales y equitativas, establecidas en ley.", "isCorrect": true, "explanation": "Correcta. Es obligación de los mexicanos contribuir al gasto público de manera proporcional y equitativa, según dispongan las leyes." },
+        { "label": "C", "text": "fijadas libremente por cada servidor público.", "isCorrect": false, "explanation": "Incorrecta. Viola el principio de legalidad tributaria." }
+      ] },
+    { "slug": "de-022", "subareaSlug": "ramas-derecho", "topic": "Derecho familiar", "difficulty": "easy",
+      "prompt": "La obligación de proporcionar comida, vestido, habitación, atención médica y educación a los hijos se denomina:",
+      "options": [
+        { "label": "A", "text": "obligación de alimentos", "isCorrect": true, "explanation": "Correcta. En el derecho familiar, los «alimentos» comprenden todo lo necesario para la subsistencia y el desarrollo, no solo la comida." },
+        { "label": "B", "text": "patria potestad", "isCorrect": false, "explanation": "Incorrecta. Es el conjunto de derechos y deberes de los padres sobre los hijos menores, más amplio que los alimentos." },
+        { "label": "C", "text": "tutela dativa", "isCorrect": false, "explanation": "Incorrecta. Es la tutela designada por un juez cuando no hay tutor testamentario ni legítimo." }
+      ] },
+    { "slug": "de-023", "subareaSlug": "ramas-derecho", "topic": "Derecho internacional público", "difficulty": "medium",
+      "prompt": "¿Qué regula principalmente el derecho internacional público?",
+      "options": [
+        { "label": "A", "text": "Los contratos de compraventa entre vecinos.", "isCorrect": false, "explanation": "Incorrecta. Es materia del derecho civil." },
+        { "label": "B", "text": "Las relaciones entre Estados y organismos internacionales.", "isCorrect": true, "explanation": "Correcta. Sus fuentes principales son los tratados, la costumbre internacional y los principios generales del derecho." },
+        { "label": "C", "text": "Las faltas administrativas municipales.", "isCorrect": false, "explanation": "Incorrecta. Son materia del derecho administrativo local." }
+      ] },
+    { "slug": "de-024", "subareaSlug": "ramas-derecho", "topic": "Derecho agrario", "difficulty": "hard",
+      "prompt": "¿Qué artículo constitucional regula la propiedad de tierras y aguas y es base del derecho agrario mexicano?",
+      "options": [
+        { "label": "A", "text": "Artículo 27", "isCorrect": true, "explanation": "Correcta. El artículo 27 establece que la propiedad originaria de tierras y aguas corresponde a la Nación y regula ejidos y comunidades." },
+        { "label": "B", "text": "Artículo 130", "isCorrect": false, "explanation": "Incorrecta. Regula la relación entre el Estado y las iglesias." },
+        { "label": "C", "text": "Artículo 41", "isCorrect": false, "explanation": "Incorrecta. Se refiere a la soberanía y a los procesos electorales." }
+      ] }
+  ]
+}

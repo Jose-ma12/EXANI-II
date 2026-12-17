@@ -1,4 +1,5 @@
-﻿import { sqlite } from '../db/index.js'
+import type { AttemptDoc, OptionLabel, QuestionDoc } from '../db/collections.js'
+import type { Bank } from './bank.js'
 
 export interface ScoredArea {
   areaId: string
@@ -22,59 +23,53 @@ export interface ScoredQuestion {
     passageText?: string
     passageTitle?: string
     prompt: string
-    options: { id: 'A' | 'B' | 'C'; text: string }[]
+    options: { id: OptionLabel; text: string }[]
     imageUrl?: string
   }
-  selected: 'A' | 'B' | 'C' | null
-  correctOption: 'A' | 'B' | 'C'
+  selected: OptionLabel | null
+  correctOption: OptionLabel
   isCorrect: boolean
-  explanations: Record<'A' | 'B' | 'C', string>
+  explanations: Record<OptionLabel, string>
 }
 
-export function scoreAttempt(attemptId: string) {
-  const rows = sqlite.prepare(`
-    SELECT aq.position, aq.selected_option, aq.option_order,
-           q.id as qid, q.slug as qslug, q.topic, q.prompt, q.image_url,
-           a.slug as area_slug, a.name as area_name, a.kind as area_kind, a.is_diagnostic,
-           s.name as subarea_name,
-           p.slug as passage_slug, p.title as passage_title, p.text as passage_text
-    FROM attempt_questions aq
-    JOIN questions q ON q.id = aq.question_id
-    JOIN areas a ON a.id = q.area_id
-    JOIN subareas s ON s.id = q.subarea_id
-    LEFT JOIN passages p ON p.id = q.passage_id
-    WHERE aq.attempt_id = ?
-    ORDER BY aq.position
-  `).all(attemptId) as any[]
+export function scoreItem(q: QuestionDoc, selected: OptionLabel | null) {
+  const correctOption = (q.options.find((o) => o.is_correct)?.label ?? 'A') as OptionLabel
+  return { correctOption, isCorrect: selected !== null && selected === correctOption }
+}
 
-  const optionRowsStmt = sqlite.prepare(`SELECT label, text, is_correct, explanation FROM question_options WHERE question_id = ? ORDER BY label`)
+/** Pure function over the attempt and the in-memory bank (no Firestore reads). */
+export function scoreAttempt(attempt: AttemptDoc, bank: Bank) {
   const scored: ScoredQuestion[] = []
 
-  for (const r of rows) {
-    const opts = optionRowsStmt.all(r.qid) as any[]
-    const correct = opts.find((o) => o.is_correct === 1)
-    const correctOption = (correct?.label ?? 'A') as 'A' | 'B' | 'C'
-    const selected = (r.selected_option ?? null) as 'A' | 'B' | 'C' | null
-    const explanations = { A: '', B: '', C: '' } as Record<'A' | 'B' | 'C', string>
-    for (const o of opts) explanations[o.label as 'A' | 'B' | 'C'] = o.explanation || ''
+  for (const item of [...attempt.items].sort((a, b) => a.position - b.position)) {
+    const q = bank.questions.get(item.question_id)
+    const area = q ? bank.areaBySlug.get(q.area_slug) : undefined
+    if (!q || !area) continue
+    const sub = area.subareas.find((s) => s.slug === q.subarea_slug)
+    const passage = q.passage_id ? bank.passages.get(q.passage_id) : undefined
+    const opts = [...q.options].sort((a, b) => a.label.localeCompare(b.label))
+    const selected = (item.selected_option ?? null) as OptionLabel | null
+    const { correctOption, isCorrect } = scoreItem(q, selected)
+    const explanations = { A: '', B: '', C: '' } as Record<OptionLabel, string>
+    for (const o of opts) explanations[o.label] = o.explanation || ''
     scored.push({
       question: {
-        id: r.qslug,
-        areaId: r.area_slug,
-        areaName: r.area_name,
-        areaKind: r.area_kind,
-        subject: r.area_name,
-        topic: r.topic || r.subarea_name,
-        passageId: r.passage_slug ?? undefined,
-        passageText: r.passage_text ?? undefined,
-        passageTitle: r.passage_title ?? undefined,
-        prompt: r.prompt,
-        options: opts.map((o) => ({ id: o.label as 'A' | 'B' | 'C', text: o.text })) as any,
-        imageUrl: r.image_url ?? undefined,
+        id: q.slug,
+        areaId: area.slug,
+        areaName: area.name,
+        areaKind: area.kind,
+        subject: area.name,
+        topic: q.topic || sub?.name || '',
+        passageId: passage?.slug ?? undefined,
+        passageText: passage?.text ?? undefined,
+        passageTitle: passage?.title ?? undefined,
+        prompt: q.prompt,
+        options: opts.map((o) => ({ id: o.label, text: o.text })),
+        imageUrl: q.image_url ?? undefined,
       },
       selected,
       correctOption,
-      isCorrect: selected !== null && selected === correctOption,
+      isCorrect,
       explanations,
     })
   }
@@ -144,4 +139,3 @@ export function scoreAttempt(attemptId: string) {
     questions: scored,
   }
 }
-
