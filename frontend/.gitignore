@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Variables de entorno y respaldos
+.env
+**/.env
+!.env.example
+*.bak
