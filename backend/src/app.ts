@@ -11,6 +11,8 @@ import { attemptRoutes } from './routes/attemptRoutes.js'
 import { adminRoutes } from './routes/adminRoutes.js'
 import { reportRoutes } from './routes/reportRoutes.js'
 import { authRoutes } from './routes/authRoutes.js'
+import { teacherRoutes } from './routes/teacherRoutes.js'
+import { studentRoutes } from './routes/studentRoutes.js'
 import { attachUser } from './middleware/auth.js'
 import { errorHandler } from './middleware/errorHandler.js'
 
@@ -18,7 +20,7 @@ const API_INFO = {
   name: 'EXANI-II API',
   status: 'ok',
   frontendHint: 'http://localhost:5173',
-  endpoints: ['/api/health', '/api/catalog', '/api/auth/*', '/api/attempts', '/api/reports', '/api/admin/*'],
+  endpoints: ['/api/health', '/api/catalog', '/api/auth/*', '/api/attempts', '/api/reports', '/api/admin/*', '/api/teacher/*', '/api/student/*'],
 }
 
 export function createApp() {
@@ -72,6 +74,8 @@ export function createApp() {
   app.use('/api', attemptRoutes)
   app.use('/api', adminRoutes)
   app.use('/api', reportRoutes)
+  app.use('/api', teacherRoutes)
+  app.use('/api', studentRoutes)
 
   const indexHtml = path.join(frontendDistDir, 'index.html')
   // Tests always exercise the bare API, even if a local frontend build exists

@@ -3,6 +3,7 @@ import type { AuthUser } from '../services/authService'
 const ROLE_LABELS: Record<AuthUser['role'], string> = {
   student: 'Estudiante',
   editor: 'Editor',
+  teacher: 'Docente',
   admin: 'Administrador',
 }
 

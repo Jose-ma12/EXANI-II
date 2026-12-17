@@ -78,7 +78,7 @@ export const examService = {
     return apiFetch<any>('/api/catalog')
   },
 
-  async startAttempt(config: ExamConfig, access: Attempt['access']): Promise<StartAttemptResult> {
+  async startAttempt(config: ExamConfig, access: Attempt['access'], assignmentId?: string): Promise<StartAttemptResult> {
     const data = await apiFetch<any>('/api/attempts', {
       method: 'POST',
       body: JSON.stringify({
@@ -86,7 +86,8 @@ export const examService = {
         mode: mapModeToApi(config.mode),
         selectedModuleSlugs: config.moduleIds,
         includeEnglish: config.includeEnglish,
-        config: { nombre: access.nombre, sede: access.sede },
+        // assignmentId links the attempt to a practice assigned by a teacher
+        config: { nombre: access.nombre, sede: access.sede, ...(assignmentId ? { assignmentId } : {}) },
       }),
     })
     const attempt = mapAttemptFromApi(data.attempt, config, access, data.questions as AttemptQuestion[], data.answers || {}, data.flagged || {})

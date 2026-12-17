@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useExamStore } from '../stores/examStore'
 import { useAuthStore } from '../stores/authStore'
+import { useToastStore } from '../stores/toastStore'
 import SetupView from '../views/SetupView.vue'
 
 const router = createRouter({
@@ -13,6 +14,8 @@ const router = createRouter({
     { path: '/perfil', name: 'profile', component: () => import('../views/ProfileView.vue'), meta: { requiresAuth: true } },
     { path: '/historial', name: 'history', component: () => import('../views/HistoryView.vue'), meta: { requiresAuth: true } },
     { path: '/admin', name: 'admin', component: () => import('../views/AdminView.vue'), meta: { requiresAuth: true, roles: ['editor', 'admin'] } },
+    { path: '/docente', name: 'teacher', component: () => import('../views/TeacherView.vue'), meta: { requiresAuth: true, roles: ['teacher', 'admin'] } },
+    { path: '/mi-clase', name: 'my-class', component: () => import('../views/MyClassView.vue'), meta: { requiresAuth: true } },
     { path: '/acceso', name: 'access', component: () => import('../views/AccessView.vue'), meta: { requiresAuth: true } },
     { path: '/examen', name: 'exam', component: () => import('../views/ExamView.vue'), meta: { requiresAuth: true } },
     { path: '/resultados/:id?', name: 'results', component: () => import('../views/ResultsView.vue'), meta: { requiresAuth: true } },
@@ -38,7 +41,10 @@ router.beforeEach(async (to) => {
     return to.fullPath === '/' ? { name: 'login' } : { name: 'login', query: { redirect: to.fullPath } }
   }
   if (to.meta.guestOnly && isAuth) return { name: 'setup' }
-  if (roles && (!auth.user || !roles.includes(auth.user.role))) return { name: 'setup' }
+  if (roles && (!auth.user || !roles.includes(auth.user.role))) {
+    if (to.name === 'teacher') useToastStore().info('El panel docente es solo para cuentas de docente.')
+    return { name: 'setup' }
+  }
 
   const hasActive = !!store.attempt && (store.attempt.status === 'active' || store.attempt.status === 'paused')
   const hasFinished = !!store.attempt && store.attempt.status === 'finished' && !!store.lastResult

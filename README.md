@@ -154,13 +154,55 @@ Variables de entorno (solo nombres; los valores se capturan en el panel de Rende
 
 Al arrancar, el servidor siembra el catálogo y las cuentas solo si la colección `areas` está vacía (1 lectura) y luego carga el banco en memoria. El banco de reactivos se sube una vez desde tu equipo con `npm run seed:questions`.
 
+## Panel docente
+
+Los usuarios con rol `teacher` (o `admin`) entran a `/docente`:
+
+- crean grupos con un código de invitación de 8 caracteres, sin `O/0/I/1/L` para que sea fácil de dictar;
+- ven KPIs, áreas y subáreas por reforzar, el expediente de cada alumno y la revisión de sus intentos ya finalizados;
+- asignan prácticas y dejan observaciones privadas o visibles;
+- exportan el grupo a CSV en UTF-8 con BOM, protegido contra inyección de fórmulas.
+
+Los alumnos usan `/mi-clase` para unirse con el código, iniciar las prácticas asignadas y leer la retroalimentación visible.
+
+| Colección | Documento | Contenido |
+| --- | --- | --- |
+| `classrooms` | UUID | Grupo, `teacherId`, `joinCode`, `isActive`, `studentCount` denormalizado |
+| `classroomCodes` | código | `{ classroomId }`: unicidad del código mediante transacción |
+| `classroomMembers` | `${classroomId}_${studentId}` | Membresía idempotente (`active` / `removed`) |
+| `assignments` | UUID | Práctica asignada (`config` compatible con `examBuilder`) |
+| `teacherNotes` | UUID | Observación (`visibleToStudent`) |
+
+**No hace falta ningún índice compuesto en Firestore.** Todas las consultas filtran por un solo campo (igualdad o `in`) y los ordenamientos se resuelven en memoria.
+
+Cuidado de cuota:
+- Cada intento finalizado guarda un `summary` (puntaje evaluable, inglés, aciertos por área y subárea, duración). Los intentos anteriores lo calculan al vuelo sin lecturas extra.
+- Los intentos por alumno se cachean 2 min y se invalidan al crear o terminar un intento.
+
+| Método y ruta | Descripción |
+| --- | --- |
+| `GET/POST /api/teacher/classrooms`, `PATCH /api/teacher/classrooms/:id` | Grupos (`regenerateCode`, `isActive`) |
+| `DELETE /api/teacher/classrooms/:id/members/:studentId` | Retirar alumno (no borra cuenta ni intentos) |
+| `GET /api/teacher/classrooms/:id/overview` | KPIs, áreas y subáreas por reforzar, resumen por alumno |
+| `GET /api/teacher/classrooms/:id/students/:studentId` | Expediente del alumno |
+| `GET /api/teacher/classrooms/:id/students/:studentId/attempts/:attemptId` | Revisión de un intento finalizado |
+| `GET/POST /api/teacher/classrooms/:id/assignments`, `PATCH/DELETE …/assignments/:assignmentId` | Prácticas asignadas con cumplimiento |
+| `POST /api/teacher/classrooms/:id/students/:studentId/notes`, `PATCH/DELETE /api/teacher/notes/:noteId` | Notas |
+| `GET /api/teacher/classrooms/:id/export.csv` | Exportación CSV |
+| `GET /api/student/classrooms`, `POST /api/student/classrooms/join`, `DELETE /api/student/classrooms/:classroomId/leave` | Grupos del alumno |
+| `GET /api/student/assignments`, `GET /api/student/feedback` | Prácticas y retroalimentación visible |
+| `GET /api/admin/users?q=&page=&pageSize=`, `PATCH /api/admin/users/:id/role` | Búsqueda de cuentas y asignación de roles |
+
+Opcional: `SEED_TEACHER_EMAIL` y `SEED_TEACHER_PASSWORD` crean un docente con `npm run db:seed`.
+
 ## Roles
 
 | Rol | Permisos |
 | --- | --- |
 | `student` | Presentar simulacros, ver su historial y perfil, reportar reactivos |
-| `editor` | Lo anterior + panel `/admin` (cobertura, reactivos, lecturas, importador, reportes) |
-| `admin` | Lo anterior + gestión de usuarios y recarga de la caché del banco |
+| `teacher` | Lo de `student` + panel `/docente` (grupos, seguimiento, prácticas asignadas, notas y CSV) |
+| `editor` | Lo de `student` + panel `/admin` (cobertura, reactivos, lecturas, importador, reportes) |
+| `admin` | Todo lo anterior + gestión de usuarios y roles, supervisión de todos los grupos y recarga de la caché del banco |
 
 ## Reglas del simulador
 

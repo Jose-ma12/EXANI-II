@@ -5,7 +5,7 @@ import { env } from '../config/env.js'
 import { createSessionToken, hashPassword, normalizeEmail, sha256, verifyPassword } from '../utils/auth.js'
 import { attachUser, clearSessionCookieOptions, forgetSession, invalidateSessionCache, requireAuth, sessionCookieOptions } from '../middleware/auth.js'
 import { authLimiter } from '../middleware/rateLimit.js'
-import { createUser, EmailTakenError, getUserByEmail, getUserById } from '../services/users.js'
+import { createUser, EmailTakenError, getUserByEmail, getUserById, invalidateUserBasic } from '../services/users.js'
 
 export const authRoutes = Router()
 
@@ -131,6 +131,7 @@ authRoutes.patch('/auth/profile', attachUser, requireAuth, async (req, res) => {
     name: updated.name, target_career: updated.target_career, default_module_slugs: updated.default_module_slugs, updated_at: updated.updated_at,
   })
   invalidateSessionCache(user.id)
+  invalidateUserBasic(user.id)
   return res.json({ user: publicUser(updated) })
 })
 

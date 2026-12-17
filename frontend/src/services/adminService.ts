@@ -19,7 +19,11 @@ export const adminService = {
   importQuestions: (payload: any) => apiFetch<any>('/api/admin/questions/import', { method: 'POST', body: JSON.stringify(payload) }),
   listReports: (status?: string) => apiFetch<any>(`/api/admin/reports${status ? `?status=${encodeURIComponent(status)}` : ''}`),
   patchReport: (id: number, payload: any) => apiFetch<any>(`/api/admin/reports/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
-  listUsers: () => apiFetch<any>('/api/admin/users'),
+  listUsers: (params: { q?: string; role?: string; page?: number; pageSize?: number } = {}) => {
+    const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => [k, String(v)]))
+    return apiFetch<any>(`/api/admin/users${qs.toString() ? `?${qs}` : ''}`)
+  },
+  patchUserRole: (id: number, role: string) => apiFetch<any>(`/api/admin/users/${id}/role`, { method: 'PATCH', body: JSON.stringify({ role }) }),
   patchUser: (id: number, payload: any) => apiFetch<any>(`/api/admin/users/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
   uploadStatus: () => apiFetch<{ enabled: boolean; message: string | null }>('/api/admin/uploads/status'),
   uploadImage: async (file: File) => {

@@ -30,6 +30,9 @@ const envSchema = z.object({
   SEED_ADMIN_PASSWORD: optionalPassword,
   SEED_STUDENT_EMAIL: z.string().email().default('student@exani.local'),
   SEED_STUDENT_PASSWORD: optionalPassword,
+  // Optional teacher seed account: created only when both are set
+  SEED_TEACHER_EMAIL: z.preprocess((v) => (v === '' ? undefined : v), z.string().email().optional()),
+  SEED_TEACHER_PASSWORD: optionalPassword,
 }).refine((v) => !(v.NODE_ENV === 'production' && v.FIRESTORE_IN_MEMORY === 'true'), {
   message: 'FIRESTORE_IN_MEMORY=true no está permitido en producción.',
   path: ['FIRESTORE_IN_MEMORY'],

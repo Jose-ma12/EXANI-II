@@ -12,6 +12,8 @@ import { uploadLimiter } from '../middleware/rateLimit.js'
 import { env, uploadsDir } from '../config/env.js'
 import { applyPassage, applyQuestion, getBank, invalidateBank, removePassage, type Bank } from '../services/bank.js'
 import { WritePlan } from '../services/questionWriter.js'
+import { invalidateUserBasic } from '../services/users.js'
+import { roleSchema } from '../schemas/teacherSchemas.js'
 
 export const adminRoutes = Router()
 
@@ -49,7 +51,7 @@ const reportPatchSchema = z.object({
 })
 
 const userPatchSchema = z.object({
-  role: z.enum(['student','editor','admin']).optional(),
+  role: roleSchema.optional(),
   isActive: z.boolean().optional(),
 }).refine((v) => v.role !== undefined || v.isActive !== undefined, { message: 'Debes enviar role o isActive.' })
 
@@ -303,29 +305,63 @@ function shapeUser(u: UserDoc) {
   }
 }
 
-adminRoutes.get('/admin/users', requireAdminOnly, async (_req, res) => {
+adminRoutes.get('/admin/users', requireAdminOnly, async (req, res) => {
+  const q = String(req.query.q ?? req.query.search ?? '').trim().toLowerCase()
+  const role = String(req.query.role ?? '').trim()
+  const page = Math.max(1, Number(req.query.page || 1))
+  const pageSize = Math.min(100, Math.max(1, Number(req.query.pageSize || 50)))
   const snap = await col(COL.users).get()
-  const rows = snap.docs.map((d) => d.data() as UserDoc).sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id)
-  res.json({ items: rows.map(shapeUser) })
+  const rows = snap.docs.map((d) => d.data() as UserDoc)
+    .filter((u) => !q || u.email.toLowerCase().includes(q) || u.name.toLowerCase().includes(q))
+    .filter((u) => !role || u.role === role)
+    .sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id)
+  const total = rows.length
+  // shapeUser never includes password_hash
+  res.json({
+    items: rows.slice((page - 1) * pageSize, page * pageSize).map(shapeUser),
+    page, pageSize, total, totalPages: Math.max(1, Math.ceil(total / pageSize)),
+  })
 })
 
-adminRoutes.patch('/admin/users/:id', requireAdminOnly, async (req, res) => {
-  const input = userPatchSchema.parse(req.body)
+/** Rejects changes that would leave the platform without an active administrator. Returns an error message or null. */
+async function adminGuard(actorId: number | undefined, target: UserDoc, nextRole: UserDoc['role'], nextActive: boolean) {
+  const losesAdmin = target.role === 'admin' && (nextRole !== 'admin' || !nextActive)
+  if (!losesAdmin) return null
+  if (actorId && Number(actorId) === target.id) {
+    return nextRole !== 'admin' ? 'No puedes quitarte tu propio rol de administrador.' : 'No puedes desactivar tu propia cuenta.'
+  }
+  const admins = await col(COL.users).where('role', '==', 'admin').get()
+  const otherActiveAdmins = admins.docs.map((d) => d.data() as UserDoc).filter((u) => u.id !== target.id && u.is_active)
+  return otherActiveAdmins.length === 0 ? 'Debe quedar al menos un administrador activo.' : null
+}
+
+async function updateUser(req: any, res: any, input: { role?: UserDoc['role']; isActive?: boolean }) {
   const id = parseId(String(req.params.id))
   const ref = col(COL.users).doc(String(id))
   const snap = id === null ? null : await ref.get()
   if (!snap?.exists) return res.status(404).json({ error: 'Usuario no encontrado.' })
   const target = snap.data() as UserDoc
   const actorId = req.user?.id
-  if (actorId && Number(actorId) === id) {
-    if (input.role && input.role !== 'admin') return res.status(400).json({ error: 'No puedes degradar tu propio rol.' })
-    if (input.isActive === false) return res.status(400).json({ error: 'No puedes desactivar tu propia cuenta.' })
-  }
-  const patch = { role: input.role ?? target.role, is_active: input.isActive ?? !!target.is_active, updated_at: nowIso() }
+  if (actorId && Number(actorId) === id && input.isActive === false) return res.status(400).json({ error: 'No puedes desactivar tu propia cuenta.' })
+  const nextRole = input.role ?? target.role
+  const nextActive = input.isActive ?? !!target.is_active
+  const blocked = await adminGuard(actorId, target, nextRole, nextActive)
+  if (blocked) return res.status(400).json({ error: blocked })
+  const patch = { role: nextRole, is_active: nextActive, updated_at: nowIso() }
   await ref.update(patch)
   // Role/activation changes must apply to cached sessions immediately
   invalidateSessionCache(target.id)
+  invalidateUserBasic(target.id)
   res.json({ ok: true, user: shapeUser({ ...target, ...patch }) })
+}
+
+adminRoutes.patch('/admin/users/:id', requireAdminOnly, async (req, res) => {
+  await updateUser(req, res, userPatchSchema.parse(req.body))
+})
+
+adminRoutes.patch('/admin/users/:id/role', requireAdminOnly, async (req, res) => {
+  const { role } = z.object({ role: roleSchema }).parse(req.body)
+  await updateUser(req, res, { role })
 })
 
 // Uploads. Production (Render) has an ephemeral disk and no external storage: questions use text,

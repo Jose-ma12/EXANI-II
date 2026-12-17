@@ -205,6 +205,28 @@ export const useExamStore = defineStore('exam', {
       }
     },
 
+    /** Starts a practice assigned by a teacher: preloads its configuration into the simulator and links the attempt. */
+    async startAssignment(config: { mode: 'practice' | 'full'; selectedModuleSlugs: string[]; includeEnglish: boolean }, assignmentId: string) {
+      this.updateSetupDraft({
+        mode: config.mode === 'full' ? 'simulacro' : 'practica',
+        moduleIds: [...config.selectedModuleSlugs],
+        includeEnglish: config.includeEnglish,
+        simulateAccess: false,
+      })
+      this.loading = true
+      this.warnings = []
+      try {
+        const res = await examService.startAttempt(this.setupDraft, { ...this.accessDraft }, assignmentId)
+        this.attempt = res.attempt
+        this.warnings = res.warnings
+        this.lastResult = null
+        this._persist()
+        return res
+      } finally {
+        this.loading = false
+      }
+    },
+
     async startRetryFailed() {
       if (!this.attempt || !this.lastResult) return null
       const failedIds = this.lastResult.questions
