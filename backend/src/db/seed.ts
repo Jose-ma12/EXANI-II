@@ -31,7 +31,7 @@ export async function seedCatalog() {
   return docs.length
 }
 
-async function ensureSeedUser(email: string, password: string | undefined, name: string, role: 'admin' | 'student') {
+async function ensureSeedUser(email: string, password: string | undefined, name: string, role: 'admin' | 'student' | 'teacher') {
   if (await getUserByEmail(email)) return 'existente'
   if (!password) {
     console.warn(`Seed: se omite ${email} (define su contraseña en backend/.env).`)
@@ -52,7 +52,11 @@ export async function runSeed() {
   // Seed users (idempotent). Passwords come from env; no hardcoded real secrets.
   const admin = await ensureSeedUser(env.SEED_ADMIN_EMAIL, env.SEED_ADMIN_PASSWORD, 'Administrador EXANI', 'admin')
   const student = await ensureSeedUser(env.SEED_STUDENT_EMAIL, env.SEED_STUDENT_PASSWORD, 'Estudiante Demo', 'student')
-  console.log(`Seed completo: ${areas} áreas/módulos; admin ${admin}; estudiante ${student}.`)
+  // Optional and backward compatible: only when SEED_TEACHER_EMAIL and SEED_TEACHER_PASSWORD are configured
+  const teacher = env.SEED_TEACHER_EMAIL && env.SEED_TEACHER_PASSWORD
+    ? await ensureSeedUser(env.SEED_TEACHER_EMAIL, env.SEED_TEACHER_PASSWORD, 'Docente Demo', 'teacher')
+    : 'no configurado'
+  console.log(`Seed completo: ${areas} áreas/módulos; admin ${admin}; estudiante ${student}; docente ${teacher}.`)
 }
 
 if (process.argv[1]?.endsWith('seed.ts') || process.argv[1]?.endsWith('seed.js')) {

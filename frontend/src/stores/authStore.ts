@@ -13,6 +13,7 @@ export const useAuthStore = defineStore('auth', {
     isAdmin: (s) => s.user?.role === 'admin',
     isEditor: (s) => s.user?.role === 'editor' || s.user?.role === 'admin',
     isStudent: (s) => s.user?.role === 'student',
+    isTeacher: (s) => s.user?.role === 'teacher' || s.user?.role === 'admin',
   },
   actions: {
     async hydrate() {

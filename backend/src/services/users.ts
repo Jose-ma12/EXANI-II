@@ -9,6 +9,42 @@ export async function getUserById(id: number | string): Promise<UserDoc | undefi
   return snap.exists ? (snap.data() as UserDoc) : undefined
 }
 
+// Names and emails for dashboards (teacher panel, reports). Short TTL; dropped when a profile or role changes.
+const BASIC_TTL_MS = 10 * 60_000
+const basicCache = new Map<number, { at: number; user: UserBasic }>()
+export interface UserBasic { id: number; name: string; email: string; role: Role; isActive: boolean }
+
+export function invalidateUserBasic(id: number) {
+  basicCache.delete(Number(id))
+}
+
+/** Drops every cached entry (tests reset the store between cases). */
+export function clearUserBasicCache() {
+  basicCache.clear()
+}
+
+export async function getUsersBasic(ids: number[]): Promise<Map<number, UserBasic>> {
+  const now = Date.now()
+  const out = new Map<number, UserBasic>()
+  const missing: number[] = []
+  for (const id of new Set(ids.map(Number))) {
+    const hit = basicCache.get(id)
+    if (hit && now - hit.at < BASIC_TTL_MS) out.set(id, hit.user)
+    else missing.push(id)
+  }
+  if (missing.length) {
+    const snaps = await db.getAll(...missing.map((id) => col(COL.users).doc(String(id))))
+    for (const s of snaps) {
+      if (!s.exists) continue
+      const u = s.data() as UserDoc
+      const basic: UserBasic = { id: u.id, name: u.name, email: u.email, role: u.role, isActive: !!u.is_active }
+      basicCache.set(u.id, { at: now, user: basic })
+      out.set(u.id, basic)
+    }
+  }
+  return out
+}
+
 export async function getUserByEmail(emailRaw: string): Promise<UserDoc | undefined> {
   const lock = await col(COL.userEmails).doc(normalizeEmail(emailRaw)).get()
   if (!lock.exists) return undefined

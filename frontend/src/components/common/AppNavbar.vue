@@ -21,6 +21,8 @@ const links = computed(() => [
   { to: '/', label: 'Inicio', exact: true },
   { to: '/historial', label: 'Historial', exact: false },
   { to: '/perfil', label: 'Perfil', exact: false },
+  ...(auth.isStudent ? [{ to: '/mi-clase', label: 'Mi grupo', exact: false }] : []),
+  ...(auth.isTeacher ? [{ to: '/docente', label: 'Panel docente', exact: false }] : []),
   ...(auth.isEditor ? [{ to: '/admin', label: 'Admin', exact: false }] : []),
 ])
 

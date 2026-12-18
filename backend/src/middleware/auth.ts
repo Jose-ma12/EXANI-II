@@ -5,7 +5,7 @@ import { getUserById } from '../services/users.js'
 import { timingSafeEqual } from 'node:crypto'
 import { sha256 } from '../utils/auth.js'
 
-export type AuthRole = 'student' | 'editor' | 'admin'
+export type AuthRole = 'student' | 'editor' | 'teacher' | 'admin'
 export interface AuthUser { id: number; email: string; name: string; folio: string; role: AuthRole; isActive: boolean }
 
 declare global {

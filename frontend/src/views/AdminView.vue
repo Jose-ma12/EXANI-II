@@ -20,6 +20,7 @@ const passages = ref<any[]>([])
 const reports = ref<any[]>([])
 const reportStatus = ref('open')
 const users = ref<any[]>([])
+const userSearch = ref('')
 
 const editorOpen = ref(false)
 const editor = ref<any>(null)
@@ -39,7 +40,7 @@ async function loadQuestions() {
 }
 async function loadPassages() { const res = await adminService.listPassages(); passages.value = res.items }
 async function loadReports() { const res = await adminService.listReports(reportStatus.value || undefined); reports.value = res.items }
-async function loadUsers() { if (!auth.isAdmin) return; const res = await adminService.listUsers(); users.value = res.items }
+async function loadUsers() { if (!auth.isAdmin) return; const res = await adminService.listUsers({ q: userSearch.value.trim() || undefined, pageSize: 100 }); users.value = res.items }
 
 async function refresh() {
   loading.value = true
@@ -130,8 +131,8 @@ async function toggleUser(u:any) {
   catch(e:any){ toast.error(e?.message||'No se pudo actualizar.') }
 }
 async function changeRole(u:any, role:string) {
-  try { await adminService.patchUser(u.id, { role }); toast.success('Rol actualizado.'); await loadUsers() }
-  catch(e:any){ toast.error(e?.message||'No se pudo actualizar.') }
+  try { await adminService.patchUserRole(u.id, role); toast.success('Rol actualizado.'); await loadUsers() }
+  catch(e:any){ toast.error(e?.message||'No se pudo actualizar.'); await loadUsers() }
 }
 
 const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.areaSlug,name:a.areaName})) || [])
@@ -145,7 +146,7 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
     </div>
 
     <div class="mb-4 flex flex-wrap gap-2">
-      <button v-for="t in [['coverage','Cobertura'],['questions','Reactivos'],['passages','Lecturas compartidas'],['import','Importador JSON'],['reports','Reportes'],['users','Usuarios']]" :key="t[0]"
+      <button v-for="t in [['coverage','Cobertura'],['questions','Reactivos'],['passages','Lecturas compartidas'],['import','Importador JSON'],['reports','Reportes'],['users','Usuarios y roles']]" :key="t[0]"
         v-show="t[0] !== 'users' || auth.isAdmin"
         class="rounded-lg px-3 py-2 text-sm font-medium" :class="tab===t[0] ? 'bg-teal-700 text-white' : 'bg-white text-slate-700 border border-slate-200 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-700'"
         @click="tab = t[0] as any; refresh()">{{ t[1] }}</button>
@@ -288,6 +289,11 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
       <div v-else-if="tab==='users'">
         <div v-if="!auth.isAdmin" class="text-sm text-slate-500">Solo administradores.</div>
         <div v-else class="overflow-x-auto">
+          <form class="mb-3 flex flex-wrap items-center gap-2" @submit.prevent="loadUsers">
+            <input v-model="userSearch" type="search" placeholder="Buscar por nombre o correo" aria-label="Buscar usuarios" class="field max-w-xs" />
+            <button type="submit" class="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700">Buscar</button>
+            <p class="text-xs text-slate-500">Asigna «teacher» para dar acceso al Panel docente.</p>
+          </form>
           <table class="min-w-full text-left text-sm">
             <thead class="border-b border-slate-200 text-slate-500 dark:border-slate-700"><tr><th class="py-2 pr-3">Nombre</th><th class="py-2 pr-3">Correo</th><th class="py-2 pr-3">Rol</th><th class="py-2 pr-3">Activo</th><th class="py-2">Acción</th></tr></thead>
             <tbody>
@@ -295,7 +301,7 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
                 <td class="py-2 pr-3">{{ u.name }}</td><td class="py-2 pr-3">{{ u.email }}</td>
                 <td class="py-2 pr-3">
                   <select :value="u.role" class="rounded border border-slate-300 bg-white px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-900" @change="changeRole(u, ($event.target as HTMLSelectElement).value)">
-                    <option value="student">student</option><option value="editor">editor</option><option value="admin">admin</option>
+                    <option value="student">student</option><option value="teacher">teacher</option><option value="editor">editor</option><option value="admin">admin</option>
                   </select>
                 </td>
                 <td class="py-2 pr-3">{{ u.isActive ? 'Sí' : 'No' }}</td>

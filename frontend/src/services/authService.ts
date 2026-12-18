@@ -5,7 +5,7 @@ export interface AuthUser {
   name: string
   email: string
   folio: string
-  role: 'student' | 'editor' | 'admin'
+  role: 'student' | 'editor' | 'teacher' | 'admin'
   targetCareer: string
   defaultModuleSlugs: string[] | null
   isActive: boolean

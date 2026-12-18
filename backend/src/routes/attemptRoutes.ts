@@ -8,6 +8,7 @@ import { getBank } from '../services/bank.js'
 import { scoreAttempt, scoreItem } from '../services/scoring.js'
 import { requireAuth } from '../middleware/auth.js'
 import { attemptLimiter } from '../middleware/rateLimit.js'
+import { invalidateUserAttempts, summarizeAttempt } from '../services/attemptStats.js'
 
 export const attemptRoutes = Router()
 attemptRoutes.use('/attempts', requireAuth, attemptLimiter)
@@ -119,8 +120,13 @@ async function finalizeAttempt(attemptId: string, status: 'completed' | 'expired
       english_total: result.englishDiagnostic?.total ?? null,
       english_level: result.englishLevel,
     }
-    tx.update(ref, patch)
-    return { ...attempt, ...patch } as AttemptDoc
+    // Light summary for teacher dashboards, so they never need to re-score attempts
+    const summary = summarizeAttempt({ ...attempt, ...patch } as AttemptDoc, bank)
+    tx.update(ref, { ...patch, summary })
+    return { ...attempt, ...patch, summary } as AttemptDoc
+  }).then((closed) => {
+    if (closed.user_id !== null) invalidateUserAttempts(closed.user_id)
+    return closed
   })
 }
 
@@ -235,6 +241,7 @@ attemptRoutes.post('/attempts', async (req, res) => {
     })),
   }
   await col(COL.attempts).doc(id).set(attempt)
+  invalidateUserAttempts(user.id)
 
   const response = await buildAttemptResponse(attempt, { includeReport: false })
   res.status(201).json({ ...response, warnings, coverage })

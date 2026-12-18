@@ -19,6 +19,8 @@ const { loadQuestionBank } = await import('../db/questionBank.js')
 const { uploadQuestionBank } = await import('../services/bankSeeder.js')
 const { getBank } = await import('../services/bank.js')
 const { invalidateSessionCache } = await import('../middleware/auth.js')
+const { clearAttemptsCache } = await import('../services/attemptStats.js')
+const { clearUserBasicCache } = await import('../services/users.js')
 const { env } = await import('../config/env.js')
 const memory = db as unknown as import('../db/memoryFirestore.js').MemoryFirestore
 
@@ -28,6 +30,8 @@ async function resetData() {
   // user data only; the catalog and the question bank stay loaded
   for (const name of ['users', 'user_emails', 'sessions', 'attempts', 'question_reports', 'counters']) memory.store.collections.delete(name)
   invalidateSessionCache()
+  clearAttemptsCache()
+  clearUserBasicCache()
   await runSeed()
   await loadCorrectLabels()
 }

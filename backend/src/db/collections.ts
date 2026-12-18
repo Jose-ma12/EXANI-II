@@ -14,6 +14,13 @@ import { db } from './firebase.js'
  *   questions/{id}           question with its 3 options embedded; id = slug at creation
  *   attempts/{uuid}          exam attempt with its questions/answers embedded in `items`
  *   question_reports/{id}    numeric id (string), from counters/question_reports
+ *
+ * Teacher panel (camelCase fields; every query filters a single field, so no composite indexes):
+ *   classrooms/{uuid}                    teacher's group with a unique joinCode and a denormalized studentCount
+ *   classroomCodes/{joinCode}            { classroomId }: guarantees unique join codes inside transactions
+ *   classroomMembers/{classroomId_studentId}  membership (deterministic id: joining is idempotent)
+ *   assignments/{uuid}                   practice assigned to a classroom (config compatible with examBuilder)
+ *   teacherNotes/{uuid}                  feedback about a student or one of their attempts
  */
 export const COL = {
   users: 'users',
@@ -25,10 +32,16 @@ export const COL = {
   questions: 'questions',
   attempts: 'attempts',
   reports: 'question_reports',
+  classrooms: 'classrooms',
+  classroomCodes: 'classroomCodes',
+  classroomMembers: 'classroomMembers',
+  assignments: 'assignments',
+  teacherNotes: 'teacherNotes',
 } as const
 
 export type OptionLabel = 'A' | 'B' | 'C'
-export type Role = 'student' | 'editor' | 'admin'
+// 'editor' is kept for existing accounts; 'teacher' manages classrooms
+export type Role = 'student' | 'editor' | 'teacher' | 'admin'
 
 export interface UserDoc {
   id: number
@@ -108,6 +121,66 @@ export interface AttemptDoc {
   english_level: 'Satisfactorio' | 'Aún no satisfactorio' | null
   config_json: Record<string, unknown> | null
   items: AttemptItem[]
+  /** Stored when the attempt is finalized (absent on attempts closed before the teacher panel existed). */
+  summary?: AttemptSummary | null
+}
+
+export interface ScoreTally { correct: number; total: number }
+export interface AttemptSummary {
+  evaluable: ScoreTally
+  english: ScoreTally | null
+  durationSeconds: number | null
+  byArea: ({ areaSlug: string; areaName: string; kind: AreaDoc['kind'] } & ScoreTally)[]
+  bySubarea: ({ areaSlug: string; areaName: string; subareaSlug: string; subareaName: string } & ScoreTally)[]
+}
+
+export interface ClassroomDoc {
+  id: string
+  name: string
+  description: string
+  teacherId: number
+  joinCode: string
+  isActive: boolean
+  archivedAt: string | null
+  studentCount: number
+  createdAt: string
+  updatedAt: string
+}
+
+export interface ClassroomMemberDoc {
+  id: string
+  classroomId: string
+  studentId: number
+  teacherId: number
+  joinedAt: string
+  status: 'active' | 'removed'
+  removedAt: string | null
+}
+
+export interface AssignmentConfig { mode: 'practice' | 'full'; selectedModuleSlugs: string[]; includeEnglish: boolean }
+export interface AssignmentDoc {
+  id: string
+  classroomId: string
+  teacherId: number
+  title: string
+  description: string
+  config: AssignmentConfig
+  dueDate: string | null
+  isActive: boolean
+  createdAt: string
+  updatedAt: string
+}
+
+export interface TeacherNoteDoc {
+  id: string
+  classroomId: string
+  teacherId: number
+  studentId: number
+  attemptId: string | null
+  content: string
+  visibleToStudent: boolean
+  createdAt: string
+  updatedAt: string
 }
 
 export interface ReportDoc {
