@@ -116,6 +116,36 @@ export interface StudentRecord {
 const base = (id: string) => `/api/teacher/classrooms/${encodeURIComponent(id)}`
 const json = (method: string, body: unknown) => ({ method, body: JSON.stringify(body) })
 
+function downloadName(disposition: string, fallback: string) {
+  const utf8 = /filename\*=UTF-8''([^;]+)/i.exec(disposition)
+  if (utf8) {
+    try { return decodeURIComponent(utf8[1].trim().replace(/^"|"$/g, '')) } catch {}
+  }
+  const plain = /filename="([^"]+)"/i.exec(disposition)
+  return plain ? plain[1] : fallback
+}
+
+async function downloadFile(path: string, fallback: string) {
+  const res = await fetch(path, { credentials: 'include' })
+  if (!res.ok) {
+    let message = `No se pudo descargar el reporte (HTTP ${res.status}).`
+    try {
+      const data = await res.json()
+      message = data?.error || data?.message || message
+    } catch {}
+    throw new Error(message)
+  }
+  const filename = downloadName(res.headers.get('content-disposition') || '', fallback)
+  const url = URL.createObjectURL(await res.blob())
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
 export const teacherService = {
   listClassrooms: () => apiFetch<{ items: Classroom[] }>('/api/teacher/classrooms'),
   createClassroom: (payload: { name: string; description?: string }) => apiFetch<{ classroom: Classroom }>('/api/teacher/classrooms', json('POST', payload)),
@@ -136,4 +166,8 @@ export const teacherService = {
   updateNote: (noteId: string, payload: { content?: string; visibleToStudent?: boolean }) => apiFetch<{ note: TeacherNote }>(`/api/teacher/notes/${noteId}`, json('PATCH', payload)),
   deleteNote: (noteId: string) => apiFetch<{ ok: true }>(`/api/teacher/notes/${noteId}`, { method: 'DELETE' }),
   exportUrl: (id: string) => `${base(id)}/export.csv`,
+  downloadGroupXlsx: (id: string) => downloadFile(`${base(id)}/export.xlsx`, `grupo-${id}.xlsx`),
+  downloadGroupCsv: (id: string) => downloadFile(`${base(id)}/export.csv`, `grupo-${id}.csv`),
+  downloadStudentXlsx: (id: string, studentId: number) => downloadFile(`${base(id)}/students/${studentId}/export.xlsx`, `alumno-${studentId}.xlsx`),
+  downloadStudentCsv: (id: string, studentId: number) => downloadFile(`${base(id)}/students/${studentId}/export.csv`, `alumno-${studentId}.csv`),
 }

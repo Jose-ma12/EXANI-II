@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import { Copy, Download, Plus, RefreshCw } from '@lucide/vue'
+import { ChevronDown, Copy, Download, FileSpreadsheet, FileText, Plus, Printer, RefreshCw } from '@lucide/vue'
 import { examService } from '../services/examService'
 import { teacherService, type AreaOption, type Classroom, type Overview, type StudentRow } from '../services/teacherService'
 import { useAuthStore } from '../stores/authStore'
 import { useToastStore } from '../stores/toastStore'
+import { fmtDuration, fmtPercent } from '../utils/format'
 import TeacherOverviewTab from '../components/teacher/TeacherOverviewTab.vue'
 import TeacherStudentsTab from '../components/teacher/TeacherStudentsTab.vue'
 import TeacherAssignmentsTab from '../components/teacher/TeacherAssignmentsTab.vue'
@@ -21,6 +22,9 @@ const loadingList = ref(true)
 const loadingOverview = ref(false)
 const openStudent = ref<number | null>(null)
 const areaOptions = ref<AreaOption[]>([])
+const reportMenuOpen = ref(false)
+const downloading = ref<'xlsx' | 'csv' | ''>('')
+const printDate = new Date().toLocaleString('es-MX', { timeZone: 'America/Mexico_City' })
 
 const createOpen = ref(false)
 const createForm = ref({ name: '', description: '' })
@@ -77,6 +81,24 @@ async function copyCode() {
   if (!selected.value) return
   try { await navigator.clipboard.writeText(selected.value.joinCode); toast.success('Código copiado.') }
   catch { toast.info(`Código: ${selected.value.joinCode}`) }
+}
+
+async function downloadReport(kind: 'xlsx' | 'csv') {
+  if (!selected.value || downloading.value) return
+  reportMenuOpen.value = false
+  downloading.value = kind
+  try {
+    if (kind === 'xlsx') await teacherService.downloadGroupXlsx(selected.value.id)
+    else await teacherService.downloadGroupCsv(selected.value.id)
+    toast.success(kind === 'xlsx' ? 'Reporte Excel descargado.' : 'Reporte CSV descargado.')
+  } catch (e: any) { toast.error(e?.message || 'No se pudo descargar el reporte.') }
+  finally { downloading.value = '' }
+}
+
+function printReport() {
+  if (!overview.value || !selected.value) return
+  reportMenuOpen.value = false
+  window.print()
 }
 
 async function regenerate() {
@@ -148,7 +170,16 @@ async function removeStudent(s: StudentRow) {
           <span class="rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 font-mono text-sm font-bold tracking-[0.25em] text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">{{ selected.joinCode }}</span>
           <button type="button" class="icon-btn" title="Copiar código" aria-label="Copiar código de invitación" @click="copyCode"><Copy class="h-4 w-4" /></button>
           <button type="button" class="icon-btn" title="Regenerar código" aria-label="Regenerar código de invitación" @click="regenerate"><RefreshCw class="h-4 w-4" /></button>
-          <a :href="teacherService.exportUrl(selected.id)" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800" download><Download class="h-4 w-4" />Exportar CSV</a>
+          <div class="no-print relative">
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-50 disabled:opacity-60 dark:border-slate-700 dark:hover:bg-slate-800" :aria-expanded="reportMenuOpen" @click="reportMenuOpen = !reportMenuOpen">
+              <Download class="h-4 w-4" />Descargar reporte<ChevronDown class="h-3.5 w-3.5" />
+            </button>
+            <div v-if="reportMenuOpen" class="absolute right-0 z-30 mt-2 w-60 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900">
+              <button type="button" class="menu-report" :disabled="!!downloading" @click="downloadReport('xlsx')"><FileSpreadsheet class="h-4 w-4 text-teal-700 dark:text-teal-400" /><span><strong>Excel (.xlsx)</strong><small>5 hojas con el detalle completo</small></span></button>
+              <button type="button" class="menu-report" :disabled="!!downloading" @click="downloadReport('csv')"><FileText class="h-4 w-4 text-teal-700 dark:text-teal-400" /><span><strong>CSV (.csv)</strong><small>Tabla plana UTF-8 para Excel</small></span></button>
+              <button type="button" class="menu-report" @click="printReport"><Printer class="h-4 w-4 text-teal-700 dark:text-teal-400" /><span><strong>Imprimir / PDF</strong><small>Resumen listo para imprimir</small></span></button>
+            </div>
+          </div>
           <button type="button" class="text-xs text-slate-500 hover:underline dark:text-slate-400" @click="toggleArchived">{{ selected.isActive ? 'Archivar' : 'Reactivar' }}</button>
         </div>
       </section>
@@ -168,6 +199,40 @@ async function removeStudent(s: StudentRow) {
       </template>
     </template>
 
+    <section v-if="overview && selected" class="print-only hidden print-sheet mt-6 rounded-2xl border border-slate-200 bg-white p-6">
+      <h1 class="text-xl font-bold">{{ selected.name }}</h1>
+      <p class="mt-1 text-xs">Código del grupo: {{ selected.joinCode }} · Generado: {{ printDate }}</p>
+      <div class="mt-4 grid grid-cols-4 gap-3 text-sm">
+        <p><strong>Alumnos:</strong> {{ overview.kpis.activeStudents }}</p>
+        <p><strong>Intentos:</strong> {{ overview.kpis.completedAttempts }}</p>
+        <p><strong>Promedio evaluable:</strong> {{ fmtPercent(overview.kpis.avgEvaluablePercent) }}</p>
+        <p><strong>Inglés diagnóstico:</strong> {{ fmtPercent(overview.kpis.avgEnglishPercent) }}</p>
+        <p><strong>Duración promedio:</strong> {{ fmtDuration(overview.kpis.avgDurationSeconds) }}</p>
+        <p><strong>Inactivos:</strong> {{ overview.kpis.inactiveStudents }}</p>
+        <p><strong>Alertas:</strong> {{ overview.kpis.alertStudents }}</p>
+      </div>
+      <h2 class="mt-6 text-base font-bold">Alumnos</h2>
+      <table class="mt-2">
+        <thead><tr><th>Alumno</th><th>Correo</th><th>Intentos</th><th>Promedio</th><th>Asignaciones</th><th>Última actividad</th></tr></thead>
+        <tbody>
+          <tr v-for="s in overview.students" :key="s.id">
+            <td>{{ s.name }}</td><td>{{ s.email }}</td><td>{{ s.completedAttempts }}</td>
+            <td>{{ fmtPercent(s.avgPercent) }}</td><td>{{ s.assignmentsCompleted }}/{{ s.assignmentsTotal }}</td>
+            <td>{{ s.lastActivity }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 class="mt-6 text-base font-bold">Áreas por reforzar</h2>
+      <table class="mt-2">
+        <thead><tr><th>Área</th><th>Aciertos</th><th>Reactivos</th><th>Porcentaje</th></tr></thead>
+        <tbody>
+          <tr v-for="a in overview.areas.slice(0, 10)" :key="a.areaSlug">
+            <td>{{ a.areaName }}</td><td>{{ a.correct }}</td><td>{{ a.total }}</td><td>{{ fmtPercent(a.percent) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
     <StudentDetailDrawer v-if="openStudent !== null && selected" :classroom-id="selected.id" :student-id="openStudent" @close="openStudent = null" />
   </main>
 </template>
@@ -177,4 +242,6 @@ async function removeStudent(s: StudentRow) {
 .card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900; }
 .field { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100; }
 .icon-btn { @apply inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700; }
+.menu-report { @apply flex w-full items-start gap-3 border-b border-slate-100 px-4 py-2.5 text-left text-sm hover:bg-slate-50 disabled:opacity-60 dark:border-slate-800 dark:hover:bg-slate-800; }
+.menu-report small { @apply mt-0.5 block text-[11px] text-slate-500 dark:text-slate-400; }
 </style>

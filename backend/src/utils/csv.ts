@@ -1,10 +1,12 @@
-// Spreadsheet apps execute cells that start with these characters as formulas (CSV/formula injection)
 const FORMULA_PREFIX = /^[=+\-@\t\r]/
 
+export function safeText(value: unknown): string {
+  const text = value === null || value === undefined ? '' : String(value)
+  return FORMULA_PREFIX.test(text) ? `'${text}` : text
+}
+
 export function csvCell(value: unknown): string {
-  let text = value === null || value === undefined ? '' : String(value)
-  if (FORMULA_PREFIX.test(text)) text = `'${text}`
-  return `"${text.replace(/"/g, '""')}"`
+  return `"${safeText(value).replace(/"/g, '""')}"`
 }
 
 /** UTF-8 CSV with BOM, so Excel in Spanish shows accents correctly. */

@@ -1,9 +1,10 @@
 import { randomInt, randomUUID } from 'node:crypto'
 import type { Transaction } from 'firebase-admin/firestore'
-import { COL, col, nowIso, type AssignmentConfig, type AssignmentDoc, type ClassroomDoc, type ClassroomMemberDoc } from '../db/collections.js'
+import { COL, col, nowIso, type AssignmentConfig, type AssignmentDoc, type ClassroomDoc, type ClassroomMemberDoc, type TeacherNoteDoc } from '../db/collections.js'
 import { db } from '../db/firebase.js'
 import type { AuthUser } from '../middleware/auth.js'
-import { attemptPercent, isClosedAttempt, type AttemptLite } from './attemptStats.js'
+import { attemptPercent, getAttemptsForUsers, isClosedAttempt, percent, type AttemptLite } from './attemptStats.js'
+import { getUsersBasic, type UserBasic } from './users.js'
 
 // Easy to dictate: no O/0 or I/1 (nor L, which is confused with 1 in handwriting)
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
@@ -110,6 +111,75 @@ export async function removeMember(classroomId: string, studentId: number) {
 export async function listAssignments(classroomId: string) {
   const snap = await col(COL.assignments).where('classroomId', '==', classroomId).get()
   return snap.docs.map((d) => d.data() as AssignmentDoc).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000
+export const INACTIVE_AFTER_MS = 7 * DAY_MS
+export const ALERT_PERCENT = 60
+export const mean = (xs: number[]) => (xs.length ? Math.round((xs.reduce((s, x) => s + x, 0) / xs.length) * 10) / 10 : null)
+
+export function studentRow(member: ClassroomMemberDoc, user: UserBasic | undefined, attempts: AttemptLite[], assignments: AssignmentDoc[], now: number) {
+  const closed = attempts.filter(isClosedAttempt)
+  const scores = closed.map((a) => attemptPercent(a.summary)).filter((p): p is number => p !== null)
+  const lastActivity = Math.max(Date.parse(member.joinedAt), ...attempts.map((a) => a.submittedAt ?? a.startedAt))
+  const last = attempts[0]
+  const avgPercent = mean(scores)
+  const inactive = now - lastActivity > INACTIVE_AFTER_MS
+  const lowScore = avgPercent !== null && avgPercent < ALERT_PERCENT
+  const active = assignments.filter((a) => a.isActive)
+  const english = mean(closed.map((a) => percent(a.summary?.english)).filter((p): p is number => p !== null))
+  const durations = closed.map((a) => a.summary?.durationSeconds).filter((d): d is number => typeof d === 'number')
+  return {
+    id: member.studentId,
+    name: user?.name ?? 'Usuario eliminado',
+    email: user?.email ?? '',
+    joinedAt: member.joinedAt,
+    completedAttempts: closed.length,
+    inProgressAttempts: attempts.length - closed.length,
+    avgPercent,
+    bestPercent: scores.length ? Math.max(...scores) : null,
+    lastScore: last?.summary?.evaluable.correct ?? null,
+    lastEvaluableTotal: last?.summary?.evaluable.total ?? null,
+    bestScore: closed.reduce((best, a) => Math.max(best, a.summary?.evaluable.correct ?? 0), 0) || null,
+    lastAttempt: last ? { id: last.id, mode: last.mode, status: last.status, startedAt: last.startedAt, percent: attemptPercent(last.summary) } : null,
+    lastActivity: new Date(lastActivity).toISOString(),
+    inactive,
+    lowScore,
+    alert: inactive || lowScore,
+    englishPercent: english,
+    avgDurationSeconds: durations.length ? Math.round(durations.reduce((s, d) => s + d, 0) / durations.length) : null,
+    assignmentsCompleted: active.filter((a) => assignmentProgress(a, attempts).completed).length,
+    assignmentsTotal: active.length,
+  }
+}
+
+export async function loadClassroomData(classroom: ClassroomDoc) {
+  const members = await listActiveMembers(classroom.id)
+  const ids = members.map((m) => m.studentId)
+  const [users, attemptsByUser, assignments, notesSnap] = await Promise.all([
+    getUsersBasic(ids),
+    getAttemptsForUsers(ids),
+    listAssignments(classroom.id),
+    col(COL.teacherNotes).where('classroomId', '==', classroom.id).get(),
+  ])
+  const notes = notesSnap.docs.map((d) => d.data() as TeacherNoteDoc)
+  return { members, users, attemptsByUser, assignments, notes }
+}
+
+export async function loadStudentData(classroomId: string, studentId: number) {
+  const member = await getActiveMember(classroomId, studentId)
+  if (!member) return undefined
+  const [users, attemptsByUser, assignments, notesSnap] = await Promise.all([
+    getUsersBasic([studentId]),
+    getAttemptsForUsers([studentId]),
+    listAssignments(classroomId),
+    col(COL.teacherNotes).where('studentId', '==', studentId).get(),
+  ])
+  const attempts = attemptsByUser.get(studentId) ?? []
+  const notes = notesSnap.docs.map((d) => d.data() as TeacherNoteDoc)
+    .filter((n) => n.classroomId === classroomId)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  return { member, user: users.get(studentId), attempts, assignments, notes }
 }
 
 const sameSet = (a: string[], b: string[]) => a.length === b.length && [...a].sort().join('|') === [...b].sort().join('|')

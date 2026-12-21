@@ -36,3 +36,52 @@ body {
 .katex {
   font-size: 1.05em;
 }
+
+@media print {
+  @page { margin: 12mm; }
+
+  html, body, #app {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  header, footer, nav, button, .toast-container, .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .print-sheet * {
+    color: #111827 !important;
+    background: transparent !important;
+  }
+
+  .print-sheet table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10pt;
+  }
+
+  .print-sheet th, .print-sheet td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 7px;
+    text-align: left;
+  }
+
+  .print-sheet h1, .print-sheet h2, .print-sheet h3 {
+    break-after: avoid;
+  }
+
+  .print-sheet tr {
+    break-inside: avoid;
+  }
+}

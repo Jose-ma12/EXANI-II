@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { X } from '@lucide/vue'
+import { Download, X } from '@lucide/vue'
 import { teacherService, type StudentRecord, type TeacherNote } from '../../services/teacherService'
 import { useToastStore } from '../../stores/toastStore'
 import { fmtDate, fmtDuration, fmtPercent, MODE_LABELS, relativeDays } from '../../utils/format'
@@ -18,6 +18,7 @@ const reviewBusy = ref('')
 const noteText = ref('')
 const noteVisible = ref(false)
 const noteBusy = ref(false)
+const exporting = ref(false)
 
 async function load() {
   loading.value = true
@@ -37,6 +38,15 @@ const chart = computed(() => {
   const coords = points.map((p, i) => ({ x: points.length > 1 ? i * step : w / 2, y: h - (p.percent! / 100) * h, p }))
   return { w, h, coords, path: coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ') }
 })
+
+async function downloadReport() {
+  exporting.value = true
+  try {
+    await teacherService.downloadStudentXlsx(props.classroomId, props.studentId)
+    toast.success('Reporte individual descargado.')
+  } catch (e: any) { toast.error(e?.message || 'No se pudo descargar el reporte.') }
+  finally { exporting.value = false }
+}
 
 async function openReview(attemptId: string) {
   reviewBusy.value = attemptId
@@ -75,7 +85,7 @@ async function removeNote(note: TeacherNote) {
 </script>
 
 <template>
-  <div class="fixed inset-0 z-40 flex justify-end bg-slate-950/50" role="dialog" aria-modal="true" aria-label="Avance del alumno" @click.self="emit('close')">
+  <div class="no-print fixed inset-0 z-40 flex justify-end bg-slate-950/50" role="dialog" aria-modal="true" aria-label="Avance del alumno" @click.self="emit('close')">
     <aside class="h-full w-full max-w-2xl overflow-y-auto border-l border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
       <header class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200 bg-white/95 p-5 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
         <div class="min-w-0">
@@ -83,7 +93,10 @@ async function removeNote(note: TeacherNote) {
           <h2 class="mt-1 truncate text-lg font-bold text-slate-900 dark:text-slate-100">{{ record?.student.name ?? 'Cargando…' }}</h2>
           <p v-if="record" class="text-xs text-slate-500 dark:text-slate-400">{{ record.student.email }} · en el grupo desde {{ fmtDate(record.student.joinedAt) }}</p>
         </div>
-        <button type="button" class="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800" aria-label="Cerrar" @click="emit('close')"><X class="h-4 w-4" /></button>
+        <div class="flex shrink-0 items-center gap-2">
+          <button type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800" :disabled="exporting || !record" @click="downloadReport"><Download class="h-4 w-4" />{{ exporting ? 'Generando…' : 'Descargar reporte' }}</button>
+          <button type="button" class="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800" aria-label="Cerrar" @click="emit('close')"><X class="h-4 w-4" /></button>
+        </div>
       </header>
 
       <div v-if="loading" class="p-6 text-sm text-slate-500">Cargando expediente…</div>

@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import request from 'supertest'
+import ExcelJS from 'exceljs'
 
 // In-memory Firestore: the tests never touch a real Firebase project
 process.env.FIRESTORE_IN_MEMORY = 'true'
@@ -85,6 +86,18 @@ async function finishPractice(student: Awaited<ReturnType<typeof register>>, are
   for (const q of create.body.questions) await student.agent.patch(`/api/attempts/${id}/answers/${q.id}`).send({ selectedOption: correct.get(q.id) })
   expect((await student.agent.post(`/api/attempts/${id}/submit`).send()).status).toBe(200)
   return id
+}
+
+function collectBuffer(r: any, cb: (err: Error | null, value?: Buffer) => void) {
+  const chunks: Buffer[] = []
+  r.on('data', (c: Buffer) => chunks.push(c))
+  r.on('end', () => cb(null, Buffer.concat(chunks)))
+}
+
+function workbookValues(workbook: ExcelJS.Workbook) {
+  const values: unknown[] = []
+  workbook.eachSheet((sheet) => sheet.eachRow((row) => row.eachCell((cell) => values.push(cell.value))))
+  return JSON.stringify(values)
 }
 
 describe('roles', () => {
@@ -207,7 +220,7 @@ describe('teacher dashboard and isolation', () => {
     // A second teacher cannot reach any of it
     const intruder = await makeTeacher('Docente B', 'docb@test.local')
     const base = `/api/teacher/classrooms/${classroom.id}`
-    for (const path of ['/overview', `/students/${student.id}`, `/students/${student.id}/attempts/${attemptId}`, '/assignments', '/export.csv']) {
+    for (const path of ['/overview', `/students/${student.id}`, `/students/${student.id}/attempts/${attemptId}`, '/assignments', '/export.csv', '/export.xlsx', `/students/${student.id}/export.csv`, `/students/${student.id}/export.xlsx`]) {
       expect((await intruder.agent.get(base + path)).status).toBe(404)
     }
     expect((await intruder.agent.patch(base).send({ name: 'Robado' })).status).toBe(404)
@@ -236,6 +249,9 @@ describe('teacher dashboard and isolation', () => {
     expect((await student.agent.get(`/api/teacher/classrooms/${classroom.id}/overview`)).status).toBe(403)
     expect((await student.agent.get('/api/admin/users')).status).toBe(403)
     expect((await request(app).get('/api/student/feedback')).status).toBe(401)
+    for (const path of [`/api/teacher/classrooms/${classroom.id}/export.csv`, `/api/teacher/classrooms/${classroom.id}/export.xlsx`, `/api/teacher/classrooms/${classroom.id}/students/${student.id}/export.csv`, `/api/teacher/classrooms/${classroom.id}/students/${student.id}/export.xlsx`]) {
+      expect((await student.agent.get(path)).status).toBe(403)
+    }
 
     const base = `/api/teacher/classrooms/${classroom.id}/students/${student.id}/notes`
     const priv = await teacher.agent.post(base).send({ content: 'NOTA PRIVADA: revisar hábitos', visibleToStudent: false })
@@ -258,19 +274,19 @@ describe('teacher dashboard and isolation', () => {
   })
 })
 
-describe('CSV export', () => {
-  it('returns UTF-8 CSV with BOM and neutralizes formula cells', async () => {
+describe('report exports', () => {
+  it('returns an enriched UTF-8 CSV with BOM and neutralizes formula cells', async () => {
     const teacher = await makeTeacher('Docente', 'doc@test.local')
     const classroom = await newClassroom(teacher, 'Grupo Ñandú')
+    let jose: Awaited<ReturnType<typeof register>> | undefined
     for (const [name, email] of [['=SUMA(1,2)', 'f1@test.local'], ['+cmd', 'f2@test.local'], ['-resta', 'f3@test.local'], ['@arroba', 'f4@test.local'], ['José Pérez', 'jose@test.local']]) {
       const s = await register(name!, email!)
       await s.agent.post('/api/student/classrooms/join').send({ joinCode: classroom.joinCode })
+      if (email === 'jose@test.local') jose = s
     }
-    const res = await teacher.agent.get(`/api/teacher/classrooms/${classroom.id}/export.csv`).buffer(true).parse((r, cb) => {
-      const chunks: Buffer[] = []
-      r.on('data', (c: Buffer) => chunks.push(c))
-      r.on('end', () => cb(null, Buffer.concat(chunks)))
-    })
+    await finishPractice(jose!, 'calculo')
+
+    const res = await teacher.agent.get(`/api/teacher/classrooms/${classroom.id}/export.csv`).buffer(true).parse(collectBuffer)
     expect(res.status).toBe(200)
     expect(res.headers['content-type']).toMatch(/^text\/csv/)
     expect(res.headers['content-disposition']).toMatch(/attachment/)
@@ -279,8 +295,82 @@ describe('CSV export', () => {
     const text = body.toString('utf8')
     expect(text).toContain('"Grupo Ñandú"')
     expect(text).toContain('"José Pérez"')
+    for (const header of ['"Código"', '"Estado"', '"Intentos en progreso"', '"Último puntaje evaluable"', '"Promedio inglés diagnóstico %"', '"% cumplimiento asignaciones"']) expect(text).toContain(header)
+    expect(text).toMatch(/"% [^"]+"/)
     for (const cell of ["'=SUMA(1,2)", "'+cmd", "'-resta", "'@arroba"]) expect(text).toContain(`"${cell}"`)
     expect(text).not.toMatch(/(^|,)"=SUMA/m)
+    expect(text).not.toMatch(/passwordHash|password_hash|token/i)
+  })
+
+  it('builds a five-sheet XLSX with exact scores and assignment metadata', async () => {
+    const teacher = await makeTeacher('Docente Excel', 'excel-doc@test.local')
+    const classroom = await newClassroom(teacher, 'Grupo Excel')
+    const student = await register('Alumna Excel', 'excel-alumna@test.local')
+    await student.agent.post('/api/student/classrooms/join').send({ joinCode: classroom.joinCode })
+    const created = await teacher.agent.post(`/api/teacher/classrooms/${classroom.id}/assignments`)
+      .send({ title: 'Repaso de cálculo', config: { mode: 'practice', selectedModuleSlugs: ['calculo'] } })
+    expect(created.status).toBe(201)
+    const assignmentId = created.body.assignment.id as string
+    await finishPractice(student, 'calculo', { assignmentId })
+    const note = await teacher.agent.post(`/api/teacher/classrooms/${classroom.id}/students/${student.id}/notes`)
+      .send({ content: 'Avance sobresaliente', visibleToStudent: false })
+    expect(note.status).toBe(201)
+
+    const res = await teacher.agent.get(`/api/teacher/classrooms/${classroom.id}/export.xlsx`).buffer(true).parse(collectBuffer)
+    expect(res.status).toBe(200)
+    expect(res.headers['content-type']).toMatch(/spreadsheetml/)
+    expect(res.headers['content-disposition']).toMatch(/filename\*=UTF-8''/)
+    const workbook = new ExcelJS.Workbook()
+    await workbook.xlsx.load(res.body as Buffer)
+    expect(workbook.worksheets.map((s) => s.name)).toEqual(['Resumen del grupo', 'Alumnos', 'Historial de intentos', 'Áreas y subáreas', 'Asignaciones'])
+
+    const studentsSheet = workbook.getWorksheet('Alumnos')!
+    const headers = (studentsSheet.getRow(1).values as unknown[]).slice(1) as string[]
+    const row = studentsSheet.getRow(2)
+    const value = (name: string) => row.getCell(headers.indexOf(name) + 1).value
+    expect(value('Alumno')).toBe('Alumna Excel')
+    expect(value('Último puntaje evaluable')).toBeGreaterThan(0)
+    expect(value('Último % evaluable')).toBe(100)
+    expect(value('Mejor puntaje evaluable')).toBeGreaterThan(0)
+    expect(value('Promedio % evaluable')).toBe(100)
+    expect(studentsSheet.views[0]?.state).toBe('frozen')
+
+    const history = workbook.getWorksheet('Historial de intentos')!
+    expect(history.rowCount).toBe(2)
+    const historyHeaders = (history.getRow(1).values as unknown[]).slice(1) as string[]
+    const historyRow = history.getRow(2)
+    expect(historyRow.getCell(historyHeaders.indexOf('Asignación') + 1).value).toBe('Repaso de cálculo')
+    expect(historyRow.getCell(historyHeaders.indexOf('% evaluable') + 1).value).toBe(100)
+    expect(workbook.getWorksheet('Asignaciones')!.rowCount).toBe(2)
+    expect(workbookValues(workbook)).not.toMatch(/passwordHash|password_hash|token/i)
+  })
+
+  it('exports an individual workbook only for the owning teacher and rejects intruders and students', async () => {
+    const teacher = await makeTeacher('Docente Individual', 'individual-doc@test.local')
+    const classroom = await newClassroom(teacher, 'Grupo Individual')
+    const student = await register('Alumno Individual', 'individual-alumno@test.local')
+    await student.agent.post('/api/student/classrooms/join').send({ joinCode: classroom.joinCode })
+    await finishPractice(student, 'calculo')
+
+    const path = `/api/teacher/classrooms/${classroom.id}/students/${student.id}/export.xlsx`
+    const intruder = await makeTeacher('Intruso', 'individual-intruder@test.local')
+    expect((await intruder.agent.get(path)).status).toBe(404)
+    expect((await student.agent.get(path)).status).toBe(403)
+
+    const res = await teacher.agent.get(path).buffer(true).parse(collectBuffer)
+    expect(res.status).toBe(200)
+    const workbook = new ExcelJS.Workbook()
+    await workbook.xlsx.load(res.body as Buffer)
+    expect(workbook.worksheets.map((s) => s.name)).toEqual(['Resumen del alumno', 'Historial de intentos', 'Áreas y subáreas', 'Asignaciones', 'Observaciones del docente'])
+    expect(workbook.getWorksheet('Historial de intentos')!.rowCount).toBe(2)
+    expect(workbookValues(workbook)).not.toMatch(/passwordHash|password_hash|token|NOTA PRIVADA/i)
+
+    const csv = await teacher.agent.get(`/api/teacher/classrooms/${classroom.id}/students/${student.id}/export.csv`).buffer(true).parse(collectBuffer)
+    expect(csv.status).toBe(200)
+    expect((csv.body as Buffer).toString('utf8')).toContain('"Alumno Individual"')
+    const query = await teacher.agent.get(`/api/teacher/classrooms/${classroom.id}/students/${student.id}/export?format=csv`).buffer(true).parse(collectBuffer)
+    expect(query.status).toBe(200)
+    expect(query.headers['content-type']).toMatch(/^text\/csv/)
   })
 })
 

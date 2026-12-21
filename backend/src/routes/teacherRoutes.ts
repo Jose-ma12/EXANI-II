@@ -1,29 +1,25 @@
 import { Router, type Request, type Response } from 'express'
 import { randomUUID } from 'node:crypto'
-import { COL, col, nowIso, type AssignmentDoc, type AttemptDoc, type ClassroomDoc, type ClassroomMemberDoc, type TeacherNoteDoc } from '../db/collections.js'
+import { COL, col, nowIso, type AssignmentDoc, type AttemptDoc, type ClassroomDoc, type TeacherNoteDoc } from '../db/collections.js'
 import { requireAuth, requireRole } from '../middleware/auth.js'
 import {
   assignmentCreateSchema, assignmentPatchSchema, classroomCreateSchema, classroomPatchSchema, noteCreateSchema, notePatchSchema,
 } from '../schemas/teacherSchemas.js'
-import {
-  aggregateAccuracy, attemptPercent, getAttemptsForUsers, isClosedAttempt, percent, type AttemptLite,
-} from '../services/attemptStats.js'
+import { aggregateAccuracy, attemptPercent, isClosedAttempt, percent } from '../services/attemptStats.js'
 import { getBank } from '../services/bank.js'
 import {
-  assignmentProgress, createClassroom, getActiveMember, getManagedClassroom, listActiveMembers, listAssignments,
-  regenerateJoinCode, removeMember, shapeAssignment, shapeClassroom,
+  assignmentProgress, createClassroom, getActiveMember, getManagedClassroom, loadClassroomData, loadStudentData,
+  mean, regenerateJoinCode, removeMember, shapeAssignment, shapeClassroom, studentRow,
 } from '../services/classrooms.js'
 import { validateModuleSelection } from '../services/examBuilder.js'
+import {
+  buildClassroomReport, buildStudentReport, classroomCsv, classroomXlsx, studentCsv, studentXlsx,
+} from '../services/teacherReports.js'
 import { scoreAttempt } from '../services/scoring.js'
-import { getUsersBasic, type UserBasic } from '../services/users.js'
-import { toCsv } from '../utils/csv.js'
+import { getUsersBasic } from '../services/users.js'
 
 export const teacherRoutes = Router()
 teacherRoutes.use('/teacher', requireAuth, requireRole('teacher', 'admin'))
-
-const DAY_MS = 24 * 60 * 60 * 1000
-const INACTIVE_AFTER_MS = 7 * DAY_MS
-const ALERT_PERCENT = 60
 
 const NOT_FOUND = { error: 'Grupo no encontrado.' }
 const STUDENT_NOT_FOUND = { error: 'El alumno no pertenece a este grupo.' }
@@ -32,50 +28,16 @@ function parseUserId(value: string) {
   return /^\d{1,9}$/.test(value) ? Number(value) : null
 }
 
-const mean = (xs: number[]) => (xs.length ? Math.round((xs.reduce((s, x) => s + x, 0) / xs.length) * 10) / 10 : null)
-
 async function managedOr404(req: Request, res: Response) {
   const classroom = await getManagedClassroom(req.user!, String(req.params.id))
   if (!classroom) res.status(404).json(NOT_FOUND)
   return classroom
 }
 
-function studentRow(member: ClassroomMemberDoc, user: UserBasic | undefined, attempts: AttemptLite[], assignments: AssignmentDoc[], now: number) {
-  const closed = attempts.filter(isClosedAttempt)
-  const scores = closed.map((a) => attemptPercent(a.summary)).filter((p): p is number => p !== null)
-  const lastActivity = Math.max(Date.parse(member.joinedAt), ...attempts.map((a) => a.submittedAt ?? a.startedAt))
-  const last = attempts[0]
-  const avgPercent = mean(scores)
-  const inactive = now - lastActivity > INACTIVE_AFTER_MS
-  const lowScore = avgPercent !== null && avgPercent < ALERT_PERCENT
-  const active = assignments.filter((a) => a.isActive)
-  return {
-    id: member.studentId,
-    name: user?.name ?? 'Usuario eliminado',
-    email: user?.email ?? '',
-    joinedAt: member.joinedAt,
-    completedAttempts: closed.length,
-    avgPercent,
-    bestPercent: scores.length ? Math.max(...scores) : null,
-    lastAttempt: last ? { id: last.id, mode: last.mode, status: last.status, startedAt: last.startedAt, percent: attemptPercent(last.summary) } : null,
-    lastActivity: new Date(lastActivity).toISOString(),
-    inactive,
-    lowScore,
-    alert: inactive || lowScore,
-    assignmentsCompleted: active.filter((a) => assignmentProgress(a, attempts).completed).length,
-    assignmentsTotal: active.length,
-  }
-}
-
-async function loadClassroomData(classroom: ClassroomDoc) {
-  const members = await listActiveMembers(classroom.id)
-  const ids = members.map((m) => m.studentId)
-  const [users, attemptsByUser, assignments] = await Promise.all([getUsersBasic(ids), getAttemptsForUsers(ids), listAssignments(classroom.id)])
-  const now = Date.now()
-  const students = members
-    .map((m) => studentRow(m, users.get(m.studentId), attemptsByUser.get(m.studentId) ?? [], assignments, now))
+function studentRows(data: Awaited<ReturnType<typeof loadClassroomData>>, now = Date.now()) {
+  return data.members
+    .map((m) => studentRow(m, data.users.get(m.studentId), data.attemptsByUser.get(m.studentId) ?? [], data.assignments, now))
     .sort((a, b) => a.name.localeCompare(b.name, 'es'))
-  return { members, users, attemptsByUser, assignments, students }
 }
 
 // ---------------------------------------------------------------- classrooms
@@ -108,10 +70,10 @@ teacherRoutes.patch('/teacher/classrooms/:id', async (req, res) => {
     patch.archivedAt = input.isActive ? null : nowIso()
   }
   await col(COL.classrooms).doc(classroom.id).update(patch)
-  classroom = { ...classroom, ...patch }
-  if (input.regenerateCode) classroom = await regenerateJoinCode(classroom)
-  const teachers = await getUsersBasic([classroom.teacherId])
-  res.json({ classroom: shapeClassroom(classroom, teachers.get(classroom.teacherId)?.name) })
+  let updated: ClassroomDoc = { ...classroom, ...patch }
+  if (input.regenerateCode) updated = await regenerateJoinCode(updated)
+  const teachers = await getUsersBasic([updated.teacherId])
+  res.json({ classroom: shapeClassroom(updated, teachers.get(updated.teacherId)?.name) })
 })
 
 teacherRoutes.delete('/teacher/classrooms/:id/members/:studentId', async (req, res) => {
@@ -126,8 +88,9 @@ teacherRoutes.delete('/teacher/classrooms/:id/members/:studentId', async (req, r
 teacherRoutes.get('/teacher/classrooms/:id/overview', async (req, res) => {
   const classroom = await managedOr404(req, res)
   if (!classroom) return
-  const { attemptsByUser, students } = await loadClassroomData(classroom)
-  const closed = [...attemptsByUser.values()].flat().filter(isClosedAttempt)
+  const data = await loadClassroomData(classroom)
+  const students = studentRows(data)
+  const closed = [...data.attemptsByUser.values()].flat().filter(isClosedAttempt)
   const evaluable = closed.filter((a) => (a.summary?.evaluable.total ?? 0) > 0)
   const withEnglish = closed.filter((a) => (a.summary?.english?.total ?? 0) > 0)
   const durations = closed.map((a) => a.summary?.durationSeconds).filter((d): d is number => typeof d === 'number')
@@ -152,23 +115,15 @@ teacherRoutes.get('/teacher/classrooms/:id/students/:studentId', async (req, res
   const classroom = await managedOr404(req, res)
   if (!classroom) return
   const studentId = parseUserId(String(req.params.studentId))
-  const member = studentId === null ? undefined : await getActiveMember(classroom.id, studentId)
-  if (!member) return res.status(404).json(STUDENT_NOT_FOUND)
+  const data = studentId === null ? undefined : await loadStudentData(classroom.id, studentId)
+  if (!data) return res.status(404).json(STUDENT_NOT_FOUND)
 
-  const [users, attemptsByUser, assignments, notesSnap] = await Promise.all([
-    getUsersBasic([member.studentId]),
-    getAttemptsForUsers([member.studentId]),
-    listAssignments(classroom.id),
-    col(COL.teacherNotes).where('studentId', '==', member.studentId).get(),
-  ])
-  const attempts = attemptsByUser.get(member.studentId) ?? []
+  const attempts = data.attempts
   const closed = attempts.filter(isClosedAttempt)
-  const notes = notesSnap.docs.map((d) => d.data() as TeacherNoteDoc)
-    .filter((n) => n.classroomId === classroom.id)
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  const notes = data.notes
 
   res.json({
-    student: studentRow(member, users.get(member.studentId), attempts, assignments, Date.now()),
+    student: studentRow(data.member, data.user, attempts, data.assignments, Date.now()),
     attempts: attempts.map((a) => ({
       id: a.id, mode: a.mode, status: a.status, startedAt: a.startedAt, submittedAt: a.submittedAt,
       selectedModuleSlugs: a.selectedModuleSlugs, includeEnglish: a.includeEnglish, assignmentId: a.assignmentId,
@@ -181,7 +136,7 @@ teacherRoutes.get('/teacher/classrooms/:id/students/:studentId', async (req, res
       .map((a) => ({ attemptId: a.id, date: new Date(a.submittedAt!).toISOString(), percent: attemptPercent(a.summary), estimatedIndex: a.estimatedIndex })),
     ...aggregateAccuracy(closed),
     notes: notes.map(shapeNote),
-    assignments: assignments.filter((a) => a.isActive).map((a) => ({ ...shapeAssignment(a), ...assignmentProgress(a, attempts) })),
+    assignments: data.assignments.filter((a) => a.isActive).map((a) => ({ ...shapeAssignment(a), ...assignmentProgress(a, attempts) })),
   })
 })
 
@@ -214,10 +169,11 @@ async function checkAssignmentConfig(config: AssignmentDoc['config']) {
 teacherRoutes.get('/teacher/classrooms/:id/assignments', async (req, res) => {
   const classroom = await managedOr404(req, res)
   if (!classroom) return
-  const { assignments, attemptsByUser, students } = await loadClassroomData(classroom)
+  const data = await loadClassroomData(classroom)
+  const students = studentRows(data)
   res.json({
-    items: assignments.map((a) => {
-      const progress = students.map((s) => ({ studentId: s.id, name: s.name, ...assignmentProgress(a, attemptsByUser.get(s.id) ?? []) }))
+    items: data.assignments.map((a) => {
+      const progress = students.map((s) => ({ studentId: s.id, name: s.name, ...assignmentProgress(a, data.attemptsByUser.get(s.id) ?? []) }))
       return { ...shapeAssignment(a), completedCount: progress.filter((p) => p.completed).length, totalStudents: students.length, students: progress }
     }),
   })
@@ -335,30 +291,62 @@ teacherRoutes.delete('/teacher/notes/:noteId', async (req, res) => {
   res.json({ ok: true })
 })
 
-// ---------------------------------------------------------------- export
-const fmtPercent = (p: number | null) => (p === null ? '' : p.toFixed(1))
-const fmtDate = (iso: string | null) => (iso ? new Date(iso).toLocaleString('es-MX', { timeZone: 'America/Mexico_City' }) : '')
+function fileStem(value: string) {
+  return value.trim().replace(/[\\/:*?"<>|\r\n]+/g, '-').replace(/\s+/g, ' ').slice(0, 90) || 'reporte'
+}
+
+function downloadHeaders(res: Response, filename: string, contentType: string) {
+  const ascii = filename.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7E]/g, '_').replace(/["\\;\r\n]/g, '_')
+  res.setHeader('Content-Type', contentType)
+  res.setHeader('Content-Disposition', `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(filename).replace(/'/g, '%27')}`)
+  res.setHeader('Cache-Control', 'no-store')
+  res.setHeader('X-Content-Type-Options', 'nosniff')
+}
+
+const CSV_TYPE = 'text/csv; charset=utf-8'
+const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
 
 teacherRoutes.get('/teacher/classrooms/:id/export.csv', async (req, res) => {
   const classroom = await managedOr404(req, res)
   if (!classroom) return
-  const { attemptsByUser, students } = await loadClassroomData(classroom)
-  const rows: unknown[][] = [[
-    'Grupo', 'Alumno', 'Correo', 'Ingreso al grupo', 'Intentos finalizados', 'Promedio evaluable (%)', 'Mejor resultado (%)',
-    'Promedio inglés diagnóstico (%)', 'Última actividad', 'Prácticas completadas', 'Prácticas asignadas', 'Estado',
-  ]]
-  for (const s of students) {
-    const closed = (attemptsByUser.get(s.id) ?? []).filter(isClosedAttempt)
-    const english = mean(closed.map((a) => percent(a.summary?.english)).filter((p): p is number => p !== null))
-    const status = s.inactive && s.lowScore ? 'Inactivo y bajo 60%' : s.inactive ? 'Inactivo' : s.lowScore ? 'Bajo 60%' : 'Al corriente'
-    rows.push([
-      classroom.name, s.name, s.email, fmtDate(s.joinedAt), s.completedAttempts, fmtPercent(s.avgPercent), fmtPercent(s.bestPercent),
-      fmtPercent(english), fmtDate(s.lastActivity), s.assignmentsCompleted, s.assignmentsTotal, status,
-    ])
-  }
-  const slug = classroom.name.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'grupo'
-  res.setHeader('Content-Type', 'text/csv; charset=utf-8')
-  res.setHeader('Content-Disposition', `attachment; filename="grupo-${slug}.csv"`)
-  res.setHeader('Cache-Control', 'no-store')
-  res.send(toCsv(rows))
+  const data = await loadClassroomData(classroom)
+  const teachers = await getUsersBasic([classroom.teacherId])
+  const report = buildClassroomReport(classroom, teachers.get(classroom.teacherId)?.name ?? '', data)
+  downloadHeaders(res, `${fileStem(classroom.name)} - reporte grupo.csv`, CSV_TYPE)
+  res.send(classroomCsv(report))
+})
+
+teacherRoutes.get('/teacher/classrooms/:id/export.xlsx', async (req, res) => {
+  const classroom = await managedOr404(req, res)
+  if (!classroom) return
+  const data = await loadClassroomData(classroom)
+  const teachers = await getUsersBasic([classroom.teacherId])
+  const report = buildClassroomReport(classroom, teachers.get(classroom.teacherId)?.name ?? '', data)
+  downloadHeaders(res, `${fileStem(classroom.name)} - reporte grupo.xlsx`, XLSX_TYPE)
+  res.send(await classroomXlsx(report))
+})
+
+async function studentExport(req: Request, res: Response, format: 'csv' | 'xlsx') {
+  const classroom = await managedOr404(req, res)
+  if (!classroom) return
+  const studentId = parseUserId(String(req.params.studentId))
+  const data = studentId === null ? undefined : await loadStudentData(classroom.id, studentId)
+  if (!data) return res.status(404).json(STUDENT_NOT_FOUND)
+  const report = buildStudentReport(classroom, data)
+  const extension = format === 'csv' ? 'csv' : 'xlsx'
+  downloadHeaders(res, `${fileStem(classroom.name)} - ${fileStem(data.user?.name ?? `alumno-${studentId}`)}.${extension}`, format === 'csv' ? CSV_TYPE : XLSX_TYPE)
+  res.send(format === 'csv' ? studentCsv(report) : await studentXlsx(report))
+}
+
+teacherRoutes.get('/teacher/classrooms/:id/students/:studentId/export.csv', async (req, res) => {
+  await studentExport(req, res, 'csv')
+})
+
+teacherRoutes.get('/teacher/classrooms/:id/students/:studentId/export.xlsx', async (req, res) => {
+  await studentExport(req, res, 'xlsx')
+})
+
+teacherRoutes.get('/teacher/classrooms/:id/students/:studentId/export', async (req, res) => {
+  const format = String(req.query.format ?? '').toLowerCase() === 'csv' ? 'csv' : 'xlsx'
+  await studentExport(req, res, format)
 })
