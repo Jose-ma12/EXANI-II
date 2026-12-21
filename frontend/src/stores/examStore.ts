@@ -58,6 +58,10 @@ function defaultAccess(): AccessData {
   }
 }
 
+function persistedAccess(access: AccessData): AccessData {
+  return { ...access, password: '' }
+}
+
 function loadState(): PersistedState {
   try {
     const raw = localStorage.getItem(storageKey())
@@ -69,7 +73,7 @@ function loadState(): PersistedState {
       darkMode: loadTheme() ?? parsed.darkMode ?? false,
       showTimer: parsed.showTimer ?? true,
       setupDraft: { ...defaultConfig(), ...(parsed.setupDraft ?? {}) },
-      accessDraft: { ...defaultAccess(), ...(parsed.accessDraft ?? {}) },
+      accessDraft: { ...defaultAccess(), ...(parsed.accessDraft ?? {}), password: '' },
     }
   } catch {
     return {
@@ -85,7 +89,8 @@ function loadState(): PersistedState {
 
 function persist(state: PersistedState) {
   try {
-    localStorage.setItem(storageKey(), JSON.stringify(state))
+    const safeState = { ...state, accessDraft: persistedAccess(state.accessDraft) }
+    localStorage.setItem(storageKey(), JSON.stringify(safeState))
     localStorage.setItem(THEME_KEY, state.darkMode ? 'dark' : 'light')
   } catch { /* storage unavailable */ }
 }
@@ -320,9 +325,10 @@ export const useExamStore = defineStore('exam', {
     tick(now = Date.now()) {
       if (!this.attempt || this.attempt.status !== 'active') return
       if (!this.attempt.expiresAt) return
+      if ((this.attempt as any)._finishing || (this.attempt as any)._submitFailed) return
       if (now >= this.attempt.expiresAt) {
         this.attempt.expiresAt = now
-        void this.finishAttempt(true)
+        void this.finishAttempt(true).catch(() => {})
       }
     },
 
@@ -335,17 +341,26 @@ export const useExamStore = defineStore('exam', {
 
     async finishAttempt(auto = false) {
       if (!this.attempt || this.attempt.status === 'finished' || (this.attempt as any)._finishing) return
-      ;(this.attempt as any)._finishing = true
-      this.attempt.status = 'finished'
-      this.attempt.finishedAt = Date.now()
-      if (this.attempt.expiresAt && this.attempt.expiresAt < this.attempt.finishedAt) {
-        this.attempt.finishedAt = this.attempt.expiresAt
+      const attempt = this.attempt
+      ;(attempt as any)._finishing = true
+      delete (attempt as any)._submitFailed
+      try {
+        const result = await examService.submitAttempt(attempt)
+        if (this.attempt !== attempt) return { auto, result }
+        attempt.status = 'finished'
+        attempt.finishedAt = Date.now()
+        if (attempt.expiresAt && attempt.expiresAt < attempt.finishedAt) {
+          attempt.finishedAt = attempt.expiresAt
+        }
+        this.lastResult = result
+        this._persist()
+        return { auto, result }
+      } catch (err) {
+        ;(attempt as any)._submitFailed = true
+        throw err
+      } finally {
+        delete (attempt as any)._finishing
       }
-      const result = await examService.submitAttempt(this.attempt)
-      this.lastResult = result
-      delete (this.attempt as any)._finishing
-      this._persist()
-      return { auto, result }
     },
 
     abandonAttempt() {
