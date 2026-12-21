@@ -327,7 +327,7 @@ adminRoutes.get('/admin/users', requireAdminOnly, async (req, res) => {
 async function adminGuard(actorId: number | undefined, target: UserDoc, nextRole: UserDoc['role'], nextActive: boolean) {
   const losesAdmin = target.role === 'admin' && (nextRole !== 'admin' || !nextActive)
   if (!losesAdmin) return null
-  if (actorId && Number(actorId) === target.id) {
+  if (actorId !== undefined && Number(actorId) === target.id) {
     return nextRole !== 'admin' ? 'No puedes quitarte tu propio rol de administrador.' : 'No puedes desactivar tu propia cuenta.'
   }
   const admins = await col(COL.users).where('role', '==', 'admin').get()
@@ -342,7 +342,7 @@ async function updateUser(req: any, res: any, input: { role?: UserDoc['role']; i
   if (!snap?.exists) return res.status(404).json({ error: 'Usuario no encontrado.' })
   const target = snap.data() as UserDoc
   const actorId = req.user?.id
-  if (actorId && Number(actorId) === id && input.isActive === false) return res.status(400).json({ error: 'No puedes desactivar tu propia cuenta.' })
+  if (actorId !== undefined && Number(actorId) === id && input.isActive === false) return res.status(400).json({ error: 'No puedes desactivar tu propia cuenta.' })
   const nextRole = input.role ?? target.role
   const nextActive = input.isActive ?? !!target.is_active
   const blocked = await adminGuard(actorId, target, nextRole, nextActive)

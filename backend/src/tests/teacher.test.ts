@@ -116,6 +116,14 @@ describe('roles', () => {
     expect(list.body.items.map((u: any) => u.email)).toContain('docente1@test.local')
     expect(JSON.stringify(list.body)).not.toMatch(/password/i)
   })
+
+  it('keeps the last active admin even when the change comes from the admin API key', async () => {
+    const admin = await asAdmin()
+    const byKey = await request(app).patch(`/api/admin/users/${admin.id}/role`)
+      .set('x-admin-key', 'test-admin-key').send({ role: 'teacher' })
+    expect(byKey.status).toBe(400)
+    expect(byKey.body.error).toMatch(/administrador activo/i)
+  })
 })
 
 describe('classrooms and joining', () => {
