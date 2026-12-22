@@ -12,20 +12,20 @@
   --brand-gold-bright: #D6A63A;
   --brand-navy: #0B1935;
   --brand-ivory: #E9D8B5;
-  /* Light mode "marfil cálido": every token below is overridden by html.dark */
-  --bg-app: #F5EEDB;
-  --bg-surface: #FCF9F2;
-  --bg-elevated: #FCF9F2;
-  --bg-muted: #F1E6CE;
-  --border-subtle: #D8C59B;
+  /* Light mode, 3 layers: ivory canvas / pale cards / navy anchors. Every token below is overridden by html.dark */
+  --bg-app: #E9D8B5;
+  --bg-surface: #FBF8F1;
+  --bg-elevated: #FFFDF8;
+  --bg-muted: #F3EBD8;
+  --border-subtle: #CCB27F;
   --border-accent: #B47A19;
   --brand-accent: #80500D;
   --brand-accent-hover: #5B3508;
-  --brand-accent-soft: rgba(233, 216, 181, 0.55);
+  --brand-accent-soft: rgba(233, 216, 181, 0.75);
   --text-primary: #0B1935;
   --text-heading: #80500D;
-  --text-secondary: #2F4266;
-  --text-muted: #52607A;
+  --text-secondary: #27395B;
+  --text-muted: #4E5E7A;
   /* Text on primary buttons, which are navy in light mode */
   --on-primary: #E9D8B5;
 }
@@ -35,20 +35,25 @@
  * because @theme is shared with dark mode: html.dark never matches this selector.
  */
 html:not(.dark) {
+  --bg-input: #FFFFFF;
   --bg-accent-soft: #E9D8B5;
-  --border-strong: #C1A774;
-  --shadow-elevated: 0 12px 30px rgba(11, 25, 53, 0.12);
+  --border-strong: #B47A19;
+  --border-navy: rgba(11, 25, 53, 0.22);
+  --text-accent: #80500D;
+  --text-accent-hover: #5B3508;
+  --shadow-elevated: 0 12px 30px rgba(11, 25, 53, 0.14);
   --btn-primary-bg: #0B1935;
-  --btn-primary-hover: #152A54;
-  --btn-primary-disabled: #2B3B5C;
-  --color-white: #FCF9F2;
-  --color-slate-50: #FCF9F2;
-  --color-slate-100: #F1E6CE;
-  --color-slate-200: #D8C59B;
-  --color-slate-300: #C1A774;
-  --color-slate-400: #7A849A;
-  --color-slate-500: #52607A;
-  --color-slate-600: #2F4266;
+  --btn-primary-hover: #162C59;
+  --btn-primary-disabled: rgba(11, 25, 53, 0.58);
+  --btn-primary-disabled-text: #FBF8F1;
+  --color-white: #FBF8F1;
+  --color-slate-50: #FBF8F1;
+  --color-slate-100: #F3EBD8;
+  --color-slate-200: #CCB27F;
+  --color-slate-300: #B9A06E;
+  --color-slate-400: #636F86;
+  --color-slate-500: #4E5E7A;
+  --color-slate-600: #27395B;
 }
 
 html.dark {
@@ -141,25 +146,30 @@ body {
 }
 
 html:not(.dark) ::selection {
-  background: #E9D8B5;
-  color: #0B1935;
+  background: #0B1935;
+  color: #E9D8B5;
 }
 
 html:not(.dark) :focus-visible {
-  outline-color: #B47A19;
+  outline: 2px solid #80500D;
+  outline-offset: 2px;
+}
+/* Old gold disappears on navy fills: those get a bright gold ring instead */
+html:not(.dark) :is(.bg-brand-700, .bg-brand-navy):focus-visible {
+  outline-color: #D6A63A;
 }
 
-/* Light mode: Chrome's autofill paints inputs cold blue; keep them on warm ivory paper */
+/* Light mode: Chrome's autofill paints inputs cold blue; keep them white with navy text */
 html:not(.dark) input:-webkit-autofill,
 html:not(.dark) input:-webkit-autofill:hover,
 html:not(.dark) input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px #FCF9F2 inset;
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset;
   -webkit-text-fill-color: #0B1935;
   caret-color: #0B1935;
-  border-color: #C1A774;
+  border-color: rgba(180, 122, 25, 0.55);
 }
 html:not(.dark) input:-webkit-autofill:focus {
-  border-color: #B47A19;
+  border-color: #0B1935;
 }
 
 /*
@@ -170,13 +180,25 @@ html:not(.dark) input:-webkit-autofill:focus {
 @layer utilities {
   :where(html:not(.dark)) .bg-brand-700 { background-color: var(--btn-primary-bg); }
   :where(html:not(.dark)) .bg-brand-600 { background-color: var(--btn-primary-hover); }
-  :where(html:not(.dark)) .bg-brand-700:disabled { background-color: var(--btn-primary-disabled); opacity: 0.65; }
+  /* Disabled stays navy (58 %) with readable ivory text, never a flat gray */
+  :where(html:not(.dark)) .bg-brand-700:disabled {
+    background-color: var(--btn-primary-disabled);
+    color: var(--btn-primary-disabled-text);
+    opacity: 1;
+  }
   :where(html:not(.dark)) .accent-brand-700 { accent-color: var(--btn-primary-bg); }
+  /* Text fields sit on white so they stand out from the #FBF8F1 cards; checkboxes and radios keep theirs */
+  :where(html:not(.dark)) :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea).bg-white {
+    background-color: var(--bg-input);
+  }
   :where(html:not(.dark)) .border-brand-600,
   :where(html:not(.dark)) .border-brand-700 { border-color: var(--border-accent); }
   :where(html:not(.dark)) .ring-brand-600 { --tw-ring-color: var(--border-accent); }
   @media (hover: hover) {
-    :where(html:not(.dark)) .hover\:bg-brand-800:hover:not(:disabled) { background-color: var(--btn-primary-hover); }
+    :where(html:not(.dark)) .hover\:bg-brand-800:hover:not(:disabled) {
+      background-color: var(--btn-primary-hover);
+      box-shadow: inset 0 -2px 0 var(--brand-gold-bright);
+    }
     :where(html:not(.dark)) .hover\:bg-brand-700:hover { background-color: var(--btn-primary-bg); }
     :where(html:not(.dark)) .hover\:border-brand-600:hover { border-color: var(--border-accent); }
   }
@@ -186,13 +208,16 @@ html:not(.dark) input:-webkit-autofill:focus {
   :where(html:not(.dark)) .focus-visible\:outline-brand-600:focus-visible { outline-color: var(--border-accent); }
 }
 
-/* Light mode tables on screen: ivory header with an antique-gold rule (print keeps its own rules) */
+/* Light mode tables on screen: navy header with a bright gold rule (print keeps its own rules) */
 @media screen {
   html:not(.dark) thead th {
-    background-color: #E9D8B5;
-    color: #0B1935;
+    background-color: #0B1935;
+    color: #E9D8B5;
     font-weight: 700;
-    border-bottom: 2px solid #B47A19;
+    border-bottom: 2px solid #D6A63A;
+  }
+  html:not(.dark) tbody tr {
+    border-color: rgba(204, 178, 127, 0.65);
   }
 
   @layer base {
@@ -201,11 +226,14 @@ html:not(.dark) input:-webkit-autofill:focus {
     html:not(.dark) tbody td:first-child {
       padding-left: 0.75rem;
     }
+    html:not(.dark) tbody tr:nth-child(odd) {
+      background-color: #FBF8F1;
+    }
     html:not(.dark) tbody tr:nth-child(even) {
-      background-color: rgba(245, 238, 219, 0.55);
+      background-color: #F3EBD8;
     }
     html:not(.dark) tbody tr:hover {
-      background-color: rgba(233, 216, 181, 0.4);
+      background-color: rgba(233, 216, 181, 0.75);
     }
   }
 }

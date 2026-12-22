@@ -36,7 +36,7 @@ function trackCaps(e: KeyboardEvent | MouseEvent) {
         class="w-full rounded-lg border bg-white py-2.5 pl-3 pr-11 text-sm text-slate-900 outline-none transition focus:ring-2 dark:bg-slate-950 dark:text-slate-100"
         :class="invalid
           ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-100 dark:border-rose-700 dark:focus:ring-rose-900/40'
-          : 'border-border-subtle focus:border-brand-500 focus:ring-brand-100 dark:border-border-subtle dark:focus:ring-brand-900/40'"
+          : 'border-border-subtle focus:border-brand-500 focus:ring-brand-100 dark:border-border-subtle dark:focus:ring-brand-900/40 light:border-[rgba(180,122,25,0.55)] light:focus:border-brand-navy light:focus:ring-brand-bright/40'"
         @keydown="trackCaps"
         @keyup="trackCaps"
         @mousedown="trackCaps"

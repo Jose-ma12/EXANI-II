@@ -39,10 +39,10 @@ function statusClass(index: number) {
   const isFlagged = qid ? !!props.flagged[qid] : false
   const isAnswered = qid ? props.answers[qid] !== null && props.answers[qid] !== undefined : false
 
-  if (isCurrent) return 'bg-brand-700 text-on-primary border-brand-700 ring-2 ring-brand-200 dark:ring-brand-900'
+  if (isCurrent) return 'bg-brand-700 text-on-primary border-brand-700 ring-2 ring-brand-200 dark:ring-brand-900 light:bg-brand-bright! light:text-brand-navy light:border-brand-antique! light:ring-brand-antique'
   if (isFlagged) return 'bg-amber-100 text-amber-900 border-amber-400 dark:bg-amber-900/40 dark:text-amber-200 dark:border-amber-600'
-  if (isAnswered) return 'bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-800'
-  return 'bg-white text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600'
+  if (isAnswered) return 'bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-800 light:bg-brand-navy light:text-brand-ivory light:border-brand-navy'
+  return 'bg-white text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600 light:bg-[#FFFFFF] light:text-brand-navy light:border-[#CCB27F]'
 }
 
 function goPrevPage() {
@@ -58,9 +58,9 @@ function goNextPage() {
     <div class="mx-auto flex max-w-[1800px] flex-wrap items-center gap-2 px-3 py-3 lg:px-5">
       <div class="mr-2 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
         <span class="font-medium text-slate-700 dark:text-slate-200">Preguntas</span>
-        <span class="hidden items-center gap-1 sm:inline-flex"><span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>Contestada</span>
+        <span class="hidden items-center gap-1 sm:inline-flex"><span class="h-2.5 w-2.5 rounded-full bg-emerald-400 light:bg-brand-navy"></span>Contestada</span>
         <span class="hidden items-center gap-1 sm:inline-flex"><span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>Resaltada</span>
-        <span class="hidden items-center gap-1 sm:inline-flex"><span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600"></span>Pendiente</span>
+        <span class="hidden items-center gap-1 sm:inline-flex"><span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600 light:bg-[#FFFFFF] light:ring-1 light:ring-[#CCB27F]"></span>Pendiente</span>
       </div>
 
       <div class="ml-auto flex w-full items-center gap-1 overflow-x-auto pb-1 sm:w-auto sm:pb-0">

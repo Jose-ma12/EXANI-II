@@ -54,8 +54,8 @@ const emit = defineEmits<{
           :class="[
             'flex cursor-pointer gap-3 rounded-xl border p-3 transition sm:p-4',
             selected === opt.id
-              ? 'border-brand-600 bg-brand-50 ring-1 ring-brand-600 dark:border-brand-500 dark:bg-brand-950/30 dark:ring-brand-500'
-              : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600 dark:hover:bg-slate-800/70',
+              ? 'border-brand-600 bg-brand-50 ring-1 ring-brand-600 dark:border-brand-500 dark:bg-brand-950/30 dark:ring-brand-500 light:border-brand-navy! light:bg-brand-ivory light:ring-brand-navy!'
+              : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600 dark:hover:bg-slate-800/70 light:bg-[#FFFFFF] light:hover:border-brand-antique light:hover:bg-brand-ivory/40',
           ]"
         >
           <input
@@ -72,8 +72,8 @@ const emit = defineEmits<{
                 :class="[
                   'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-sm font-bold',
                   selected === opt.id
-                    ? 'bg-brand-700 text-on-primary dark:bg-brand-600'
-                    : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200',
+                    ? 'bg-brand-700 text-on-primary dark:bg-brand-600 light:text-brand-bright'
+                    : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 light:text-brand-navy',
                 ]"
               >
                 {{ opt.id }}

@@ -132,9 +132,9 @@ const createdAt = computed(() => auth.user?.createdAt
 
     <!-- KPIs -->
     <section class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Resumen de progreso">
-      <div v-for="k in kpis" :key="k.label" class="card p-4">
+      <div v-for="k in kpis" :key="k.label" class="card p-4 light:border-t-[3px]! light:border-t-brand-antique!">
         <div class="flex items-center justify-between gap-2">
-          <p class="text-xs font-medium text-slate-500 dark:text-text-secondary">{{ k.label }}</p>
+          <p class="text-xs font-medium text-slate-500 dark:text-text-secondary light:text-brand-old">{{ k.label }}</p>
           <component :is="k.icon" class="h-4 w-4 text-slate-400 dark:text-slate-500" />
         </div>
         <p v-if="loadingMetrics" class="mt-2 h-7 w-16 animate-pulse rounded bg-slate-100 dark:bg-slate-800"></p>
@@ -207,6 +207,6 @@ const createdAt = computed(() => auth.user?.createdAt
 .card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-border-subtle dark:bg-surface; }
 .label { @apply mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200; }
 .field { @apply w-full rounded-lg border border-border-subtle bg-white px-3 py-2.5 text-sm text-text-primary outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-border-subtle dark:bg-slate-950 dark:text-text-primary dark:focus:ring-brand-900/40; }
-.btn-primary { @apply inline-flex items-center gap-2 rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-semibold text-on-primary transition hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-60 light:bg-brand-navy light:hover:bg-[#152A54] light:disabled:bg-[#2B3B5C] light:disabled:opacity-65; }
-.btn-secondary { @apply inline-flex items-center gap-2 rounded-lg border border-border-subtle bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-app disabled:cursor-not-allowed disabled:opacity-60 dark:border-border-subtle dark:bg-slate-800 dark:text-text-primary dark:hover:bg-slate-700 light:border-[#C1A774] light:text-brand-navy light:hover:bg-brand-ivory/60; }
+.btn-primary { @apply inline-flex items-center gap-2 rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-semibold text-on-primary transition hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-60 light:bg-brand-navy light:hover:bg-[#162C59] light:disabled:bg-brand-navy/58 light:disabled:text-[#FBF8F1] light:disabled:opacity-100; }
+.btn-secondary { @apply inline-flex items-center gap-2 rounded-lg border border-border-subtle bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-app disabled:cursor-not-allowed disabled:opacity-60 dark:border-border-subtle dark:bg-slate-800 dark:text-text-primary dark:hover:bg-slate-700 light:border-[1.5px] light:border-[rgba(11,25,53,0.28)] light:text-brand-navy light:hover:border-brand-navy light:hover:bg-brand-ivory; }
 </style>

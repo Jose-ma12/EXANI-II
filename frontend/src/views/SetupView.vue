@@ -342,8 +342,8 @@ function resetAll() {
 @reference "../style.css";
 .card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-border-subtle dark:bg-surface; }
 .step-title { @apply text-sm font-semibold text-slate-800 dark:text-text-primary; }
-.mode-card { @apply rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:bg-app dark:border-border-subtle dark:bg-surface dark:hover:bg-slate-800; }
-.mode-card-active { @apply border-brand-600 bg-brand-50 ring-1 ring-brand-600 dark:border-brand-500 dark:bg-brand-950/40 dark:ring-brand-500 light:border-brand-antique light:ring-brand-antique; }
+.mode-card { @apply rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:bg-app dark:border-border-subtle dark:bg-surface dark:hover:bg-slate-800 light:hover:border-brand-antique; }
+.mode-card-active { @apply border-brand-600 bg-brand-50 ring-1 ring-brand-600 dark:border-brand-500 dark:bg-brand-950/40 dark:ring-brand-500 light:border-brand-navy! light:bg-brand-ivory/65 light:ring-brand-navy!; }
 .badge { @apply rounded-md border px-1.5 py-px text-[10px] font-medium uppercase tracking-wide; }
 .toggle-row { @apply flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-app px-3 py-2.5 hover:border-border-subtle dark:border-border-subtle dark:bg-slate-800/60 dark:hover:border-slate-600; }
 summary::-webkit-details-marker { display: none; }
