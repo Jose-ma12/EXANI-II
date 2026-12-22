@@ -2,13 +2,12 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { useExamStore } from '../stores/examStore'
 import { useAuthStore } from '../stores/authStore'
 import { useToastStore } from '../stores/toastStore'
-import SetupView from '../views/SetupView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
   scrollBehavior() { return { top: 0 } },
   routes: [
-    { path: '/', name: 'setup', component: SetupView, meta: { requiresAuth: true } },
+    { path: '/', name: 'setup', component: () => import('../views/SetupView.vue'), meta: { requiresAuth: true } },
     { path: '/login', name: 'login', component: () => import('../views/LoginView.vue'), meta: { guestOnly: true } },
     { path: '/registro', name: 'register', component: () => import('../views/RegisterView.vue'), meta: { guestOnly: true } },
     { path: '/perfil', name: 'profile', component: () => import('../views/ProfileView.vue'), meta: { requiresAuth: true } },

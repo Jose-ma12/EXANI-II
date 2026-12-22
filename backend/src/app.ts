@@ -86,6 +86,10 @@ export function createApp() {
       setHeaders(res, filePath) {
         // Vite fingerprints everything under assets/, so it can be cached forever
         if (filePath.includes(`${path.sep}assets${path.sep}`)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+        // HTML always revalidates so a new Render deploy is picked up on the next visit
+        else if (filePath.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache')
+        // Unhashed files from public/ (background, favicon): one day, then revalidated with the ETag
+        else res.setHeader('Cache-Control', 'public, max-age=86400')
       },
     }))
     // SPA fallback (Express 5: plain middleware instead of a '*' route). Only GET/HEAD navigations that are

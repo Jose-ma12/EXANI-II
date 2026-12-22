@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { examService } from '../services/examService'
+import { examService, type AnswerBatchEntry, type PendingAnswer } from '../services/examService'
 import { useAuthStore } from './authStore'
 import type { AccessData, AnswerOptionId, Attempt, AttemptResult, ExamConfig } from '../types/exam'
 
@@ -16,8 +16,24 @@ function loadTheme(): boolean | null {
   }
 }
 
+// Answers are queued and sent together instead of one Firestore write per click (Spark daily quota)
+const AUTOSAVE_INTERVAL_MS = 25_000
+
+interface PendingSaves {
+  attemptId: string
+  items: Record<string, PendingAnswer>
+}
+
+let flushTimer: number | null = null
+let inflightSave: Promise<void> | null = null
+
+function toEntries(items: Record<string, PendingAnswer>): AnswerBatchEntry[] {
+  return Object.entries(items).map(([questionId, patch]) => ({ questionId, ...patch }))
+}
+
 interface PersistedState {
   attempt: Attempt | null
+  pendingSaves: PendingSaves | null
   lastResult: AttemptResult | null
   darkMode: boolean
   showTimer: boolean
@@ -69,6 +85,7 @@ function loadState(): PersistedState {
     const parsed = JSON.parse(raw) as Partial<PersistedState>
     return {
       attempt: parsed.attempt ?? null,
+      pendingSaves: parsed.pendingSaves ?? null,
       lastResult: parsed.lastResult ?? null,
       darkMode: loadTheme() ?? parsed.darkMode ?? false,
       showTimer: parsed.showTimer ?? true,
@@ -78,6 +95,7 @@ function loadState(): PersistedState {
   } catch {
     return {
       attempt: null,
+      pendingSaves: null,
       lastResult: null,
       darkMode: loadTheme() ?? false,
       showTimer: true,
@@ -129,6 +147,7 @@ export const useExamStore = defineStore('exam', {
     _persist() {
       persist({
         attempt: this.attempt,
+        pendingSaves: this.pendingSaves,
         lastResult: this.lastResult,
         darkMode: this.darkMode,
         showTimer: this.showTimer,
@@ -171,6 +190,9 @@ export const useExamStore = defineStore('exam', {
       const carriedDraft = this.setupDraft
       const loaded = loadState()
       this.attempt = loaded.attempt
+      // Answers queued before a reload or a closed tab are sent again (the server ignores unchanged ones)
+      this.pendingSaves = loaded.pendingSaves?.attemptId === loaded.attempt?.id ? loaded.pendingSaves : null
+      if (this.pendingSaves) this._scheduleFlush()
       this.lastResult = loaded.lastResult
       this.darkMode = loaded.darkMode
       this.showTimer = loaded.showTimer
@@ -187,7 +209,9 @@ export const useExamStore = defineStore('exam', {
         localStorage.removeItem(storageKey())
         localStorage.removeItem(storageKey('anon'))
       } catch { /* storage unavailable */ }
+      this._cancelFlush()
       this.attempt = null
+      this.pendingSaves = null
       this.lastResult = null
       this.warnings = []
       this.loading = false
@@ -196,6 +220,7 @@ export const useExamStore = defineStore('exam', {
     },
 
     async startNewAttempt() {
+      await this.flushAnswers()
       this.loading = true
       this.warnings = []
       try {
@@ -220,6 +245,7 @@ export const useExamStore = defineStore('exam', {
       })
       this.loading = true
       this.warnings = []
+      await this.flushAnswers()
       try {
         const res = await examService.startAttempt(this.setupDraft, { ...this.accessDraft }, assignmentId)
         this.attempt = res.attempt
@@ -234,6 +260,7 @@ export const useExamStore = defineStore('exam', {
 
     async startRetryFailed() {
       if (!this.attempt || !this.lastResult) return null
+      await this.flushAnswers()
       const failedIds = this.lastResult.questions
         .filter((q) => q.question.areaKind !== 'diagnostico' && !q.isCorrect)
         .map((q) => q.question.id)
@@ -269,8 +296,11 @@ export const useExamStore = defineStore('exam', {
     goToQuestion(index: number) {
       if (!this.attempt) return
       const clamped = Math.max(0, Math.min(index, this.attempt.questions.length - 1))
+      const fromArea = this.attempt.questions[this.attempt.currentIndex]?.areaId
       this.attempt.currentIndex = clamped
       this._persist()
+      // Moving to another area/section is a natural checkpoint for the queued answers
+      if (fromArea !== this.attempt.questions[clamped]?.areaId) void this.flushAnswers()
     },
     nextQuestion() { if (this.attempt) this.goToQuestion(this.attempt.currentIndex + 1) },
     prevQuestion() { if (this.attempt) this.goToQuestion(this.attempt.currentIndex - 1) },
@@ -278,24 +308,95 @@ export const useExamStore = defineStore('exam', {
     selectAnswer(questionId: string, option: AnswerOptionId) {
       if (!this.attempt || this.attempt.status !== 'active') return
       this.attempt.answers[questionId] = option
-      this._persist()
-      void examService.saveAnswer(this.attempt.id, questionId, { selectedOption: option })
+      this._queueSave(questionId, { selectedOption: option })
     },
 
     clearAnswer(questionId: string) {
       if (!this.attempt || this.attempt.status !== 'active') return
       if (this.attempt.config.mode !== 'practica') return
       this.attempt.answers[questionId] = null
-      this._persist()
-      void examService.saveAnswer(this.attempt.id, questionId, { selectedOption: null })
+      this._queueSave(questionId, { selectedOption: null })
     },
 
     toggleFlag(questionId: string) {
       if (!this.attempt) return
       const next = !this.attempt.flagged[questionId]
       this.attempt.flagged[questionId] = next
+      this._queueSave(questionId, { isFlagged: next })
+    },
+
+    /** Records a change locally (persisted, so a reload keeps it) and schedules the next batched save. */
+    _queueSave(questionId: string, patch: PendingAnswer) {
+      if (!this.attempt) return
+      if (this.pendingSaves?.attemptId !== this.attempt.id) this.pendingSaves = { attemptId: this.attempt.id, items: {} }
+      this.pendingSaves.items[questionId] = { ...this.pendingSaves.items[questionId], ...patch }
       this._persist()
-      void examService.saveAnswer(this.attempt.id, questionId, { isFlagged: next })
+      this._scheduleFlush()
+    },
+
+    _scheduleFlush() {
+      if (flushTimer !== null) return
+      flushTimer = window.setTimeout(() => {
+        flushTimer = null
+        void this.flushAnswers()
+      }, AUTOSAVE_INTERVAL_MS)
+    },
+
+    _cancelFlush() {
+      if (flushTimer !== null) window.clearTimeout(flushTimer)
+      flushTimer = null
+    },
+
+    /** Waits until no batch is in flight, so later requests (submit) never race an earlier save. */
+    async _settleSaves() {
+      while (inflightSave) await inflightSave
+    },
+
+    /** Removes and returns the queued changes of `attemptId`. */
+    _takePending(attemptId: string): Record<string, PendingAnswer> {
+      const pending = this.pendingSaves
+      if (!pending || pending.attemptId !== attemptId) return {}
+      this.pendingSaves = null
+      return pending.items
+    },
+
+    /** Puts back changes that could not be delivered, without overwriting newer ones queued meanwhile. */
+    _restorePending(attemptId: string, items: Record<string, PendingAnswer>) {
+      if (!Object.keys(items).length) return
+      const current = this.pendingSaves?.attemptId === attemptId ? this.pendingSaves.items : {}
+      const merged: Record<string, PendingAnswer> = { ...items }
+      for (const [id, patch] of Object.entries(current)) merged[id] = { ...merged[id], ...patch }
+      this.pendingSaves = { attemptId, items: merged }
+    },
+
+    /**
+     * Sends every queued change in one request. Never throws: on a network error the changes stay queued
+     * and are retried on the next cycle. `keepalive` is used when the tab is hidden or being closed.
+     */
+    async flushAnswers(options: { keepalive?: boolean } = {}): Promise<boolean> {
+      this._cancelFlush()
+      await this._settleSaves()
+      const attemptId = this.pendingSaves?.attemptId
+      if (!attemptId) return true
+      const items = this._takePending(attemptId)
+      const entries = toEntries(items)
+      if (!entries.length) return true
+      let ok = true
+      inflightSave = (async () => {
+        const result = await examService.saveAnswersBatch(attemptId, entries, options)
+        if (result === 'failed') {
+          ok = false
+          this._restorePending(attemptId, items)
+        }
+        this._persist()
+        if (this.pendingSaves) this._scheduleFlush()
+      })()
+      try {
+        await inflightSave
+      } finally {
+        inflightSave = null
+      }
+      return ok
     },
 
     pauseAttempt() {
@@ -344,8 +445,12 @@ export const useExamStore = defineStore('exam', {
       const attempt = this.attempt
       ;(attempt as any)._finishing = true
       delete (attempt as any)._submitFailed
+      // Every queued answer is delivered (and awaited) before scoring: inside the submit itself, atomically
+      this._cancelFlush()
+      await this._settleSaves()
+      const pending = this._takePending(attempt.id)
       try {
-        const result = await examService.submitAttempt(attempt)
+        const result = await examService.submitAttempt(attempt, toEntries(pending))
         if (this.attempt !== attempt) return { auto, result }
         attempt.status = 'finished'
         attempt.finishedAt = Date.now()
@@ -356,6 +461,8 @@ export const useExamStore = defineStore('exam', {
         this._persist()
         return { auto, result }
       } catch (err) {
+        this._restorePending(attempt.id, pending)
+        this._persist()
         ;(attempt as any)._submitFailed = true
         throw err
       } finally {
@@ -364,6 +471,8 @@ export const useExamStore = defineStore('exam', {
     },
 
     abandonAttempt() {
+      this._cancelFlush()
+      this.pendingSaves = null
       this.attempt = null
       this.lastResult = null
       this.warnings = []

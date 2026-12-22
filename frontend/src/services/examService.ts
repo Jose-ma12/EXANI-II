@@ -1,4 +1,4 @@
-import { apiFetch } from './apiClient'
+import { apiFetch, type ApiError } from './apiClient'
 import type { AnswerOptionId, Attempt, AttemptQuestion, AttemptResult, ExamConfig } from '../types/exam'
 
 function mapModeToApi(mode: ExamConfig['mode']): 'full' | 'practice' {
@@ -67,6 +67,12 @@ function mapReportFromApi(report: any, attemptId: string, mode: ExamConfig['mode
   }
 }
 
+/** Answer/flag change queued on the client until the next batched save. */
+export type PendingAnswer = { selectedOption?: AnswerOptionId | null; isFlagged?: boolean }
+export type AnswerBatchEntry = PendingAnswer & { questionId: string }
+/** 'rejected': the server will never accept it (attempt closed/missing, invalid payload), so it is dropped. */
+export type BatchSaveResult = 'ok' | 'rejected' | 'failed'
+
 export interface StartAttemptResult {
   attempt: Attempt
   warnings: string[]
@@ -108,20 +114,27 @@ export const examService = {
     }
   },
 
-  async saveAnswer(attemptId: string, questionId: string, payload: { selectedOption?: AnswerOptionId | null; isFlagged?: boolean }) {
+  /** One request for many answers. `keepalive` lets it finish while the tab is being hidden or closed. */
+  async saveAnswersBatch(attemptId: string, answers: AnswerBatchEntry[], options: { keepalive?: boolean } = {}): Promise<BatchSaveResult> {
     try {
-      await apiFetch(`/api/attempts/${attemptId}/answers/${encodeURIComponent(questionId)}`, {
-        method: 'PATCH',
-        body: JSON.stringify(payload),
+      await apiFetch(`/api/attempts/${attemptId}/answers/batch`, {
+        method: 'PUT',
+        body: JSON.stringify({ answers }),
+        keepalive: options.keepalive,
       })
-      return true
-    } catch {
-      return false
+      return 'ok'
+    } catch (err) {
+      const status = (err as ApiError).status
+      return status === 400 || status === 404 || status === 409 ? 'rejected' : 'failed'
     }
   },
 
-  async submitAttempt(attempt: Attempt): Promise<AttemptResult> {
-    const data = await apiFetch<any>(`/api/attempts/${attempt.id}/submit`, { method: 'POST' })
+  /** `pending`: answers not saved yet; the server applies them in the same transaction that scores. */
+  async submitAttempt(attempt: Attempt, pending: AnswerBatchEntry[] = []): Promise<AttemptResult> {
+    const data = await apiFetch<any>(`/api/attempts/${attempt.id}/submit`, {
+      method: 'POST',
+      ...(pending.length ? { body: JSON.stringify({ answers: pending }) } : {}),
+    })
     const report = data.report || data
     return mapReportFromApi(report, attempt.id, attempt.config.mode)
   },

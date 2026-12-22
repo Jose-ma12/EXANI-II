@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import katex from 'katex'
+// Loaded with this lazy chunk, so /login does not download the math stylesheet
+import 'katex/dist/katex.min.css'
 import DOMPurify from 'dompurify'
 
 const props = withDefaults(
