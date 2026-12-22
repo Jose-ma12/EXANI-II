@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* Light-only styles: never matches while html.dark is set, so dark mode cannot be affected */
+@custom-variant light (&:where(html:not(.dark), html:not(.dark) *));
 
 :root {
   color-scheme: light;
@@ -10,20 +12,48 @@
   --brand-gold-bright: #D6A63A;
   --brand-navy: #0B1935;
   --brand-ivory: #E9D8B5;
-  --bg-app: #F8F3E6;
-  --bg-surface: #FFFFFF;
-  --bg-elevated: #FFFFFF;
-  --bg-muted: #E9D8B5;
-  --border-subtle: #DACAA5;
-  --border-accent: rgba(128, 80, 13, 0.35);
+  /* Light mode "papel marfil": every token below is overridden by html.dark */
+  --bg-app: #F4ECDB;
+  --bg-surface: #FCF9F2;
+  --bg-elevated: #FCF9F2;
+  --bg-muted: #EFE5D0;
+  --border-subtle: #D6C399;
+  --border-accent: #B47A19;
   --brand-accent: #80500D;
   --brand-accent-hover: #5B3508;
   --brand-accent-soft: rgba(233, 216, 181, 0.55);
   --text-primary: #0B1935;
   --text-heading: #80500D;
-  --text-secondary: #334466;
-  --text-muted: #5B6B8A;
-  --on-primary: #FFFFFF;
+  --text-secondary: #2F4266;
+  --text-muted: #51607A;
+  /* Text on primary buttons, which are navy in light mode */
+  --on-primary: #E9D8B5;
+}
+
+/*
+ * Light-only tokens and palette. The Tailwind slate/white values are remapped here instead of in @theme,
+ * because @theme is shared with dark mode: html.dark never matches this selector.
+ */
+html:not(.dark) {
+  --bg-accent-soft: #E9D8B5;
+  --border-strong: #BFA673;
+  --shadow-elevated: 0 10px 28px rgba(11, 25, 53, 0.12);
+  --btn-primary-bg: #0B1935;
+  --btn-primary-hover: #162C59;
+  --btn-primary-text: #E9D8B5;
+  --btn-primary-text-hover: #F5EFE0;
+  --btn-accent-bg: #D6A63A;
+  --btn-accent-hover: #B47A19;
+  --link: #80500D;
+  --link-hover: #5B3508;
+  --color-white: #FCF9F2;
+  --color-slate-50: #FCF9F2;
+  --color-slate-100: #EFE5D0;
+  --color-slate-200: #D6C399;
+  --color-slate-300: #BFA673;
+  --color-slate-400: #7A849A;
+  --color-slate-500: #51607A;
+  --color-slate-600: #2F4266;
 }
 
 html.dark {
@@ -105,6 +135,43 @@ body {
   min-height: 100vh;
 }
 
+/* Light mode: warm parchment with a faint antique-gold glow at the top */
+html:not(.dark) body {
+  background: radial-gradient(120% 55% at 50% 0%, rgba(180, 122, 25, 0.06), transparent 70%), var(--bg-app);
+}
+
+html:not(.dark) ::selection {
+  background: #E9D8B5;
+  color: #0B1935;
+}
+
+html:not(.dark) :focus-visible {
+  outline-color: #B47A19;
+}
+
+/*
+ * Light mode button hierarchy. In light mode the brand-700 scale is old gold (#80500D), which stays for
+ * links and accent text; solid fills and active borders map to navy and antique gold instead.
+ * :where() keeps the same specificity as the utility, so hover/disabled/dark variants keep working.
+ */
+@layer utilities {
+  :where(html:not(.dark)) .bg-brand-700 { background-color: var(--btn-primary-bg); }
+  :where(html:not(.dark)) .bg-brand-600 { background-color: var(--btn-primary-hover); }
+  :where(html:not(.dark)) .accent-brand-700 { accent-color: var(--btn-primary-bg); }
+  :where(html:not(.dark)) .border-brand-600,
+  :where(html:not(.dark)) .border-brand-700 { border-color: var(--border-accent); }
+  :where(html:not(.dark)) .ring-brand-600 { --tw-ring-color: var(--border-accent); }
+  @media (hover: hover) {
+    :where(html:not(.dark)) .hover\:bg-brand-800:hover { background-color: var(--btn-primary-hover); color: var(--btn-primary-text-hover); }
+    :where(html:not(.dark)) .hover\:bg-brand-700:hover { background-color: var(--btn-primary-bg); }
+    :where(html:not(.dark)) .hover\:border-brand-600:hover { border-color: var(--border-accent); }
+  }
+  :where(html:not(.dark)) .focus\:border-brand-500:focus,
+  :where(html:not(.dark)) .focus\:border-brand-600:focus { border-color: var(--border-accent); }
+  :where(html:not(.dark)) .focus\:ring-brand-600:focus { --tw-ring-color: var(--border-accent); }
+  :where(html:not(.dark)) .focus-visible\:outline-brand-600:focus-visible { outline-color: var(--border-accent); }
+}
+
 ::selection {
   background: var(--brand-accent);
   color: var(--on-primary);
@@ -137,6 +204,29 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--brand-bronze);
+}
+
+/* Light mode tables on screen: institutional navy header with an antique-gold rule (print keeps its own) */
+@media screen {
+  html:not(.dark) thead th {
+    background-color: #0B1935;
+    color: #E9D8B5;
+    border-bottom: 2px solid #B47A19;
+  }
+
+  @layer base {
+    /* Base layer: row utilities (alerts, selection) still win over the zebra and hover tints */
+    html:not(.dark) thead th:first-child,
+    html:not(.dark) tbody td:first-child {
+      padding-left: 0.75rem;
+    }
+    html:not(.dark) tbody tr:nth-child(even) {
+      background-color: rgba(239, 229, 208, 0.45);
+    }
+    html:not(.dark) tbody tr:hover {
+      background-color: rgba(233, 216, 181, 0.4);
+    }
+  }
 }
 
 @layer base {

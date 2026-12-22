@@ -9,7 +9,7 @@ const toast = useToastStore()
       v-for="t in toast.items"
       :key="t.id"
       role="status"
-      class="pointer-events-auto max-w-sm rounded-xl border px-4 py-3 text-sm shadow-lg"
+      class="pointer-events-auto max-w-sm rounded-xl border px-4 py-3 text-sm shadow-lg light:border-l-4 light:shadow-[0_10px_28px_rgba(11,25,53,0.12)]"
       :class="t.kind === 'success'
         ? 'border-emerald-300 bg-emerald-50 text-emerald-950 dark:border-emerald-700 dark:bg-emerald-950 dark:text-emerald-100'
         : t.kind === 'error'

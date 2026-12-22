@@ -15,32 +15,32 @@ const highlights = [
     <!-- Un solo rectángulo: el logotipo jaguar es el fondo continuo de ambas columnas -->
     <div class="auth-split border border-border-subtle shadow-sm dark:border-border-subtle">
       <!-- Panel de marca -->
-      <aside class="brand-panel flex flex-col justify-between gap-10 p-10 text-text-primary dark:text-white">
+      <aside class="brand-panel flex flex-col justify-between gap-10 p-10 text-text-primary dark:text-white light:text-brand-ivory">
         <div>
           <div class="flex items-center gap-3">
-            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-700/10 text-brand-800 ring-1 ring-brand-700/25 dark:bg-white/15 dark:text-white dark:ring-white/25">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-700/10 text-brand-800 ring-1 ring-brand-700/25 dark:bg-white/15 dark:text-white dark:ring-white/25 light:bg-brand-ivory/10 light:text-brand-bright light:ring-brand-bright/40">
               <GraduationCap class="h-5 w-5" />
             </div>
             <div class="leading-tight">
-              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-800 dark:text-brand-ivory">Práctica EXANI-II</p>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-800 dark:text-brand-ivory light:text-brand-bright">Práctica EXANI-II</p>
               <p class="font-bold">Simulador</p>
             </div>
           </div>
           <h2 class="mt-10 text-2xl font-bold leading-snug">Practica con la estructura y el tiempo del examen real.</h2>
-          <p class="mt-3 text-sm text-slate-800 dark:text-brand-ivory/90">Plataforma independiente de práctica. Tu progreso se guarda en tu cuenta.</p>
+          <p class="mt-3 text-sm text-slate-800 dark:text-brand-ivory/90 light:text-brand-ivory/90">Plataforma independiente de práctica. Tu progreso se guarda en tu cuenta.</p>
         </div>
         <ul class="space-y-5">
           <li v-for="h in highlights" :key="h.title" class="flex gap-3">
-            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-700/10 text-brand-800 ring-1 ring-brand-700/20 dark:bg-white/10 dark:text-white dark:ring-white/20">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-700/10 text-brand-800 ring-1 ring-brand-700/20 dark:bg-white/10 dark:text-white dark:ring-white/20 light:bg-brand-ivory/10 light:text-brand-bright light:ring-brand-bright/35">
               <component :is="h.icon" class="h-4 w-4" />
             </div>
             <div>
               <p class="text-sm font-semibold">{{ h.title }}</p>
-              <p class="text-xs text-slate-700 dark:text-brand-ivory/80">{{ h.text }}</p>
+              <p class="text-xs text-slate-700 dark:text-brand-ivory/80 light:text-brand-ivory/80">{{ h.text }}</p>
             </div>
           </li>
         </ul>
-        <p class="text-[11px] text-slate-600 dark:text-brand-ivory/70">No afiliado, avalado ni vinculado al Ceneval.</p>
+        <p class="text-[11px] text-slate-600 dark:text-brand-ivory/70 light:text-brand-ivory/70">No afiliado, avalado ni vinculado al Ceneval.</p>
       </aside>
 
       <!-- Formulario -->
@@ -120,6 +120,27 @@ const highlights = [
 :where(.dark) .auth-split :deep(button) {
   text-shadow: none;
 }
+/*
+ * Light mode: elegant split. The brand panel keeps the jaguar rich over navy + bronze (no washed-out veil)
+ * and the form sits on solid ivory paper. Every rule is scoped to html:not(.dark): dark mode is untouched.
+ */
+:where(html:not(.dark)) .auth-split {
+  background: linear-gradient(135deg, #0B1935 0%, #5B3508 58%, #0B1935 100%);
+  border-color: #B47A19;
+  box-shadow: 0 10px 28px rgba(11, 25, 53, 0.12);
+}
+:where(html:not(.dark)) .auth-split::before { opacity: 0.72; }
+:where(html:not(.dark)) .auth-split::after { background: rgba(11, 25, 53, 0.35); }
+:where(html:not(.dark)) .brand-panel { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
+:where(html:not(.dark)) .auth-card {
+  background: #FCF9F2;
+  border-left: 2px solid #B47A19;
+}
+/* Background only: borders keep their utilities so the red invalid state still shows */
+:where(html:not(.dark)) .auth-split :deep(input) {
+  background-color: #EFE5D0;
+}
+
 /* Mobile: one column, form first and a compact brand panel below it */
 @media (max-width: 768px) {
   .auth-split {
@@ -135,5 +156,9 @@ const highlights = [
     padding: 1.5rem 1.25rem;
   }
   .brand-panel h2 { margin-top: 1.25rem; font-size: 1.25rem; }
+  :where(html:not(.dark)) .auth-card {
+    border-left: 0;
+    border-bottom: 2px solid #B47A19;
+  }
 }
 </style>

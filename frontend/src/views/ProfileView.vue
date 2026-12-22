@@ -207,6 +207,6 @@ const createdAt = computed(() => auth.user?.createdAt
 .card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-border-subtle dark:bg-surface; }
 .label { @apply mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200; }
 .field { @apply w-full rounded-lg border border-border-subtle bg-white px-3 py-2.5 text-sm text-text-primary outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-border-subtle dark:bg-slate-950 dark:text-text-primary dark:focus:ring-brand-900/40; }
-.btn-primary { @apply inline-flex items-center gap-2 rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-semibold text-on-primary transition hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-60; }
-.btn-secondary { @apply inline-flex items-center gap-2 rounded-lg border border-border-subtle bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-app disabled:cursor-not-allowed disabled:opacity-60 dark:border-border-subtle dark:bg-slate-800 dark:text-text-primary dark:hover:bg-slate-700; }
+.btn-primary { @apply inline-flex items-center gap-2 rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-semibold text-on-primary transition hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-60 light:bg-brand-navy light:hover:bg-[#162C59]; }
+.btn-secondary { @apply inline-flex items-center gap-2 rounded-lg border border-border-subtle bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-app disabled:cursor-not-allowed disabled:opacity-60 dark:border-border-subtle dark:bg-slate-800 dark:text-text-primary dark:hover:bg-slate-700 light:border-brand-antique light:text-brand-navy light:hover:bg-brand-ivory; }
 </style>

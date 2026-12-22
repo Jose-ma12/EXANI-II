@@ -142,7 +142,7 @@ const emit = defineEmits<{
   @apply inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700;
 }
 .btn-primary {
-  @apply border-brand-700 bg-brand-700 text-on-primary hover:bg-brand-800 dark:border-brand-600 dark:bg-brand-600 dark:hover:bg-brand-500;
+  @apply border-brand-700 bg-brand-700 text-on-primary hover:bg-brand-800 dark:border-brand-600 dark:bg-brand-600 dark:hover:bg-brand-500 light:border-brand-navy light:bg-brand-navy light:hover:bg-[#162C59];
 }
 .btn-danger {
   @apply border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-950/70;

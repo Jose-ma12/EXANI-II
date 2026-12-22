@@ -311,6 +311,6 @@ function goTo(index: number) {
   @apply flex-1 rounded-lg border border-border-subtle bg-white px-4 py-2.5 text-sm font-medium text-slate-700 dark:border-border-subtle dark:bg-surface dark:text-slate-200;
 }
 .mobile-tab-active {
-  @apply border-brand-600 bg-brand-50 text-brand-800 dark:border-brand-500 dark:bg-brand-950/30 dark:text-brand-300;
+  @apply border-brand-600 bg-brand-50 text-brand-800 dark:border-brand-500 dark:bg-brand-950/30 dark:text-brand-300 light:border-brand-antique;
 }
 </style>
