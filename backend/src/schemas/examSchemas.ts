@@ -19,6 +19,26 @@ export const saveAnswerSchema = z.object({
   message: 'Debes enviar selectedOption o isFlagged.',
 })
 
+// A full exam has fewer than 200 items; the cap keeps a single batch request small and bounded
+export const MAX_ANSWER_BATCH = 250
+
+const batchEntrySchema = z.object({
+  questionId: z.string().min(1).max(200),
+  selectedOption: optionLabelSchema.nullable().optional(),
+  isFlagged: z.boolean().optional(),
+}).refine((v) => v.selectedOption !== undefined || v.isFlagged !== undefined, {
+  message: 'Cada respuesta debe incluir selectedOption o isFlagged.',
+})
+
+export const saveAnswersBatchSchema = z.object({
+  answers: z.array(batchEntrySchema).min(1).max(MAX_ANSWER_BATCH),
+})
+
+/** Submit may carry the answers still pending on the client, applied in the same transaction that scores. */
+export const submitAttemptSchema = z.object({
+  answers: z.array(batchEntrySchema).max(MAX_ANSWER_BATCH).optional(),
+})
+
 export const importOptionSchema = z.object({
   label: optionLabelSchema,
   text: z.string().min(1),
@@ -76,5 +96,6 @@ export const reportSchema = z.object({
 
 export type CreateAttemptInput = z.infer<typeof createAttemptSchema>
 export type SaveAnswerInput = z.infer<typeof saveAnswerSchema>
+export type AnswerBatchEntry = z.infer<typeof batchEntrySchema>
 export type ImportQuestionInput = z.infer<typeof importQuestionSchema>
 export type PassageInput = z.infer<typeof passageInputSchema>

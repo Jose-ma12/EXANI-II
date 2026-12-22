@@ -76,6 +76,8 @@ const highlights = [
   z-index: 0;
   pointer-events: none;
   background-image: url('/jaguar-bg.png');
+  /* WebP is ~70 % lighter; browsers without image-set() keep the PNG above */
+  background-image: image-set(url('/jaguar-bg.webp') type('image/webp'), url('/jaguar-bg.png') type('image/png'));
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;

@@ -4,7 +4,7 @@ import type { Firestore } from 'firebase-admin/firestore'
  * Minimal in-memory implementation of the Firestore Admin API subset this backend uses:
  * doc get/set/update/create/delete, where/orderBy/limit/count queries, getAll, WriteBatch and
  * serialized transactions. Used by the automated tests and by local development without credentials.
- * It also counts document reads (`readCount`) so tests can assert quota-sensitive behavior.
+ * It also counts document reads and writes (`readCount`, `writeCount`) so tests can assert quota-sensitive behavior.
  */
 
 type Data = Record<string, any>
@@ -62,6 +62,7 @@ function matches(data: Data, f: Filter) {
 class Store {
   collections = new Map<string, Map<string, Data>>()
   readCount = 0
+  writeCount = 0
   private txChain: Promise<unknown> = Promise.resolve()
 
   col(name: string) {
@@ -102,23 +103,26 @@ class DocRef {
   }
   async get() { return this.read() }
   writeSet(data: Data, opts?: { merge?: boolean }) {
+    this.store.writeCount++
     const c = this.store.col(this.collection)
     const prev = c.get(this.id)
     const next = clean(data)
     c.set(this.id, opts?.merge && prev ? deepMerge(prev, next) : structuredClone(next))
   }
   writeUpdate(data: Data) {
+    this.store.writeCount++
     const c = this.store.col(this.collection)
     const prev = c.get(this.id)
     if (!prev) throw new FirestoreError(5, `NOT_FOUND: ${this.path}`)
     c.set(this.id, { ...prev, ...structuredClone(clean(data)) })
   }
   writeCreate(data: Data) {
+    this.store.writeCount++
     const c = this.store.col(this.collection)
     if (c.has(this.id)) throw new FirestoreError(6, `ALREADY_EXISTS: ${this.path}`)
     c.set(this.id, structuredClone(clean(data)))
   }
-  writeDelete() { this.store.col(this.collection).delete(this.id) }
+  writeDelete() { this.store.writeCount++; this.store.col(this.collection).delete(this.id) }
   async set(data: Data, opts?: { merge?: boolean }) { this.writeSet(data, opts) }
   async update(data: Data) { this.writeUpdate(data) }
   async create(data: Data) { this.writeCreate(data) }
@@ -221,6 +225,8 @@ export class MemoryFirestore {
   }
   /** Document reads performed so far (Firestore billing semantics). */
   get readCount() { return this.store.readCount }
+  /** Document writes performed so far (set/update/create/delete, each billed as one write). */
+  get writeCount() { return this.store.writeCount }
   /** Drops every collection (tests only). */
   clear() { this.store.collections.clear() }
   settings() {}

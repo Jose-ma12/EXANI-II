@@ -33,6 +33,8 @@ const guestLink = computed(() => route.name === 'login'
 
 async function logout() {
   menuOpen.value = false
+  // Queued exam answers are sent while the session is still valid
+  await exam.flushAnswers()
   exam.clearForLogout()
   await auth.logout()
   await router.push({ name: 'login' })

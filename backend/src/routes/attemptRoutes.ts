@@ -2,9 +2,9 @@ import { Router } from 'express'
 import { randomUUID } from 'node:crypto'
 import { COL, col, type AttemptDoc, type OptionLabel } from '../db/collections.js'
 import { db } from '../db/firebase.js'
-import { createAttemptSchema, saveAnswerSchema } from '../schemas/examSchemas.js'
+import { createAttemptSchema, saveAnswerSchema, saveAnswersBatchSchema, submitAttemptSchema, type AnswerBatchEntry } from '../schemas/examSchemas.js'
 import { buildAttemptQuestions, buildRetryQuestions, validateModuleSelection, type BuiltQuestion } from '../services/examBuilder.js'
-import { getBank } from '../services/bank.js'
+import { getBank, type Bank } from '../services/bank.js'
 import { scoreAttempt, scoreItem } from '../services/scoring.js'
 import { requireAuth } from '../middleware/auth.js'
 import { attemptLimiter } from '../middleware/rateLimit.js'
@@ -17,6 +17,36 @@ function nowMs() { return Date.now() }
 
 const isClosed = (a: AttemptDoc) => a.status === 'completed' || a.status === 'expired'
 
+// Answers still pending on the client when time runs out arrive with the final submit; this margin covers
+// network latency and small clock drift without extending the exam in any meaningful way.
+const SUBMIT_GRACE_MS = 60_000
+
+const isPastDeadline = (a: AttemptDoc, graceMs = 0) => !!a.expires_at && nowMs() >= Number(a.expires_at) + graceMs
+
+/**
+ * Applies answer/flag changes in order (the last entry for a question wins) and returns how many items
+ * actually changed, so an unchanged batch costs no write. Unknown questions are reported, not fatal.
+ */
+function applyEntries(attempt: AttemptDoc, entries: AnswerBatchEntry[], bank: Bank) {
+  const items = new Map(attempt.items.map((i) => [i.question_id, i]))
+  const ignored: string[] = []
+  const changedIds = new Set<string>()
+  const now = nowMs()
+  for (const entry of entries) {
+    const q = bank.questionBySlug.get(entry.questionId)
+    const item = q ? items.get(q.id) : undefined
+    if (!item) { ignored.push(entry.questionId); continue }
+    const selected = entry.selectedOption !== undefined ? (entry.selectedOption ?? null) : (item.selected_option ?? null)
+    const flagged = entry.isFlagged !== undefined ? entry.isFlagged : !!item.is_flagged
+    if (selected === (item.selected_option ?? null) && flagged === !!item.is_flagged) continue
+    item.selected_option = selected
+    item.is_flagged = flagged
+    item.updated_at = now
+    changedIds.add(item.question_id)
+  }
+  return { changed: changedIds.size, ignored }
+}
+
 async function getAttemptRow(id: string) {
   const snap = await col(COL.attempts).doc(id).get()
   return snap.exists ? (snap.data() as AttemptDoc) : undefined
@@ -28,7 +58,7 @@ function ensureOwner(attempt: AttemptDoc | undefined, userId: number): attempt i
 
 async function maybeExpireAttempt(attempt: AttemptDoc | undefined) {
   if (!attempt) return attempt
-  if ((attempt.status === 'in_progress' || attempt.status === 'paused') && attempt.expires_at && nowMs() >= Number(attempt.expires_at)) {
+  if ((attempt.status === 'in_progress' || attempt.status === 'paused') && isPastDeadline(attempt)) {
     return finalizeAttempt(attempt.id, 'expired')
   }
   return attempt
@@ -100,8 +130,9 @@ async function buildAttemptResponse(attempt: AttemptDoc, options: { includeRepor
   return response
 }
 
-// Transaction so two concurrent submits/expirations of the same attempt score it only once
-async function finalizeAttempt(attemptId: string, status: 'completed' | 'expired') {
+// Transaction so two concurrent submits/expirations of the same attempt score it only once.
+// `pending` are the client's last unsaved answers: applied before scoring, in the same single write.
+async function finalizeAttempt(attemptId: string, status: 'completed' | 'expired', pending?: AnswerBatchEntry[]) {
   const bank = await getBank()
   return db.runTransaction(async (tx) => {
     const ref = col(COL.attempts).doc(attemptId)
@@ -109,6 +140,7 @@ async function finalizeAttempt(attemptId: string, status: 'completed' | 'expired
     if (!snap.exists) throw new Error('Intento no encontrado')
     const attempt = snap.data() as AttemptDoc
     if (isClosed(attempt)) return attempt
+    if (pending?.length && !isPastDeadline(attempt, SUBMIT_GRACE_MS)) applyEntries(attempt, pending, bank)
     const result = scoreAttempt(attempt, bank)
     const patch = {
       status,
@@ -122,7 +154,7 @@ async function finalizeAttempt(attemptId: string, status: 'completed' | 'expired
     }
     // Light summary for teacher dashboards, so they never need to re-score attempts
     const summary = summarizeAttempt({ ...attempt, ...patch } as AttemptDoc, bank)
-    tx.update(ref, { ...patch, summary })
+    tx.update(ref, { ...patch, items: attempt.items, summary })
     return { ...attempt, ...patch, summary } as AttemptDoc
   }).then((closed) => {
     if (closed.user_id !== null) invalidateUserAttempts(closed.user_id)
@@ -285,10 +317,41 @@ attemptRoutes.patch('/attempts/:id/answers/:questionId', async (req, res) => {
   res.json({ ok: true, questionId: req.params.questionId, selectedOption: result.item.selected_option, isFlagged: !!result.item.is_flagged })
 })
 
+/*
+ * Batched autosave: the client queues answer/flag changes and sends them together (every ~25 s, on section
+ * changes, before finishing, when the tab is hidden). One transaction = 1 read + at most 1 write, instead of
+ * 2 reads + 1 write per click with the single-answer endpoint above (kept for compatibility).
+ */
+attemptRoutes.put('/attempts/:id/answers/batch', async (req, res) => {
+  const parsed = saveAnswersBatchSchema.safeParse(req.body)
+  if (!parsed.success) return res.status(400).json({ error: 'Payload inválido', details: parsed.error.flatten() })
+  const bank = await getBank()
+  const userId = req.user!.id
+  const result = await db.runTransaction(async (tx) => {
+    const ref = col(COL.attempts).doc(req.params.id)
+    const snap = await tx.get(ref)
+    const current = snap.exists ? (snap.data() as AttemptDoc) : undefined
+    if (!ensureOwner(current, userId)) return { notFound: true as const }
+    if (isClosed(current)) return { closed: true as const }
+    if (isPastDeadline(current)) return { expired: true as const }
+    const applied = applyEntries(current, parsed.data.answers, bank)
+    if (applied.changed > 0) tx.update(ref, { items: current.items })
+    return applied
+  })
+  if ('notFound' in result) return res.status(404).json({ error: 'Intento no encontrado' })
+  if ('expired' in result) await finalizeAttempt(req.params.id, 'expired')
+  if ('closed' in result || 'expired' in result) return res.status(409).json({ error: 'El intento ya está cerrado o expirado.' })
+  res.json({ ok: true, saved: parsed.data.answers.length - result.ignored.length, changed: result.changed, ignored: result.ignored })
+})
+
 attemptRoutes.post('/attempts/:id/submit', async (req, res) => {
-  const attempt = await maybeExpireAttempt(await getAttemptRow(req.params.id))
+  const parsed = submitAttemptSchema.safeParse(req.body ?? {})
+  if (!parsed.success) return res.status(400).json({ error: 'Payload inválido', details: parsed.error.flatten() })
+  const attempt = await getAttemptRow(req.params.id)
   if (!ensureOwner(attempt, req.user!.id)) return res.status(404).json({ error: 'Intento no encontrado' })
-  const closed = isClosed(attempt) ? attempt : await finalizeAttempt(attempt.id, 'completed')
+  const closed = isClosed(attempt)
+    ? attempt
+    : await finalizeAttempt(attempt.id, isPastDeadline(attempt) ? 'expired' : 'completed', parsed.data.answers)
   const response = await buildAttemptResponse(closed, { includeReport: true })
   res.json({ ok: true, ...response })
 })

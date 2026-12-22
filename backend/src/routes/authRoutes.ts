@@ -4,7 +4,7 @@ import { COL, col, commitInBatches, nowIso, type UserDoc } from '../db/collectio
 import { env } from '../config/env.js'
 import { createSessionToken, hashPassword, normalizeEmail, sha256, verifyPassword } from '../utils/auth.js'
 import { attachUser, clearSessionCookieOptions, forgetSession, invalidateSessionCache, requireAuth, sessionCookieOptions } from '../middleware/auth.js'
-import { authLimiter } from '../middleware/rateLimit.js'
+import { accountLimiter, authLimiter, credentialLimiter, registerLimiter } from '../middleware/rateLimit.js'
 import { createUser, EmailTakenError, getUserByEmail, getUserById, invalidateUserBasic } from '../services/users.js'
 
 export const authRoutes = Router()
@@ -67,7 +67,7 @@ async function revokeAllSessions(userId: number) {
 
 authRoutes.use('/auth', authLimiter)
 
-authRoutes.post('/auth/register', async (req, res) => {
+authRoutes.post('/auth/register', registerLimiter, credentialLimiter, async (req, res) => {
   const input = registerSchema.parse(req.body)
   const email = normalizeEmail(input.email)
   try {
@@ -87,7 +87,7 @@ authRoutes.post('/auth/register', async (req, res) => {
   }
 })
 
-authRoutes.post('/auth/login', async (req, res) => {
+authRoutes.post('/auth/login', credentialLimiter, accountLimiter, async (req, res) => {
   const input = loginSchema.parse(req.body)
   const user = await getUserByEmail(input.email)
   const ok = user ? await verifyPassword(input.password, user.password_hash) : false
@@ -135,7 +135,7 @@ authRoutes.patch('/auth/profile', attachUser, requireAuth, async (req, res) => {
   return res.json({ user: publicUser(updated) })
 })
 
-authRoutes.patch('/auth/password', attachUser, requireAuth, async (req, res) => {
+authRoutes.patch('/auth/password', attachUser, requireAuth, credentialLimiter, async (req, res) => {
   const input = passwordSchema.parse(req.body)
   const user = await getUserById(req.user!.id)
   if (!user) return res.status(401).json({ error: 'No autenticado.' })

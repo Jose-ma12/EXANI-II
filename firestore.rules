@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// EXANI-II: the browser never talks to Firestore directly. Only the Express backend reads and writes,
+// through firebase-admin with a service account, which bypasses these rules. Any client SDK access is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

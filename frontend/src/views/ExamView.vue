@@ -93,12 +93,26 @@ onMounted(() => {
   }
   startTimer()
   window.addEventListener('keydown', handleKeydown)
+  document.addEventListener('visibilitychange', onVisibilityChange)
+  window.addEventListener('pagehide', flushOnExit)
 })
 
 onBeforeUnmount(() => {
   stopTimer()
   window.removeEventListener('keydown', handleKeydown)
+  document.removeEventListener('visibilitychange', onVisibilityChange)
+  window.removeEventListener('pagehide', flushOnExit)
+  void store.flushAnswers()
 })
+
+// Hidden tab or closing page: send the queued answers with keepalive so the request survives the unload
+function flushOnExit() {
+  void store.flushAnswers({ keepalive: true })
+}
+
+function onVisibilityChange() {
+  if (document.visibilityState === 'hidden') flushOnExit()
+}
 
 watch(
   () => store.attempt?.status,
@@ -147,6 +161,7 @@ function onInterrupt() {
 
 function requestFinish() {
   showConfirmFinish.value = true
+  void store.flushAnswers()
 }
 
 async function confirmFinish() {
