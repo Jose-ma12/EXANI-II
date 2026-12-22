@@ -1,4 +1,4 @@
-import { coverageTable, loadQuestionBank, QUESTIONS_DIR } from '../db/questionBank.js'
+import { coverageTable, loadQuestionBank, longestCorrectReport, LONGEST_CORRECT_WARN_RATIO, QUESTIONS_DIR } from '../db/questionBank.js'
 
 /*
  * Validates every JSON file of backend/src/db/questions/ with the real Zod schemas and prints the coverage
@@ -42,6 +42,20 @@ async function main() {
   console.log(`Total: ${rows.length} áreas/módulos, ${rows.length - missing.length} OK, ${missing.length} FALTANTE.`)
 
   if (dryRun) {
+    // Informative only: a high share never blocks the upload and no JSON file is modified
+    const longest = longestCorrectReport(bank.questions)
+    console.log(`\nOpción correcta estrictamente más larga (aviso si supera el ${LONGEST_CORRECT_WARN_RATIO * 100} % del área):`)
+    console.log(`${pad('Área / módulo', 44)} ${pad('Reactivos', 10)} ${pad('Más larga', 10)} %`)
+    console.log('-'.repeat(72))
+    for (const r of longest) {
+      const pct = `${(r.ratio * 100).toFixed(1)} %`
+      console.log(`${pad(r.name, 44)} ${pad(r.total, 10)} ${pad(r.count, 10)} ${pct}${r.warn ? '  ⚠ ADVERTENCIA' : ''}`)
+      if (r.slugs.length) console.log(`    ${r.slugs.join(', ')}`)
+    }
+    const flagged = longest.filter((r) => r.warn)
+    if (flagged.length) {
+      console.warn(`\nAdvertencia: en ${flagged.length} área(s) la correcta es la más larga en más del ${LONGEST_CORRECT_WARN_RATIO * 100} % de los reactivos: ${flagged.map((r) => r.areaSlug).join(', ')}.`)
+    }
     console.log('\n--dry-run: no se escribió nada en Firestore.')
     return
   }
