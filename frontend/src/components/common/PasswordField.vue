@@ -36,7 +36,7 @@ function trackCaps(e: KeyboardEvent | MouseEvent) {
         class="w-full rounded-lg border bg-white py-2.5 pl-3 pr-11 text-sm text-slate-900 outline-none transition focus:ring-2 dark:bg-slate-950 dark:text-slate-100"
         :class="invalid
           ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-100 dark:border-rose-700 dark:focus:ring-rose-900/40'
-          : 'border-slate-300 focus:border-teal-500 focus:ring-teal-100 dark:border-slate-700 dark:focus:ring-teal-900/40'"
+          : 'border-border-subtle focus:border-brand-500 focus:ring-brand-100 dark:border-border-subtle dark:focus:ring-brand-900/40'"
         @keydown="trackCaps"
         @keyup="trackCaps"
         @mousedown="trackCaps"
@@ -44,7 +44,7 @@ function trackCaps(e: KeyboardEvent | MouseEvent) {
       />
       <button
         type="button"
-        class="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-lg text-slate-500 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-teal-600 dark:text-slate-400 dark:hover:text-slate-100"
+        class="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-lg text-slate-500 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-brand-600 dark:text-slate-400 dark:hover:text-slate-100"
         :aria-label="visible ? 'Ocultar contraseña' : 'Mostrar contraseña'"
         :aria-pressed="visible"
         @click="visible = !visible"

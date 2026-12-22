@@ -31,6 +31,6 @@ export const MODE_LABELS: Record<string, string> = { full: 'Simulacro', practice
 export function scoreTone(p: number | null | undefined) {
   if (p === null || p === undefined) return 'bg-slate-300 dark:bg-slate-600'
   if (p >= 80) return 'bg-emerald-600'
-  if (p >= 60) return 'bg-teal-600'
+  if (p >= 60) return 'bg-brand-600'
   return 'bg-amber-500'
 }

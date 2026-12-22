@@ -56,16 +56,16 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
+  <header class="sticky top-0 z-40 border-b border-border-subtle bg-surface">
     <div class="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
       <div class="flex items-center gap-6">
         <RouterLink :to="auth.isAuthenticated ? '/' : { name: 'login' }" class="flex items-center gap-3">
-          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-700 text-white">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-700 text-on-primary">
             <GraduationCap class="h-5 w-5" />
           </div>
           <div class="hidden leading-tight sm:block">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">Práctica EXANI-II</p>
-            <p class="text-sm font-bold text-slate-900 dark:text-slate-100">Simulador</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400">Práctica EXANI-II</p>
+            <p class="text-sm font-bold text-text-primary dark:text-text-primary">Simulador</p>
           </div>
         </RouterLink>
         <nav v-if="auth.isAuthenticated && !isExamActive" class="hidden items-center gap-5 md:flex" aria-label="Principal">
@@ -84,25 +84,25 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
         <div v-else-if="auth.isAuthenticated" ref="menuRoot" class="relative">
           <button
             type="button"
-            class="flex items-center gap-2 rounded-xl border border-slate-200 py-1 pl-1 pr-2 text-left hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+            class="flex items-center gap-2 rounded-xl border border-border-subtle py-1 pl-1 pr-2 text-left hover:bg-slate-50 dark:border-border-subtle dark:hover:bg-slate-800"
             aria-haspopup="menu"
             :aria-expanded="menuOpen"
             @click="menuOpen = !menuOpen"
           >
             <span class="avatar">{{ initials }}</span>
             <span class="hidden max-w-[160px] leading-tight sm:block">
-              <span class="block truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{{ auth.user?.name }}</span>
-              <span class="block text-[11px] text-slate-500 dark:text-slate-400">{{ roleLabel(auth.user?.role) }}</span>
+              <span class="block truncate text-sm font-semibold text-text-primary dark:text-text-primary">{{ auth.user?.name }}</span>
+              <span class="block text-[11px] text-slate-500 dark:text-text-secondary">{{ roleLabel(auth.user?.role) }}</span>
             </span>
             <ChevronDown class="h-4 w-4 text-slate-500 transition" :class="menuOpen ? 'rotate-180' : ''" />
           </button>
 
-          <div v-if="menuOpen" role="menu" class="absolute right-0 mt-2 w-64 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900">
-            <div class="flex items-center gap-3 border-b border-slate-100 px-4 py-3 dark:border-slate-800">
+          <div v-if="menuOpen" role="menu" class="absolute right-0 mt-2 w-64 overflow-hidden rounded-xl border border-border-subtle bg-white shadow-lg dark:border-border-subtle dark:bg-surface">
+            <div class="flex items-center gap-3 border-b border-slate-100 px-4 py-3 dark:border-border-subtle">
               <span class="avatar">{{ initials }}</span>
               <div class="min-w-0">
-                <p class="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{{ auth.user?.name }}</p>
-                <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ auth.user?.email }} · {{ roleLabel(auth.user?.role) }}</p>
+                <p class="truncate text-sm font-semibold text-text-primary dark:text-text-primary">{{ auth.user?.name }}</p>
+                <p class="truncate text-xs text-slate-500 dark:text-text-secondary">{{ auth.user?.email }} · {{ roleLabel(auth.user?.role) }}</p>
               </div>
             </div>
             <div class="py-1">
@@ -111,12 +111,12 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
           </div>
         </div>
 
-        <RouterLink v-else :to="guestLink.to" class="whitespace-nowrap rounded-lg bg-teal-700 px-3 py-2 text-sm font-semibold text-white hover:bg-teal-800">{{ guestLink.label }}</RouterLink>
+        <RouterLink v-else :to="guestLink.to" class="whitespace-nowrap rounded-lg bg-brand-700 px-3 py-2 text-sm font-semibold text-on-primary hover:bg-brand-800">{{ guestLink.label }}</RouterLink>
       </div>
     </div>
 
     <!-- Móvil: los enlaces principales siguen visibles en una segunda fila -->
-    <nav v-if="auth.isAuthenticated && !isExamActive" class="border-t border-slate-100 px-4 dark:border-slate-800 md:hidden" aria-label="Principal (móvil)">
+    <nav v-if="auth.isAuthenticated && !isExamActive" class="border-t border-slate-100 px-4 dark:border-border-subtle md:hidden" aria-label="Principal (móvil)">
       <div class="mx-auto flex max-w-[1320px] gap-5 overflow-x-auto">
         <RouterLink v-for="l in links" :key="l.to" :to="l.to" class="nav-link whitespace-nowrap py-2" :exact-active-class="l.exact ? 'nav-link-active' : ''" :active-class="l.exact ? '' : 'nav-link-active'">{{ l.label }}</RouterLink>
       </div>
@@ -127,9 +127,9 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
 <style scoped>
 @reference "../../style.css";
 /* Discreet text links: they must not compete with the solid action button */
-.nav-link { @apply border-b-2 border-transparent py-1 text-sm font-medium text-slate-600 transition hover:text-slate-900 dark:text-slate-300 dark:hover:text-white; }
-.nav-link-active { @apply border-teal-600 text-slate-900 dark:border-teal-400 dark:text-white; }
-.icon-btn { @apply inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700; }
-.avatar { @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-xs font-bold text-white dark:bg-teal-600; }
-.menu-item { @apply flex items-center gap-2.5 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800; }
+.nav-link { @apply border-b-2 border-transparent py-1 text-sm font-medium text-text-secondary transition hover:text-text-primary dark:text-slate-300 dark:hover:text-on-primary; }
+.nav-link-active { @apply border-brand-600 text-text-primary dark:border-brand-400 dark:text-on-primary; }
+.icon-btn { @apply inline-flex items-center justify-center rounded-lg border border-border-subtle bg-white p-2 text-text-secondary hover:bg-slate-50 dark:border-border-subtle dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700; }
+.avatar { @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-700 text-xs font-bold text-on-primary dark:bg-brand-600; }
+.menu-item { @apply flex items-center gap-2.5 px-4 py-2 text-sm text-text-secondary hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800; }
 </style>

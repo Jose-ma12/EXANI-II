@@ -69,14 +69,14 @@ function newSimulation() {
 
 <template>
   <div v-if="result && attempt" class="min-h-screen bg-slate-100 dark:bg-slate-950">
-    <header class="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+    <header class="border-b border-border-subtle bg-white dark:border-border-subtle dark:bg-surface">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">Simulador EXANI-II</p>
-          <h1 class="text-xl font-bold text-slate-900 dark:text-slate-100">Reporte individual de resultados</h1>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400">Simulador EXANI-II</p>
+          <h1 class="text-xl font-bold text-text-primary dark:text-text-primary">Reporte individual de resultados</h1>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" @click="newSimulation">
+          <button type="button" class="inline-flex items-center gap-2 rounded-lg border border-border-subtle bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-app dark:border-border-subtle dark:bg-slate-800 dark:text-slate-200" @click="newSimulation">
             <Home class="h-4 w-4" /> Inicio
           </button>
         </div>
@@ -85,15 +85,15 @@ function newSimulation() {
 
     <main class="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
       <!-- Header info -->
-      <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <section class="rounded-2xl border border-border-subtle bg-white p-5 shadow-sm dark:border-border-subtle dark:bg-surface">
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Datos del intento</h2>
+            <h2 class="text-lg font-semibold text-text-primary dark:text-text-primary">Datos del intento</h2>
             <dl class="mt-3 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
-              <div><dt class="text-slate-500 dark:text-slate-400">Folio</dt><dd class="font-mono font-medium text-slate-900 dark:text-slate-100">{{ attempt.access.folio }}</dd></div>
-              <div><dt class="text-slate-500 dark:text-slate-400">Nombre</dt><dd class="font-medium text-slate-900 dark:text-slate-100">{{ attempt.access.nombre || 'Sustentante' }}</dd></div>
-              <div><dt class="text-slate-500 dark:text-slate-400">Fecha</dt><dd class="text-slate-900 dark:text-slate-100">{{ formatDate(result.finishedAt) }}</dd></div>
-              <div><dt class="text-slate-500 dark:text-slate-400">Modo</dt><dd class="text-slate-900 dark:text-slate-100">{{ result.mode === 'simulacro' ? 'Simulacro completo' : 'Práctica por área/módulo' }}</dd></div>
+              <div><dt class="text-slate-500 dark:text-text-secondary">Folio</dt><dd class="font-mono font-medium text-text-primary dark:text-text-primary">{{ attempt.access.folio }}</dd></div>
+              <div><dt class="text-slate-500 dark:text-text-secondary">Nombre</dt><dd class="font-medium text-text-primary dark:text-text-primary">{{ attempt.access.nombre || 'Sustentante' }}</dd></div>
+              <div><dt class="text-slate-500 dark:text-text-secondary">Fecha</dt><dd class="text-text-primary dark:text-text-primary">{{ formatDate(result.finishedAt) }}</dd></div>
+              <div><dt class="text-slate-500 dark:text-text-secondary">Modo</dt><dd class="text-text-primary dark:text-text-primary">{{ result.mode === 'simulacro' ? 'Simulacro completo' : 'Práctica por área/módulo' }}</dd></div>
             </dl>
           </div>
           <div class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-200 max-w-md">
@@ -105,29 +105,29 @@ function newSimulation() {
 
       <!-- Global score -->
       <section class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div class="rounded-2xl border border-border-subtle bg-white p-6 shadow-sm dark:border-border-subtle dark:bg-surface">
           <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200">
-            <BarChart3 class="h-5 w-5 text-teal-700 dark:text-teal-400" />
-            <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Puntaje global estimado</h2>
+            <BarChart3 class="h-5 w-5 text-brand-700 dark:text-brand-400" />
+            <h2 class="text-lg font-semibold text-text-primary dark:text-text-primary">Puntaje global estimado</h2>
           </div>
           <div class="mt-6 flex items-end gap-3">
-            <p class="text-5xl font-bold tracking-tight text-teal-700 dark:text-teal-400">{{ result.estimatedScore }}</p>
-            <p class="mb-1 text-sm text-slate-500 dark:text-slate-400">/ 1,300</p>
+            <p class="text-5xl font-bold tracking-tight text-brand-700 dark:text-brand-400">{{ result.estimatedScore }}</p>
+            <p class="mb-1 text-sm text-slate-500 dark:text-text-secondary">/ 1,300</p>
           </div>
           <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
             {{ result.totalCorrect }} aciertos de {{ result.totalEvaluable }} reactivos evaluables ({{ result.globalPercent.toFixed(1) }}%).
           </p>
 
           <div class="mt-6">
-            <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex justify-between text-xs text-slate-500 dark:text-text-secondary">
               <span>700</span><span>1,000</span><span>1,300</span>
             </div>
             <div class="mt-2 h-3 rounded-full bg-slate-200 dark:bg-slate-800">
-              <div class="relative h-3 rounded-full bg-gradient-to-r from-teal-600 to-teal-400" :style="{ width: `${Math.max(0, Math.min(100, scorePosition))}%` }">
-                <span class="absolute -right-1 -top-1 h-5 w-5 rounded-full border-2 border-white bg-teal-700 shadow dark:border-slate-900"></span>
+              <div class="relative h-3 rounded-full bg-gradient-to-r from-brand-600 to-brand-400" :style="{ width: `${Math.max(0, Math.min(100, scorePosition))}%` }">
+                <span class="absolute -right-1 -top-1 h-5 w-5 rounded-full border-2 border-white bg-brand-700 shadow dark:border-border-subtle"></span>
               </div>
             </div>
-            <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">Referencia visual en la escala 700–1,300 (no oficial).</p>
+            <p class="mt-3 text-xs text-slate-500 dark:text-text-secondary">Referencia visual en la escala 700–1,300 (no oficial).</p>
           </div>
 
           <div class="mt-6 grid grid-cols-3 gap-3 text-center">
@@ -141,27 +141,27 @@ function newSimulation() {
             </div>
             <div class="rounded-lg bg-slate-100 px-3 py-3 dark:bg-slate-800">
               <p class="text-2xl font-bold text-slate-700 dark:text-slate-200">{{ result.questions.filter(q => q.question.areaKind !== 'diagnostico' && q.selected === null).length }}</p>
-              <p class="text-xs text-slate-600 dark:text-slate-400">Sin responder</p>
+              <p class="text-xs text-slate-600 dark:text-text-secondary">Sin responder</p>
             </div>
           </div>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Puntaje por área</h2>
+        <div class="rounded-2xl border border-border-subtle bg-white p-6 shadow-sm dark:border-border-subtle dark:bg-surface">
+          <h2 class="text-lg font-semibold text-text-primary dark:text-text-primary">Puntaje por área</h2>
           <div class="mt-4 space-y-5">
             <div v-for="area in result.areaScores" :key="area.areaId">
               <div class="flex items-center justify-between gap-3 text-sm">
-                <p class="font-medium text-slate-800 dark:text-slate-100">{{ area.areaName }}</p>
-                <p class="text-slate-600 dark:text-slate-300"><span class="font-semibold text-slate-900 dark:text-slate-100">{{ area.correct }}/{{ area.total }}</span> ({{ area.percent.toFixed(0) }}%)</p>
+                <p class="font-medium text-slate-800 dark:text-text-primary">{{ area.areaName }}</p>
+                <p class="text-slate-600 dark:text-slate-300"><span class="font-semibold text-text-primary dark:text-text-primary">{{ area.correct }}/{{ area.total }}</span> ({{ area.percent.toFixed(0) }}%)</p>
               </div>
               <div class="mt-2 h-2.5 rounded-full bg-slate-200 dark:bg-slate-800">
-                <div class="h-2.5 rounded-full bg-teal-600 dark:bg-teal-500" :style="{ width: `${area.percent}%` }"></div>
+                <div class="h-2.5 rounded-full bg-brand-600 dark:bg-brand-500" :style="{ width: `${area.percent}%` }"></div>
               </div>
               <div class="mt-2 space-y-1.5 pl-1">
                 <div v-for="b in area.breakdown" :key="b.label" class="flex items-center gap-3 text-xs">
-                  <span class="w-44 shrink-0 truncate text-slate-500 dark:text-slate-400">{{ b.label }}</span>
+                  <span class="w-44 shrink-0 truncate text-slate-500 dark:text-text-secondary">{{ b.label }}</span>
                   <div class="h-1.5 flex-1 rounded-full bg-slate-100 dark:bg-slate-800">
-                    <div class="h-1.5 rounded-full bg-slate-400 dark:bg-slate-500" :style="{ width: `${b.percent}%` }"></div>
+                    <div class="h-1.5 rounded-full bg-slate-400 dark:bg-app0" :style="{ width: `${b.percent}%` }"></div>
                   </div>
                   <span class="w-14 text-right text-slate-600 dark:text-slate-300">{{ b.correct }}/{{ b.total }}</span>
                 </div>
@@ -176,39 +176,39 @@ function newSimulation() {
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p class="text-sm font-semibold uppercase tracking-wide text-orange-700 dark:text-orange-300">Diagnóstico (no suma al puntaje global)</p>
-            <h2 class="mt-1 text-lg font-semibold text-slate-900 dark:text-slate-100">Inglés · Nivel B1</h2>
+            <h2 class="mt-1 text-lg font-semibold text-text-primary dark:text-text-primary">Inglés · Nivel B1</h2>
             <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">
               Resultado: <span class="font-semibold" :class="result.englishLevel === 'Satisfactorio' ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'">{{ result.englishLevel }}</span>
               · {{ result.englishDiagnostic.correct }}/{{ result.englishDiagnostic.total }} aciertos ({{ result.englishDiagnostic.percent.toFixed(0) }}%).
             </p>
-            <p class="mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-400">
+            <p class="mt-2 max-w-3xl text-sm text-slate-600 dark:text-text-secondary">
               {{ result.englishLevel === 'Satisfactorio'
                 ? 'El desempeño en esta muestra sugiere un nivel cercano al B1 en las habilidades evaluadas (comprensión lectora y redacción indirecta). Sigue practicando para consolidarlo.'
                 : 'El desempeño en esta muestra aún no alcanza el umbral orientativo de B1. Conviene reforzar comprensión lectora y estructuras gramaticales en inglés.' }}
             </p>
           </div>
-          <div class="rounded-xl bg-white px-5 py-4 text-center shadow-sm dark:bg-slate-900">
+          <div class="rounded-xl bg-white px-5 py-4 text-center shadow-sm dark:bg-surface">
             <p class="text-3xl font-bold text-orange-700 dark:text-orange-300">{{ result.englishDiagnostic.percent.toFixed(0) }}%</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">aciertos</p>
+            <p class="text-xs text-slate-500 dark:text-text-secondary">aciertos</p>
           </div>
         </div>
       </section>
 
       <!-- Actions -->
       <section class="flex flex-wrap items-center gap-3">
-        <button type="button" class="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800" @click="newSimulation">
+        <button type="button" class="inline-flex items-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-sm font-semibold text-on-primary hover:bg-brand-800" @click="newSimulation">
           <RefreshCcw class="h-4 w-4" /> Nuevo simulacro
         </button>
-        <button type="button" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" @click="retryFailed">
+        <button type="button" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-app dark:border-border-subtle dark:bg-slate-800 dark:text-slate-200" @click="retryFailed">
           <RotateCcw class="h-4 w-4" /> Repetir solo falladas
         </button>
       </section>
 
       <!-- Review -->
-      <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <section class="rounded-2xl border border-border-subtle bg-white p-5 shadow-sm dark:border-border-subtle dark:bg-surface">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Revisión por reactivo</h2>
+            <h2 class="text-lg font-semibold text-text-primary dark:text-text-primary">Revisión por reactivo</h2>
             <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Revisa tu respuesta, la correcta y la justificación de cada opción.</p>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -220,11 +220,11 @@ function newSimulation() {
         </div>
 
         <div class="mt-5 space-y-4">
-          <article v-for="(item, idx) in filteredQuestions" :key="item.question.id" class="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+          <article v-for="(item, idx) in filteredQuestions" :key="item.question.id" class="rounded-xl border border-border-subtle p-4 dark:border-border-subtle">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{{ item.question.areaName }} · {{ item.question.topic }}</p>
-                <p class="mt-1 text-sm font-medium text-slate-900 dark:text-slate-100">Reactivo {{ idx + 1 }}</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-text-secondary">{{ item.question.areaName }} · {{ item.question.topic }}</p>
+                <p class="mt-1 text-sm font-medium text-text-primary dark:text-text-primary">Reactivo {{ idx + 1 }}</p>
               </div>
               <div class="flex items-center gap-2">
                 <button type="button" class="text-xs font-medium text-slate-600 underline-offset-2 hover:underline dark:text-slate-300" @click="reportQuestionId = item.question.id">Reportar</button>
@@ -234,11 +234,11 @@ function newSimulation() {
               </div>
             </div>
 
-            <MathText :text="item.question.prompt" class="mt-3 text-sm text-slate-800 dark:text-slate-100" />
+            <MathText :text="item.question.prompt" class="mt-3 text-sm text-slate-800 dark:text-text-primary" />
 
             <div class="mt-4 grid gap-3 sm:grid-cols-2">
-              <div class="rounded-lg bg-slate-50 px-3 py-3 text-sm dark:bg-slate-800/60">
-                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Tu respuesta</p>
+              <div class="rounded-lg bg-app px-3 py-3 text-sm dark:bg-slate-800/60">
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-text-secondary">Tu respuesta</p>
                 <p class="mt-1 font-medium" :class="item.isCorrect ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'">
                   {{ item.selected ?? 'Sin responder' }}
                 </p>
@@ -250,13 +250,13 @@ function newSimulation() {
             </div>
 
             <div class="mt-4 space-y-2">
-              <div v-for="opt in item.question.options" :key="opt.id" class="rounded-lg border px-3 py-3 text-sm" :class="opt.id === item.correctOption ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-900/60 dark:bg-emerald-950/10' : (opt.id === item.selected ? 'border-rose-200 bg-rose-50/70 dark:border-rose-900/60 dark:bg-rose-950/10' : 'border-slate-200 dark:border-slate-700')">
+              <div v-for="opt in item.question.options" :key="opt.id" class="rounded-lg border px-3 py-3 text-sm" :class="opt.id === item.correctOption ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-900/60 dark:bg-emerald-950/10' : (opt.id === item.selected ? 'border-rose-200 bg-rose-50/70 dark:border-rose-900/60 dark:bg-rose-950/10' : 'border-border-subtle dark:border-border-subtle')">
                 <div class="flex items-start gap-2">
                   <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">{{ opt.id }}</span>
                   <div class="min-w-0 flex-1">
-                    <MathText :text="opt.text" class="text-slate-800 dark:text-slate-100" />
-                    <p class="mt-2 text-xs text-slate-600 dark:text-slate-400">
-                      <span class="font-semibold" :class="opt.id === item.correctOption ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-600 dark:text-slate-400'">
+                    <MathText :text="opt.text" class="text-slate-800 dark:text-text-primary" />
+                    <p class="mt-2 text-xs text-slate-600 dark:text-text-secondary">
+                      <span class="font-semibold" :class="opt.id === item.correctOption ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-600 dark:text-text-secondary'">
                         {{ opt.id === item.correctOption ? 'Correcta:' : 'Por qué no:' }}
                       </span>
                       <span class="ml-1">{{ item.explanations[opt.id] }}</span>
@@ -269,7 +269,7 @@ function newSimulation() {
             </div>
           </article>
 
-          <div v-if="filteredQuestions.length === 0" class="rounded-lg border border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300">
+          <div v-if="filteredQuestions.length === 0" class="rounded-lg border border-border-subtle bg-app px-4 py-8 text-center text-sm text-slate-600 dark:border-border-subtle dark:bg-slate-800/50 dark:text-slate-300">
             No hay reactivos para este filtro.
           </div>
         </div>
@@ -282,7 +282,7 @@ function newSimulation() {
     <div class="text-center">
       <FileText class="mx-auto h-10 w-10 text-slate-400" />
       <p class="mt-3 text-slate-700 dark:text-slate-200">No hay resultados para mostrar.</p>
-      <button type="button" class="mt-4 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800" @click="newSimulation">Ir al inicio</button>
+      <button type="button" class="mt-4 rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-on-primary hover:bg-brand-800" @click="newSimulation">Ir al inicio</button>
     </div>
   </div>
 </template>
@@ -290,9 +290,9 @@ function newSimulation() {
 <style scoped>
 @reference "../style.css";
 .filter-btn {
-  @apply rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200;
+  @apply rounded-lg border border-border-subtle bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-app dark:border-border-subtle dark:bg-slate-800 dark:text-slate-200;
 }
 .filter-btn-active {
-  @apply border-teal-600 bg-teal-50 text-teal-800 dark:border-teal-500 dark:bg-teal-950/30 dark:text-teal-300;
+  @apply border-brand-600 bg-brand-50 text-brand-800 dark:border-brand-500 dark:bg-brand-950/30 dark:text-brand-300;
 }
 </style>

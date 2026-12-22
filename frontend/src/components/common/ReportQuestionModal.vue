@@ -64,7 +64,7 @@ async function submit() {
       </div>
       <div class="mt-5 flex justify-end gap-2">
         <button class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800" @click="emit('close')">Cancelar</button>
-        <button :disabled="sending" class="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-60" @click="submit">
+        <button :disabled="sending" class="rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-on-primary hover:bg-brand-800 disabled:opacity-60" @click="submit">
           {{ sending ? 'Enviando...' : 'Enviar reporte' }}
         </button>
       </div>

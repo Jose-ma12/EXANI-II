@@ -89,9 +89,9 @@ async function removeNote(note: TeacherNote) {
     <aside class="h-full w-full max-w-2xl overflow-y-auto border-l border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
       <header class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200 bg-white/95 p-5 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
         <div class="min-w-0">
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">Avance del alumno</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400">Avance del alumno</p>
           <h2 class="mt-1 truncate text-lg font-bold text-slate-900 dark:text-slate-100">{{ record?.student.name ?? 'Cargando…' }}</h2>
-          <p v-if="record" class="text-xs text-slate-500 dark:text-slate-400">{{ record.student.email }} · en el grupo desde {{ fmtDate(record.student.joinedAt) }}</p>
+          <p v-if="record" class="text-xs text-slate-500 dark:text-text-secondary">{{ record.student.email }} · en el grupo desde {{ fmtDate(record.student.joinedAt) }}</p>
         </div>
         <div class="flex shrink-0 items-center gap-2">
           <button type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800" :disabled="exporting || !record" @click="downloadReport"><Download class="h-4 w-4" />{{ exporting ? 'Generando…' : 'Descargar reporte' }}</button>
@@ -103,7 +103,7 @@ async function removeNote(note: TeacherNote) {
       <div v-else-if="record" class="space-y-5 p-5">
         <section class="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div class="card p-3"><p class="text-[11px] text-slate-500">Intentos finalizados</p><p class="mt-1 text-xl font-bold tabular-nums">{{ record.student.completedAttempts }}</p></div>
-          <div class="card p-3"><p class="text-[11px] text-slate-500">Promedio evaluable</p><p class="mt-1 text-xl font-bold tabular-nums" :class="record.student.lowScore ? 'text-amber-600 dark:text-amber-400' : 'text-teal-700 dark:text-teal-400'">{{ fmtPercent(record.student.avgPercent) }}</p></div>
+          <div class="card p-3"><p class="text-[11px] text-slate-500">Promedio evaluable</p><p class="mt-1 text-xl font-bold tabular-nums" :class="record.student.lowScore ? 'text-amber-600 dark:text-amber-400' : 'text-brand-700 dark:text-brand-400'">{{ fmtPercent(record.student.avgPercent) }}</p></div>
           <div class="card p-3"><p class="text-[11px] text-slate-500">Mejor resultado</p><p class="mt-1 text-xl font-bold tabular-nums">{{ fmtPercent(record.student.bestPercent) }}</p></div>
           <div class="card p-3"><p class="text-[11px] text-slate-500">Última actividad</p><p class="mt-1 text-sm font-semibold">{{ relativeDays(record.student.lastActivity) }}</p></div>
         </section>
@@ -113,8 +113,8 @@ async function removeNote(note: TeacherNote) {
           <div v-if="chart" class="mt-3">
             <svg :viewBox="`-8 -8 ${chart.w + 16} ${chart.h + 16}`" class="h-32 w-full" role="img" aria-label="Evolución del porcentaje de aciertos por intento">
               <line x1="0" :y1="chart.h * 0.4" :x2="chart.w" :y2="chart.h * 0.4" class="stroke-amber-400/60" stroke-dasharray="4 4" stroke-width="1" />
-              <polyline :points="chart.path" fill="none" class="stroke-teal-600 dark:stroke-teal-400" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-              <circle v-for="c in chart.coords" :key="c.p.attemptId" :cx="c.x" :cy="c.y" r="4" class="fill-teal-700 dark:fill-teal-300"><title>{{ fmtDate(c.p.date) }}: {{ fmtPercent(c.p.percent) }}</title></circle>
+              <polyline :points="chart.path" fill="none" class="stroke-brand-600 dark:stroke-brand-400" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+              <circle v-for="c in chart.coords" :key="c.p.attemptId" :cx="c.x" :cy="c.y" r="4" class="fill-brand-700 dark:fill-brand-300"><title>{{ fmtDate(c.p.date) }}: {{ fmtPercent(c.p.percent) }}</title></circle>
             </svg>
             <p class="text-[11px] text-slate-500">La línea punteada marca el 60 %, umbral de alerta.</p>
           </div>
@@ -134,7 +134,7 @@ async function removeNote(note: TeacherNote) {
           <ul v-if="record.attempts.length" class="mt-3 divide-y divide-slate-100 text-sm dark:divide-slate-800">
             <li v-for="a in record.attempts" :key="a.id" class="flex flex-wrap items-center justify-between gap-2 py-2">
               <div class="min-w-0">
-                <p class="font-medium">{{ MODE_LABELS[a.mode] || a.mode }} <span v-if="a.assignmentId" class="ml-1 rounded bg-teal-50 px-1.5 py-0.5 text-[10px] font-semibold text-teal-800 dark:bg-teal-950/40 dark:text-teal-300">Práctica asignada</span></p>
+                <p class="font-medium">{{ MODE_LABELS[a.mode] || a.mode }} <span v-if="a.assignmentId" class="ml-1 rounded bg-brand-50 px-1.5 py-0.5 text-[10px] font-semibold text-brand-800 dark:bg-brand-950/40 dark:text-brand-300">Práctica asignada</span></p>
                 <p class="text-xs text-slate-500">{{ fmtDate(a.submittedAt ?? a.startedAt, true) }} · {{ a.selectedModuleSlugs.join(', ') || '—' }}<template v-if="a.durationSeconds"> · {{ fmtDuration(a.durationSeconds) }}</template></p>
               </div>
               <div class="flex items-center gap-3">
@@ -162,8 +162,8 @@ async function removeNote(note: TeacherNote) {
           <form class="mt-3 space-y-2" @submit.prevent="addNote">
             <textarea v-model="noteText" rows="3" maxlength="4000" class="field" placeholder="Escribe una observación o un mensaje para el alumno"></textarea>
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200"><input v-model="noteVisible" type="checkbox" class="accent-teal-700" /> Visible para el alumno</label>
-              <button type="submit" class="rounded-lg bg-teal-700 px-3 py-2 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-60" :disabled="noteBusy || !noteText.trim()">Guardar nota</button>
+              <label class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200"><input v-model="noteVisible" type="checkbox" class="accent-brand-700" /> Visible para el alumno</label>
+              <button type="submit" class="rounded-lg bg-brand-700 px-3 py-2 text-sm font-semibold text-on-primary hover:bg-brand-800 disabled:opacity-60" :disabled="noteBusy || !noteText.trim()">Guardar nota</button>
             </div>
           </form>
           <ul v-if="record.notes.length" class="mt-4 space-y-2">
@@ -171,7 +171,7 @@ async function removeNote(note: TeacherNote) {
               <p class="whitespace-pre-line text-slate-800 dark:text-slate-200">{{ n.content }}</p>
               <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-500">
                 <span>{{ fmtDate(n.createdAt, true) }}</span>
-                <span :class="n.visibleToStudent ? 'text-teal-700 dark:text-teal-400' : ''">{{ n.visibleToStudent ? 'Visible para el alumno' : 'Privada' }}</span>
+                <span :class="n.visibleToStudent ? 'text-brand-700 dark:text-brand-400' : ''">{{ n.visibleToStudent ? 'Visible para el alumno' : 'Privada' }}</span>
                 <button type="button" class="hover:underline" @click="toggleNote(n)">{{ n.visibleToStudent ? 'Hacer privada' : 'Mostrar al alumno' }}</button>
                 <button type="button" class="text-rose-700 hover:underline dark:text-rose-300" @click="removeNote(n)">Eliminar</button>
               </div>
@@ -188,5 +188,5 @@ async function removeNote(note: TeacherNote) {
 <style scoped>
 @reference "../../style.css";
 .card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900; }
-.field { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100; }
+.field { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100; }
 </style>

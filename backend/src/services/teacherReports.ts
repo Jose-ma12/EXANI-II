@@ -238,22 +238,22 @@ function writeSheet(wb: ExcelJS.Workbook, name: string, headers: string[], value
   sheet.getRow(1).values = headers
   const header = sheet.getRow(1)
   header.height = 30
-  header.font = { bold: true, color: { argb: 'FFFFFFFF' } }
-  header.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F766E' } }
+  header.font = { bold: true, color: { argb: 'FFE9D8B5' } }
+  header.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0B1935' } }
   header.alignment = { vertical: 'middle', wrapText: true }
   header.eachCell((cell) => {
-    cell.border = { bottom: { style: 'medium', color: { argb: 'FF115E59' } } }
+    cell.border = { bottom: { style: 'medium', color: { argb: 'FFB47A19' } } }
   })
 
   values.forEach((row, index) => {
     const excelRow = sheet.getRow(index + 2)
     excelRow.values = row.map((value) => (typeof value === 'string' ? safeText(value) : value))
     if (index % 2 === 1) {
-      excelRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } }
+      excelRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8F3E6' } }
     }
     excelRow.alignment = { vertical: 'top', wrapText: true }
     excelRow.eachCell((cell) => {
-      cell.border = { bottom: { style: 'thin', color: { argb: 'FFE2E8F0' } } }
+      cell.border = { bottom: { style: 'thin', color: { argb: 'FFE9D8B5' } } }
     })
   })
 

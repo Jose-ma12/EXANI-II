@@ -77,7 +77,7 @@ async function remove(a: AssignmentWithProgress) {
   <div class="space-y-5">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <p class="text-sm text-slate-600 dark:text-slate-300">Asigna prácticas al grupo; se marcan como completadas cuando el alumno termina un intento con esa configuración.</p>
-      <button type="button" class="rounded-lg bg-teal-700 px-3 py-2 text-sm font-semibold text-white hover:bg-teal-800" @click="formOpen = !formOpen">{{ formOpen ? 'Cancelar' : 'Nueva práctica' }}</button>
+      <button type="button" class="rounded-lg bg-brand-700 px-3 py-2 text-sm font-semibold text-on-primary hover:bg-brand-800" @click="formOpen = !formOpen">{{ formOpen ? 'Cancelar' : 'Nueva práctica' }}</button>
     </div>
 
     <form v-if="formOpen" class="card space-y-4 p-5" @submit.prevent="create">
@@ -88,20 +88,20 @@ async function remove(a: AssignmentWithProgress) {
       <label class="block text-sm"><span class="mb-1 block font-medium">Indicaciones (opcional)</span><textarea v-model="form.description" rows="2" maxlength="1000" class="field"></textarea></label>
       <div class="flex flex-wrap items-center gap-4 text-sm">
         <span class="font-medium">Modo</span>
-        <label class="inline-flex items-center gap-1.5"><input v-model="form.mode" type="radio" value="practice" class="accent-teal-700" /> Práctica por área o módulo</label>
-        <label class="inline-flex items-center gap-1.5"><input v-model="form.mode" type="radio" value="full" class="accent-teal-700" /> Simulacro completo</label>
-        <label class="inline-flex items-center gap-1.5"><input v-model="form.includeEnglish" type="checkbox" class="accent-teal-700" /> Incluir inglés diagnóstico</label>
+        <label class="inline-flex items-center gap-1.5"><input v-model="form.mode" type="radio" value="practice" class="accent-brand-700" /> Práctica por área o módulo</label>
+        <label class="inline-flex items-center gap-1.5"><input v-model="form.mode" type="radio" value="full" class="accent-brand-700" /> Simulacro completo</label>
+        <label class="inline-flex items-center gap-1.5"><input v-model="form.includeEnglish" type="checkbox" class="accent-brand-700" /> Incluir inglés diagnóstico</label>
       </div>
       <div v-for="(opts, group) in groups" :key="group">
         <p class="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">{{ group }}</p>
         <div class="flex flex-wrap gap-2">
           <button v-for="o in opts" :key="o.slug" type="button" class="rounded-full border px-3 py-1 text-xs transition"
-            :class="form.slugs.includes(o.slug) ? 'border-teal-700 bg-teal-700 text-white' : 'border-slate-300 text-slate-700 hover:border-teal-600 dark:border-slate-700 dark:text-slate-200'"
+            :class="form.slugs.includes(o.slug) ? 'border-brand-700 bg-brand-700 text-on-primary' : 'border-slate-300 text-slate-700 hover:border-brand-600 dark:border-slate-700 dark:text-slate-200'"
             :aria-pressed="form.slugs.includes(o.slug)" @click="toggleSlug(o.slug)">{{ o.name }}</button>
         </div>
       </div>
       <p v-if="form.mode === 'full'" class="text-xs text-amber-700 dark:text-amber-300">Simulacro completo: elige 2 módulos específicos, Premedicina sola o los dos módulos generales juntos.</p>
-      <div class="flex justify-end"><button type="submit" class="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-60" :disabled="saving">{{ saving ? 'Guardando…' : 'Asignar al grupo' }}</button></div>
+      <div class="flex justify-end"><button type="submit" class="rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-on-primary hover:bg-brand-800 disabled:opacity-60" :disabled="saving">{{ saving ? 'Guardando…' : 'Asignar al grupo' }}</button></div>
     </form>
 
     <p v-if="loading && !items.length" class="text-sm text-slate-500">Cargando prácticas…</p>
@@ -118,12 +118,12 @@ async function remove(a: AssignmentWithProgress) {
           <p v-if="a.description" class="mt-1 text-sm text-slate-600 dark:text-slate-300">{{ a.description }}</p>
         </div>
         <div class="text-right">
-          <p class="text-lg font-bold tabular-nums text-teal-700 dark:text-teal-400">{{ a.completedCount }}/{{ a.totalStudents }}</p>
+          <p class="text-lg font-bold tabular-nums text-brand-700 dark:text-brand-400">{{ a.completedCount }}/{{ a.totalStudents }}</p>
           <p class="text-[11px] text-slate-500">completaron</p>
         </div>
       </div>
       <div class="mt-3 flex flex-wrap gap-3 text-xs">
-        <button type="button" class="font-medium text-teal-700 hover:underline dark:text-teal-400" @click="expanded = expanded === a.id ? null : a.id">{{ expanded === a.id ? 'Ocultar alumnos' : 'Ver quién la completó' }}</button>
+        <button type="button" class="font-medium text-brand-700 hover:underline dark:text-brand-400" @click="expanded = expanded === a.id ? null : a.id">{{ expanded === a.id ? 'Ocultar alumnos' : 'Ver quién la completó' }}</button>
         <button type="button" class="text-slate-600 hover:underline dark:text-slate-300" @click="toggleActive(a)">{{ a.isActive ? 'Pausar' : 'Reactivar' }}</button>
         <button type="button" class="text-rose-700 hover:underline dark:text-rose-300" @click="remove(a)">Eliminar</button>
       </div>
@@ -144,5 +144,5 @@ async function remove(a: AssignmentWithProgress) {
 <style scoped>
 @reference "../../style.css";
 .card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900; }
-.field { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100; }
+.field { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100; }
 </style>

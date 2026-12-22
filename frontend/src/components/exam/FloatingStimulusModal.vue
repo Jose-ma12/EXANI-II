@@ -31,8 +31,8 @@ const emit = defineEmits<{
       </div>
 
       <div class="min-h-0 overflow-auto px-5 py-5">
-        <div v-if="mode !== 'options' && question.passageText" class="mb-6 rounded-xl border border-teal-200 bg-teal-50/60 p-5 dark:border-teal-900/70 dark:bg-teal-950/20">
-          <p class="mb-2 text-sm font-semibold text-teal-800 dark:text-teal-300">Lectura{{ question.passageTitle ? `: ${question.passageTitle}` : '' }}</p>
+        <div v-if="mode !== 'options' && question.passageText" class="mb-6 rounded-xl border border-brand-200 bg-brand-50/60 p-5 dark:border-brand-900/70 dark:bg-brand-950/20">
+          <p class="mb-2 text-sm font-semibold text-brand-800 dark:text-brand-300">Lectura{{ question.passageTitle ? `: ${question.passageTitle}` : '' }}</p>
           <MathText :text="question.passageText" class="text-[16px] text-slate-800 dark:text-slate-100" />
         </div>
 
@@ -49,12 +49,12 @@ const emit = defineEmits<{
             type="button"
             class="flex w-full gap-3 rounded-xl border p-4 text-left transition"
             :class="selected === opt.id
-              ? 'border-teal-600 bg-teal-50 ring-1 ring-teal-600 dark:border-teal-500 dark:bg-teal-950/30'
+              ? 'border-brand-600 bg-brand-50 ring-1 ring-brand-600 dark:border-brand-500 dark:bg-brand-950/30'
               : 'border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800/70'"
             @click="allowSelect ? emit('select', opt.id) : undefined"
           >
             <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-sm font-bold"
-              :class="selected === opt.id ? 'bg-teal-700 text-white dark:bg-teal-600' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'">
+              :class="selected === opt.id ? 'bg-brand-700 text-on-primary dark:bg-brand-600' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'">
               {{ opt.id }}
             </span>
             <MathText :text="opt.text" class="pt-0.5 text-[16px] text-slate-800 dark:text-slate-100" />

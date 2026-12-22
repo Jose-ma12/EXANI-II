@@ -187,12 +187,12 @@ function handleOp(op: string) {
   @apply rounded-lg border border-slate-200 bg-white px-3 py-3 text-base font-semibold text-slate-800 transition hover:bg-slate-50 active:scale-[0.99] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700;
 }
 .calc-op {
-  @apply bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/30 dark:text-teal-300 dark:border-teal-900;
+  @apply bg-brand-50 text-brand-800 border-brand-200 dark:bg-brand-950/30 dark:text-brand-300 dark:border-brand-900;
 }
 .calc-fn {
   @apply bg-slate-50 text-slate-700 dark:bg-slate-800/80 dark:text-slate-200;
 }
 .calc-eq {
-  @apply bg-teal-700 text-white border-teal-700 hover:bg-teal-800 dark:bg-teal-600 dark:border-teal-600 dark:hover:bg-teal-500;
+  @apply bg-brand-700 text-on-primary border-brand-700 hover:bg-brand-800 dark:bg-brand-600 dark:border-brand-600 dark:hover:bg-brand-500;
 }
 </style>

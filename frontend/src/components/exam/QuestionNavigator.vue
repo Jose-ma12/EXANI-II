@@ -39,7 +39,7 @@ function statusClass(index: number) {
   const isFlagged = qid ? !!props.flagged[qid] : false
   const isAnswered = qid ? props.answers[qid] !== null && props.answers[qid] !== undefined : false
 
-  if (isCurrent) return 'bg-teal-700 text-white border-teal-700 ring-2 ring-teal-200 dark:ring-teal-900'
+  if (isCurrent) return 'bg-brand-700 text-on-primary border-brand-700 ring-2 ring-brand-200 dark:ring-brand-900'
   if (isFlagged) return 'bg-amber-100 text-amber-900 border-amber-400 dark:bg-amber-900/40 dark:text-amber-200 dark:border-amber-600'
   if (isAnswered) return 'bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-800'
   return 'bg-white text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600'

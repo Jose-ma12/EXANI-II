@@ -48,7 +48,7 @@ const emit = defineEmits<{
     <div class="mx-auto flex max-w-[1800px] flex-col gap-3 px-3 py-3 lg:px-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="min-w-0">
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">Simulador EXANI-II</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400">Simulador EXANI-II</p>
           <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600 dark:text-slate-300">
             <span class="truncate font-medium text-slate-900 dark:text-slate-100">{{ nombre }}</span>
             <span class="hidden text-slate-300 dark:text-slate-600 sm:inline">•</span>
@@ -142,7 +142,7 @@ const emit = defineEmits<{
   @apply inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700;
 }
 .btn-primary {
-  @apply border-teal-700 bg-teal-700 text-white hover:bg-teal-800 dark:border-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500;
+  @apply border-brand-700 bg-brand-700 text-on-primary hover:bg-brand-800 dark:border-brand-600 dark:bg-brand-600 dark:hover:bg-brand-500;
 }
 .btn-danger {
   @apply border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-950/70;

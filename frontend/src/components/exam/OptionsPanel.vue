@@ -54,12 +54,12 @@ const emit = defineEmits<{
           :class="[
             'flex cursor-pointer gap-3 rounded-xl border p-3 transition sm:p-4',
             selected === opt.id
-              ? 'border-teal-600 bg-teal-50 ring-1 ring-teal-600 dark:border-teal-500 dark:bg-teal-950/30 dark:ring-teal-500'
+              ? 'border-brand-600 bg-brand-50 ring-1 ring-brand-600 dark:border-brand-500 dark:bg-brand-950/30 dark:ring-brand-500'
               : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600 dark:hover:bg-slate-800/70',
           ]"
         >
           <input
-            class="mt-1 h-4 w-4 shrink-0 border-slate-300 text-teal-700 focus:ring-teal-600 dark:border-slate-600 dark:bg-slate-800"
+            class="mt-1 h-4 w-4 shrink-0 border-slate-300 text-brand-700 focus:ring-brand-600 dark:border-slate-600 dark:bg-slate-800"
             type="radio"
             :name="`q-${question.id}`"
             :value="opt.id"
@@ -72,7 +72,7 @@ const emit = defineEmits<{
                 :class="[
                   'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-sm font-bold',
                   selected === opt.id
-                    ? 'bg-teal-700 text-white dark:bg-teal-600'
+                    ? 'bg-brand-700 text-on-primary dark:bg-brand-600'
                     : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200',
                 ]"
               >

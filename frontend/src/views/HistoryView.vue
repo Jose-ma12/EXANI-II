@@ -105,7 +105,7 @@ function retryWrong(id: string) {
 
 function barColor(p: number) {
   if (p >= 70) return 'bg-emerald-600'
-  if (p >= 50) return 'bg-teal-600'
+  if (p >= 50) return 'bg-brand-600'
   return 'bg-amber-500'
 }
 </script>
@@ -114,8 +114,8 @@ function barColor(p: number) {
   <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
     <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">Mi progreso</p>
-        <h1 class="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100">Historial</h1>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400">Mi progreso</p>
+        <h1 class="mt-1 text-2xl font-bold text-text-primary dark:text-text-primary">Historial</h1>
       </div>
       <div class="flex w-full flex-wrap gap-2 sm:w-auto">
         <select v-model="modeFilter" aria-label="Filtrar por modo" class="filter">
@@ -135,26 +135,26 @@ function barColor(p: number) {
     </div>
 
     <div class="mb-6 grid gap-4 sm:grid-cols-3">
-      <div class="card p-4"><p class="text-xs text-slate-500 dark:text-slate-400">Intentos finalizados</p><p class="mt-1 text-2xl font-bold">{{ metrics?.totalCompleted ?? 0 }}</p></div>
-      <div class="card p-4"><p class="text-xs text-slate-500 dark:text-slate-400">Índice promedio</p><p class="mt-1 text-2xl font-bold text-teal-700 dark:text-teal-400">{{ metrics?.averageIndex ?? '—' }}</p></div>
-      <div class="card p-4"><p class="text-xs text-slate-500 dark:text-slate-400">Mejor índice</p><p class="mt-1 text-2xl font-bold">{{ metrics?.bestIndex ?? '—' }}</p></div>
+      <div class="card p-4"><p class="text-xs text-slate-500 dark:text-text-secondary">Intentos finalizados</p><p class="mt-1 text-2xl font-bold">{{ metrics?.totalCompleted ?? 0 }}</p></div>
+      <div class="card p-4"><p class="text-xs text-slate-500 dark:text-text-secondary">Índice promedio</p><p class="mt-1 text-2xl font-bold text-brand-700 dark:text-brand-400">{{ metrics?.averageIndex ?? '—' }}</p></div>
+      <div class="card p-4"><p class="text-xs text-slate-500 dark:text-text-secondary">Mejor índice</p><p class="mt-1 text-2xl font-bold">{{ metrics?.bestIndex ?? '—' }}</p></div>
     </div>
 
     <section class="card p-5">
       <div v-if="loading" class="py-8 text-center text-sm text-slate-500">Cargando historial…</div>
       <div v-else-if="filtered.length === 0" class="py-8 text-center text-sm text-slate-500">
         No hay intentos para mostrar.
-        <RouterLink to="/" class="ml-1 font-medium text-teal-700 hover:underline dark:text-teal-400">Inicia uno nuevo</RouterLink>
+        <RouterLink to="/" class="ml-1 font-medium text-brand-700 hover:underline dark:text-brand-400">Inicia uno nuevo</RouterLink>
       </div>
       <template v-else>
         <!-- Tabla en pantallas medianas y grandes -->
         <div class="hidden overflow-x-auto md:block">
           <table class="min-w-full text-left text-sm">
-            <thead class="border-b border-slate-200 text-slate-500 dark:border-slate-700 dark:text-slate-400">
+            <thead class="border-b border-border-subtle text-slate-500 dark:border-border-subtle dark:text-text-secondary">
               <tr><th class="py-2 pr-4">Fecha</th><th class="py-2 pr-4">Modo</th><th class="py-2 pr-4">Estado</th><th class="py-2 pr-4">Aciertos</th><th class="py-2 pr-4">Índice</th><th class="py-2">Acciones</th></tr>
             </thead>
             <tbody>
-              <tr v-for="a in filtered" :key="a.id" class="border-b border-slate-100 dark:border-slate-800">
+              <tr v-for="a in filtered" :key="a.id" class="border-b border-slate-100 dark:border-border-subtle">
                 <td class="whitespace-nowrap py-3 pr-4">{{ fmtDate(a.startedAt) }}</td>
                 <td class="py-3 pr-4">{{ modeLabel(a.mode) }}</td>
                 <td class="py-3 pr-4"><span class="rounded-full px-2 py-0.5 text-xs font-medium" :class="statusClass(a.status)">{{ statusLabel(a.status) }}</span></td>
@@ -174,11 +174,11 @@ function barColor(p: number) {
 
         <!-- Tarjetas en móvil -->
         <ul class="space-y-3 md:hidden">
-          <li v-for="a in filtered" :key="a.id" class="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+          <li v-for="a in filtered" :key="a.id" class="rounded-xl border border-border-subtle p-4 dark:border-border-subtle">
             <div class="flex items-start justify-between gap-3">
               <div>
-                <p class="font-semibold text-slate-900 dark:text-slate-100">{{ modeLabel(a.mode) }}</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400">{{ fmtDate(a.startedAt) }}</p>
+                <p class="font-semibold text-text-primary dark:text-text-primary">{{ modeLabel(a.mode) }}</p>
+                <p class="text-xs text-slate-500 dark:text-text-secondary">{{ fmtDate(a.startedAt) }}</p>
               </div>
               <span class="rounded-full px-2 py-0.5 text-xs font-medium" :class="statusClass(a.status)">{{ statusLabel(a.status) }}</span>
             </div>
@@ -192,12 +192,12 @@ function barColor(p: number) {
         </ul>
       </template>
 
-      <div v-if="metrics?.accuracyByArea?.length" class="mt-6 border-t border-slate-200 pt-5 dark:border-slate-800">
+      <div v-if="metrics?.accuracyByArea?.length" class="mt-6 border-t border-border-subtle pt-5 dark:border-border-subtle">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Precisión acumulada (intentos finalizados)</h2>
-          <div class="inline-flex rounded-lg border border-slate-200 p-0.5 text-xs dark:border-slate-700">
-            <button class="rounded-md px-2.5 py-1" :class="!showSubareas ? 'bg-teal-700 text-white' : 'text-slate-600 dark:text-slate-300'" @click="showSubareas = false">Por área</button>
-            <button class="rounded-md px-2.5 py-1" :class="showSubareas ? 'bg-teal-700 text-white' : 'text-slate-600 dark:text-slate-300'" @click="showSubareas = true">Por subárea</button>
+          <h2 class="text-sm font-semibold text-text-primary dark:text-text-primary">Precisión acumulada (intentos finalizados)</h2>
+          <div class="inline-flex rounded-lg border border-border-subtle p-0.5 text-xs dark:border-border-subtle">
+            <button class="rounded-md px-2.5 py-1" :class="!showSubareas ? 'bg-brand-700 text-on-primary' : 'text-slate-600 dark:text-slate-300'" @click="showSubareas = false">Por área</button>
+            <button class="rounded-md px-2.5 py-1" :class="showSubareas ? 'bg-brand-700 text-on-primary' : 'text-slate-600 dark:text-slate-300'" @click="showSubareas = true">Por subárea</button>
           </div>
         </div>
         <div class="mt-3 space-y-3">
@@ -209,7 +209,7 @@ function barColor(p: number) {
             <div class="mt-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800"><div class="h-2 rounded-full" :class="barColor(row.percent)" :style="{ width: `${Math.min(100, row.percent)}%` }"></div></div>
           </div>
         </div>
-        <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">El inglés es diagnóstico y no se incluye en estas métricas.</p>
+        <p class="mt-3 text-xs text-slate-500 dark:text-text-secondary">El inglés es diagnóstico y no se incluye en estas métricas.</p>
       </div>
     </section>
   </main>
@@ -217,8 +217,8 @@ function barColor(p: number) {
 
 <style scoped>
 @reference "../style.css";
-.card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900; }
-.filter { @apply flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 sm:flex-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100; }
-.action { @apply font-medium text-teal-700 hover:underline disabled:opacity-50 dark:text-teal-400; }
+.card { @apply rounded-2xl border border-border-subtle bg-white shadow-sm dark:border-border-subtle dark:bg-surface; }
+.filter { @apply flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-text-primary sm:flex-none dark:border-border-subtle dark:bg-surface dark:text-text-primary; }
+.action { @apply font-medium text-brand-700 hover:underline disabled:opacity-50 dark:text-brand-400; }
 .action-muted { @apply font-medium text-slate-700 hover:underline disabled:opacity-50 dark:text-slate-300; }
 </style>

@@ -17,7 +17,7 @@ const evaluablePercent = computed(() => props.report?.totalEvaluable ? (props.re
     <div class="w-full max-w-3xl rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900">
       <header class="flex items-start justify-between gap-4 border-b border-slate-100 p-5 dark:border-slate-800">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">Revisión de intento</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400">Revisión de intento</p>
           <h3 class="mt-1 text-lg font-bold text-slate-900 dark:text-slate-100">{{ studentName }}</h3>
           <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
             {{ MODE_LABELS[attempt.mode] || attempt.mode }} · {{ fmtDate(attempt.submittedAt, true) }} ·
@@ -29,7 +29,7 @@ const evaluablePercent = computed(() => props.report?.totalEvaluable ? (props.re
       </header>
 
       <div class="flex items-center justify-between gap-3 px-5 pt-4 text-sm">
-        <label class="inline-flex items-center gap-2 text-slate-700 dark:text-slate-200"><input v-model="onlyWrong" type="checkbox" class="accent-teal-700" /> Solo incorrectas o sin responder</label>
+        <label class="inline-flex items-center gap-2 text-slate-700 dark:text-slate-200"><input v-model="onlyWrong" type="checkbox" class="accent-brand-700" /> Solo incorrectas o sin responder</label>
         <span class="text-xs text-slate-500">{{ questions.length }} reactivos</span>
       </div>
 

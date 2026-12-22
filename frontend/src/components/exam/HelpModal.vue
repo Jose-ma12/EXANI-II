@@ -20,7 +20,7 @@ const emit = defineEmits<{ (e: 'close'): void }>()
 
       <div class="min-h-0 space-y-5 overflow-auto px-5 py-5 text-sm text-slate-700 dark:text-slate-200">
         <section class="flex gap-3">
-          <MousePointerClick class="mt-0.5 h-5 w-5 shrink-0 text-teal-700 dark:text-teal-400" />
+          <MousePointerClick class="mt-0.5 h-5 w-5 shrink-0 text-brand-700 dark:text-brand-400" />
           <div>
             <h4 class="font-semibold text-slate-900 dark:text-slate-100">Navegación</h4>
             <ul class="mt-1 list-disc space-y-1 pl-5 text-slate-600 dark:text-slate-300">
@@ -32,7 +32,7 @@ const emit = defineEmits<{ (e: 'close'): void }>()
         </section>
 
         <section class="flex gap-3">
-          <Keyboard class="mt-0.5 h-5 w-5 shrink-0 text-teal-700 dark:text-teal-400" />
+          <Keyboard class="mt-0.5 h-5 w-5 shrink-0 text-brand-700 dark:text-brand-400" />
           <div>
             <h4 class="font-semibold text-slate-900 dark:text-slate-100">Atajos de teclado</h4>
             <p class="mt-1 text-slate-600 dark:text-slate-300">Cuando no estés escribiendo en un campo:</p>
@@ -46,7 +46,7 @@ const emit = defineEmits<{ (e: 'close'): void }>()
         </section>
 
         <section class="flex gap-3">
-          <Clock class="mt-0.5 h-5 w-5 shrink-0 text-teal-700 dark:text-teal-400" />
+          <Clock class="mt-0.5 h-5 w-5 shrink-0 text-brand-700 dark:text-brand-400" />
           <div>
             <h4 class="font-semibold text-slate-900 dark:text-slate-100">Tiempo y modos</h4>
             <ul class="mt-1 list-disc space-y-1 pl-5 text-slate-600 dark:text-slate-300">
@@ -58,7 +58,7 @@ const emit = defineEmits<{ (e: 'close'): void }>()
         </section>
 
         <section class="flex gap-3">
-          <Flag class="mt-0.5 h-5 w-5 shrink-0 text-teal-700 dark:text-teal-400" />
+          <Flag class="mt-0.5 h-5 w-5 shrink-0 text-brand-700 dark:text-brand-400" />
           <div>
             <h4 class="font-semibold text-slate-900 dark:text-slate-100">Resaltar y monitor</h4>
             <ul class="mt-1 list-disc space-y-1 pl-5 text-slate-600 dark:text-slate-300">
@@ -69,7 +69,7 @@ const emit = defineEmits<{ (e: 'close'): void }>()
         </section>
 
         <section class="flex gap-3">
-          <Calculator class="mt-0.5 h-5 w-5 shrink-0 text-teal-700 dark:text-teal-400" />
+          <Calculator class="mt-0.5 h-5 w-5 shrink-0 text-brand-700 dark:text-brand-400" />
           <div>
             <h4 class="font-semibold text-slate-900 dark:text-slate-100">Material de apoyo</h4>
             <p class="mt-1 text-slate-600 dark:text-slate-300">La calculadora básica está disponible durante el examen. No se permite material externo en un examen real; aquí es solo apoyo de práctica.</p>

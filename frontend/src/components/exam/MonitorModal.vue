@@ -75,7 +75,7 @@ function status(index: number) {
             type="button"
             class="relative rounded-lg border px-2 py-2 text-sm font-semibold transition hover:brightness-95"
             :class="[
-              status(i).current ? 'ring-2 ring-teal-500 ring-offset-1 dark:ring-offset-slate-900' : '',
+              status(i).current ? 'ring-2 ring-brand-500 ring-offset-1 dark:ring-offset-slate-900' : '',
               status(i).flagged
                 ? 'border-amber-400 bg-amber-100 text-amber-900 dark:border-amber-700 dark:bg-amber-900/40 dark:text-amber-200'
                 : status(i).answered

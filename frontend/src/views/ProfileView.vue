@@ -58,9 +58,9 @@ const lastEnglishLevel = computed(() => {
 })
 
 const kpis = computed(() => [
-  { label: 'Intentos completados', value: metrics.value?.totalCompleted ?? 0, icon: CheckCircle2, tone: 'text-slate-900 dark:text-slate-100' },
-  { label: 'Índice promedio', value: metrics.value?.averageIndex ?? '—', icon: TrendingUp, tone: 'text-teal-700 dark:text-teal-400' },
-  { label: 'Mejor puntaje', value: metrics.value?.bestIndex ?? '—', icon: Award, tone: 'text-slate-900 dark:text-slate-100' },
+  { label: 'Intentos completados', value: metrics.value?.totalCompleted ?? 0, icon: CheckCircle2, tone: 'text-text-primary dark:text-text-primary' },
+  { label: 'Índice promedio', value: metrics.value?.averageIndex ?? '—', icon: TrendingUp, tone: 'text-brand-700 dark:text-brand-400' },
+  { label: 'Mejor puntaje', value: metrics.value?.bestIndex ?? '—', icon: Award, tone: 'text-text-primary dark:text-text-primary' },
   { label: 'Último nivel de Inglés', value: lastEnglishLevel.value ?? 'Sin datos', icon: Languages, tone: lastEnglishLevel.value === 'Satisfactorio' ? 'text-emerald-700 dark:text-emerald-400' : lastEnglishLevel.value ? 'text-amber-700 dark:text-amber-400' : 'text-slate-400 dark:text-slate-500' },
 ])
 
@@ -114,19 +114,19 @@ const createdAt = computed(() => auth.user?.createdAt
   <main class="mx-auto max-w-[1320px] px-4 py-6 sm:px-6 sm:py-8">
     <!-- Cabecera -->
     <section class="card flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
-      <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-teal-700 text-xl font-bold text-white dark:bg-teal-600">{{ userInitials(auth.user?.name) }}</div>
+      <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-brand-700 text-xl font-bold text-on-primary dark:bg-brand-600">{{ userInitials(auth.user?.name) }}</div>
       <div class="min-w-0 flex-1">
         <div class="flex flex-wrap items-center gap-2">
-          <h1 class="truncate text-2xl font-bold text-slate-900 dark:text-slate-100">{{ auth.user?.name }}</h1>
-          <span class="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-800 dark:bg-teal-950/50 dark:text-teal-300">{{ roleLabel(auth.user?.role) }}</span>
+          <h1 class="truncate text-2xl font-bold text-text-primary dark:text-text-primary">{{ auth.user?.name }}</h1>
+          <span class="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-800 dark:bg-brand-950/50 dark:text-brand-300">{{ roleLabel(auth.user?.role) }}</span>
         </div>
         <p class="mt-0.5 break-all text-sm text-slate-600 dark:text-slate-300">{{ auth.user?.email }}</p>
       </div>
       <dl class="grid grid-cols-2 gap-x-8 gap-y-1 text-sm sm:text-right">
-        <dt class="text-slate-500 dark:text-slate-400">Folio</dt>
-        <dd class="font-mono font-semibold text-slate-900 dark:text-slate-100">{{ auth.user?.folio }}</dd>
-        <dt class="text-slate-500 dark:text-slate-400">Miembro desde</dt>
-        <dd class="text-slate-900 dark:text-slate-100">{{ createdAt }}</dd>
+        <dt class="text-slate-500 dark:text-text-secondary">Folio</dt>
+        <dd class="font-mono font-semibold text-text-primary dark:text-text-primary">{{ auth.user?.folio }}</dd>
+        <dt class="text-slate-500 dark:text-text-secondary">Miembro desde</dt>
+        <dd class="text-text-primary dark:text-text-primary">{{ createdAt }}</dd>
       </dl>
     </section>
 
@@ -134,7 +134,7 @@ const createdAt = computed(() => auth.user?.createdAt
     <section class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Resumen de progreso">
       <div v-for="k in kpis" :key="k.label" class="card p-4">
         <div class="flex items-center justify-between gap-2">
-          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">{{ k.label }}</p>
+          <p class="text-xs font-medium text-slate-500 dark:text-text-secondary">{{ k.label }}</p>
           <component :is="k.icon" class="h-4 w-4 text-slate-400 dark:text-slate-500" />
         </div>
         <p v-if="loadingMetrics" class="mt-2 h-7 w-16 animate-pulse rounded bg-slate-100 dark:bg-slate-800"></p>
@@ -145,7 +145,7 @@ const createdAt = computed(() => auth.user?.createdAt
     <div class="mt-6 grid gap-6 lg:grid-cols-2">
       <!-- Editar perfil -->
       <section class="card p-5 sm:p-6">
-        <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Editar perfil</h2>
+        <h2 class="text-lg font-semibold text-text-primary dark:text-text-primary">Editar perfil</h2>
         <form class="mt-4 space-y-4" @submit.prevent="saveProfile">
           <div>
             <label for="pf-name" class="label">Nombre</label>
@@ -157,7 +157,7 @@ const createdAt = computed(() => auth.user?.createdAt
           </div>
           <fieldset>
             <legend class="label">Módulos preferidos</legend>
-            <p class="-mt-0.5 mb-2 text-xs text-slate-500 dark:text-slate-400">Hasta 2. Se aplican las mismas reglas que en el simulacro.</p>
+            <p class="-mt-0.5 mb-2 text-xs text-slate-500 dark:text-text-secondary">Hasta 2. Se aplican las mismas reglas que en el simulacro.</p>
             <div class="flex max-h-48 flex-wrap gap-1.5 overflow-y-auto">
               <button
                 v-for="m in DISCIPLINARY_MODULES"
@@ -165,14 +165,14 @@ const createdAt = computed(() => auth.user?.createdAt
                 type="button"
                 class="rounded-full border px-2.5 py-1 text-xs font-medium transition"
                 :class="defaultModules.includes(m.id)
-                  ? 'border-teal-600 bg-teal-50 text-teal-800 dark:border-teal-500 dark:bg-teal-950/50 dark:text-teal-200'
-                  : 'border-slate-200 text-slate-600 hover:border-slate-300 disabled:opacity-40 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-500'"
+                  ? 'border-brand-600 bg-brand-50 text-brand-800 dark:border-brand-500 dark:bg-brand-950/50 dark:text-brand-200'
+                  : 'border-slate-200 text-slate-600 hover:border-border-subtle disabled:opacity-40 dark:border-border-subtle dark:text-slate-300 dark:hover:border-slate-500'"
                 :aria-pressed="defaultModules.includes(m.id)"
                 :disabled="!defaultModules.includes(m.id) && defaultModules.length >= 2"
                 @click="toggleDefaultModule(m.id)"
               >{{ m.name.replace(' (módulo general)', '') }}</button>
             </div>
-            <p class="mt-2 text-xs" :class="modulesValidation.ok ? 'text-slate-500 dark:text-slate-400' : 'text-amber-700 dark:text-amber-300'">
+            <p class="mt-2 text-xs" :class="modulesValidation.ok ? 'text-slate-500 dark:text-text-secondary' : 'text-amber-700 dark:text-amber-300'">
               {{ defaultModules.length ? defaultModules.map((id) => getModuleById(id)?.name ?? id).join(' + ') + ' — ' : '' }}{{ modulesValidation.message }}
             </p>
           </fieldset>
@@ -185,7 +185,7 @@ const createdAt = computed(() => auth.user?.createdAt
 
       <!-- Cambiar contraseña -->
       <section class="card p-5 sm:p-6">
-        <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Cambiar contraseña</h2>
+        <h2 class="text-lg font-semibold text-text-primary dark:text-text-primary">Cambiar contraseña</h2>
         <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Al cambiarla se cerrarán tus sesiones en otros dispositivos.</p>
         <form class="mt-4 space-y-4" @submit.prevent="savePassword">
           <PasswordField id="pf-current" v-model="currentPassword" label="Contraseña actual" autocomplete="current-password" />
@@ -204,9 +204,9 @@ const createdAt = computed(() => auth.user?.createdAt
 
 <style scoped>
 @reference "../style.css";
-.card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900; }
+.card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-border-subtle dark:bg-surface; }
 .label { @apply mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200; }
-.field { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-teal-900/40; }
-.btn-primary { @apply inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60; }
-.btn-secondary { @apply inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700; }
+.field { @apply w-full rounded-lg border border-border-subtle bg-white px-3 py-2.5 text-sm text-text-primary outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-border-subtle dark:bg-slate-950 dark:text-text-primary dark:focus:ring-brand-900/40; }
+.btn-primary { @apply inline-flex items-center gap-2 rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-semibold text-on-primary transition hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-60; }
+.btn-secondary { @apply inline-flex items-center gap-2 rounded-lg border border-border-subtle bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-app disabled:cursor-not-allowed disabled:opacity-60 dark:border-border-subtle dark:bg-slate-800 dark:text-text-primary dark:hover:bg-slate-700; }
 </style>

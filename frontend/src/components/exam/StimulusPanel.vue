@@ -38,8 +38,8 @@ const emit = defineEmits<{
     </div>
 
     <div class="min-h-0 flex-1 overflow-auto px-4 py-4">
-      <div v-if="question.passageText" class="mb-5 rounded-lg border border-teal-200 bg-teal-50/60 p-4 dark:border-teal-900/70 dark:bg-teal-950/20">
-        <div class="mb-2 flex items-center gap-2 text-sm font-semibold text-teal-800 dark:text-teal-300">
+      <div v-if="question.passageText" class="mb-5 rounded-lg border border-brand-200 bg-brand-50/60 p-4 dark:border-brand-900/70 dark:bg-brand-950/20">
+        <div class="mb-2 flex items-center gap-2 text-sm font-semibold text-brand-800 dark:text-brand-300">
           <BookOpen class="h-4 w-4" />
           <span>Lectura{{ question.passageTitle ? `: ${question.passageTitle}` : '' }}</span>
         </div>

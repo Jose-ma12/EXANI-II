@@ -12,7 +12,7 @@ export const TRANSVERSAL_AREAS: AreaDefinition[] = [
       { label: 'Ámbito literario', count: 12 },
       { label: 'Ámbito de participación social', count: 6 },
     ],
-    color: '#0f766e',
+    color: '#B47A19',
   },
   {
     id: 'redaccion',

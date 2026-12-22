@@ -223,7 +223,7 @@ function goTo(index: number) {
     <main class="mx-auto flex w-full max-w-[1800px] flex-1 flex-col px-3 py-3 lg:px-5 lg:py-4">
       <div class="mb-3 flex items-center justify-between gap-3">
         <p class="text-xs text-slate-500 dark:text-slate-400">Si detectas un error en el reactivo, repórtalo.</p>
-        <button type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200" @click="showReport = true">Reportar reactivo</button>
+        <button type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-app dark:border-border-subtle dark:bg-surface dark:text-slate-200" @click="showReport = true">Reportar reactivo</button>
       </div>
       <!-- Mobile tabs -->
       <div class="mb-3 flex gap-2 lg:hidden">
@@ -285,7 +285,7 @@ function goTo(index: number) {
     <ReportQuestionModal :open="showReport" :question-id="question.id" :attempt-id="attempt.id" @close="showReport = false" />
   </div>
 
-  <div v-else class="flex min-h-screen items-center justify-center p-6 text-slate-600 dark:text-slate-300">
+  <div v-else class="flex min-h-screen items-center justify-center p-6 text-slate-600 dark:text-text-secondary">
     Cargando intento…
   </div>
 </template>
@@ -293,9 +293,9 @@ function goTo(index: number) {
 <style scoped>
 @reference "../style.css";
 .mobile-tab {
-  @apply flex-1 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200;
+  @apply flex-1 rounded-lg border border-border-subtle bg-white px-4 py-2.5 text-sm font-medium text-slate-700 dark:border-border-subtle dark:bg-surface dark:text-slate-200;
 }
 .mobile-tab-active {
-  @apply border-teal-600 bg-teal-50 text-teal-800 dark:border-teal-500 dark:bg-teal-950/30 dark:text-teal-300;
+  @apply border-brand-600 bg-brand-50 text-brand-800 dark:border-brand-500 dark:bg-brand-950/30 dark:text-brand-300;
 }
 </style>

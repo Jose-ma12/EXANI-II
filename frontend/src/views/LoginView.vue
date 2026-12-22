@@ -54,7 +54,7 @@ async function submit() {
         <CircleAlert class="mt-0.5 h-4 w-4 shrink-0" />{{ error }}
       </p>
 
-      <button type="submit" :disabled="loading || !email || !password" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60">
+      <button type="submit" :disabled="loading || !email || !password" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-700 px-4 py-3 text-sm font-semibold text-on-primary transition hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-60">
         <LoaderCircle v-if="loading" class="h-4 w-4 animate-spin" />
         {{ loading ? 'Entrando…' : 'Entrar' }}
       </button>
@@ -64,6 +64,6 @@ async function submit() {
 
 <style scoped>
 @reference "../style.css";
-.field { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-teal-900/40; }
+.field { @apply w-full rounded-lg border border-border-subtle bg-white px-3 py-2.5 text-sm text-text-primary outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-border-subtle dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-brand-900/40; }
 .field-invalid { @apply border-rose-400 dark:border-rose-700; }
 </style>
