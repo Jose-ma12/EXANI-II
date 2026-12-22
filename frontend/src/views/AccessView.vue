@@ -309,7 +309,7 @@ function backToSetup() {
 <style scoped>
 @reference "../style.css";
 .field {
-  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-text-primary outline-none ring-brand-600 placeholder:text-slate-400 focus:border-brand-600 focus:ring-1 light:ring-brand-antique light:focus:border-brand-antique dark:border-border-subtle dark:bg-slate-800 dark:text-text-primary;
+  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-text-primary outline-none ring-brand-600 placeholder:text-slate-400 focus:border-brand-600 focus:ring-1 dark:border-border-subtle dark:bg-slate-800 dark:text-text-primary;
 }
 .step-pill {
   @apply rounded-full border border-border-subtle bg-white px-3 py-1 text-slate-500 dark:border-border-subtle dark:bg-surface dark:text-text-secondary;

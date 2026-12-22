@@ -12,7 +12,7 @@ const hideChrome = computed(() => route.name === 'exam' && !!exam.attempt && (ex
 </script>
 
 <template>
-  <div class="min-h-screen bg-app text-text-primary transition-colors light:bg-[radial-gradient(120%_55%_at_50%_0%,rgba(180,122,25,0.06),transparent_70%)]">
+  <div class="min-h-screen bg-app text-text-primary transition-colors">
     <AppNavbar v-if="!hideChrome" />
     <RouterView />
     <AppFooter v-if="!hideChrome" />

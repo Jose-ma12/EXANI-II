@@ -293,6 +293,6 @@ function newSimulation() {
   @apply rounded-lg border border-border-subtle bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-app dark:border-border-subtle dark:bg-slate-800 dark:text-slate-200;
 }
 .filter-btn-active {
-  @apply border-brand-600 bg-brand-50 text-brand-800 dark:border-brand-500 dark:bg-brand-950/30 dark:text-brand-300 light:border-brand-antique;
+  @apply border-brand-600 bg-brand-50 text-brand-800 dark:border-brand-500 dark:bg-brand-950/30 dark:text-brand-300;
 }
 </style>
