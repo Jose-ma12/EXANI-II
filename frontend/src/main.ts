@@ -20,6 +20,12 @@ store.applyTheme()
 setUnauthorizedHandler(() => {
   const auth = useAuthStore(pinia)
   if (!auth.user) return
+  // A rejected exam submit keeps its answers on this device and shows the reason; logging in again
+  // reloads the attempt from local storage and submits it automatically
+  if (store.submitStatus === 'sending') {
+    auth.setUser(null)
+    return
+  }
   store.clearForLogout()
   auth.clearLocal()
   const current = router.currentRoute.value

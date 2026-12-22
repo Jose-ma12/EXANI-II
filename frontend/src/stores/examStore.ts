@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { examService, type AnswerBatchEntry, type PendingAnswer } from '../services/examService'
+import type { ApiError } from '../services/apiClient'
 import { useAuthStore } from './authStore'
 import type { AccessData, AnswerOptionId, Attempt, AttemptResult, ExamConfig } from '../types/exam'
 
@@ -26,6 +27,31 @@ interface PendingSaves {
 
 let flushTimer: number | null = null
 let inflightSave: Promise<void> | null = null
+
+// A submit that failed for a transient reason (network, 5xx, 429) is retried on this cadence and on "online"
+const SUBMIT_RETRY_MS = 15_000
+
+/**
+ * idle: nothing in flight. sending: one submit request in flight. retrying: waiting for the next automatic
+ * retry. rejected: the server refused it, so there is no automatic retry.
+ */
+export type SubmitStatus = 'idle' | 'sending' | 'retrying' | 'rejected'
+export interface SubmitFailure { status: number | null; message: string }
+
+let submitRetryTimer: number | null = null
+let onlineHandler: (() => void) | null = null
+
+function describeSubmitError(err: unknown): SubmitFailure & { retryable: boolean } {
+  const raw = (err as ApiError | null)?.status
+  const status = typeof raw === 'number' ? raw : null
+  const serverMessage = err instanceof Error ? err.message : ''
+  if (status === null) return { status, retryable: true, message: 'No hay conexión con el servidor.' }
+  if (status >= 500 || status === 429) return { status, retryable: true, message: `El servidor no pudo procesar el envío (HTTP ${status}).` }
+  if (status === 401) return { status, retryable: false, message: 'Tu sesión expiró. Inicia sesión de nuevo para enviar el examen.' }
+  if (status === 404) return { status, retryable: false, message: 'El servidor no encontró este intento: pudo eliminarse o pertenecer a otra cuenta.' }
+  if (status === 409) return { status, retryable: false, message: `El servidor rechazó el envío: ${serverMessage || 'el intento ya está cerrado.'}` }
+  return { status, retryable: false, message: `El servidor rechazó el envío (HTTP ${status})${serverMessage ? `: ${serverMessage}` : '.'}` }
+}
 
 function toEntries(items: Record<string, PendingAnswer>): AnswerBatchEntry[] {
   return Object.entries(items).map(([questionId, patch]) => ({ questionId, ...patch }))
@@ -118,6 +144,9 @@ export const useExamStore = defineStore('exam', {
     ...loadState(),
     loading: false,
     warnings: [] as string[],
+    // Not persisted: after a reload an expired, unsent attempt is simply submitted again
+    submitStatus: 'idle' as SubmitStatus,
+    submitFailure: null as SubmitFailure | null,
   }),
 
   getters: {
@@ -200,7 +229,12 @@ export const useExamStore = defineStore('exam', {
       this.setupDraft = hasSaved ? loaded.setupDraft : carriedDraft
       this.accessDraft = loaded.accessDraft
       this.warnings = []
+      this._resetSubmit()
       this.applyTheme()
+      // Time ran out while the page was closed, or the submit never arrived: send it now
+      if (this.attempt?.status === 'active' && this.attempt.expiresAt && Date.now() >= this.attempt.expiresAt) {
+        void this.finishAttempt(true)
+      }
     },
 
     // Must run while auth.user is still set so the user's own key is removed
@@ -210,6 +244,7 @@ export const useExamStore = defineStore('exam', {
         localStorage.removeItem(storageKey('anon'))
       } catch { /* storage unavailable */ }
       this._cancelFlush()
+      this._resetSubmit()
       this.attempt = null
       this.pendingSaves = null
       this.lastResult = null
@@ -306,20 +341,21 @@ export const useExamStore = defineStore('exam', {
     prevQuestion() { if (this.attempt) this.goToQuestion(this.attempt.currentIndex - 1) },
 
     selectAnswer(questionId: string, option: AnswerOptionId) {
-      if (!this.attempt || this.attempt.status !== 'active') return
+      // Once a submit has started (or is pending a retry) the answers are frozen
+      if (!this.attempt || this.attempt.status !== 'active' || this.submitStatus !== 'idle') return
       this.attempt.answers[questionId] = option
       this._queueSave(questionId, { selectedOption: option })
     },
 
     clearAnswer(questionId: string) {
-      if (!this.attempt || this.attempt.status !== 'active') return
+      if (!this.attempt || this.attempt.status !== 'active' || this.submitStatus !== 'idle') return
       if (this.attempt.config.mode !== 'practica') return
       this.attempt.answers[questionId] = null
       this._queueSave(questionId, { selectedOption: null })
     },
 
     toggleFlag(questionId: string) {
-      if (!this.attempt) return
+      if (!this.attempt || this.submitStatus !== 'idle') return
       const next = !this.attempt.flagged[questionId]
       this.attempt.flagged[questionId] = next
       this._queueSave(questionId, { isFlagged: next })
@@ -426,10 +462,11 @@ export const useExamStore = defineStore('exam', {
     tick(now = Date.now()) {
       if (!this.attempt || this.attempt.status !== 'active') return
       if (!this.attempt.expiresAt) return
-      if ((this.attempt as any)._finishing || (this.attempt as any)._submitFailed) return
+      // A submit in flight, waiting for its retry or rejected by the server is not restarted by the clock
+      if (this.submitStatus !== 'idle') return
       if (now >= this.attempt.expiresAt) {
         this.attempt.expiresAt = now
-        void this.finishAttempt(true).catch(() => {})
+        void this.finishAttempt(true)
       }
     },
 
@@ -440,11 +477,17 @@ export const useExamStore = defineStore('exam', {
       return Math.max(0, this.attempt.expiresAt - now)
     },
 
+    /**
+     * Submits the attempt; only one submit is ever in flight. A transient failure (network, 5xx, 429)
+     * schedules retries every 15 s and on "online"; a rejection (401, 404, 409...) stops and keeps the reason.
+     * Automatic submits never throw; a manual one rethrows after recording the failure.
+     */
     async finishAttempt(auto = false) {
-      if (!this.attempt || this.attempt.status === 'finished' || (this.attempt as any)._finishing) return
+      if (!this.attempt || this.attempt.status === 'finished' || this.submitStatus === 'sending') return
       const attempt = this.attempt
-      ;(attempt as any)._finishing = true
-      delete (attempt as any)._submitFailed
+      this._cancelSubmitRetry()
+      this.submitStatus = 'sending'
+      this.submitFailure = null
       // Every queued answer is delivered (and awaited) before scoring: inside the submit itself, atomically
       this._cancelFlush()
       await this._settleSaves()
@@ -458,20 +501,60 @@ export const useExamStore = defineStore('exam', {
           attempt.finishedAt = attempt.expiresAt
         }
         this.lastResult = result
+        this.submitStatus = 'idle'
         this._persist()
         return { auto, result }
       } catch (err) {
+        // The answers stay queued (and persisted) so the next submit sends them
         this._restorePending(attempt.id, pending)
         this._persist()
-        ;(attempt as any)._submitFailed = true
-        throw err
-      } finally {
-        delete (attempt as any)._finishing
+        if (this.attempt !== attempt) {
+          this.submitStatus = 'idle'
+        } else {
+          const { retryable, ...failure } = describeSubmitError(err)
+          this.submitFailure = failure
+          this.submitStatus = retryable ? 'retrying' : 'rejected'
+          if (retryable) this._scheduleSubmitRetry()
+        }
+        if (!auto) throw err
+        return null
       }
+    },
+
+    /** Retries a failed submit now (button, timer or "online"); ignored while one is in flight or after a rejection. */
+    async retrySubmit() {
+      if (this.submitStatus !== 'retrying') return
+      await this.finishAttempt(true)
+    },
+
+    _scheduleSubmitRetry() {
+      if (submitRetryTimer !== null) window.clearTimeout(submitRetryTimer)
+      submitRetryTimer = window.setTimeout(() => {
+        submitRetryTimer = null
+        void this.retrySubmit()
+      }, SUBMIT_RETRY_MS)
+      if (!onlineHandler) {
+        onlineHandler = () => { void this.retrySubmit() }
+        window.addEventListener('online', onlineHandler)
+      }
+    },
+
+    _cancelSubmitRetry() {
+      if (submitRetryTimer !== null) window.clearTimeout(submitRetryTimer)
+      submitRetryTimer = null
+      if (onlineHandler) window.removeEventListener('online', onlineHandler)
+      onlineHandler = null
+    },
+
+    _resetSubmit() {
+      this._cancelSubmitRetry()
+      this.submitStatus = 'idle'
+      this.submitFailure = null
     },
 
     abandonAttempt() {
       this._cancelFlush()
+      this._resetSubmit()
       this.pendingSaves = null
       this.attempt = null
       this.lastResult = null
