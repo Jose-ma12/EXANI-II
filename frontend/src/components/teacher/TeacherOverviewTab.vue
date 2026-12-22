@@ -23,8 +23,8 @@ const weakSubareas = computed(() => props.overview.subareas.slice(0, 8))
 <template>
   <div class="space-y-6">
     <section class="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Indicadores del grupo">
-      <div v-for="k in kpis" :key="k.label" class="card p-4">
-        <p class="text-xs text-slate-500 dark:text-slate-400">{{ k.label }}</p>
+      <div v-for="k in kpis" :key="k.label" class="card p-4 light:border-t-2! light:border-t-brand-antique!">
+        <p class="text-xs text-slate-500 dark:text-slate-400 light:text-brand-old">{{ k.label }}</p>
         <p class="mt-1 text-2xl font-bold tabular-nums" :class="k.warn ? 'text-amber-600 dark:text-amber-400' : k.accent ? 'text-brand-700 dark:text-brand-400' : 'text-slate-900 dark:text-slate-100'">{{ k.value }}</p>
         <p class="mt-1 text-[11px] leading-snug text-slate-500 dark:text-slate-400">{{ k.hint }}</p>
       </div>

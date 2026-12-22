@@ -58,11 +58,11 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b border-border-subtle bg-surface">
+  <header class="sticky top-0 z-40 border-b border-border-subtle bg-surface light:border-[rgba(180,122,25,0.35)] light:bg-[#FAF5EA]">
     <div class="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
       <div class="flex items-center gap-6">
         <RouterLink :to="auth.isAuthenticated ? '/' : { name: 'login' }" class="flex items-center gap-3">
-          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-700 text-on-primary">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-700 text-on-primary light:text-brand-bright">
             <GraduationCap class="h-5 w-5" />
           </div>
           <div class="hidden leading-tight sm:block">
@@ -86,7 +86,7 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
         <div v-else-if="auth.isAuthenticated" ref="menuRoot" class="relative">
           <button
             type="button"
-            class="flex items-center gap-2 rounded-xl border border-border-subtle py-1 pl-1 pr-2 text-left hover:bg-slate-50 dark:border-border-subtle dark:hover:bg-slate-800"
+            class="flex items-center gap-2 rounded-xl border border-border-subtle py-1 pl-1 pr-2 text-left hover:bg-slate-50 dark:border-border-subtle dark:hover:bg-slate-800 light:hover:bg-brand-ivory/60"
             aria-haspopup="menu"
             :aria-expanded="menuOpen"
             @click="menuOpen = !menuOpen"
@@ -99,8 +99,8 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
             <ChevronDown class="h-4 w-4 text-slate-500 transition" :class="menuOpen ? 'rotate-180' : ''" />
           </button>
 
-          <div v-if="menuOpen" role="menu" class="absolute right-0 mt-2 w-64 overflow-hidden rounded-xl border border-border-subtle bg-white shadow-lg dark:border-border-subtle dark:bg-surface">
-            <div class="flex items-center gap-3 border-b border-slate-100 px-4 py-3 dark:border-border-subtle">
+          <div v-if="menuOpen" role="menu" class="absolute right-0 mt-2 w-64 overflow-hidden rounded-xl border border-border-subtle bg-white shadow-lg dark:border-border-subtle dark:bg-surface light:shadow-[0_12px_30px_rgba(11,25,53,0.12)]">
+            <div class="flex items-center gap-3 border-b border-slate-100 px-4 py-3 dark:border-border-subtle light:border-border-subtle">
               <span class="avatar">{{ initials }}</span>
               <div class="min-w-0">
                 <p class="truncate text-sm font-semibold text-text-primary dark:text-text-primary">{{ auth.user?.name }}</p>
@@ -113,12 +113,12 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
           </div>
         </div>
 
-        <RouterLink v-else :to="guestLink.to" class="whitespace-nowrap rounded-lg bg-brand-700 px-3 py-2 text-sm font-semibold text-on-primary hover:bg-brand-800">{{ guestLink.label }}</RouterLink>
+        <RouterLink v-else :to="guestLink.to" class="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-on-primary dark:bg-brand-700 dark:hover:bg-brand-800 light:border light:border-brand-antique light:bg-brand-bright light:text-brand-navy light:hover:bg-brand-antique">{{ guestLink.label }}</RouterLink>
       </div>
     </div>
 
     <!-- Móvil: los enlaces principales siguen visibles en una segunda fila -->
-    <nav v-if="auth.isAuthenticated && !isExamActive" class="border-t border-slate-100 px-4 dark:border-border-subtle md:hidden" aria-label="Principal (móvil)">
+    <nav v-if="auth.isAuthenticated && !isExamActive" class="border-t border-slate-100 px-4 dark:border-border-subtle light:border-[rgba(180,122,25,0.25)] md:hidden" aria-label="Principal (móvil)">
       <div class="mx-auto flex max-w-[1320px] gap-5 overflow-x-auto">
         <RouterLink v-for="l in links" :key="l.to" :to="l.to" class="nav-link whitespace-nowrap py-2" :exact-active-class="l.exact ? 'nav-link-active' : ''" :active-class="l.exact ? '' : 'nav-link-active'">{{ l.label }}</RouterLink>
       </div>
@@ -129,9 +129,9 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
 <style scoped>
 @reference "../../style.css";
 /* Discreet text links: they must not compete with the solid action button */
-.nav-link { @apply border-b-2 border-transparent py-1 text-sm font-medium text-text-secondary transition hover:text-text-primary dark:text-slate-300 dark:hover:text-on-primary; }
-.nav-link-active { @apply border-brand-600 text-text-primary dark:border-brand-400 dark:text-on-primary; }
-.icon-btn { @apply inline-flex items-center justify-center rounded-lg border border-border-subtle bg-white p-2 text-text-secondary hover:bg-slate-50 dark:border-border-subtle dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700; }
-.avatar { @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-700 text-xs font-bold text-on-primary dark:bg-brand-600; }
-.menu-item { @apply flex items-center gap-2.5 px-4 py-2 text-sm text-text-secondary hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800; }
+.nav-link { @apply border-b-2 border-transparent py-1 text-sm font-medium text-text-secondary transition hover:text-text-primary dark:text-slate-300 dark:hover:text-on-primary light:text-text-primary light:hover:text-brand-old; }
+.nav-link-active { @apply border-brand-600 text-text-primary dark:border-brand-400 dark:text-on-primary light:border-brand-antique light:text-brand-old; }
+.icon-btn { @apply inline-flex items-center justify-center rounded-lg border border-border-subtle bg-white p-2 text-text-secondary hover:bg-slate-50 dark:border-border-subtle dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 light:text-text-primary light:hover:bg-brand-ivory/60; }
+.avatar { @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-700 text-xs font-bold text-on-primary dark:bg-brand-600 light:bg-brand-navy light:text-brand-bright; }
+.menu-item { @apply flex items-center gap-2.5 px-4 py-2 text-sm text-text-secondary hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800 light:hover:bg-brand-ivory/60; }
 </style>

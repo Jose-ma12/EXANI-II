@@ -193,6 +193,6 @@ function handleOp(op: string) {
   @apply bg-slate-50 text-slate-700 dark:bg-slate-800/80 dark:text-slate-200;
 }
 .calc-eq {
-  @apply bg-brand-700 text-on-primary border-brand-700 hover:bg-brand-800 dark:bg-brand-600 dark:border-brand-600 dark:hover:bg-brand-500;
+  @apply bg-brand-700 text-on-primary border-brand-700 hover:bg-brand-800 dark:bg-brand-600 dark:border-brand-600 dark:hover:bg-brand-500 light:border-brand-navy light:bg-brand-navy light:hover:bg-[#152A54];
 }
 </style>

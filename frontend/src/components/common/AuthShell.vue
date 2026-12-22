@@ -120,6 +120,26 @@ const highlights = [
 :where(.dark) .auth-split :deep(button) {
   text-shadow: none;
 }
+/*
+ * Light mode: the same single card as dark mode (no split), on warm ivory. The jaguar is a transparent
+ * PNG, so it sits whole over the gradient; a soft radial glow behind the form keeps the labels legible
+ * without any hard edge across the artwork. Every rule is scoped to html:not(.dark).
+ */
+:where(html:not(.dark)) .auth-split {
+  background: linear-gradient(160deg, #FAF4E6 0%, #EFE3C7 100%);
+  border-color: rgba(180, 122, 25, 0.4);
+  box-shadow: 0 10px 28px rgba(11, 25, 53, 0.12);
+}
+:where(html:not(.dark)) .auth-split::before { opacity: 0.9; }
+:where(html:not(.dark)) .auth-split::after {
+  background: radial-gradient(ellipse 50% 52% at 76% 40%, rgba(252, 249, 242, 0.84) 0%, rgba(252, 249, 242, 0.55) 60%, rgba(252, 249, 242, 0) 100%);
+}
+:where(html:not(.dark)) .brand-panel { text-shadow: 0 1px 2px rgba(252, 249, 242, 0.85); }
+/* Background only: borders keep their utilities so the red invalid state still shows */
+:where(html:not(.dark)) .auth-split :deep(input) {
+  background-color: #FCF9F2;
+}
+
 /* Mobile: one column, form first and a compact brand panel below it */
 @media (max-width: 768px) {
   .auth-split {
@@ -135,5 +155,8 @@ const highlights = [
     padding: 1.5rem 1.25rem;
   }
   .brand-panel h2 { margin-top: 1.25rem; font-size: 1.25rem; }
+  :where(html:not(.dark)) .auth-split::after {
+    background: radial-gradient(ellipse 90% 45% at 50% 25%, rgba(252, 249, 242, 0.86) 0%, rgba(252, 249, 242, 0.55) 60%, rgba(252, 249, 242, 0) 100%);
+  }
 }
 </style>
