@@ -1,4 +1,4 @@
-import type { AttemptDoc, OptionLabel, QuestionDoc } from '../db/collections.js'
+import type { AreaDoc, AttemptDoc, OptionLabel, QuestionDoc } from '../db/collections.js'
 import { getBank, type Bank } from './bank.js'
 import { scoreItem } from './scoring.js'
 
@@ -88,6 +88,87 @@ function shuffleOptions(): OptionLabel[] {
 
 const bySlug = (a: QuestionDoc, b: QuestionDoc) => a.slug.localeCompare(b.slug, 'es', { numeric: true })
 
+/** Questions sharing a reading form one block (ordered by slug); questions without one are blocks of one. */
+function toBlocks(rows: QuestionDoc[]): QuestionDoc[][] {
+  const byPassage = new Map<string, QuestionDoc[]>()
+  const blocks: QuestionDoc[][] = []
+  for (const q of [...rows].sort(bySlug)) {
+    if (!q.passage_id) {
+      blocks.push([q])
+      continue
+    }
+    const block = byPassage.get(q.passage_id)
+    if (block) block.push(q)
+    else {
+      const created = [q]
+      byPassage.set(q.passage_id, created)
+      blocks.push(created)
+    }
+  }
+  return blocks
+}
+
+/**
+ * Picks shuffled blocks whose sizes add up to exactly `quota` (backtracking, memoizing dead ends).
+ * Without an exact combination it targets the largest reachable total below the quota.
+ */
+function pickBlocks(blocks: QuestionDoc[][], quota: number, random: () => number): { picked: QuestionDoc[][]; exact: boolean } {
+  const shuffled = [...blocks]
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    ;[shuffled[i], shuffled[j]] = [shuffled[j]!, shuffled[i]!]
+  }
+
+  // reachable[s] = some subset of blocks sums to s
+  const reachable = new Array<boolean>(quota + 1).fill(false)
+  reachable[0] = true
+  for (const b of shuffled) {
+    for (let s = quota; s >= b.length; s--) if (reachable[s - b.length]) reachable[s] = true
+  }
+  let target = quota
+  while (target > 0 && !reachable[target]) target--
+
+  const dead = new Set<string>()
+  const chosen: QuestionDoc[][] = []
+  const search = (i: number, remaining: number): boolean => {
+    if (remaining === 0) return true
+    if (i >= shuffled.length || dead.has(`${i}:${remaining}`)) return false
+    const block = shuffled[i]!
+    if (block.length <= remaining) {
+      chosen.push(block)
+      if (search(i + 1, remaining - block.length)) return true
+      chosen.pop()
+    }
+    if (search(i + 1, remaining)) return true
+    dead.add(`${i}:${remaining}`)
+    return false
+  }
+  search(0, target)
+  return { picked: chosen, exact: target === quota }
+}
+
+/**
+ * Full-mode selection for one area: each subarea is filled up to its own quota, and a shared reading
+ * always enters whole and contiguous. Subareas keep the catalog order.
+ */
+export function selectFullAreaQuestions(area: AreaDoc, rows: QuestionDoc[], random: () => number = Math.random): { picked: QuestionDoc[]; warnings: string[] } {
+  const warnings: string[] = []
+  const picked: QuestionDoc[] = []
+  const groups = area.subareas.length
+    ? area.subareas.map((s) => ({ name: s.name, quota: s.question_quota, rows: rows.filter((q) => q.subarea_slug === s.slug) }))
+    : [{ name: area.name, quota: area.question_quota, rows }]
+
+  for (const g of groups) {
+    const { picked: blocks, exact } = pickBlocks(toBlocks(g.rows), g.quota, random)
+    const count = blocks.reduce((n, b) => n + b.length, 0)
+    if (!exact) {
+      warnings.push(`"${area.name}" › "${g.name}": no hay una combinación de lecturas que sume ${g.quota} reactivos; se usarán ${count}.`)
+    }
+    for (const b of blocks) picked.push(...b)
+  }
+  return { picked, warnings }
+}
+
 function toBuilt(bank: Bank, q: QuestionDoc): BuiltQuestion {
   const area = bank.areaBySlug.get(q.area_slug)!
   const sub = area.subareas.find((s) => s.slug === q.subarea_slug)
@@ -137,7 +218,12 @@ export async function buildAttemptQuestions(input: BuildAttemptInput): Promise<{
     const requested = area.question_quota
     const rows = [...bank.questions.values()].filter((q) => q.area_slug === area.slug && q.status === 'active').sort(bySlug)
 
-    const picked = input.mode === 'full' ? pickRandom(rows, requested) : rows
+    let picked = rows
+    if (input.mode === 'full') {
+      const full = selectFullAreaQuestions(area, rows)
+      picked = full.picked
+      warnings.push(...full.warnings)
+    }
     if (picked.length < requested) {
       warnings.push(`"${area.name}" tiene ${picked.length} de ${requested} reactivos disponibles. Se usarán los disponibles.`)
     }
