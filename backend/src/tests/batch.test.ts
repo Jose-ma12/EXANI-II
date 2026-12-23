@@ -21,6 +21,7 @@ const { invalidateSessionCache } = await import('../middleware/auth.js')
 const { clearAttemptsCache } = await import('../services/attemptStats.js')
 const { clearUserBasicCache } = await import('../services/users.js')
 const { MAX_ANSWER_BATCH } = await import('../schemas/examSchemas.js')
+const { SUBMIT_GRACE_MS } = await import('../routes/attemptRoutes.js')
 const memory = db as unknown as import('../db/memoryFirestore.js').MemoryFirestore
 
 const app = createApp()
@@ -144,13 +145,72 @@ describe('batched autosave', () => {
     expect((await a.agent.put(`/api/attempts/${id}/answers/batch`).send({ answers: [entry] })).status).toBe(409)
   })
 
-  it('expires an attempt whose time ran out instead of saving late answers', async () => {
+  it('expires an attempt once time and the grace period ran out instead of saving late answers', async () => {
     const { agent } = await register('Tarde', 'tarde@test.local')
     const { id, questions } = await practice(agent)
-    await attemptRef(id).update({ expires_at: Date.now() - 1000, duration_seconds: 60 })
+    await attemptRef(id).update({ expires_at: Date.now() - SUBMIT_GRACE_MS - 60_000, duration_seconds: 60 })
     const res = await agent.put(`/api/attempts/${id}/answers/batch`).send({ answers: [{ questionId: questions[0].id, selectedOption: 'A' }] })
     expect(res.status).toBe(409)
     expect((await attemptRef(id).get()).get('status')).toBe('expired')
+  })
+
+  describe('grace period after the deadline (10 min)', () => {
+    const MIN = 60_000
+
+    it('is 10 minutes', () => {
+      expect(SUBMIT_GRACE_MS).toBe(10 * MIN)
+    })
+
+    it('a submit 5 minutes after the deadline applies the pending answers', async () => {
+      const { agent } = await register('Cinco', 'cinco@test.local')
+      const { id, questions } = await practice(agent)
+      await attemptRef(id).update({ expires_at: Date.now() - 5 * MIN, duration_seconds: 60 })
+      const answers = questions.map((q) => ({ questionId: q.id, selectedOption: correct.get(q.id) }))
+
+      const submit = await agent.post(`/api/attempts/${id}/submit`).send({ answers })
+      expect(submit.status).toBe(200)
+      expect(submit.body.report.totalCorrect).toBe(questions.length)
+      // Past the deadline it is closed as expired, but with every pending answer
+      expect((await attemptRef(id).get()).get('status')).toBe('expired')
+    })
+
+    it('a submit 11 minutes after the deadline closes the attempt without the pending answers', async () => {
+      const { agent } = await register('Once', 'once@test.local')
+      const { id, questions } = await practice(agent)
+      // One answer was saved before the deadline; the rest only arrive with the late submit
+      const [first, ...rest] = questions
+      await agent.put(`/api/attempts/${id}/answers/batch`).send({ answers: [{ questionId: first!.id, selectedOption: correct.get(first!.id) }] })
+      await attemptRef(id).update({ expires_at: Date.now() - 11 * MIN, duration_seconds: 60 })
+
+      const submit = await agent.post(`/api/attempts/${id}/submit`).send({ answers: rest.map((q) => ({ questionId: q.id, selectedOption: correct.get(q.id) })) })
+      expect(submit.status).toBe(200)
+      expect(submit.body.report.totalCorrect).toBe(1)
+      expect((await attemptRef(id).get()).get('status')).toBe('expired')
+    })
+
+    it('opening the attempt or a batched save within the grace period keeps it open and keeps the answers', async () => {
+      const { agent } = await register('Margen', 'margen@test.local')
+      const { id, questions } = await practice(agent)
+      const [q1, q2] = questions
+      await attemptRef(id).update({ expires_at: Date.now() - 5 * MIN, duration_seconds: 60 })
+
+      // Reloading the page (GET) does not close it
+      const get = await agent.get(`/api/attempts/${id}`)
+      expect(get.status).toBe(200)
+      expect(get.body.attempt.status).toBe('in_progress')
+      expect(get.body.report).toBeUndefined()
+
+      // A last batched save (tab hidden after the deadline) is kept instead of closing the attempt
+      const batch = await agent.put(`/api/attempts/${id}/answers/batch`).send({ answers: [{ questionId: q1!.id, selectedOption: correct.get(q1!.id) }] })
+      expect(batch.status).toBe(200)
+      expect(batch.body.changed).toBe(1)
+      // "Repeat failed" on it is refused without closing it
+      expect((await agent.post('/api/attempts').send({ mode: 'retry_wrong', sourceAttemptId: id })).status).toBe(409)
+      expect((await attemptRef(id).get()).get('status')).toBe('in_progress')
+
+      const submit = await agent.post(`/api/attempts/${id}/submit`).send({ answers: [{ questionId: q2!.id, selectedOption: correct.get(q2!.id) }] })
+      expect(submit.body.report.totalCorrect).toBe(2)
+    })
   })
 
   it('submit applies the answers still pending on the client in the same write that scores', async () => {

@@ -22,6 +22,7 @@ const { invalidateSessionCache } = await import('../middleware/auth.js')
 const { clearAttemptsCache } = await import('../services/attemptStats.js')
 const { clearUserBasicCache } = await import('../services/users.js')
 const { env } = await import('../config/env.js')
+const { SUBMIT_GRACE_MS } = await import('../routes/attemptRoutes.js')
 const memory = db as unknown as import('../db/memoryFirestore.js').MemoryFirestore
 
 const app = createApp()
@@ -255,11 +256,11 @@ describe('attempt lifecycle & security (anti-fuga)', () => {
     expect(patch.status).toBe(409)
   })
 
-  it('auto-expires attempt when time passed', async () => {
+  it('auto-expires attempt when time and the grace period passed', async () => {
     const { agent } = await registerAgent('S3', 's3@test.local', 'Password123!')
     const create = await agent.post('/api/attempts').send({ folio: 'T7', mode: 'full', selectedModuleSlugs: ['calculo', 'fisica'], includeEnglish: false })
     const id = create.body.attempt.id
-    await attemptRef(id).update({ expires_at: Date.now() - 1000 })
+    await attemptRef(id).update({ expires_at: Date.now() - SUBMIT_GRACE_MS - 1000 })
     const get = await agent.get(`/api/attempts/${id}`)
     expect(get.status).toBe(200)
     expect(['expired', 'completed']).toContain(get.body.attempt.status)
