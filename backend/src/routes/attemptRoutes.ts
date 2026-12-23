@@ -2,56 +2,24 @@ import { Router } from 'express'
 import { randomUUID } from 'node:crypto'
 import { COL, col, type AttemptDoc, type OptionLabel } from '../db/collections.js'
 import { db } from '../db/firebase.js'
-import { createAttemptSchema, saveAnswersBatchSchema, submitAttemptSchema, type AnswerBatchEntry } from '../schemas/examSchemas.js'
+import { createAttemptSchema, saveAnswersBatchSchema, submitAttemptSchema } from '../schemas/examSchemas.js'
 import { buildAttemptQuestions, buildRetryQuestions, validateModuleSelection, type BuiltQuestion } from '../services/examBuilder.js'
-import { getBank, type Bank } from '../services/bank.js'
-import { freezeItemResults, scoreAttempt } from '../services/scoring.js'
+import { getBank } from '../services/bank.js'
+import { scoreAttempt } from '../services/scoring.js'
 import { requireAuth } from '../middleware/auth.js'
 import { attemptLimiter } from '../middleware/rateLimit.js'
-import { invalidateUserAttempts, summarizeAttempt } from '../services/attemptStats.js'
+import { invalidateUserAttempts } from '../services/attemptStats.js'
 import { checkAssignmentForAttempt } from '../services/classrooms.js'
-import { computeMetrics, readStatsForFinalize } from '../services/userStats.js'
+import { computeMetrics } from '../services/userStats.js'
+import {
+  applyEntries, expireOverdueAttempts, finalizeAttempt, isClosed, isPastDeadline, nowMs, SUBMIT_GRACE_MS,
+} from '../services/attemptFinalize.js'
+
+// Re-exported for the tests that move deadlines around it
+export { SUBMIT_GRACE_MS }
 
 export const attemptRoutes = Router()
 attemptRoutes.use('/attempts', requireAuth, attemptLimiter)
-
-function nowMs() { return Date.now() }
-
-const isClosed = (a: Pick<AttemptDoc, 'status'>) => a.status === 'completed' || a.status === 'expired'
-
-/*
- * Answers still pending on the client when time runs out arrive with the final submit (or a last batched
- * save). The client stops accepting answers at the deadline, so this margin only gives a failed submit
- * time to be retried (every 15 s and on reconnect): during it no route closes the attempt without those
- * answers. After it, the attempt is closed with what the server already has.
- */
-export const SUBMIT_GRACE_MS = 10 * 60_000
-
-const isPastDeadline = (a: AttemptDoc, graceMs = 0) => !!a.expires_at && nowMs() >= Number(a.expires_at) + graceMs
-
-/**
- * Applies answer/flag changes in order (the last entry for a question wins) and returns how many items
- * actually changed, so an unchanged batch costs no write. Unknown questions are reported, not fatal.
- */
-function applyEntries(attempt: AttemptDoc, entries: AnswerBatchEntry[], bank: Bank) {
-  const items = new Map(attempt.items.map((i) => [i.question_id, i]))
-  const ignored: string[] = []
-  const changedIds = new Set<string>()
-  const now = nowMs()
-  for (const entry of entries) {
-    const q = bank.questionBySlug.get(entry.questionId)
-    const item = q ? items.get(q.id) : undefined
-    if (!item) { ignored.push(entry.questionId); continue }
-    const selected = entry.selectedOption !== undefined ? (entry.selectedOption ?? null) : (item.selected_option ?? null)
-    const flagged = entry.isFlagged !== undefined ? entry.isFlagged : !!item.is_flagged
-    if (selected === (item.selected_option ?? null) && flagged === !!item.is_flagged) continue
-    item.selected_option = selected
-    item.is_flagged = flagged
-    item.updated_at = now
-    changedIds.add(item.question_id)
-  }
-  return { changed: changedIds.size, ignored }
-}
 
 async function getAttemptRow(id: string) {
   const snap = await col(COL.attempts).doc(id).get()
@@ -139,44 +107,6 @@ async function buildAttemptResponse(attempt: AttemptDoc, options: { includeRepor
   return response
 }
 
-// Transaction so two concurrent submits/expirations of the same attempt score it only once.
-// `pending` are the client's last unsaved answers: applied before scoring, in the same single write.
-async function finalizeAttempt(attemptId: string, status: 'completed' | 'expired', pending?: AnswerBatchEntry[]) {
-  const bank = await getBank()
-  return db.runTransaction(async (tx) => {
-    const ref = col(COL.attempts).doc(attemptId)
-    const snap = await tx.get(ref)
-    if (!snap.exists) throw new Error('Intento no encontrado')
-    const attempt = snap.data() as AttemptDoc
-    if (isClosed(attempt)) return attempt
-    // Read before any write; only an attempt closing now is added, so it is never counted twice
-    const addToStats = attempt.user_id !== null ? await readStatsForFinalize(tx, attempt.user_id) : null
-    if (pending?.length && !isPastDeadline(attempt, SUBMIT_GRACE_MS)) applyEntries(attempt, pending, bank)
-    // Correct option and result are stored per item, so later bank edits never change this attempt
-    freezeItemResults(attempt, bank)
-    const result = scoreAttempt(attempt, bank)
-    const patch = {
-      status,
-      submitted_at: nowMs(),
-      raw_score: result.totalCorrect,
-      max_evaluable_score: result.totalEvaluable,
-      estimated_index: result.estimatedIndex,
-      english_score: result.englishDiagnostic?.correct ?? null,
-      english_total: result.englishDiagnostic?.total ?? null,
-      english_level: result.englishLevel,
-    }
-    // Light summary for teacher dashboards, so they never need to re-score attempts
-    const summary = summarizeAttempt({ ...attempt, ...patch } as AttemptDoc, bank)
-    tx.update(ref, { ...patch, items: attempt.items, summary })
-    const closed = { ...attempt, ...patch, summary } as AttemptDoc
-    addToStats?.(closed)
-    return closed
-  }).then((closed) => {
-    if (closed.user_id !== null) invalidateUserAttempts(closed.user_id)
-    return closed
-  })
-}
-
 export const HISTORY_PAGE_SIZE = 20
 const HISTORY_FIELDS = ['id', 'folio', 'mode', 'status', 'selected_module_slugs', 'include_english', 'started_at', 'expires_at',
   'submitted_at', 'raw_score', 'max_evaluable_score', 'estimated_index', 'english_score', 'english_total', 'english_level'] as const
@@ -213,7 +143,10 @@ attemptRoutes.get('/attempts', async (req, res) => {
     cursor = await col(COL.attempts).doc(cursorId).get()
     if (!cursor.exists || Number(cursor.get('user_id')) !== Number(userId)) return res.status(400).json({ error: 'Cursor de historial inválido.' })
   }
-  const rows = await historyPage(userId, cursor)
+  // Open attempts whose time (and grace period) ran out are closed now, before the metrics are read
+  const listed = await historyPage(userId, cursor)
+  const expired = await expireOverdueAttempts(listed)
+  const rows = listed.map((r) => (expired.has(r.id) ? { ...r, ...expired.get(r.id)!, id: r.id } : r))
   const page = rows.slice(0, HISTORY_PAGE_SIZE)
   const attempts = page.map((a) => ({
     id: a.id, folio: a.folio, mode: a.mode, status: a.status,

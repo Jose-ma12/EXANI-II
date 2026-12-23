@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import request from 'supertest'
 
 // In-memory Firestore: the tests never touch a real Firebase project
@@ -50,5 +50,85 @@ describe('server clock in attempt responses (A6)', () => {
     expect(typeof open.body.serverNow).toBe('number')
     const submit = await agent.post(`/api/attempts/${create.body.attempt.id}/submit`).send({})
     expect(typeof submit.body.serverNow).toBe('number')
+  })
+})
+
+describe('overdue attempts are closed when listed (B7)', () => {
+  const MIN = 60_000
+
+  async function openSimulacro(agent: ReturnType<typeof request.agent>) {
+    const create = await agent.post('/api/attempts').send({ mode: 'full', selectedModuleSlugs: ['calculo', 'fisica'] })
+    expect(create.status).toBe(201)
+    return create.body.attempt as { id: string; expiresAt: number }
+  }
+
+  async function listStatus(agent: ReturnType<typeof request.agent>, id: string) {
+    const res = await agent.get('/api/attempts')
+    expect(res.status).toBe(200)
+    return { status: res.body.attempts.find((a: { id: string }) => a.id === id)?.status, completed: res.body.metrics.totalCompleted as number }
+  }
+
+  it('history: nothing closes within the grace period; after it, once and counted once', async () => {
+    const { SUBMIT_GRACE_MS } = await import('../services/attemptFinalize.js')
+    const { agent } = await register()
+    const { id, expiresAt } = await openSimulacro(agent)
+    vi.useFakeTimers({ toFake: ['Date'] })
+    try {
+      vi.setSystemTime(expiresAt + SUBMIT_GRACE_MS - MIN)
+      expect(await listStatus(agent, id)).toEqual({ status: 'in_progress', completed: 0 })
+
+      vi.setSystemTime(expiresAt + SUBMIT_GRACE_MS + MIN)
+      expect(await listStatus(agent, id)).toEqual({ status: 'expired', completed: 1 })
+      expect(await listStatus(agent, id)).toEqual({ status: 'expired', completed: 1 })
+      // Opening it afterwards does not count it again either
+      await agent.get(`/api/attempts/${id}`)
+      expect((await listStatus(agent, id)).completed).toBe(1)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('teacher and student dashboards close it too', async () => {
+    const { SUBMIT_GRACE_MS } = await import('../services/attemptFinalize.js')
+    const { getAttemptsForUsers, clearAttemptsCache } = await import('../services/attemptStats.js')
+    const { agent, userId } = await register()
+    const { id, expiresAt } = await openSimulacro(agent)
+    vi.useFakeTimers({ toFake: ['Date'] })
+    try {
+      clearAttemptsCache()
+      vi.setSystemTime(expiresAt + SUBMIT_GRACE_MS - MIN)
+      expect((await getAttemptsForUsers([userId])).get(userId)?.find((a) => a.id === id)?.status).toBe('in_progress')
+
+      clearAttemptsCache()
+      vi.setSystemTime(expiresAt + SUBMIT_GRACE_MS + MIN)
+      const lite = (await getAttemptsForUsers([userId])).get(userId)?.find((a) => a.id === id)
+      expect(lite?.status).toBe('expired')
+      expect(lite?.summary).not.toBeNull()
+      expect((await listStatus(agent, id)).completed).toBe(1)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('closes at most 20 per request', async () => {
+    const { MAX_EXPIRED_PER_REQUEST } = await import('../services/attemptFinalize.js')
+    const { getAttemptsForUsers } = await import('../services/attemptStats.js')
+    const { agent, userId } = await register()
+    for (let i = 0; i < 22; i++) {
+      await db.collection('attempts').doc(`late-${userId}-${i}`).set({
+        id: `late-${userId}-${i}`, user_id: userId, folio: 'F', mode: 'practice', selected_module_slugs: ['calculo'], include_english: false,
+        status: 'in_progress', duration_seconds: 60, started_at: 1_000 + i, expires_at: 61_000 + i, submitted_at: null,
+        raw_score: null, max_evaluable_score: null, estimated_index: null, english_score: null, english_total: null,
+        english_level: null, config_json: null, items: [],
+      })
+    }
+    expect(MAX_EXPIRED_PER_REQUEST).toBe(20)
+    const expiredCount = async () => (await db.collection('attempts').where('user_id', '==', userId).get()).docs
+      .filter((d) => d.data().status === 'expired').length
+    await agent.get('/api/attempts')
+    expect(await expiredCount()).toBe(20)
+    // The history reads 21 rows per request (one page plus the look-ahead); the oldest waits for the dashboards
+    await getAttemptsForUsers([userId])
+    expect(await expiredCount()).toBe(22)
   })
 })

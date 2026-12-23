@@ -2,6 +2,7 @@ import { COL, col, commitInBatches, type AttemptDoc, type AttemptSummary, type S
 import { db } from '../db/firebase.js'
 import { getBank, type Bank } from './bank.js'
 import { scoreAttemptItem } from './scoring.js'
+import { expireOverdueAttempts } from './attemptFinalize.js'
 
 export const isClosedAttempt = (a: Pick<AttemptDoc, 'status'>) => a.status === 'completed' || a.status === 'expired'
 
@@ -63,7 +64,7 @@ export interface AttemptLite {
 }
 
 /** Fields toLite needs: everything but the per-question items. */
-const LITE_FIELDS = ['user_id', 'mode', 'status', 'started_at', 'submitted_at', 'selected_module_slugs', 'include_english',
+const LITE_FIELDS = ['user_id', 'mode', 'status', 'started_at', 'expires_at', 'submitted_at', 'selected_module_slugs', 'include_english',
   'config_json', 'estimated_index', 'summary'] as const
 type LiteRow = Pick<AttemptDoc, (typeof LITE_FIELDS)[number]> & { id: string }
 
@@ -138,6 +139,9 @@ export async function getAttemptsForUsers(userIds: number[]): Promise<Map<number
       const snap = await col(COL.attempts).where('user_id', 'in', chunk).select(...LITE_FIELDS).get()
       for (const d of snap.docs) rows.push({ ...(d.data() as Omit<LiteRow, 'id'>), id: d.id })
     }
+    // Open attempts past their deadline and grace period are closed now, so dashboards never show them "in progress"
+    const expired = await expireOverdueAttempts(rows)
+    for (const [i, a] of rows.entries()) if (expired.has(a.id)) rows[i] = { ...a, ...expired.get(a.id)!, id: a.id }
     const legacy = rows.filter((a) => isClosedAttempt(a) && !a.summary).map((a) => a.id)
     const computed = legacy.length ? await backfillSummaries(legacy, bank) : new Map<string, AttemptSummary>()
     for (const a of rows) {
