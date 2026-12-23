@@ -5,6 +5,7 @@ import { classService, type MyAssignment, type MyClassroom, type MyFeedback } fr
 import { useExamStore } from '../stores/examStore'
 import { useToastStore } from '../stores/toastStore'
 import { fmtDate, fmtPercent, MODE_LABELS } from '../utils/format'
+import { confirmReplaceActive } from '../utils/confirmReplace'
 
 const router = useRouter()
 const exam = useExamStore()
@@ -49,6 +50,7 @@ async function leave(c: MyClassroom) {
 }
 
 async function start(a: MyAssignment) {
+  if (!confirmReplaceActive(exam.hasActiveAttempt)) return
   starting.value = a.id
   try {
     await exam.startAssignment(a.config, a.id)

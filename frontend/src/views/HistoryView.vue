@@ -5,6 +5,7 @@ import { examService } from '../services/examService'
 import { useExamStore } from '../stores/examStore'
 import { useToastStore } from '../stores/toastStore'
 import type { HistoryAttempt, HistoryMetrics } from '../types/api'
+import { confirmReplaceActive } from '../utils/confirmReplace'
 
 const router = useRouter()
 const exam = useExamStore()
@@ -92,6 +93,7 @@ function viewResult(id: string) {
   })
 }
 function retryWrong(id: string) {
+  if (!confirmReplaceActive(exam.hasActiveAttempt)) return
   return withBusy(id, async () => {
     const res = await exam.loadReview(id)
     if (!res?.report) { toast.error('No se pudo cargar el intento.'); return }

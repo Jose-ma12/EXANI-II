@@ -7,6 +7,7 @@ import { useCatalogStore } from '../stores/catalogStore'
 import { useExamStore } from '../stores/examStore'
 import { useAuthStore } from '../stores/authStore'
 import type { ExamMode, ModuleDefinition } from '../types/exam'
+import { confirmReplaceActive } from '../utils/confirmReplace'
 
 const router = useRouter()
 const store = useExamStore()
@@ -125,6 +126,7 @@ async function start() {
     await router.push({ name: 'login', query: { redirect: '/' } })
     return
   }
+  if (!confirmReplaceActive(store.hasActiveAttempt)) return
   if (store.setupDraft.simulateAccess) {
     // The attempt is created when the instructions are closed, so the access screens do not use exam time
     store.updateAccessDraft({ accepted: false, sessionSelected: false })

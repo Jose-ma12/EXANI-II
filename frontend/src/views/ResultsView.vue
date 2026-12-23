@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { BarChart3, CheckCircle2, FileText, Home, RefreshCcw, RotateCcw, XCircle } from '@lucide/vue'
 import { useExamStore } from '../stores/examStore'
 import { useToastStore } from '../stores/toastStore'
+import { confirmReplaceActive } from '../utils/confirmReplace'
 import MathText from '../components/common/MathText.vue'
 import ReportQuestionModal from '../components/common/ReportQuestionModal.vue'
 
@@ -75,6 +76,7 @@ const retrying = ref(false)
 
 async function retryFailed() {
   if (retrying.value || retryableCount.value === 0) return
+  if (!confirmReplaceActive(store.hasActiveAttempt)) return
   retrying.value = true
   try {
     // The source is the attempt shown here (a reviewed one or the one just finished)
