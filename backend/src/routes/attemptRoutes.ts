@@ -233,8 +233,8 @@ attemptRoutes.post('/attempts', async (req, res) => {
   const user = req.user!
 
   let questions: BuiltQuestion[]
-  let warnings: string[] = []
-  let coverage: any[] = []
+  let warnings: string[]
+  let coverage: any[]
   let selectedModuleSlugs = input.selectedModuleSlugs
   let includeEnglish = input.includeEnglish
   const mode = input.mode

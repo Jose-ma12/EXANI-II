@@ -119,7 +119,7 @@ const json = (method: string, body: unknown) => ({ method, body: JSON.stringify(
 function downloadName(disposition: string, fallback: string) {
   const utf8 = /filename\*=UTF-8''([^;]+)/i.exec(disposition)
   if (utf8) {
-    try { return decodeURIComponent(utf8[1].trim().replace(/^"|"$/g, '')) } catch {}
+    try { return decodeURIComponent(utf8[1].trim().replace(/^"|"$/g, '')) } catch { /* malformed: try the plain filename */ }
   }
   const plain = /filename="([^"]+)"/i.exec(disposition)
   return plain ? plain[1] : fallback
@@ -132,7 +132,7 @@ async function downloadFile(path: string, fallback: string) {
     try {
       const data = await res.json()
       message = data?.error || data?.message || message
-    } catch {}
+    } catch { /* not JSON: keep the HTTP message */ }
     throw new Error(message)
   }
   const filename = downloadName(res.headers.get('content-disposition') || '', fallback)

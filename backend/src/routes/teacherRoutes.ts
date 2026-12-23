@@ -60,7 +60,7 @@ teacherRoutes.post('/teacher/classrooms', async (req, res) => {
 
 teacherRoutes.patch('/teacher/classrooms/:id', async (req, res) => {
   const input = classroomPatchSchema.parse(req.body)
-  let classroom = await managedOr404(req, res)
+  const classroom = await managedOr404(req, res)
   if (!classroom) return
   const patch: Partial<ClassroomDoc> = { updatedAt: nowIso() }
   if (input.name !== undefined) patch.name = input.name
