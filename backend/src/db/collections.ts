@@ -59,6 +59,9 @@ export interface UserDoc {
   must_change_password?: boolean
   /** Expiry (epoch ms) of the temporary password set by that reset. */
   temp_password_expires_at?: number | null
+  /** When and which version of the privacy notice was accepted at registration (absent on older accounts). */
+  privacy_accepted_at?: string
+  privacy_version?: string
 }
 
 export interface SessionDoc { user_id: number; token_hash: string; expires_at: number; created_at: string }

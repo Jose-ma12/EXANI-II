@@ -62,6 +62,8 @@ export async function createUser(input: {
   role: Role
   targetCareer?: string
   defaultModuleSlugs?: string[] | null
+  /** Version of the privacy notice accepted at registration (stored with the acceptance date). */
+  privacyVersion?: string
 }): Promise<UserDoc> {
   const email = normalizeEmail(input.email)
   return db.runTransaction(async (tx) => {
@@ -81,6 +83,7 @@ export async function createUser(input: {
       is_active: true,
       created_at: now,
       updated_at: now,
+      ...(input.privacyVersion ? { privacy_accepted_at: now, privacy_version: input.privacyVersion } : {}),
     }
     id.commit()
     tx.create(lockRef, { user_id: user.id })

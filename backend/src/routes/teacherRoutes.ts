@@ -8,7 +8,7 @@ import {
 import { aggregateAccuracy, attemptPercent, isClosedAttempt, percent } from '../services/attemptStats.js'
 import { getBank } from '../services/bank.js'
 import {
-  assignmentProgress, createClassroom, getActiveMember, getManagedClassroom, loadClassroomData, loadStudentData,
+  assignmentProgress, createClassroom, deleteClassroomData, getActiveMember, getManagedClassroom, loadClassroomData, loadStudentData,
   mean, regenerateJoinCode, removeMember, shapeAssignment, shapeClassroom, studentRow,
 } from '../services/classrooms.js'
 import { validateModuleSelection } from '../services/examBuilder.js'
@@ -74,6 +74,15 @@ teacherRoutes.patch('/teacher/classrooms/:id', async (req, res) => {
   if (input.regenerateCode) updated = await regenerateJoinCode(updated)
   const teachers = await getUsersBasic([updated.teacherId])
   res.json({ classroom: shapeClassroom(updated, teachers.get(updated.teacherId)?.name) })
+})
+
+// Only archived classrooms can be deleted (its teacher or an admin); students keep their accounts and attempts
+teacherRoutes.delete('/teacher/classrooms/:id', async (req, res) => {
+  const classroom = await managedOr404(req, res)
+  if (!classroom) return
+  if (classroom.isActive) return res.status(409).json({ error: 'Archiva el grupo antes de eliminarlo definitivamente.' })
+  await deleteClassroomData(classroom.id)
+  res.json({ ok: true })
 })
 
 teacherRoutes.delete('/teacher/classrooms/:id/members/:studentId', async (req, res) => {

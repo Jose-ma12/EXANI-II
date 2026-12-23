@@ -30,7 +30,7 @@ afterAll(() => memory.clear())
 describe('rate limits behind one shared IP', () => {
   it('a whole classroom can register and log in from the same network', async () => {
     for (let i = 0; i < CLASS_SIZE; i++) {
-      const reg = await request(app).post('/api/auth/register').send({ name: `Alumno ${i}`, email: `salon${i}@test.local`, password: PASSWORD })
+      const reg = await request(app).post('/api/auth/register').send({ name: `Alumno ${i}`, email: `salon${i}@test.local`, password: PASSWORD, acceptedPrivacy: true })
       expect(reg.status).toBe(201)
     }
     for (let i = 0; i < CLASS_SIZE; i++) {
@@ -41,7 +41,7 @@ describe('rate limits behind one shared IP', () => {
   }, 180_000) // ~90 real bcrypt operations
 
   it('brute force against one account is still blocked, without blocking classmates', async () => {
-    await request(app).post('/api/auth/register').send({ name: 'Víctima', email: 'victima@test.local', password: PASSWORD })
+    await request(app).post('/api/auth/register').send({ name: 'Víctima', email: 'victima@test.local', password: PASSWORD, acceptedPrivacy: true })
     const statuses: number[] = []
     for (let i = 0; i < 12; i++) {
       statuses.push((await request(app).post('/api/auth/login').send({ email: 'victima@test.local', password: `mala-${i}` })).status)

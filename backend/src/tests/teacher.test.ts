@@ -54,7 +54,7 @@ afterAll(() => memory.clear())
 
 async function register(name: string, email: string) {
   const agent = request.agent(app)
-  const res = await agent.post('/api/auth/register').send({ name, email, password: PASSWORD })
+  const res = await agent.post('/api/auth/register').send({ name, email, password: PASSWORD, acceptedPrivacy: true })
   expect(res.status).toBe(201)
   return { agent, id: res.body.user.id as number, res }
 }
@@ -108,7 +108,7 @@ function workbookValues(workbook: ExcelJS.Workbook) {
 describe('roles', () => {
   it('public registration always creates students, even if a privileged role is sent', async () => {
     for (const role of ['teacher', 'admin']) {
-      const res = await request(app).post('/api/auth/register').send({ name: 'Colado', email: `colado-${role}@test.local`, password: PASSWORD, role })
+      const res = await request(app).post('/api/auth/register').send({ name: 'Colado', email: `colado-${role}@test.local`, password: PASSWORD, acceptedPrivacy: true, role })
       expect(res.status).toBe(201)
       expect(res.body.user.role).toBe('student')
     }

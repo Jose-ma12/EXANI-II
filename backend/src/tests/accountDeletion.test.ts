@@ -19,6 +19,7 @@ const { uploadQuestionBank } = await import('../services/bankSeeder.js')
 const { invalidateSessionCache } = await import('../middleware/auth.js')
 const { clearAttemptsCache } = await import('../services/attemptStats.js')
 const { clearUserBasicCache } = await import('../services/users.js')
+const { PRIVACY_NOTICE_VERSION } = await import('../config/privacy.js')
 const { MemoryFirestore } = await import('../db/memoryFirestore.js')
 const memory = db as unknown as InstanceType<typeof MemoryFirestore>
 type Agent = ReturnType<typeof request.agent>
@@ -46,7 +47,7 @@ afterAll(() => memory.clear())
 
 async function register(name: string, email: string) {
   const agent = request.agent(app)
-  const res = await agent.post('/api/auth/register').send({ name, email, password: PASSWORD })
+  const res = await agent.post('/api/auth/register').send({ name, email, password: PASSWORD, acceptedPrivacy: true })
   expect(res.status).toBe(201)
   return { agent, id: res.body.user.id as number, email }
 }
@@ -112,7 +113,8 @@ describe('DELETE /api/auth/account', () => {
 
     const reports = (await db.collection('question_reports').get()).docs.map((d) => d.data())
     expect(reports).toHaveLength(1)
-    expect(reports[0]).toMatchObject({ user_id: null, attempt_id: null, reason: 'Error en opciones' })
+    // Only the reason is kept: the free text the student wrote is removed too
+    expect(reports[0]).toMatchObject({ user_id: null, attempt_id: null, notes: '', reason: 'Error en opciones' })
 
     // Every session stops working, cached or not; the classmate is untouched
     expect((await student.agent.get('/api/auth/me')).status).toBe(401)
@@ -120,7 +122,7 @@ describe('DELETE /api/auth/account', () => {
     expect((await classmate.agent.get('/api/auth/me')).status).toBe(200)
     expect(await count('classroomMembers', 'studentId', classmate.id)).toBe(1)
     // The email can be registered again
-    expect((await request(app).post('/api/auth/register').send({ name: 'Nueva', email: student.email, password: PASSWORD })).status).toBe(201)
+    expect((await request(app).post('/api/auth/register').send({ name: 'Nueva', email: student.email, password: PASSWORD, acceptedPrivacy: true })).status).toBe(201)
   }, 60_000)
 
   it('can be repeated after a failure halfway, without counting a membership twice', async () => {
@@ -163,5 +165,81 @@ describe('DELETE /api/auth/account', () => {
 
     const free = await withRole('teacher', 'Sin grupos', 'singrupos@test.local')
     expect((await deleteAccount(free.agent, PASSWORD)).status).toBe(200)
+  }, 60_000)
+})
+
+describe('deleting an archived classroom', () => {
+  /** Archived classroom with a member, an assignment, a note and a finished attempt of that student. */
+  async function archivedClassroom() {
+    const { teacher, classroom, student, attemptId } = await studentWithData()
+    const assignment = await teacher.agent.post(`/api/teacher/classrooms/${classroom.id}/assignments`)
+      .send({ title: 'Repaso', config: { mode: 'practice', selectedModuleSlugs: ['calculo'] } })
+    expect(assignment.status).toBe(201)
+    return { teacher, classroom, student, attemptId }
+  }
+  const remaining = async (classroomId: string) => ({
+    members: await count('classroomMembers', 'classroomId', classroomId),
+    assignments: await count('assignments', 'classroomId', classroomId),
+    notes: await count('teacherNotes', 'classroomId', classroomId),
+    codes: await count('classroomCodes', 'classroomId', classroomId),
+  })
+
+  it('only deletes archived classrooms, for their teacher or an admin', async () => {
+    const { teacher, classroom, student } = await archivedClassroom()
+    const base = `/api/teacher/classrooms/${classroom.id}`
+    // An active classroom must be archived first
+    const active = await teacher.agent.delete(base)
+    expect(active.status).toBe(409)
+    expect(active.body.error).toMatch(/Archiva/)
+    expect((await teacher.agent.patch(base).send({ isActive: false })).status).toBe(200)
+
+    const otherTeacher = await withRole('teacher', 'Otra docente', 'otra@test.local')
+    expect((await otherTeacher.agent.delete(base)).status).toBe(404)
+    expect((await student.agent.delete(base)).status).toBe(403)
+    expect((await db.collection('classrooms').doc(classroom.id).get()).exists).toBe(true)
+
+    // An admin may delete it as well
+    expect((await (await asAdmin()).delete(base)).status).toBe(200)
+    expect((await db.collection('classrooms').doc(classroom.id).get()).exists).toBe(false)
+  }, 60_000)
+
+  it('deletes memberships, assignments, notes and the join code, but no student account or attempt', async () => {
+    const { teacher, classroom, student, attemptId } = await archivedClassroom()
+    const base = `/api/teacher/classrooms/${classroom.id}`
+    expect(await remaining(classroom.id)).toEqual({ members: 2, assignments: 1, notes: 1, codes: 1 })
+    expect((await teacher.agent.patch(base).send({ isActive: false })).status).toBe(200)
+
+    expect((await teacher.agent.delete(base)).status).toBe(200)
+    expect(await remaining(classroom.id)).toEqual({ members: 0, assignments: 0, notes: 0, codes: 0 })
+    expect((await db.collection('classrooms').doc(classroom.id).get()).exists).toBe(false)
+    expect((await db.collection('classroomCodes').doc(classroom.joinCode).get()).exists).toBe(false)
+
+    expect((await student.agent.get('/api/auth/me')).status).toBe(200)
+    expect((await db.collection('attempts').doc(attemptId).get()).exists).toBe(true)
+    expect((await student.agent.get('/api/student/classrooms')).body.items).toHaveLength(0)
+    // Deleting it again is harmless
+    expect((await teacher.agent.delete(base)).status).toBe(404)
+
+    // Without groups left, the teacher can now delete the account
+    expect((await deleteAccount(teacher.agent, PASSWORD)).status).toBe(200)
+  }, 60_000)
+})
+
+describe('privacy notice acceptance at registration', () => {
+  it('is required by the server and stored with its date and version', async () => {
+    const body = { name: 'Nueva', email: 'nueva@test.local', password: PASSWORD }
+    for (const acceptedPrivacy of [undefined, false, 'true', 1]) {
+      const res = await request(app).post('/api/auth/register').send({ ...body, acceptedPrivacy })
+      expect(res.status).toBe(400)
+      expect(res.body.code).toBe('PRIVACY_NOT_ACCEPTED')
+    }
+    expect((await db.collection('user_emails').doc('nueva@test.local').get()).exists).toBe(false)
+
+    const before = Date.now()
+    const ok = await request(app).post('/api/auth/register').send({ ...body, acceptedPrivacy: true })
+    expect(ok.status).toBe(201)
+    const stored = (await db.collection('users').doc(String(ok.body.user.id)).get()).data()!
+    expect(stored.privacy_version).toBe(PRIVACY_NOTICE_VERSION)
+    expect(Date.parse(stored.privacy_accepted_at)).toBeGreaterThanOrEqual(before - 1000)
   }, 60_000)
 })

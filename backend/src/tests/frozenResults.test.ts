@@ -55,7 +55,7 @@ let userSeq = 0
 async function finishedAttempt() {
   const agent = request.agent(app)
   userSeq++
-  const reg = await agent.post('/api/auth/register').send({ name: `Congelado ${userSeq}`, email: `congelado${userSeq}@test.local`, password: PASSWORD })
+  const reg = await agent.post('/api/auth/register').send({ name: `Congelado ${userSeq}`, email: `congelado${userSeq}@test.local`, password: PASSWORD, acceptedPrivacy: true })
   expect(reg.status).toBe(201)
   const create = await agent.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: ['calculo'] })
   expect(create.status).toBe(201)

@@ -151,6 +151,8 @@ export const teacherService = {
   createClassroom: (payload: { name: string; description?: string }) => apiFetch<{ classroom: Classroom }>('/api/teacher/classrooms', json('POST', payload)),
   updateClassroom: (id: string, payload: { name?: string; description?: string; isActive?: boolean; regenerateCode?: boolean }) =>
     apiFetch<{ classroom: Classroom }>(base(id), json('PATCH', payload)),
+  /** Only archived classrooms; student accounts and attempts are kept. */
+  deleteClassroom: (id: string) => apiFetch<{ ok: true }>(base(id), { method: 'DELETE' }),
   removeStudent: (id: string, studentId: number) => apiFetch<{ ok: true }>(`${base(id)}/members/${studentId}`, { method: 'DELETE' }),
   overview: (id: string) => apiFetch<Overview>(`${base(id)}/overview`),
   student: (id: string, studentId: number) => apiFetch<StudentRecord>(`${base(id)}/students/${studentId}`),

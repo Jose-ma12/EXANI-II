@@ -45,7 +45,8 @@ async function submit() {
   if (hasFieldErrors.value) return
   loading.value = true
   try {
-    await auth.register({ name: name.value.trim(), email: email.value.trim(), password: password.value })
+    // The server requires the explicit acceptance and stores its date and the notice version
+    await auth.register({ name: name.value.trim(), email: email.value.trim(), password: password.value, acceptedPrivacy: true })
     exam.hydrateForCurrentUser()
     toast.success('Cuenta creada.')
     await router.replace(redirect.value)

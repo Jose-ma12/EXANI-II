@@ -53,7 +53,7 @@ const attemptRef = (id: string) => db.collection('attempts').doc(id)
 
 async function registerAgent(name: string, email: string, password: string) {
   const agent = request.agent(app)
-  const res = await agent.post('/api/auth/register').send({ name, email, password })
+  const res = await agent.post('/api/auth/register').send({ name, email, password, acceptedPrivacy: true })
   return { agent, res }
 }
 
@@ -364,7 +364,7 @@ describe('auth hardening', () => {
   })
 
   it('sets an HttpOnly SameSite=Lax cookie that is not Secure outside production', async () => {
-    const res = await request(app).post('/api/auth/register').send({ name: 'Cookie', email: 'cookie@test.local', password: 'Password123!' })
+    const res = await request(app).post('/api/auth/register').send({ name: 'Cookie', email: 'cookie@test.local', password: 'Password123!', acceptedPrivacy: true })
     const cookie = String(res.headers['set-cookie'])
     expect(cookie).toMatch(/exani_session_test=/)
     expect(cookie).toMatch(/HttpOnly/i)
@@ -373,17 +373,17 @@ describe('auth hardening', () => {
   })
 
   it('concurrent registrations with the same email create a single account', async () => {
-    const results = await Promise.all([1, 2, 3].map((n) => request(app).post('/api/auth/register').send({ name: `Twin ${n}`, email: 'Twin@Test.local', password: 'Password123!' })))
+    const results = await Promise.all([1, 2, 3].map((n) => request(app).post('/api/auth/register').send({ name: `Twin ${n}`, email: 'Twin@Test.local', password: 'Password123!', acceptedPrivacy: true })))
     expect(results.map((r) => r.status).sort()).toEqual([201, 409, 409])
     const users = await db.collection('users').where('email', '==', 'twin@test.local').get()
     expect(users.size).toBe(1)
   })
 
   it('register ignores role escalation and rejects duplicated emails', async () => {
-    const res = await request(app).post('/api/auth/register').send({ name: 'Eve', email: 'eve@test.local', password: 'Password123!', role: 'admin' })
+    const res = await request(app).post('/api/auth/register').send({ name: 'Eve', email: 'eve@test.local', password: 'Password123!', acceptedPrivacy: true, role: 'admin' })
     expect(res.status).toBe(201)
     expect(res.body.user.role).toBe('student')
-    const dup = await request(app).post('/api/auth/register').send({ name: 'Eve 2', email: 'EVE@test.local', password: 'Password123!' })
+    const dup = await request(app).post('/api/auth/register').send({ name: 'Eve 2', email: 'EVE@test.local', password: 'Password123!', acceptedPrivacy: true })
     expect(dup.status).toBe(409)
   })
 

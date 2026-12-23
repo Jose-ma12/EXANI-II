@@ -62,9 +62,9 @@ export async function deleteAccountData(user: UserDoc) {
     })
   }
 
-  // 3. Question reports are kept for the question bank, without anything that identifies the user
+  // 3. Question reports are kept for the question bank (reason only): no user, attempt or free text that could identify them
   const reported = await refsWhere(COL.reports, 'user_id', userId)
-  await commitInBatches(reported.map((ref) => ({ type: 'update' as const, ref, data: { user_id: null, attempt_id: null } })))
+  await commitInBatches(reported.map((ref) => ({ type: 'update' as const, ref, data: { user_id: null, attempt_id: null, notes: '' } })))
   const resolved = await refsWhere(COL.reports, 'resolved_by', userId)
   await commitInBatches(resolved.map((ref) => ({ type: 'update' as const, ref, data: { resolved_by: null } })))
 

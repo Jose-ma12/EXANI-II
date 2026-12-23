@@ -19,7 +19,7 @@ export const authService = {
   me: () => apiFetch<{ user: AuthUser }>('/api/auth/me'),
   login: (payload: { email: string; password: string }) =>
     apiFetch<{ user: AuthUser }>('/api/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
-  register: (payload: { name: string; email: string; password: string; targetCareer?: string; defaultModuleSlugs?: string[] | null }) =>
+  register: (payload: { name: string; email: string; password: string; acceptedPrivacy: true; targetCareer?: string; defaultModuleSlugs?: string[] | null }) =>
     apiFetch<{ user: AuthUser }>('/api/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
   logout: () => apiFetch<{ ok: boolean }>('/api/auth/logout', { method: 'POST' }),
   updateProfile: (payload: { name?: string; targetCareer?: string; defaultModuleSlugs?: string[] | null }) =>
