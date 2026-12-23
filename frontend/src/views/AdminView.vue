@@ -21,6 +21,9 @@ const reports = ref<any[]>([])
 const reportStatus = ref('open')
 const users = ref<any[]>([])
 const userSearch = ref('')
+// Temporary password of the last reset: shown once, never stored or fetched again
+const tempPassword = ref<{ name: string; email: string; password: string; expiresAt: number } | null>(null)
+const resettingId = ref<number | null>(null)
 
 const editorOpen = ref(false)
 const editor = ref<any>(null)
@@ -130,6 +133,22 @@ async function toggleUser(u:any) {
   try { await adminService.patchUser(u.id, { isActive: !u.isActive }); toast.success('Usuario actualizado.'); await loadUsers() }
   catch(e:any){ toast.error(e?.message||'No se pudo actualizar.') }
 }
+async function resetPassword(u:any) {
+  if (!confirm(`¿Restablecer la contraseña de ${u.name} (${u.email})?\n\nSe cerrarán todas sus sesiones y deberá cambiarla al entrar. La contraseña temporal caduca en 24 horas y solo se mostrará una vez.`)) return
+  resettingId.value = u.id
+  try {
+    const res = await adminService.resetUserPassword(u.id)
+    tempPassword.value = { name: res.user.name, email: res.user.email, password: res.temporaryPassword, expiresAt: res.expiresAt }
+    await loadUsers()
+  } catch(e:any){ toast.error(e?.message||'No se pudo restablecer la contraseña.') }
+  finally { resettingId.value = null }
+}
+async function copyTempPassword() {
+  if (!tempPassword.value) return
+  try { await navigator.clipboard.writeText(tempPassword.value.password); toast.success('Contraseña temporal copiada.') }
+  catch { toast.error('No se pudo copiar; selecciónala y cópiala manualmente.') }
+}
+const fmtExpiry = (ts: number) => new Date(ts).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' })
 async function changeRole(u:any, role:string) {
   try { await adminService.patchUserRole(u.id, role); toast.success('Rol actualizado.'); await loadUsers() }
   catch(e:any){ toast.error(e?.message||'No se pudo actualizar.'); await loadUsers() }
@@ -294,6 +313,15 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
             <button type="submit" class="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-border-subtle">Buscar</button>
             <p class="text-xs text-slate-500">Asigna «teacher» para dar acceso al Panel docente.</p>
           </form>
+          <div v-if="tempPassword" role="alert" class="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
+            <p class="font-semibold">Contraseña temporal de {{ tempPassword.name }} ({{ tempPassword.email }})</p>
+            <p class="mt-1 text-xs">Entrégala por un medio seguro. Solo se muestra esta vez y caduca el {{ fmtExpiry(tempPassword.expiresAt) }}; al entrar deberá cambiarla.</p>
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <code class="select-all rounded-lg border border-amber-300 bg-white px-3 py-1.5 font-mono text-base tracking-wide text-slate-900 dark:border-amber-800 dark:bg-slate-950 dark:text-slate-100">{{ tempPassword.password }}</code>
+              <button type="button" class="rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-semibold text-on-primary hover:bg-brand-800" @click="copyTempPassword">Copiar</button>
+              <button type="button" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs dark:border-border-subtle" @click="tempPassword = null">Ya la guardé, ocultar</button>
+            </div>
+          </div>
           <table class="min-w-full text-left text-sm">
             <thead class="border-b border-border-subtle text-slate-500 dark:border-border-subtle"><tr><th class="py-2 pr-3">Nombre</th><th class="py-2 pr-3">Correo</th><th class="py-2 pr-3">Rol</th><th class="py-2 pr-3">Activo</th><th class="py-2">Acción</th></tr></thead>
             <tbody>
@@ -304,8 +332,13 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
                     <option value="student">student</option><option value="teacher">teacher</option><option value="editor">editor</option><option value="admin">admin</option>
                   </select>
                 </td>
-                <td class="py-2 pr-3">{{ u.isActive ? 'Sí' : 'No' }}</td>
-                <td class="py-2"><button class="text-brand-700 dark:text-brand-400 hover:underline" @click="toggleUser(u)">{{ u.isActive ? 'Desactivar' : 'Activar' }}</button></td>
+                <td class="py-2 pr-3">{{ u.isActive ? 'Sí' : 'No' }}<span v-if="u.credentialChangeRequired" class="ml-2 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">Debe cambiar contraseña</span></td>
+                <td class="py-2">
+                  <div class="flex flex-wrap gap-3">
+                    <button class="text-brand-700 dark:text-brand-400 hover:underline" @click="toggleUser(u)">{{ u.isActive ? 'Desactivar' : 'Activar' }}</button>
+                    <button v-if="u.id !== auth.user?.id" class="text-brand-700 hover:underline disabled:opacity-50 dark:text-brand-400" :disabled="resettingId === u.id" @click="resetPassword(u)">{{ resettingId === u.id ? 'Restableciendo…' : 'Restablecer contraseña' }}</button>
+                  </div>
+                </td>
               </tr>
             </tbody>
           </table>

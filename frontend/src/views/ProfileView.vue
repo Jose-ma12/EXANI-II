@@ -39,8 +39,12 @@ function syncForm() {
 }
 watch(() => auth.user?.id, syncForm, { immediate: true })
 
-onMounted(async () => {
+// After an admin reset only the password change is available (the server rejects everything else)
+const mustChangePassword = computed(() => !!auth.user?.credentialChangeRequired)
+
+async function loadProgress() {
   void catalog.load()
+  loadingMetrics.value = true
   try {
     // The first page carries the metrics over every attempt (including the latest English level)
     const res = await examService.listHistory()
@@ -48,7 +52,8 @@ onMounted(async () => {
   } catch { /* KPIs stay empty */ } finally {
     loadingMetrics.value = false
   }
-})
+}
+onMounted(() => { if (!mustChangePassword.value) void loadProgress() })
 
 // Most recent finished attempt that included the English diagnostic
 const lastEnglishLevel = computed(() => metrics.value?.lastEnglishLevel ?? null)
@@ -95,10 +100,12 @@ async function savePassword() {
   if (newPassword.value !== confirmPassword.value) { passwordError.value = 'Las contraseñas no coinciden.'; return }
   savingPassword.value = true
   try {
+    const wasRequired = mustChangePassword.value
     const res = await authService.changePassword({ currentPassword: currentPassword.value, newPassword: newPassword.value })
     auth.setUser(res.user)
     currentPassword.value = ''; newPassword.value = ''; confirmPassword.value = ''
     toast.success('Contraseña actualizada.')
+    if (wasRequired) void loadProgress()
   } catch (e: any) {
     passwordError.value = e?.message || 'No se pudo cambiar la contraseña.'
   } finally { savingPassword.value = false }
@@ -129,8 +136,13 @@ const createdAt = computed(() => auth.user?.createdAt
       </dl>
     </section>
 
+    <div v-if="mustChangePassword" role="alert" class="mt-6 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
+      <p class="font-semibold">Un administrador restableció tu contraseña.</p>
+      <p class="mt-1">Escribe la contraseña temporal que te dio como «Contraseña actual» y elige una nueva para seguir usando el simulador.</p>
+    </div>
+
     <!-- KPIs -->
-    <section class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Resumen de progreso">
+    <section v-if="!mustChangePassword" class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Resumen de progreso">
       <div v-for="k in kpis" :key="k.label" class="card p-4 light:border-t-[3px]! light:border-t-brand-antique!">
         <div class="flex items-center justify-between gap-2">
           <p class="text-xs font-medium text-slate-500 dark:text-text-secondary light:text-brand-old">{{ k.label }}</p>
@@ -143,7 +155,7 @@ const createdAt = computed(() => auth.user?.createdAt
 
     <div class="mt-6 grid gap-6 lg:grid-cols-2">
       <!-- Editar perfil -->
-      <section class="card p-5 sm:p-6">
+      <section v-if="!mustChangePassword" class="card p-5 sm:p-6">
         <h2 class="text-lg font-semibold text-text-primary dark:text-text-primary">Editar perfil</h2>
         <form class="mt-4 space-y-4" @submit.prevent="saveProfile">
           <div>

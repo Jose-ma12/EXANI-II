@@ -45,10 +45,15 @@ function publicUser(row: UserDoc) {
     targetCareer: row.target_career ?? '',
     defaultModuleSlugs: row.default_module_slugs ?? null,
     isActive: !!row.is_active,
+    credentialChangeRequired: !!row.must_change_password,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   }
 }
+
+const TEMP_PASSWORD_EXPIRED = 'La contraseña temporal caducó. Pide a un administrador que la restablezca de nuevo.'
+const tempPasswordExpired = (row: UserDoc, now = Date.now()) =>
+  !!row.must_change_password && (!row.temp_password_expires_at || Number(row.temp_password_expires_at) <= now)
 
 async function issueSession(res: any, userId: number) {
   const token = createSessionToken()
@@ -59,7 +64,8 @@ async function issueSession(res: any, userId: number) {
   return token
 }
 
-async function revokeAllSessions(userId: number) {
+/** Deletes every session of the user, including the ones cached by the auth middleware. */
+export async function revokeAllSessions(userId: number) {
   const snap = await col(COL.sessions).where('user_id', '==', userId).get()
   await commitInBatches(snap.docs.map((d) => ({ type: 'delete' as const, ref: d.ref })))
   invalidateSessionCache(userId)
@@ -110,6 +116,8 @@ authRoutes.post('/auth/login', credentialLimiter, accountLimiter, async (req, re
   if (!user || !ok || !user.is_active) {
     return res.status(401).json({ error: 'Credenciales inválidas.' })
   }
+  // Only reported after a correct password, so it reveals nothing to someone guessing
+  if (tempPasswordExpired(user)) return res.status(401).json({ error: TEMP_PASSWORD_EXPIRED, code: 'TEMP_PASSWORD_EXPIRED' })
   await deleteExpiredSessions(user.id)
   await issueSession(res, user.id)
   return res.json({ user: publicUser(user) })
@@ -158,8 +166,15 @@ authRoutes.patch('/auth/password', attachUser, requireAuth, credentialLimiter, a
   if (!user) return res.status(401).json({ error: 'No autenticado.' })
   const ok = await verifyPassword(input.currentPassword, user.password_hash)
   if (!ok) return res.status(400).json({ error: 'La contraseña actual no es correcta.' })
-  const updated = { ...user, password_hash: await hashPassword(input.newPassword), updated_at: nowIso() }
-  await col(COL.users).doc(String(user.id)).update({ password_hash: updated.password_hash, updated_at: updated.updated_at })
+  if (user.must_change_password) {
+    if (tempPasswordExpired(user)) return res.status(400).json({ error: TEMP_PASSWORD_EXPIRED, code: 'TEMP_PASSWORD_EXPIRED' })
+    if (input.newPassword === input.currentPassword) return res.status(400).json({ error: 'La nueva contraseña debe ser distinta de la temporal.' })
+  }
+  // Changing the password also clears a pending admin reset
+  const updated: UserDoc = { ...user, password_hash: await hashPassword(input.newPassword), must_change_password: false, temp_password_expires_at: null, updated_at: nowIso() }
+  await col(COL.users).doc(String(user.id)).update({
+    password_hash: updated.password_hash, must_change_password: false, temp_password_expires_at: null, updated_at: updated.updated_at,
+  })
   // revoke all previous sessions, keep/regenerate current
   await revokeAllSessions(user.id)
   await issueSession(res, user.id)

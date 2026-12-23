@@ -232,7 +232,9 @@ export const useExamStore = defineStore('exam', {
       this._resetSubmit()
       this.applyTheme()
       // Time ran out while the page was closed, or the submit never arrived: send it now
-      if (this.attempt?.status === 'active' && this.attempt.expiresAt && Date.now() >= this.attempt.expiresAt) {
+      // (not while the account must change its password: the server would reject it; the exam view retries later)
+      const mustChangePassword = !!useAuthStore().user?.credentialChangeRequired
+      if (!mustChangePassword && this.attempt?.status === 'active' && this.attempt.expiresAt && Date.now() >= this.attempt.expiresAt) {
         void this.finishAttempt(true)
       }
     },

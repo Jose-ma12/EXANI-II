@@ -13,7 +13,7 @@ import { reportRoutes } from './routes/reportRoutes.js'
 import { authRoutes } from './routes/authRoutes.js'
 import { teacherRoutes } from './routes/teacherRoutes.js'
 import { studentRoutes } from './routes/studentRoutes.js'
-import { attachUser } from './middleware/auth.js'
+import { attachUser, enforcePasswordChange } from './middleware/auth.js'
 import { errorHandler } from './middleware/errorHandler.js'
 
 const API_INFO = {
@@ -69,6 +69,8 @@ export function createApp() {
 
   // Session lookup only for API routes (static files and SPA pages never touch Firestore)
   app.use('/api', attachUser)
+  // Accounts reset by an admin can only read their session, change the password or log out
+  app.use('/api', enforcePasswordChange)
   app.use('/api', catalogRoutes)
   app.use('/api', authRoutes)
   app.use('/api', attemptRoutes)

@@ -40,6 +40,8 @@ router.beforeEach(async (to) => {
     return to.fullPath === '/' ? { name: 'login' } : { name: 'login', query: { redirect: to.fullPath } }
   }
   if (to.meta.guestOnly && isAuth) return { name: 'setup' }
+  // After an admin reset the account must change its password first (the server blocks everything else)
+  if (auth.user?.credentialChangeRequired && to.name !== 'profile') return { name: 'profile' }
   if (roles && (!auth.user || !roles.includes(auth.user.role))) {
     if (to.name === 'teacher') useToastStore().info('El panel docente es solo para cuentas de docente.')
     return { name: 'setup' }

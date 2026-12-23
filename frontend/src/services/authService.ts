@@ -9,6 +9,8 @@ export interface AuthUser {
   targetCareer: string
   defaultModuleSlugs: string[] | null
   isActive: boolean
+  /** Set after an admin password reset: only the password change is allowed until it is done. */
+  credentialChangeRequired: boolean
   createdAt: string
   updatedAt: string
 }
