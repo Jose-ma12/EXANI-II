@@ -94,6 +94,8 @@ export interface Attempt {
   startedAt: number | null
   expiresAt: number | null
   pausedAt: number | null
+  // Time spent in finished pauses (absent in attempts saved before it existed: 0)
+  pausedTotalMs?: number
   remainingMs: number | null
   finishedAt: number | null
   access: AccessData

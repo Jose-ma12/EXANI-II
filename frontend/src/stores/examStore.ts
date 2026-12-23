@@ -188,6 +188,13 @@ export const useExamStore = defineStore('exam', {
         const access = this.accessDraft
         const res = await examService.getAttempt(attemptId, config, access)
         if (!res) return null
+        // The server does not know about pauses: keep the local total (an ongoing pause ends here)
+        const local = this.attempt?.id === res.attempt.id ? this.attempt : null
+        if (local) {
+          const ongoing = local.status === 'paused' && local.pausedAt ? Math.max(0, Date.now() - local.pausedAt) : 0
+          const pausedTotalMs = (local.pausedTotalMs ?? 0) + ongoing
+          if (pausedTotalMs) res.attempt.pausedTotalMs = pausedTotalMs
+        }
         this.attempt = res.attempt
         if (res.report) this.lastResult = res.report
         this._persist()
@@ -300,6 +307,9 @@ export const useExamStore = defineStore('exam', {
       if (this.attempt.remainingMs && this.attempt.remainingMs > 0) {
         this.attempt.expiresAt = now + this.attempt.remainingMs
       }
+      if (this.attempt.pausedAt) {
+        this.attempt.pausedTotalMs = (this.attempt.pausedTotalMs ?? 0) + Math.max(0, now - this.attempt.pausedAt)
+      }
       this.attempt.pausedAt = null
       this.attempt.status = 'active'
       this._persist()
@@ -314,6 +324,14 @@ export const useExamStore = defineStore('exam', {
         this.attempt.expiresAt = now
         void this.finishAttempt(true)
       }
+    },
+
+    /** Time spent answering, without the pauses; frozen while paused. */
+    getElapsedMs(now = Date.now()): number {
+      const attempt = this.attempt
+      if (!attempt?.startedAt) return 0
+      const end = attempt.status === 'paused' && attempt.pausedAt ? attempt.pausedAt : now
+      return Math.max(0, end - attempt.startedAt - (attempt.pausedTotalMs ?? 0))
     },
 
     getRemainingMs(now = Date.now()): number | null {

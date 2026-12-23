@@ -5,6 +5,9 @@ vi.mock('../services/examService', () => ({
   examService: {
     saveAnswersBatch: vi.fn(),
     submitAttempt: vi.fn(),
+    getAttempt: vi.fn(),
+    startAttempt: vi.fn(),
+    startRetryAttempt: vi.fn(),
   },
 }))
 
@@ -190,5 +193,53 @@ describe('local storage', () => {
     store.clearForLogout()
     expect(localStorage.getItem(STATE_KEY)).toBeNull()
     expect(localStorage.getItem(QUESTIONS_KEY)).toBeNull()
+  })
+})
+
+describe('pause (A2)', () => {
+  it('does not count the paused time as elapsed', () => {
+    const store = setup({ startedAt: Date.now() })
+    vi.advanceTimersByTime(5_000)
+    store.pauseAttempt()
+    vi.advanceTimersByTime(60_000)
+    expect(store.getElapsedMs()).toBe(5_000)
+    store.resumeAttempt()
+    vi.advanceTimersByTime(5_000)
+    expect(store.getElapsedMs()).toBe(10_000)
+    expect(store.attempt?.pausedTotalMs).toBe(60_000)
+  })
+
+  it('keeps the paused time after a reload', () => {
+    const store = setup({ startedAt: Date.now() })
+    vi.advanceTimersByTime(5_000)
+    store.pauseAttempt()
+    vi.advanceTimersByTime(60_000)
+    store.resumeAttempt()
+    setActivePinia(createPinia())
+    useAuthStore().user = user()
+    const reloaded = useExamStore()
+    reloaded.hydrateForCurrentUser()
+    vi.advanceTimersByTime(5_000)
+    expect(reloaded.getElapsedMs()).toBe(10_000)
+  })
+
+  it('reads attempts saved before pausedTotalMs existed', () => {
+    const store = setup({ startedAt: Date.now() - 3_000 })
+    delete store.attempt!.pausedTotalMs
+    expect(store.getElapsedMs()).toBe(3_000)
+  })
+})
+
+describe('pause and reload from the server (A2)', () => {
+  it('keeps the local paused total when the same attempt comes back from the server', async () => {
+    const store = setup({ startedAt: Date.now() })
+    vi.advanceTimersByTime(5_000)
+    store.pauseAttempt()
+    vi.advanceTimersByTime(60_000)
+    store.resumeAttempt()
+    vi.mocked(examService.getAttempt).mockResolvedValueOnce({ attempt: attempt({ startedAt: store.attempt!.startedAt }) })
+    await store.loadAttemptFromServer('att-1')
+    vi.advanceTimersByTime(5_000)
+    expect(store.getElapsedMs()).toBe(10_000)
   })
 })

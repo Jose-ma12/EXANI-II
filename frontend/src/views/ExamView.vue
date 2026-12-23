@@ -40,18 +40,14 @@ const modeLabel = computed(() => {
   return attempt.value.config.mode === 'simulacro' ? 'Simulacro (270 min)' : 'Práctica'
 })
 
-const remainingMs = computed(() => {
-  // depend on now
-  void now.value
-  return store.getRemainingMs(Date.now())
-})
+const remainingMs = computed(() => store.getRemainingMs(now.value))
 
 const timeLabel = computed(() => {
   if (!attempt.value) return '--:--:--'
-  if (attempt.value.config.mode === 'practica' && !attempt.value.expiresAt && attempt.value.status !== 'paused') {
-    // practice without timer: show elapsed
-    const start = attempt.value.startedAt ?? Date.now()
-    return formatDuration(Date.now() - start)
+  // Practice without a time limit shows the elapsed time (a paused timed practice keeps its remaining time)
+  const hasLimit = !!attempt.value.expiresAt || (attempt.value.status === 'paused' && attempt.value.remainingMs !== null)
+  if (attempt.value.config.mode === 'practica' && !hasLimit) {
+    return formatDuration(store.getElapsedMs(now.value))
   }
   if (remainingMs.value === null) return '--:--:--'
   return formatDuration(remainingMs.value)
