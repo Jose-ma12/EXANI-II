@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import { Award, CheckCircle2, Languages, LoaderCircle, TrendingUp } from '@lucide/vue'
 import PasswordField from '../components/common/PasswordField.vue'
 import { useAuthStore } from '../stores/authStore'
@@ -9,6 +10,7 @@ import { profileService } from '../services/profileService'
 import { examService } from '../services/examService'
 import { validateModuleSelection } from '../data/catalog'
 import { useCatalogStore } from '../stores/catalogStore'
+import { useExamStore } from '../stores/examStore'
 import { roleLabel, userInitials } from '../utils/user'
 
 import type { HistoryMetrics } from '../types/api'
@@ -109,6 +111,30 @@ async function savePassword() {
   } catch (e: any) {
     passwordError.value = e?.message || 'No se pudo cambiar la contraseña.'
   } finally { savingPassword.value = false }
+}
+
+// Account deletion: first click opens the panel, the password plus a final confirm() delete it
+const router = useRouter()
+const exam = useExamStore()
+const deleteOpen = ref(false)
+const deletePassword = ref('')
+const deleteError = ref('')
+const deleting = ref(false)
+function cancelDelete() { deleteOpen.value = false; deletePassword.value = ''; deleteError.value = '' }
+async function deleteAccount() {
+  deleteError.value = ''
+  if (!deletePassword.value) { deleteError.value = 'Escribe tu contraseña para confirmar.'; return }
+  if (!confirm('Última confirmación: se borrarán tu cuenta, tus intentos y tu pertenencia a grupos. Esta acción no se puede deshacer. ¿Eliminar tu cuenta?')) return
+  deleting.value = true
+  try {
+    await authService.deleteAccount(deletePassword.value)
+    exam.clearForLogout()
+    auth.clearLocal()
+    toast.success('Tu cuenta y tus datos se eliminaron.')
+    await router.replace({ name: 'login' })
+  } catch (e: unknown) {
+    deleteError.value = e instanceof Error && e.message ? e.message : 'No se pudo eliminar la cuenta.'
+  } finally { deleting.value = false }
 }
 
 const createdAt = computed(() => auth.user?.createdAt
@@ -214,6 +240,27 @@ const createdAt = computed(() => auth.user?.createdAt
         </form>
       </section>
     </div>
+
+    <!-- Eliminar cuenta -->
+    <section v-if="!mustChangePassword" class="card mt-6 border-rose-200 p-5 sm:p-6 dark:border-rose-900/60">
+      <h2 class="text-lg font-semibold text-rose-800 dark:text-rose-300">Eliminar cuenta</h2>
+      <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+        Se borrarán tu cuenta, tus intentos, tus resultados, tu pertenencia a grupos y las notas de tus docentes. Los reportes de reactivos que enviaste se conservan sin tus datos.
+        Consulta el <RouterLink to="/privacidad" class="font-medium text-brand-700 underline underline-offset-2 dark:text-brand-400">aviso de privacidad</RouterLink>.
+      </p>
+      <button v-if="!deleteOpen" type="button" class="btn-danger mt-4" @click="deleteOpen = true">Eliminar mi cuenta…</button>
+      <form v-else class="mt-4 max-w-md space-y-4" @submit.prevent="deleteAccount">
+        <PasswordField id="pf-delete" v-model="deletePassword" label="Escribe tu contraseña para confirmar" autocomplete="current-password" />
+        <p v-if="deleteError" role="alert" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-200">{{ deleteError }}</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="submit" :disabled="deleting" class="btn-danger">
+            <LoaderCircle v-if="deleting" class="h-4 w-4 animate-spin" />
+            {{ deleting ? 'Eliminando…' : 'Eliminar definitivamente' }}
+          </button>
+          <button type="button" class="btn-secondary" :disabled="deleting" @click="cancelDelete">Cancelar</button>
+        </div>
+      </form>
+    </section>
   </main>
 </template>
 
@@ -223,5 +270,6 @@ const createdAt = computed(() => auth.user?.createdAt
 .label { @apply mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200; }
 .field { @apply w-full rounded-lg border border-border-subtle bg-white px-3 py-2.5 text-sm text-text-primary outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-border-subtle dark:bg-slate-950 dark:text-text-primary dark:focus:ring-brand-900/40; }
 .btn-primary { @apply inline-flex items-center gap-2 rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-semibold text-on-primary transition hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-60 light:bg-brand-navy light:hover:bg-[#162C59] light:disabled:bg-brand-navy/58 light:disabled:text-[#FBF8F1] light:disabled:opacity-100; }
+.btn-danger { @apply inline-flex items-center gap-2 rounded-lg border border-rose-300 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-800 transition hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200 dark:hover:bg-rose-950/70; }
 .btn-secondary { @apply inline-flex items-center gap-2 rounded-lg border border-border-subtle bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-app disabled:cursor-not-allowed disabled:opacity-60 dark:border-border-subtle dark:bg-slate-800 dark:text-text-primary dark:hover:bg-slate-700 light:border-[1.5px] light:border-[rgba(11,25,53,0.28)] light:text-brand-navy light:hover:border-brand-navy light:hover:bg-brand-ivory; }
 </style>

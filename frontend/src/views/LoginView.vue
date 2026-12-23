@@ -58,6 +58,9 @@ async function submit() {
         <LoaderCircle v-if="loading" class="h-4 w-4 animate-spin" />
         {{ loading ? 'Entrando…' : 'Entrar' }}
       </button>
+      <p class="text-center text-xs text-slate-600 dark:text-slate-300">
+        Consulta el <RouterLink to="/privacidad" class="font-medium text-brand-700 underline underline-offset-2 dark:text-brand-400">aviso de privacidad</RouterLink>.
+      </p>
     </form>
   </AuthShell>
 </template>

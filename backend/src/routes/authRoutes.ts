@@ -6,6 +6,7 @@ import { createSessionToken, hashPassword, normalizeEmail, sha256, verifyPasswor
 import { attachUser, clearSessionCookieOptions, forgetSession, invalidateSessionCache, requireAuth, sessionCookieOptions } from '../middleware/auth.js'
 import { accountLimiter, authLimiter, credentialLimiter, registerLimiter } from '../middleware/rateLimit.js'
 import { createUser, EmailTakenError, getUserByEmail, getUserById, invalidateUserBasic } from '../services/users.js'
+import { accountDeletionBlock, deleteAccountData } from '../services/accountDeletion.js'
 
 export const authRoutes = Router()
 
@@ -179,4 +180,22 @@ authRoutes.patch('/auth/password', attachUser, requireAuth, credentialLimiter, a
   await revokeAllSessions(user.id)
   await issueSession(res, user.id)
   return res.json({ ok: true, user: publicUser(updated) })
+})
+
+const deleteAccountSchema = z.object({ password: z.string().min(1).max(128) })
+
+/*
+ * Deletes the account and the student's data (attempts, memberships, teacher notes, sessions); question
+ * reports are kept without the user's identity. Requires the current password. Safe to repeat after a failure.
+ */
+authRoutes.delete('/auth/account', attachUser, requireAuth, credentialLimiter, async (req, res) => {
+  const input = deleteAccountSchema.parse(req.body ?? {})
+  const user = await getUserById(req.user!.id)
+  if (!user) return res.status(401).json({ error: 'No autenticado.' })
+  if (!(await verifyPassword(input.password, user.password_hash))) return res.status(400).json({ error: 'La contraseña no es correcta.' })
+  const block = await accountDeletionBlock(user)
+  if (block.blocked) return res.status(409).json({ error: block.message })
+  await deleteAccountData(user)
+  res.clearCookie(env.SESSION_COOKIE_NAME, clearSessionCookieOptions())
+  return res.json({ ok: true })
 })
