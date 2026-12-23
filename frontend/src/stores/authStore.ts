@@ -35,7 +35,7 @@ export const useAuthStore = defineStore('auth', {
       this.hydrated = true
       return res.user
     },
-    async register(payload: { name: string; email: string; password: string; targetCareer?: string; defaultModuleSlugs?: string[] | null }) {
+    async register(payload: { name: string; email: string; password: string; acceptedPrivacy: true; targetCareer?: string; defaultModuleSlugs?: string[] | null }) {
       const res = await authService.register(payload)
       this.user = res.user
       this.hydrated = true

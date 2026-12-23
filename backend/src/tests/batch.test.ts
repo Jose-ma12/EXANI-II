@@ -53,7 +53,7 @@ afterAll(() => memory.clear())
 
 async function register(name: string, email: string) {
   const agent = request.agent(app)
-  const res = await agent.post('/api/auth/register').send({ name, email, password: PASSWORD })
+  const res = await agent.post('/api/auth/register').send({ name, email, password: PASSWORD, acceptedPrivacy: true })
   expect(res.status).toBe(201)
   return { agent, id: res.body.user.id as number }
 }

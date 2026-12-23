@@ -121,6 +121,17 @@ async function toggleArchived() {
   } catch (e: any) { toast.error(e?.message || 'No se pudo actualizar el grupo.') }
 }
 
+async function deleteClassroom() {
+  if (!selected.value || selected.value.isActive) return
+  const name = selected.value.name
+  if (!confirm(`¿Eliminar definitivamente el grupo «${name}»?\n\nSe borrarán sus membresías, prácticas asignadas, notas y su código de invitación. Las cuentas e intentos de los alumnos se conservan. Esta acción no se puede deshacer.`)) return
+  try {
+    await teacherService.deleteClassroom(selected.value.id)
+    toast.success(`Grupo «${name}» eliminado.`)
+    await loadClassrooms()
+  } catch (e: any) { toast.error(e?.message || 'No se pudo eliminar el grupo.') }
+}
+
 async function removeStudent(s: StudentRow) {
   if (!selected.value || !confirm(`¿Retirar a ${s.name} del grupo? Su cuenta y sus intentos se conservan.`)) return
   try {
@@ -181,6 +192,7 @@ async function removeStudent(s: StudentRow) {
             </div>
           </div>
           <button type="button" class="text-xs text-slate-500 hover:underline dark:text-text-secondary" @click="toggleArchived">{{ selected.isActive ? 'Archivar' : 'Reactivar' }}</button>
+          <button v-if="!selected.isActive" type="button" class="text-xs font-medium text-rose-700 hover:underline dark:text-rose-300" @click="deleteClassroom">Eliminar grupo</button>
         </div>
       </section>
 

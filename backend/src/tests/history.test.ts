@@ -37,7 +37,7 @@ async function register() {
   seq++
   const agent = request.agent(app)
   const email = `historial${seq}@test.local`
-  const res = await agent.post('/api/auth/register').send({ name: `Historial ${seq}`, email, password: PASSWORD })
+  const res = await agent.post('/api/auth/register').send({ name: `Historial ${seq}`, email, password: PASSWORD, acceptedPrivacy: true })
   expect(res.status).toBe(201)
   return { agent, email, userId: res.body.user.id as number }
 }

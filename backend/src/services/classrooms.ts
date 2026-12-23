@@ -1,6 +1,6 @@
 import { randomInt, randomUUID } from 'node:crypto'
 import type { Transaction } from 'firebase-admin/firestore'
-import { COL, col, nowIso, type AssignmentConfig, type AssignmentDoc, type ClassroomDoc, type ClassroomMemberDoc, type TeacherNoteDoc } from '../db/collections.js'
+import { COL, col, commitInBatches, nowIso, type AssignmentConfig, type AssignmentDoc, type ClassroomDoc, type ClassroomMemberDoc, type TeacherNoteDoc } from '../db/collections.js'
 import { db } from '../db/firebase.js'
 import type { AuthUser } from '../middleware/auth.js'
 import { attemptPercent, getAttemptsForUsers, isClosedAttempt, percent, type AttemptLite } from './attemptStats.js'
@@ -89,6 +89,20 @@ export async function getActiveMember(classroomId: string, studentId: number) {
 export async function listActiveMembers(classroomId: string) {
   const snap = await col(COL.classroomMembers).where('classroomId', '==', classroomId).get()
   return snap.docs.map((d) => d.data() as ClassroomMemberDoc).filter((m) => m.status === 'active')
+}
+
+/**
+ * Permanently deletes an archived classroom: memberships, assignments, notes and join codes, then the classroom
+ * itself (last, so a retry after a failure still finds it). Student accounts and attempts are never touched.
+ */
+export async function deleteClassroomData(classroomId: string) {
+  const counts: Record<string, number> = {}
+  for (const name of [COL.classroomMembers, COL.assignments, COL.teacherNotes, COL.classroomCodes] as const) {
+    const refs = (await col(name).where('classroomId', '==', classroomId).select().get()).docs.map((d) => d.ref)
+    counts[name] = await commitInBatches(refs.map((ref) => ({ type: 'delete' as const, ref })))
+  }
+  await col(COL.classrooms).doc(classroomId).delete()
+  return counts
 }
 
 /** Marks a membership as removed (the student's account and attempts are never touched). */

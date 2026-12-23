@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { z } from 'zod'
 import { COL, col, commitInBatches, nowIso, type UserDoc } from '../db/collections.js'
 import { env } from '../config/env.js'
+import { PRIVACY_NOTICE_VERSION } from '../config/privacy.js'
 import { createSessionToken, hashPassword, normalizeEmail, sha256, verifyPassword } from '../utils/auth.js'
 import { attachUser, clearSessionCookieOptions, forgetSession, invalidateSessionCache, requireAuth, sessionCookieOptions } from '../middleware/auth.js'
 import { accountLimiter, authLimiter, credentialLimiter, registerLimiter } from '../middleware/rateLimit.js'
@@ -16,6 +17,8 @@ const registerSchema = z.object({
   password: z.string().min(8).max(128),
   targetCareer: z.string().trim().max(200).optional().default(''),
   defaultModuleSlugs: z.array(z.string().min(1)).max(2).optional().nullable(),
+  // The privacy notice must be accepted explicitly: anything other than true is rejected
+  acceptedPrivacy: z.literal(true),
 })
 
 const loginSchema = z.object({
@@ -90,7 +93,11 @@ export async function deleteExpiredSessions(userId: number, now = Date.now()) {
 
 authRoutes.use('/auth', authLimiter)
 
+const PRIVACY_REQUIRED = 'Debes aceptar el aviso de privacidad para crear la cuenta.'
+
 authRoutes.post('/auth/register', registerLimiter, credentialLimiter, async (req, res) => {
+  // Checked first so the client gets a clear message instead of the generic validation error
+  if (req.body?.acceptedPrivacy !== true) return res.status(400).json({ error: PRIVACY_REQUIRED, code: 'PRIVACY_NOT_ACCEPTED' })
   const input = registerSchema.parse(req.body)
   const email = normalizeEmail(input.email)
   try {
@@ -101,6 +108,7 @@ authRoutes.post('/auth/register', registerLimiter, credentialLimiter, async (req
       role: 'student',
       targetCareer: input.targetCareer?.trim() || '',
       defaultModuleSlugs: input.defaultModuleSlugs ?? null,
+      privacyVersion: PRIVACY_NOTICE_VERSION,
     })
     await issueSession(res, user.id)
     return res.status(201).json({ user: publicUser(user) })
