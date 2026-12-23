@@ -1,0 +1,8 @@
+dist/
+node_modules/
+uploads/
+backups/
+data/
+coverage/
+package-lock.json
+src/db/questions/
