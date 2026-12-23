@@ -2,6 +2,7 @@ import express from 'express'
 import cors from 'cors'
 import helmet from 'helmet'
 import cookieParser from 'cookie-parser'
+import compression from 'compression'
 import fs from 'node:fs'
 import path from 'node:path'
 import { allowedOrigins, env, frontendDistDir, uploadsDir } from './config/env.js'
@@ -48,6 +49,10 @@ export function createApp() {
     if (!origin || origin === selfOrigin || allowedOrigins.includes(origin)) return cb(null, { origin: true, credentials: true })
     return cb(new Error(`Origen no permitido por CORS: ${origin}`))
   }))
+
+  // gzip/deflate for JSON, HTML, JS and CSS above 1 KB (exams and reports are large JSON responses).
+  // Already-compressed types (images, .xlsx) are skipped by the default filter.
+  app.use(compression())
 
   // Health check first: no cookies, no session lookup, no Firestore reads
   app.use('/api', healthRoutes)

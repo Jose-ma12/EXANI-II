@@ -1,5 +1,8 @@
 import { apiFetch } from './apiClient'
 
+// Imports and image uploads send large bodies: they get more time than the default limit
+const UPLOAD_TIMEOUT_MS = 120_000
+
 export const adminService = {
   stats: () => apiFetch<any>('/api/admin/stats'),
   listQuestions: (params: Record<string, string | number | undefined> = {}) => {
@@ -16,7 +19,7 @@ export const adminService = {
   createPassage: (payload: any) => apiFetch<any>('/api/admin/passages', { method: 'POST', body: JSON.stringify(payload) }),
   updatePassage: (slug: string, payload: any) => apiFetch<any>(`/api/admin/passages/${encodeURIComponent(slug)}`, { method: 'PUT', body: JSON.stringify(payload) }),
   deletePassage: (slug: string) => apiFetch<any>(`/api/admin/passages/${encodeURIComponent(slug)}`, { method: 'DELETE' }),
-  importQuestions: (payload: any) => apiFetch<any>('/api/admin/questions/import', { method: 'POST', body: JSON.stringify(payload) }),
+  importQuestions: (payload: any) => apiFetch<any>('/api/admin/questions/import', { method: 'POST', body: JSON.stringify(payload), timeoutMs: UPLOAD_TIMEOUT_MS }),
   listReports: (status?: string) => apiFetch<any>(`/api/admin/reports${status ? `?status=${encodeURIComponent(status)}` : ''}`),
   patchReport: (id: number, payload: any) => apiFetch<any>(`/api/admin/reports/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
   listUsers: (params: { q?: string; role?: string; page?: number; pageSize?: number } = {}) => {
@@ -31,6 +34,6 @@ export const adminService = {
   uploadImage: async (file: File) => {
     const fd = new FormData()
     fd.append('image', file)
-    return apiFetch<any>('/api/admin/uploads', { method: 'POST', body: fd })
+    return apiFetch<any>('/api/admin/uploads', { method: 'POST', body: fd, timeoutMs: UPLOAD_TIMEOUT_MS })
   },
 }

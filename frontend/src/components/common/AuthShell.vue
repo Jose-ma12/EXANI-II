@@ -75,9 +75,9 @@ const highlights = [
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url('/jaguar-bg.png');
-  /* WebP is ~70 % lighter; browsers without image-set() keep the PNG above */
-  background-image: image-set(url('/jaguar-bg.webp') type('image/webp'), url('/jaguar-bg.png') type('image/png'));
+  /* WebP (1100 px, <150 KB); browsers without image-set() or WebP get a light 900 px PNG (transparency kept) */
+  background-image: url('/jaguar-bg-ligero.png');
+  background-image: image-set(url('/jaguar-bg.webp') type('image/webp'), url('/jaguar-bg-ligero.png') type('image/png'));
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;

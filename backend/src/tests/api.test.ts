@@ -106,6 +106,15 @@ describe('catalog & health', () => {
     expect(res.body.modules.length).toBe(18)
   })
 
+  it('compresses large JSON responses when the client accepts gzip', async () => {
+    const gzip = await request(app).get('/api/catalog').set('Accept-Encoding', 'gzip')
+    expect(gzip.status).toBe(200)
+    expect(gzip.headers['content-encoding']).toBe('gzip')
+    expect(gzip.body.modules.length).toBe(18)
+    const plain = await request(app).get('/api/catalog').set('Accept-Encoding', 'identity')
+    expect(plain.headers['content-encoding']).toBeUndefined()
+  })
+
   it('GET / returns API info', async () => {
     const res = await request(app).get('/')
     expect(res.status).toBe(200)
