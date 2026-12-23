@@ -24,7 +24,8 @@ function escapeHtml(input: string): string {
 
 function renderMarkdownSafe(escaped: string): string {
   let out = escaped.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-  out = out.replace(/__(.+?)__/g, '<u>$1</u>')
+  // Only a delimiter of exactly two underscores counts, so blanks such as ________ stay literal
+  out = out.replace(/(?<!_)__(?!_)(.+?)(?<!_)__(?!_)/g, '<u>$1</u>')
   out = out.replace(/(^|[^*])\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '$1<em>$2</em>')
   out = out.replace(/\n/g, '<br />')
   return out

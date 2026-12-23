@@ -55,3 +55,60 @@ describe('MathText sanitization', () => {
     expect(el.querySelector('[onerror]')).toBeNull()
   })
 })
+
+describe('MathText blanks and underline (A1)', () => {
+  it('shows a blank of eight underscores literally', () => {
+    const el = render('I ________ in this city since 2019.')
+    expect(el.querySelector('u')).toBeNull()
+    expect(el.textContent).toBe('I ________ in this city since 2019.')
+  })
+
+  it('keeps __text__ underlined', () => {
+    const el = render('Lee la palabra __subrayada__ con cuidado')
+    expect(el.querySelector('u')?.textContent).toBe('subrayada')
+  })
+
+  it('does not underline the text between two blanks', () => {
+    const el = render('She ________ to the store and ________ some milk.')
+    expect(el.querySelector('u')).toBeNull()
+    expect(el.textContent).toBe('She ________ to the store and ________ some milk.')
+  })
+
+  it('keeps a blank next to a formula literal', () => {
+    const el = render('Si ___ = $x^2$, entonces ___')
+    expect(el.querySelector('.katex')).not.toBeNull()
+    expect(el.querySelector('u')).toBeNull()
+    expect(el.textContent).toContain('Si ___ = ')
+  })
+
+  it('handles a blank and an underline in the same string', () => {
+    const el = render('The word __quickly__ fills the blank: He ran ________.')
+    const underlined = el.querySelectorAll('u')
+    expect(underlined).toHaveLength(1)
+    expect(underlined[0].textContent).toBe('quickly')
+    expect(el.textContent).toContain('He ran ________.')
+  })
+
+  it('never turns a blank in the question bank into an underline', async () => {
+    const fs = await import('node:fs')
+    const path = await import('node:path')
+    const dir = path.resolve(__dirname, '../../../backend/src/db/questions')
+    const texts: string[] = []
+    for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+      const data = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'))
+      for (const p of data.passages ?? []) texts.push(p.text ?? '')
+      for (const q of data.questions ?? []) {
+        texts.push(q.prompt ?? '', q.explanation ?? '')
+        for (const o of q.options ?? []) texts.push(o.text ?? '', o.explanation ?? '')
+      }
+    }
+    const withBlanks = texts.filter((t) => /_{3,}/.test(t))
+    expect(withBlanks.length).toBeGreaterThan(0)
+    for (const t of withBlanks) {
+      const el = render(t)
+      expect(el.querySelector('u'), t).toBeNull()
+      app?.unmount()
+      app = null
+    }
+  })
+})
