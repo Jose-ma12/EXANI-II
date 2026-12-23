@@ -15,7 +15,8 @@
     "db:backup": "tsx src/scripts/backupFirestore.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:emulator": "firebase emulators:exec --only firestore --project demo-exani \"vitest run -c vitest.emulator.config.ts\""
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
