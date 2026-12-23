@@ -3,12 +3,14 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { BarChart3, CheckCircle2, FileText, Home, RefreshCcw, RotateCcw, XCircle } from '@lucide/vue'
 import { useExamStore } from '../stores/examStore'
+import { useToastStore } from '../stores/toastStore'
 import MathText from '../components/common/MathText.vue'
 import ReportQuestionModal from '../components/common/ReportQuestionModal.vue'
 
 const router = useRouter()
 const route = useRoute()
 const store = useExamStore()
+const toast = useToastStore()
 
 // /resultados/:id opened directly (bookmark, refresh, history link): fetch it from the server
 onMounted(async () => {
@@ -58,10 +60,21 @@ function formatDate(ts: number) {
   return new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeStyle: 'short' }).format(new Date(ts))
 }
 
+// Same rule as the server: failed or unanswered questions outside the English diagnostic
+const retryableCount = computed(() => (result.value?.questions ?? []).filter((q) => q.question.areaKind !== 'diagnostico' && !q.isCorrect).length)
+const retrying = ref(false)
+
 async function retryFailed() {
-  const res = await store.startRetryFailed()
-  if (res) {
-    await router.push('/examen')
+  if (retrying.value || retryableCount.value === 0) return
+  retrying.value = true
+  try {
+    const res = await store.startRetryFailed()
+    if (res) await router.push('/examen')
+    else toast.error('No se pudo preparar el repaso de este intento.')
+  } catch (e: unknown) {
+    toast.error(e instanceof Error && e.message ? e.message : 'No se pudo iniciar el repaso de falladas.')
+  } finally {
+    retrying.value = false
   }
 }
 
@@ -202,9 +215,18 @@ function newSimulation() {
         <button type="button" class="inline-flex items-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-sm font-semibold text-on-primary hover:bg-brand-800" @click="newSimulation">
           <RefreshCcw class="h-4 w-4" /> Nuevo simulacro
         </button>
-        <button type="button" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-app dark:border-border-subtle dark:bg-slate-800 dark:text-slate-200" @click="retryFailed">
-          <RotateCcw class="h-4 w-4" /> Repetir solo falladas
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-app disabled:cursor-not-allowed disabled:opacity-60 dark:border-border-subtle dark:bg-slate-800 dark:text-slate-200"
+          :disabled="retrying || retryableCount === 0"
+          :aria-describedby="retryableCount === 0 ? 'retry-hint' : undefined"
+          @click="retryFailed"
+        >
+          <RotateCcw class="h-4 w-4" /> {{ retrying ? 'Preparando…' : 'Repetir solo falladas' }}
         </button>
+        <p v-if="retryableCount === 0" id="retry-hint" class="text-sm text-slate-600 dark:text-text-secondary">
+          No hay reactivos fallados ni sin responder para repetir (el diagnóstico de inglés no cuenta).
+        </p>
       </section>
 
       <!-- Review -->
