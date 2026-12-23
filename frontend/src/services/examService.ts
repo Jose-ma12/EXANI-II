@@ -1,19 +1,23 @@
 import { apiFetch, type ApiError } from './apiClient'
 import type { AnswerOptionId, Attempt, AttemptQuestion, AttemptResult, ExamConfig } from '../types/exam'
+import type {
+  ApiAttempt, ApiAttemptMode, ApiAttemptResponse, ApiAttemptStatus, ApiCatalog, ApiCoverageItem, ApiCreateAttemptResponse,
+  ApiReport, ApiReportCreated, ApiSubmitResponse, HistoryPage,
+} from '../types/api'
 
 function mapModeToApi(mode: ExamConfig['mode']): 'full' | 'practice' {
   return mode === 'simulacro' ? 'full' : 'practice'
 }
-function mapModeFromApi(mode: string): ExamConfig['mode'] {
+function mapModeFromApi(mode: ApiAttemptMode): ExamConfig['mode'] {
   return mode === 'full' ? 'simulacro' : 'practica'
 }
-function mapStatusFromApi(status: string): Attempt['status'] {
+function mapStatusFromApi(status: ApiAttemptStatus): Attempt['status'] {
   if (status === 'in_progress') return 'active'
   if (status === 'paused') return 'paused'
   return 'finished'
 }
 
-function mapAttemptFromApi(api: any, config: ExamConfig, access: Attempt['access'], questions: AttemptQuestion[], answers: Record<string, AnswerOptionId | null>, flagged: Record<string, boolean>): Attempt {
+function mapAttemptFromApi(api: ApiAttempt, config: ExamConfig, access: Attempt['access'], questions: AttemptQuestion[], answers: Record<string, AnswerOptionId | null>, flagged: Record<string, boolean>): Attempt {
   const startedAt = api.startedAt ?? null
   const expiresAt = api.expiresAt ?? null
   const submittedAt = api.submittedAt ?? null
@@ -42,17 +46,17 @@ function mapAttemptFromApi(api: any, config: ExamConfig, access: Attempt['access
   }
 }
 
-function mapReportFromApi(report: any, attemptId: string, mode: ExamConfig['mode']): AttemptResult {
+function mapReportFromApi(report: ApiReport, attemptId: string, mode: ExamConfig['mode'], finishedAt: number | null): AttemptResult {
   return {
     attemptId,
-    finishedAt: report.finishedAt ?? Date.now(),
+    finishedAt: finishedAt ?? Date.now(),
     mode,
     totalCorrect: report.totalCorrect,
     totalQuestions: report.totalQuestions,
     totalEvaluable: report.totalEvaluable,
     globalPercent: report.globalPercent,
-    estimatedScore: report.estimatedIndex ?? report.estimatedScore,
-    areaScores: (report.areaScores || []).map((a: any) => ({
+    estimatedScore: report.estimatedIndex,
+    areaScores: (report.areaScores || []).map((a) => ({
       areaId: a.areaId,
       areaName: a.areaName,
       kind: a.kind,
@@ -63,8 +67,12 @@ function mapReportFromApi(report: any, attemptId: string, mode: ExamConfig['mode
     })),
     englishDiagnostic: report.englishDiagnostic ?? null,
     englishLevel: report.englishLevel ?? null,
-    questions: (report.questions || []),
+    questions: report.questions || [],
   }
+}
+
+function attemptFromResponse(data: ApiAttemptResponse, config: ExamConfig, access: Attempt['access']) {
+  return mapAttemptFromApi(data.attempt, config, access, data.questions, data.answers || {}, data.flagged || {})
 }
 
 /** Answer/flag change queued on the client until the next batched save. */
@@ -76,16 +84,16 @@ export type BatchSaveResult = 'ok' | 'rejected' | 'failed'
 export interface StartAttemptResult {
   attempt: Attempt
   warnings: string[]
-  coverage?: { areaSlug: string; requested: number; selected: number }[]
+  coverage?: ApiCoverageItem[]
 }
 
 export const examService = {
   async getCatalog() {
-    return apiFetch<any>('/api/catalog')
+    return apiFetch<ApiCatalog>('/api/catalog')
   },
 
   async startAttempt(config: ExamConfig, access: Attempt['access'], assignmentId?: string): Promise<StartAttemptResult> {
-    const data = await apiFetch<any>('/api/attempts', {
+    const data = await apiFetch<ApiCreateAttemptResponse>('/api/attempts', {
       method: 'POST',
       body: JSON.stringify({
         folio: access.folio || 'EXA-LOCAL',
@@ -96,7 +104,7 @@ export const examService = {
         config: { nombre: access.nombre, sede: access.sede, ...(assignmentId ? { assignmentId } : {}) },
       }),
     })
-    const attempt = mapAttemptFromApi(data.attempt, config, access, data.questions as AttemptQuestion[], data.answers || {}, data.flagged || {})
+    const attempt = attemptFromResponse(data, config, access)
     if (data.attempt?.expiresAt) attempt.expiresAt = data.attempt.expiresAt
     if (data.attempt?.startedAt) attempt.startedAt = data.attempt.startedAt
     attempt.remainingMs = attempt.expiresAt ? Math.max(0, attempt.expiresAt - Date.now()) : null
@@ -105,9 +113,9 @@ export const examService = {
 
   async getAttempt(attemptId: string, config: ExamConfig, access: Attempt['access']): Promise<{ attempt: Attempt; report?: AttemptResult } | null> {
     try {
-      const data = await apiFetch<any>(`/api/attempts/${attemptId}`)
-      const attempt = mapAttemptFromApi(data.attempt, config, access, data.questions as AttemptQuestion[], data.answers || {}, data.flagged || {})
-      const report = data.report ? mapReportFromApi(data.report, data.attempt.id, attempt.config.mode) : undefined
+      const data = await apiFetch<ApiAttemptResponse>(`/api/attempts/${attemptId}`)
+      const attempt = attemptFromResponse(data, config, access)
+      const report = data.report ? mapReportFromApi(data.report, data.attempt.id, attempt.config.mode, data.attempt.submittedAt) : undefined
       return { attempt, report }
     } catch {
       return null
@@ -131,27 +139,20 @@ export const examService = {
 
   /** `pending`: answers not saved yet; the server applies them in the same transaction that scores. */
   async submitAttempt(attempt: Attempt, pending: AnswerBatchEntry[] = []): Promise<AttemptResult> {
-    const data = await apiFetch<any>(`/api/attempts/${attempt.id}/submit`, {
+    const data = await apiFetch<ApiSubmitResponse>(`/api/attempts/${attempt.id}/submit`, {
       method: 'POST',
       ...(pending.length ? { body: JSON.stringify({ answers: pending }) } : {}),
     })
-    const report = data.report || data
-    return mapReportFromApi(report, attempt.id, attempt.config.mode)
+    return mapReportFromApi(data.report, attempt.id, attempt.config.mode, data.attempt?.submittedAt ?? null)
   },
 
-  async listHistory() {
-    return apiFetch<any>('/api/attempts')
+  /** One page (20) of the history, newest first; `metrics` covers every attempt and only comes with the first page. */
+  async listHistory(cursor?: string | null) {
+    return apiFetch<HistoryPage>(cursor ? `/api/attempts?cursor=${encodeURIComponent(cursor)}` : '/api/attempts')
   },
 
-  buildRetryConfigFromResult(result: AttemptResult, base: ExamConfig): { config: ExamConfig; questionIds: string[] } {
-    const failedIds = result.questions
-      .filter((q) => q.question.areaKind !== 'diagnostico' && !q.isCorrect)
-      .map((q) => q.question.id)
-    return { config: { ...base, mode: 'practica', durationMinutes: 0, pauseAllowed: true }, questionIds: failedIds }
-  },
-
-  async startRetryAttempt(baseAttempt: Attempt, _questionIds: string[], access: Attempt['access']): Promise<StartAttemptResult> {
-    const data = await apiFetch<any>('/api/attempts', {
+  async startRetryAttempt(baseAttempt: Attempt, access: Attempt['access']): Promise<StartAttemptResult> {
+    const data = await apiFetch<ApiCreateAttemptResponse>('/api/attempts', {
       method: 'POST',
       body: JSON.stringify({
         folio: access.folio || baseAttempt.access.folio || 'EXA-LOCAL',
@@ -163,13 +164,13 @@ export const examService = {
       }),
     })
     const config = { ...baseAttempt.config, mode: 'practica' as const, durationMinutes: 0, pauseAllowed: true }
-    const attempt = mapAttemptFromApi(data.attempt, config, access, data.questions as AttemptQuestion[], data.answers || {}, data.flagged || {})
+    const attempt = attemptFromResponse(data, config, access)
     attempt.config.mode = 'practica'
     return { attempt, warnings: data.warnings || [], coverage: data.coverage || [] }
   },
 
   async reportQuestion(payload: { questionId: string; attemptId?: string; reason: string; notes?: string }) {
-    return apiFetch<any>('/api/reports', { method: 'POST', body: JSON.stringify(payload) })
+    return apiFetch<ApiReportCreated>('/api/reports', { method: 'POST', body: JSON.stringify(payload) })
   },
 }
 

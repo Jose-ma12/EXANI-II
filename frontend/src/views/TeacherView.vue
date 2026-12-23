@@ -54,8 +54,8 @@ async function loadCatalog() {
   try {
     const cat = await examService.getCatalog()
     areaOptions.value = [
-      ...(cat.areas || []).map((a: any) => ({ slug: a.slug, name: a.name, group: 'Áreas transversales' as const })),
-      ...(cat.modules || []).map((a: any) => ({ slug: a.slug, name: a.name, group: 'Módulos' as const })),
+      ...(cat.areas || []).map((a) => ({ slug: a.slug, name: a.name, group: 'Áreas transversales' as const })),
+      ...(cat.modules || []).map((a) => ({ slug: a.slug, name: a.name, group: 'Módulos' as const })),
       ...(cat.englishArea ? [{ slug: cat.englishArea.slug, name: cat.englishArea.name, group: 'Diagnóstico' as const }] : []),
     ]
   } catch { /* the assignment form shows no options */ }

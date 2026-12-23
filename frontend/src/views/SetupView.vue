@@ -2,22 +2,24 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { BookOpenCheck, ChevronDown, Clock3, LoaderCircle, Play, RotateCcw, Search, TriangleAlert } from '@lucide/vue'
-import { DISCIPLINARY_MODULES, QUICK_PROFILES, TRANSVERSAL_AREAS, ENGLISH_AREA, getModuleById, validateModuleSelection } from '../data/catalog'
+import { QUICK_PROFILES, validateModuleSelection } from '../data/catalog'
+import { useCatalogStore } from '../stores/catalogStore'
 import { useExamStore } from '../stores/examStore'
 import { useAuthStore } from '../stores/authStore'
-import { examService } from '../services/examService'
 import type { ExamMode, ModuleDefinition } from '../types/exam'
 
 const router = useRouter()
 const store = useExamStore()
 const auth = useAuthStore()
+const catalog = useCatalogStore()
+const getModuleById = (id: string) => catalog.moduleById(id)
 
 const localError = ref('')
 const submitting = ref(false)
 
 const config = computed(() => store.setupDraft)
 const selectedModules = computed(() => config.value.moduleIds)
-const validation = computed(() => validateModuleSelection(config.value.moduleIds))
+const validation = computed(() => validateModuleSelection(config.value.moduleIds, catalog.modules))
 const selectedModuleDetails = computed(() => config.value.moduleIds.map(getModuleById).filter(Boolean))
 
 const hasPremedicina = computed(() => selectedModules.value.includes('premedicina'))
@@ -52,7 +54,7 @@ function isModuleDisabled(moduleId: string) {
     // allow picking generals only as the pair
     if (hasGeneral.value) {
       // if one general selected, only allow the other general
-      const otherGeneralIds = DISCIPLINARY_MODULES.filter((m) => m.type === 'general').map((m) => m.id)
+      const otherGeneralIds = catalog.modules.filter((m) => m.type === 'general').map((m) => m.id)
       return !otherGeneralIds.includes(moduleId) || selected.length >= 2
     }
     return false
@@ -77,16 +79,10 @@ function toggleModule(moduleId: string) {
   store.updateSetupDraft({ moduleIds: selected })
 }
 
-// Live availability from /api/catalog; falls back to the static catalog flag when offline
-const serverAvailability = ref<Record<string, number> | null>(null)
-onMounted(async () => {
-  try {
-    const cat = await examService.getCatalog()
-    serverAvailability.value = Object.fromEntries((cat.modules || []).map((m: any) => [m.slug, Number(m.availableQuestions) || 0]))
-  } catch { /* keep static flags */ }
-})
+// Modules, quotas and live availability come from /api/catalog
+onMounted(() => { void catalog.load() })
 function hasSample(mod: ModuleDefinition) {
-  return serverAvailability.value ? (serverAvailability.value[mod.id] ?? 0) > 0 : mod.available
+  return mod.available
 }
 
 type ModuleFilter = 'all' | 'available' | 'general'
@@ -102,7 +98,7 @@ function normalize(text: string) {
 }
 const visibleModules = computed(() => {
   const q = normalize(moduleSearch.value.trim())
-  return DISCIPLINARY_MODULES.filter((m) => {
+  return catalog.modules.filter((m) => {
     if (moduleFilter.value === 'available' && !hasSample(m)) return false
     if (moduleFilter.value === 'general' && m.type !== 'general') return false
     // keep selected modules visible so they can always be unchecked
@@ -228,7 +224,14 @@ function resetAll() {
             </label>
           </div>
 
-          <div class="mt-3 grid gap-2.5 md:grid-cols-2 xl:grid-cols-3">
+          <div v-if="catalog.status === 'loading' || catalog.status === 'idle'" class="mt-3 flex items-center justify-center gap-2 rounded-lg border border-dashed border-border-subtle px-4 py-6 text-sm text-slate-500 dark:border-border-subtle dark:text-text-secondary">
+            <LoaderCircle class="h-4 w-4 animate-spin" /> Cargando módulos…
+          </div>
+          <div v-else-if="catalog.status === 'error'" role="alert" class="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-4 py-4 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-200">
+            <p>No se pudo cargar el catálogo de módulos. {{ catalog.error }}</p>
+            <button type="button" class="mt-2 font-semibold underline underline-offset-2" @click="catalog.load(true)">Reintentar</button>
+          </div>
+          <div v-else class="mt-3 grid gap-2.5 md:grid-cols-2 xl:grid-cols-3">
             <label
               v-for="mod in visibleModules"
               :key="mod.id"
@@ -259,7 +262,7 @@ function resetAll() {
               </div>
             </label>
           </div>
-          <p v-if="visibleModules.length === 0" class="mt-3 rounded-lg border border-dashed border-border-subtle px-4 py-6 text-center text-sm text-slate-500 dark:border-border-subtle dark:text-text-secondary">Ningún módulo coincide con el filtro.</p>
+          <p v-if="catalog.status === 'ready' && visibleModules.length === 0" class="mt-3 rounded-lg border border-dashed border-border-subtle px-4 py-6 text-center text-sm text-slate-500 dark:border-border-subtle dark:text-text-secondary">Ningún módulo coincide con el filtro.</p>
 
           <div class="mt-3 rounded-lg border px-4 py-2.5 text-sm" role="status" :class="validation.ok ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300' : 'border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200'">
             {{ validation.message }}
@@ -315,15 +318,16 @@ function resetAll() {
             <ChevronDown class="h-4 w-4 text-slate-500 transition group-open:rotate-180" />
           </summary>
           <ul class="space-y-2 border-t border-slate-100 px-5 py-3.5 text-sm dark:border-border-subtle">
-            <li v-for="area in TRANSVERSAL_AREAS" :key="area.id">
+            <li v-if="catalog.status !== 'ready'" class="text-xs text-slate-500 dark:text-text-secondary">{{ catalog.status === 'error' ? 'No se pudo cargar la estructura.' : 'Cargando estructura…' }}</li>
+            <li v-for="area in catalog.transversalAreas" :key="area.id">
               <div class="flex justify-between gap-2"><span class="font-medium text-slate-800 dark:text-text-primary">{{ area.name }}</span><span class="text-xs font-semibold text-slate-500 dark:text-text-secondary">{{ area.officialQuestionCount }}</span></div>
               <p class="text-xs text-slate-500 dark:text-text-secondary">{{ area.breakdown.map(b => `${b.label} ${b.count}`).join(' · ') }}</p>
             </li>
             <li>
-              <div class="flex justify-between gap-2"><span class="font-medium text-slate-800 dark:text-text-primary">Módulos disciplinares</span><span class="text-xs font-semibold text-slate-500 dark:text-text-secondary">48</span></div>
+              <div class="flex justify-between gap-2"><span class="font-medium text-slate-800 dark:text-text-primary">Módulos disciplinares</span><span class="text-xs font-semibold text-slate-500 dark:text-text-secondary">{{ catalog.moduleQuestionCount }}</span></div>
             </li>
-            <li>
-              <div class="flex justify-between gap-2"><span class="font-medium text-orange-700 dark:text-orange-300">{{ ENGLISH_AREA.name }}</span><span class="text-xs font-semibold text-orange-600 dark:text-orange-300">{{ ENGLISH_AREA.officialQuestionCount }}</span></div>
+            <li v-if="catalog.englishArea">
+              <div class="flex justify-between gap-2"><span class="font-medium text-orange-700 dark:text-orange-300">{{ catalog.englishArea.name }}</span><span class="text-xs font-semibold text-orange-600 dark:text-orange-300">{{ catalog.englishArea.officialQuestionCount }}</span></div>
               <p class="text-xs text-slate-500 dark:text-text-secondary">Diagnóstico. No suma al puntaje global.</p>
             </li>
           </ul>

@@ -3,10 +3,13 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { AlertTriangle, CheckCircle2, KeyRound, Lock, LogIn, ShieldCheck, UserRound } from '@lucide/vue'
 import { useExamStore } from '../stores/examStore'
-import { getModuleById } from '../data/catalog'
+import { useCatalogStore } from '../stores/catalogStore'
 
 const router = useRouter()
 const store = useExamStore()
+const catalog = useCatalogStore()
+// Module names for the summary; already loaded when coming from the setup screen
+void catalog.load()
 
 const step = ref<1 | 2 | 3 | 4>(1)
 const capsLockOn = ref(false)
@@ -18,7 +21,7 @@ const showInstructionsModal = ref(false)
 const access = computed(() => store.accessDraft)
 const config = computed(() => store.setupDraft)
 const modulesLabel = computed(() => {
-  const names = config.value.moduleIds.map((id) => getModuleById(id)?.name).filter(Boolean)
+  const names = config.value.moduleIds.map((id) => catalog.moduleById(id)?.name ?? id).filter(Boolean)
   return names.length ? names.join(', ') : 'Sin módulos seleccionados'
 })
 const modeLabel = computed(() => (config.value.mode === 'simulacro' ? 'Simulacro completo (270 min)' : 'Práctica por área/módulo'))

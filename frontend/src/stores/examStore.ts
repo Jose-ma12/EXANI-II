@@ -296,12 +296,10 @@ export const useExamStore = defineStore('exam', {
     async startRetryFailed() {
       if (!this.attempt || !this.lastResult) return null
       await this.flushAnswers()
-      const failedIds = this.lastResult.questions
-        .filter((q) => q.question.areaKind !== 'diagnostico' && !q.isCorrect)
-        .map((q) => q.question.id)
       this.loading = true
       try {
-        const res = await examService.startRetryAttempt(this.attempt, failedIds, { ...this.accessDraft })
+        // The server picks the failed questions from its own (frozen) results of the source attempt
+        const res = await examService.startRetryAttempt(this.attempt, { ...this.accessDraft })
         this.attempt = res.attempt
         this.warnings = res.warnings
         this.lastResult = null
