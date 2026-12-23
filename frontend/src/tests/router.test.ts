@@ -98,3 +98,11 @@ describe('router guards', () => {
     expect((await go('/resultados/abc')).name).toBe('results')
   })
 })
+
+describe('access screen (A4)', () => {
+  it('opens without an attempt in progress, since the attempt is created there', async () => {
+    signIn()
+    expect(useExamStore().attempt).toBeNull()
+    expect((await go('/acceso')).name).toBe('access')
+  })
+})

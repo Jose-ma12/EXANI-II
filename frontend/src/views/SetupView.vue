@@ -125,18 +125,17 @@ async function start() {
     await router.push({ name: 'login', query: { redirect: '/' } })
     return
   }
+  if (store.setupDraft.simulateAccess) {
+    // The attempt is created when the instructions are closed, so the access screens do not use exam time
+    store.updateAccessDraft({ accepted: false, sessionSelected: false })
+    await router.push('/acceso')
+    return
+  }
   submitting.value = true
   try {
-    const res = await store.startNewAttempt()
-    if (res?.warnings.length) {
-      // keep warnings in store; show after navigation too
-    }
-    if (store.setupDraft.simulateAccess) {
-      store.updateAccessDraft({ accepted: false, sessionSelected: false })
-      await router.push('/acceso')
-    } else {
-      await router.push('/examen')
-    }
+    // Warnings stay in the store and are shown in the exam
+    await store.startNewAttempt()
+    await router.push('/examen')
   } catch (e: any) {
     localError.value = e?.message || 'No se pudo iniciar el intento.'
   } finally {
