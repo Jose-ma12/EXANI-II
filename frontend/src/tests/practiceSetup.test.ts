@@ -100,7 +100,7 @@ describe('setup screen in practice mode (Fase 1)', () => {
     const { el, store } = await practice()
     for (const name of ['Comprensión lectora', 'Inglés', 'calculo']) check(el, name)
     await flush()
-    button(el, 'Simulacro completo4 h 30 min (270 min) sin receso. Cierre automático al agotar el tiempo.').click()
+    ;[...el.querySelectorAll('button')].find((b) => b.textContent?.trim().startsWith('Simulacro'))!.click()
     await flush()
     expect(store.setupDraft.moduleIds).toEqual(['calculo'])
     expect(el.textContent).toContain('Perfil rápido')
@@ -150,5 +150,65 @@ describe('subareas and question count (Fase 2)', () => {
     button(el, 'Iniciar práctica').click()
     await flush()
     expect(startAttempt.mock.calls[0][0].questionLimit).toBe(20)
+  })
+})
+
+describe('setup screen of the simulacro (Fase 3)', () => {
+  const ALL = ['aritmetica', 'calculo', 'fisica', 'prob-estadistica', 'quimica', 'biologia', 'salud', 'premedicina', 'derecho', 'filosofia', 'historia', 'literatura', 'psicologia', 'administracion', 'economia', 'mate-financieras']
+  async function simulacro(ids: string[]) {
+    const catalog = useCatalogStore(pinia)
+    catalog.modules = [...ALL.map((id) => mod(id)), mod('ciencias-experimentales', 'general'), mod('ciencias-sociales', 'general')]
+    const store = useExamStore(pinia)
+    store.updateSetupDraft({ mode: 'simulacro', moduleIds: ids })
+    const view = await mountRoutes(pinia, { '/': SetupView }, '/')
+    return { ...view, store }
+  }
+  const pick = async (el: HTMLElement, id: string) => {
+    const label = [...el.querySelectorAll('label')].find((l) => l.querySelector('span')?.textContent?.trim() === id)!
+    ;(label.querySelector('input') as HTMLInputElement).click()
+    await flush()
+  }
+  const status = (el: HTMLElement) => el.querySelector('[role="status"]')!.textContent ?? ''
+
+  it('groups the modules under the five headings and never disables a card', async () => {
+    const { el } = await simulacro(['calculo', 'fisica'])
+    for (const title of ['Exactas', 'Salud y biológicas', 'Sociales y humanidades', 'Económico-administrativas', 'Generales']) expect(el.textContent).toContain(title)
+    expect([...el.querySelectorAll('input[type="checkbox"]')].some((i) => (i as HTMLInputElement).disabled)).toBe(false)
+  })
+
+  it('a third specific replaces the oldest one and says so', async () => {
+    const { el, store } = await simulacro(['calculo', 'fisica'])
+    await pick(el, 'quimica')
+    expect(store.setupDraft.moduleIds).toEqual(['fisica', 'quimica'])
+    expect(status(el)).toContain('quimica reemplazó a calculo')
+  })
+
+  it('Premedicina replaces everything; a specific then drops Premedicina', async () => {
+    const { el, store } = await simulacro(['calculo', 'fisica'])
+    await pick(el, 'premedicina')
+    expect(store.setupDraft.moduleIds).toEqual(['premedicina'])
+    expect(status(el)).toContain('Premedicina se presenta sola')
+    await pick(el, 'biologia')
+    expect(store.setupDraft.moduleIds).toEqual(['biologia'])
+    expect(status(el)).toContain('premedicina no se combina')
+  })
+
+  it('a general marks the pair; a specific drops the pair; unchecking a general drops both', async () => {
+    const { el, store } = await simulacro(['calculo'])
+    await pick(el, 'ciencias-sociales')
+    expect(store.setupDraft.moduleIds).toEqual(['ciencias-experimentales', 'ciencias-sociales'])
+    expect(status(el)).toContain('generales van juntos')
+    await pick(el, 'ciencias-experimentales')
+    expect(store.setupDraft.moduleIds).toEqual([])
+    await pick(el, 'ciencias-experimentales')
+    await pick(el, 'derecho')
+    expect(store.setupDraft.moduleIds).toEqual(['derecho'])
+  })
+
+  it('has a bottom bar with the summary and the start button for small screens', async () => {
+    const { el } = await simulacro(['calculo', 'fisica'])
+    const bar = [...el.querySelectorAll('.fixed')].find((d) => d.classList.contains('bottom-0') && d.classList.contains('lg:hidden'))!
+    expect(bar.textContent).toContain('calculo + fisica')
+    expect([...bar.querySelectorAll('button')].map((b) => b.textContent?.trim())).toContain('Iniciar simulacro')
   })
 })

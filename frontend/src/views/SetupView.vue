@@ -26,63 +26,88 @@ const selectedNames = computed(() => config.value.moduleIds.map((id) => catalog.
 // A practice can also take the transversal areas and English, each as one more area
 const practiceAreas = computed(() => [...catalog.transversalAreas, ...(catalog.englishArea ? [catalog.englishArea] : [])])
 
-const hasPremedicina = computed(() => selectedModules.value.includes('premedicina'))
-const hasGeneral = computed(() => selectedModules.value.some((id) => getModuleById(id)?.type === 'general'))
-const hasSpecificNonPremed = computed(() => selectedModules.value.some((id) => {
-  const m = getModuleById(id)
-  return m?.type === 'especifico' && m.id !== 'premedicina'
-}))
-
 function setMode(mode: ExamMode) {
+  changeNote.value = ''
   store.updateSetupDraft({ mode })
 }
 
 function applyProfile(profileId: string) {
   const profile = QUICK_PROFILES.find((p) => p.id === profileId)
   if (!profile) return
+  changeNote.value = ''
   store.updateSetupDraft({ moduleIds: [...profile.moduleIds], includeEnglish: profile.includeEnglish })
 }
 
-function isModuleDisabled(moduleId: string) {
-  // A practice has no pairing rules
-  if (isPractice.value) return false
-  const mod = getModuleById(moduleId)
-  if (!mod) return true
-  const selected = selectedModules.value
-  const isSelected = selected.includes(moduleId)
-  if (isSelected) return false
+// What a choice replaced in the simulacro, announced in the role="status" message
+const changeNote = ref('')
+const namesOf = (ids: string[]) => ids.map((id) => catalog.areaName(id) ?? id).join(' y ')
 
-  if (hasPremedicina.value) return true
-  if (mod.id === 'premedicina') return selected.length > 0
-
-  if (mod.type === 'general') {
-    if (hasSpecificNonPremed.value) return true
-    // allow picking generals only as the pair
-    if (hasGeneral.value) {
-      // if one general selected, only allow the other general
-      const otherGeneralIds = catalog.modules.filter((m) => m.type === 'general').map((m) => m.id)
-      return !otherGeneralIds.includes(moduleId) || selected.length >= 2
-    }
-    return false
-  }
-
-  // specific non-premed
-  if (hasGeneral.value) return true
-  if (selected.length >= 2) return true
-  return false
-}
-
+/**
+ * Practice: any combination. Simulacro: no card is ever disabled; a choice replaces what does not fit with it
+ * (a third specific replaces the oldest one, Premedicina replaces everything, a general marks the pair and a
+ * specific drops Premedicina or the pair).
+ */
 function toggleModule(moduleId: string) {
+  changeNote.value = ''
   const selected = [...selectedModules.value]
-  const idx = selected.indexOf(moduleId)
-  if (idx >= 0) {
-    selected.splice(idx, 1)
-    store.updateSetupDraft({ moduleIds: selected })
+  if (isPractice.value) {
+    store.updateSetupDraft({ moduleIds: selected.includes(moduleId) ? selected.filter((x) => x !== moduleId) : [...selected, moduleId] })
     return
   }
-  if (isModuleDisabled(moduleId)) return
-  selected.push(moduleId)
-  store.updateSetupDraft({ moduleIds: selected })
+  const mod = getModuleById(moduleId)
+  if (!mod) return
+  const generals = catalog.modules.filter((m) => m.type === 'general').map((m) => m.id)
+  if (selected.includes(moduleId)) {
+    // The generals only go together, so unchecking one drops the pair
+    store.updateSetupDraft({ moduleIds: mod.type === 'general' ? selected.filter((x) => !generals.includes(x)) : selected.filter((x) => x !== moduleId) })
+    return
+  }
+  let next: string[]
+  let removed: string[] = []
+  if (moduleId === 'premedicina') {
+    next = ['premedicina']
+    removed = selected
+    if (removed.length) changeNote.value = `Premedicina se presenta sola: se quitó ${namesOf(removed)}.`
+  } else if (mod.type === 'general') {
+    next = [...generals]
+    removed = selected.filter((x) => !generals.includes(x))
+    changeNote.value = removed.length
+      ? `Los módulos generales van juntos: se quitó ${namesOf(removed)} y se marcó el par.`
+      : 'Los módulos generales van juntos: se marcaron ambos.'
+  } else {
+    const specifics = selected.filter((x) => x !== 'premedicina' && !generals.includes(x))
+    removed = selected.filter((x) => !specifics.includes(x))
+    if (removed.length) changeNote.value = `${namesOf(removed)} no se combina con módulos específicos: se quitó.`
+    if (specifics.length >= 2) {
+      const oldest = specifics.shift()!
+      changeNote.value = `En simulacro van 2 módulos específicos: ${catalog.areaName(moduleId) ?? moduleId} reemplazó a ${namesOf([oldest])}.`
+    }
+    next = [...specifics, moduleId]
+  }
+  store.updateSetupDraft({ moduleIds: next })
+}
+
+// Module groups of the setup screen; a module missing from them goes to "Otros"
+const MODULE_GROUPS = [
+  { id: 'exactas', title: 'Exactas', ids: ['aritmetica', 'calculo', 'fisica', 'prob-estadistica', 'quimica'] },
+  { id: 'salud', title: 'Salud y biológicas', ids: ['biologia', 'salud', 'premedicina'] },
+  { id: 'sociales', title: 'Sociales y humanidades', ids: ['derecho', 'filosofia', 'historia', 'literatura', 'psicologia'] },
+  { id: 'economicas', title: 'Económico-administrativas', ids: ['administracion', 'economia', 'mate-financieras'] },
+  { id: 'generales', title: 'Generales', ids: ['ciencias-experimentales', 'ciencias-sociales'] },
+]
+const groupedModules = computed(() => {
+  const known = new Set(MODULE_GROUPS.flatMap((g) => g.ids))
+  return [...MODULE_GROUPS, { id: 'otros', title: 'Otros', ids: visibleModules.value.filter((m) => !known.has(m.id)).map((m) => m.id) }]
+    .map((g) => ({ ...g, modules: visibleModules.value.filter((m) => g.ids.includes(m.id)) }))
+    .filter((g) => g.modules.length)
+})
+// Below 1024 px the groups fold; the ones with a selection start open (a click overrides it)
+const groupToggles = ref<Record<string, boolean>>({})
+function isGroupOpen(group: { id: string; ids: string[] }) {
+  return groupToggles.value[group.id] ?? group.ids.some((id) => selectedModules.value.includes(id))
+}
+function toggleGroup(group: { id: string; ids: string[] }) {
+  groupToggles.value = { ...groupToggles.value, [group.id]: !isGroupOpen(group) }
 }
 
 // Practice: subareas narrowed per area ("area/subarea" keys; none listed = all) and a total question limit
@@ -182,29 +207,27 @@ function resetAll() {
 </script>
 
 <template>
-  <main class="mx-auto max-w-[1320px] px-4 py-6 sm:px-6 sm:py-8">
+  <!-- Bottom padding below 1024 px so the fixed bar never covers the last content -->
+  <main class="mx-auto max-w-[1320px] px-4 pb-32 pt-6 sm:px-6 sm:pt-8 lg:pb-8">
+    <!-- Two clear entries: the full simulation or a practice -->
+    <div class="mb-6 grid gap-3 sm:grid-cols-2" role="group" aria-label="¿Qué quieres hacer?">
+      <button type="button" class="mode-card" :class="config.mode === 'simulacro' ? 'mode-card-active' : ''" :aria-pressed="config.mode === 'simulacro'" @click="setMode('simulacro')">
+        <div class="flex items-center gap-2 text-lg font-semibold text-text-primary dark:text-text-primary"><Clock3 class="h-5 w-5 text-brand-700 dark:text-brand-400" />Simulacro</div>
+        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">Examen completo: 4 h 30 min (270 min) sin receso, con cierre automático.</p>
+      </button>
+      <button type="button" class="mode-card" :class="config.mode === 'practica' ? 'mode-card-active' : ''" :aria-pressed="config.mode === 'practica'" @click="setMode('practica')">
+        <div class="flex items-center gap-2 text-lg font-semibold text-text-primary dark:text-text-primary"><BookOpenCheck class="h-5 w-5 text-brand-700 dark:text-brand-400" />Practicar</div>
+        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">Por área, subárea o módulo, sin límite obligatorio. Puedes pausar y limpiar respuestas.</p>
+      </button>
+    </div>
     <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
       <!-- Columna izquierda: configuración -->
       <section class="card p-5 sm:p-6">
         <h1 class="text-xl font-semibold text-text-primary dark:text-text-primary">{{ isPractice ? 'Configura tu práctica' : 'Configura tu simulacro' }}</h1>
-        <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Elige el modo y los módulos. El banco actual es una muestra inicial con reactivos originales.</p>
-
-        <div class="mt-6">
-          <p class="step-title">1. Modo</p>
-          <div class="mt-3 grid gap-3 sm:grid-cols-2">
-            <button type="button" class="mode-card" :class="config.mode === 'simulacro' ? 'mode-card-active' : ''" :aria-pressed="config.mode === 'simulacro'" @click="setMode('simulacro')">
-              <div class="flex items-center gap-2 font-semibold text-text-primary dark:text-text-primary"><Clock3 class="h-4 w-4 text-brand-700 dark:text-brand-400" />Simulacro completo</div>
-              <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">4 h 30 min (270 min) sin receso. Cierre automático al agotar el tiempo.</p>
-            </button>
-            <button type="button" class="mode-card" :class="config.mode === 'practica' ? 'mode-card-active' : ''" :aria-pressed="config.mode === 'practica'" @click="setMode('practica')">
-              <div class="flex items-center gap-2 font-semibold text-text-primary dark:text-text-primary"><BookOpenCheck class="h-4 w-4 text-brand-700 dark:text-brand-400" />Práctica por área/módulo</div>
-              <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">Sin límite obligatorio. Puedes pausar, reanudar y limpiar respuestas.</p>
-            </button>
-          </div>
-        </div>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">{{ isPractice ? 'Elige las áreas o módulos que quieres practicar.' : 'Elige los módulos disciplinares; las áreas transversales se incluyen siempre.' }} El banco actual es una muestra inicial con reactivos originales.</p>
 
         <div v-if="!isPractice" class="mt-6">
-          <p class="step-title">2. Perfil rápido</p>
+          <p class="step-title">1. Perfil rápido</p>
           <div class="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
             <button
               v-for="profile in QUICK_PROFILES"
@@ -223,7 +246,7 @@ function resetAll() {
         </div>
 
         <div v-if="isPractice && catalog.status === 'ready'" class="mt-6">
-          <p class="step-title">2. Áreas</p>
+          <p class="step-title">1. Áreas</p>
           <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Elige una o más áreas; puedes combinarlas con módulos.</p>
           <div class="mt-3 grid gap-2.5 md:grid-cols-2 xl:grid-cols-4">
             <label
@@ -247,7 +270,7 @@ function resetAll() {
         <div class="mt-6">
           <div class="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <p class="step-title">3. {{ isPractice ? 'Módulos' : 'Módulos disciplinares' }}</p>
+              <p class="step-title">2. {{ isPractice ? 'Módulos' : 'Módulos disciplinares' }}</p>
               <p v-if="isPractice" class="mt-1 text-sm text-slate-600 dark:text-slate-300">Cualquier combinación: un módulo, varios o ninguno si ya elegiste un área.</p>
               <p v-else class="mt-1 text-sm text-slate-600 dark:text-slate-300">Elige <strong class="font-semibold text-slate-800 dark:text-text-primary">2 módulos específicos</strong> (24 reactivos c/u), <strong class="font-semibold text-slate-800 dark:text-text-primary">Premedicina</strong> sola (48) o el <strong class="font-semibold text-slate-800 dark:text-text-primary">par de módulos generales</strong>.</p>
             </div>
@@ -280,21 +303,26 @@ function resetAll() {
             <p>No se pudo cargar el catálogo de módulos. {{ catalog.error }}</p>
             <button type="button" class="mt-2 font-semibold underline underline-offset-2" @click="catalog.load(true)">Reintentar</button>
           </div>
-          <div v-else class="mt-3 grid gap-2.5 md:grid-cols-2 xl:grid-cols-3">
+          <div v-else class="mt-3 space-y-4">
+            <section v-for="group in groupedModules" :key="group.id" :aria-labelledby="`grupo-${group.id}`">
+              <h3 :id="`grupo-${group.id}`" class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-text-secondary">
+                <!-- Below 1024 px the heading folds its group; on desktop every group is open -->
+                <button type="button" class="flex w-full items-center justify-between gap-2 py-1 text-left lg:pointer-events-none" :aria-expanded="isGroupOpen(group)" @click="toggleGroup(group)">
+                  <span>{{ group.title }} <span class="font-normal normal-case tracking-normal">· {{ group.modules.filter((m) => selectedModules.includes(m.id)).length }}/{{ group.modules.length }}</span></span>
+                  <ChevronDown class="h-4 w-4 transition lg:hidden" :class="isGroupOpen(group) ? 'rotate-180' : ''" />
+                </button>
+              </h3>
+              <div class="mt-2 gap-2.5 md:grid-cols-2 xl:grid-cols-3 lg:grid" :class="isGroupOpen(group) ? 'grid' : 'hidden'">
             <label
-              v-for="mod in visibleModules"
+              v-for="mod in group.modules"
               :key="mod.id"
-              class="flex gap-2.5 rounded-xl border px-3 py-2.5 transition"
-              :class="[
-                selectedModules.includes(mod.id) ? 'border-brand-600 bg-brand-50 ring-1 ring-brand-600 dark:border-brand-500 dark:bg-brand-950/40 dark:ring-brand-500' : 'border-slate-200 bg-white dark:border-border-subtle dark:bg-surface',
-                isModuleDisabled(mod.id) ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:border-border-subtle dark:hover:border-slate-500',
-              ]"
+              class="flex cursor-pointer gap-2.5 rounded-xl border px-3 py-2.5 transition hover:border-border-subtle dark:hover:border-slate-500"
+              :class="selectedModules.includes(mod.id) ? 'border-brand-600 bg-brand-50 ring-1 ring-brand-600 dark:border-brand-500 dark:bg-brand-950/40 dark:ring-brand-500' : 'border-slate-200 bg-white dark:border-border-subtle dark:bg-surface'"
             >
               <input
                 type="checkbox"
                 class="mt-0.5 h-4 w-4 shrink-0 rounded border-border-subtle text-brand-700 focus:ring-brand-600"
                 :checked="selectedModules.includes(mod.id)"
-                :disabled="isModuleDisabled(mod.id)"
                 @change="toggleModule(mod.id)"
               />
               <div class="min-w-0 flex-1">
@@ -310,15 +338,18 @@ function resetAll() {
                 </div>
               </div>
             </label>
+              </div>
+            </section>
           </div>
           <p v-if="catalog.status === 'ready' && visibleModules.length === 0" class="mt-3 rounded-lg border border-dashed border-border-subtle px-4 py-6 text-center text-sm text-slate-500 dark:border-border-subtle dark:text-text-secondary">Ningún módulo coincide con el filtro.</p>
 
           <div class="mt-3 rounded-lg border px-4 py-2.5 text-sm" role="status" :class="validation.ok ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300' : 'border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200'">
-            {{ validation.message }}
+            <p v-if="changeNote" class="font-medium">{{ changeNote }}</p>
+            <p>{{ validation.message }}</p>
           </div>
         </div>
         <div v-if="isPractice && selectedModules.length" class="mt-6">
-          <p class="step-title">4. Subáreas y cantidad</p>
+          <p class="step-title">3. Subáreas y cantidad</p>
           <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Por defecto entran todas las subáreas de cada área elegida. Las lecturas siempre entran completas.</p>
           <div class="mt-3 space-y-2.5">
             <fieldset v-for="id in selectedModules" :key="id" class="rounded-xl border border-slate-200 px-3 pb-2.5 pt-1 dark:border-border-subtle">
@@ -415,6 +446,21 @@ function resetAll() {
           <p><span class="font-semibold text-slate-800 dark:text-text-primary">Aviso importante:</span> simulador independiente, no afiliado al Ceneval. La calificación es orientativa y no corresponde a la fórmula psicométrica oficial.</p>
         </div>
       </aside>
+    </div>
+
+    <!-- Below 1024 px: summary and start button always visible -->
+    <div class="fixed inset-x-0 bottom-0 z-30 border-t border-border-subtle bg-white/95 px-4 py-3 shadow-[0_-4px_12px_rgb(0_0_0/0.06)] backdrop-blur lg:hidden dark:bg-surface/95">
+      <div class="mx-auto flex max-w-[1320px] items-center gap-3">
+        <div class="min-w-0 flex-1 text-xs">
+          <p class="font-semibold text-text-primary dark:text-text-primary">{{ isPractice ? 'Práctica' : 'Simulacro (270 min)' }}</p>
+          <p class="truncate text-slate-600 dark:text-text-secondary" :class="validation.ok ? '' : 'text-amber-700 dark:text-amber-300'">{{ selectedNames.length ? selectedNames.join(' + ') : 'Sin seleccionar' }}</p>
+        </div>
+        <button type="button" class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-brand-700 px-4 py-2.5 text-sm font-semibold text-on-primary hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-60" :disabled="submitting" @click="start">
+          <LoaderCircle v-if="submitting" class="h-4 w-4 animate-spin" />
+          <Play v-else class="h-4 w-4" />
+          {{ submitting ? 'Preparando…' : isPractice ? 'Iniciar práctica' : 'Iniciar simulacro' }}
+        </button>
+      </div>
     </div>
   </main>
 </template>
