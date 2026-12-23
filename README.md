@@ -148,12 +148,16 @@ En desarrollo, la subida a `backend/uploads/` sigue funcionando.
 ## Pruebas y calidad
 
 ```bash
-cd backend && npx tsc --noEmit && npm run build && npm test
-cd ../frontend && npx vue-tsc --noEmit && npm run build
+cd backend && npm run lint && npm test && npm run build
+cd ../frontend && npm run lint && npm test && npm run build
 cd .. && npm run build
 ```
 
-`npm test` usa `FIRESTORE_IN_MEMORY=true`: un Firestore en memoria que implementa el subconjunto del API usado por el backend (transacciones, lotes, consultas y `count()`) y cuenta las lecturas. Nunca se conecta a un proyecto real.
+- **Backend (`npm test`):** usa `FIRESTORE_IN_MEMORY=true`, un Firestore en memoria que implementa el subconjunto del API usado por el backend (transacciones, lotes, consultas, `select()` y `count()`) y cuenta las lecturas. Nunca se conecta a un proyecto real.
+- **Frontend (`npm test`):** Vitest con jsdom. Cubre `examStore` (autoguardado, reintentos, envío y `localStorage`), las guardas del router y la sanitización de `MathText`. No llama a la API.
+- **Lint y formato:** `npm run lint` (ESLint) y `npm run format` / `npm run format:check` (Prettier) en cada carpeta. El código existente todavía no se ha reformateado con Prettier, así que `format:check` reporta diferencias; `any` aparece como aviso.
+- **Emulador de Firestore (`npm run test:emulator` en `backend/`):** prueba transacciones y consultas contra el emulador oficial. Necesita Java 21 o superior y `firebase-tools` (`npm install -g firebase-tools`). Usa el proyecto `demo-exani`, que Firebase nunca conecta a un proyecto real, y las pruebas se niegan a correr sin el emulador. No forma parte de `npm test` ni del CI.
+- **CI (`.github/workflows/ci.yml`):** lint, pruebas y compilación de backend y frontend en cada push y pull request. Dependabot (`.github/dependabot.yml`) propone cada semana actualizaciones de npm (backend y frontend) y de GitHub Actions.
 
 ## Despliegue en Render
 

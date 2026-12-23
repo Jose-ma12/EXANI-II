@@ -1,4 +1,4 @@
-# Pruebas del backend y compilación de backend y frontend en cada push y pull request.
+# Lint, pruebas y compilación de backend y frontend en cada push y pull request.
 # No usa secretos: las pruebas corren contra el Firestore en memoria (FIRESTORE_IN_MEMORY) y nunca
 # contactan un proyecto real de Firebase.
 name: CI
@@ -40,9 +40,21 @@ jobs:
         run: npm ci --include=dev
         working-directory: frontend
 
+      - name: Lint del backend
+        run: npm run lint
+        working-directory: backend
+
+      - name: Lint del frontend
+        run: npm run lint
+        working-directory: frontend
+
       - name: Pruebas del backend
         run: npm test
         working-directory: backend
+
+      - name: Pruebas del frontend
+        run: npm test
+        working-directory: frontend
 
       - name: Compilar backend
         run: npm run build
