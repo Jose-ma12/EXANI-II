@@ -7,7 +7,9 @@ import { randomUUID } from 'node:crypto'
 import { COL, col, commitInBatches, nowIso, type QuestionDoc, type ReportDoc, type UserDoc } from '../db/collections.js'
 import { db } from '../db/firebase.js'
 import { importBatchSchema, passageInputSchema } from '../schemas/examSchemas.js'
-import { invalidateSessionCache, requireAdminOnly, requireAuthOrAdminKey } from '../middleware/auth.js'
+import { invalidateSessionCache, requireAdminOnly, requireAuthOrAdminKey, requireSessionAdmin } from '../middleware/auth.js'
+import { generateTemporaryPassword, hashPassword } from '../utils/auth.js'
+import { revokeAllSessions } from './authRoutes.js'
 import { uploadLimiter } from '../middleware/rateLimit.js'
 import { env, uploadsDir } from '../config/env.js'
 import { applyPassage, applyQuestion, getBank, invalidateBank, removePassage, type Bank } from '../services/bank.js'
@@ -301,7 +303,7 @@ function shapeUser(u: UserDoc) {
   return {
     id: u.id, name: u.name, email: u.email, folio: u.folio, role: u.role, targetCareer: u.target_career || '',
     defaultModuleSlugs: u.default_module_slugs ?? null,
-    isActive: !!u.is_active, createdAt: u.created_at, updatedAt: u.updated_at,
+    isActive: !!u.is_active, credentialChangeRequired: !!u.must_change_password, createdAt: u.created_at, updatedAt: u.updated_at,
   }
 }
 
@@ -362,6 +364,31 @@ adminRoutes.patch('/admin/users/:id', requireAdminOnly, async (req, res) => {
 adminRoutes.patch('/admin/users/:id/role', requireAdminOnly, async (req, res) => {
   const { role } = z.object({ role: roleSchema }).parse(req.body)
   await updateUser(req, res, { role })
+})
+
+export const TEMP_PASSWORD_TTL_MS = 24 * 60 * 60 * 1000
+
+/*
+ * Password reset by an admin with a session (never the x-admin-key CLI). Only the bcrypt hash of the
+ * temporary password is stored; the password itself is returned once, in this response, and never logged.
+ * Every session of the user is closed and the account must change the password before doing anything else.
+ */
+adminRoutes.post('/admin/users/:id/reset-password', requireSessionAdmin, async (req, res) => {
+  const id = parseId(String(req.params.id))
+  const ref = col(COL.users).doc(String(id))
+  const snap = id === null ? null : await ref.get()
+  if (!snap?.exists) return res.status(404).json({ error: 'Usuario no encontrado.' })
+  const target = snap.data() as UserDoc
+  if (target.id === req.user!.id) return res.status(400).json({ error: 'Para tu propia cuenta usa "Cambiar contraseña" en tu perfil.' })
+
+  const temporaryPassword = generateTemporaryPassword()
+  const expiresAt = Date.now() + TEMP_PASSWORD_TTL_MS
+  const patch = { password_hash: await hashPassword(temporaryPassword), must_change_password: true, temp_password_expires_at: expiresAt, updated_at: nowIso() }
+  await ref.update(patch)
+  await revokeAllSessions(target.id)
+
+  res.set('Cache-Control', 'no-store')
+  res.json({ ok: true, temporaryPassword, expiresAt, user: shapeUser({ ...target, ...patch }) })
 })
 
 // Uploads. Production (Render) has an ephemeral disk and no external storage: questions use text,

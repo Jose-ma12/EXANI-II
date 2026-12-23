@@ -25,6 +25,8 @@ export const adminService = {
   },
   patchUserRole: (id: number, role: string) => apiFetch<any>(`/api/admin/users/${id}/role`, { method: 'PATCH', body: JSON.stringify({ role }) }),
   patchUser: (id: number, payload: any) => apiFetch<any>(`/api/admin/users/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
+  /** The temporary password comes only in this response: it cannot be read again. */
+  resetUserPassword: (id: number) => apiFetch<{ ok: true; temporaryPassword: string; expiresAt: number; user: { id: number; name: string; email: string } }>(`/api/admin/users/${id}/reset-password`, { method: 'POST' }),
   uploadStatus: () => apiFetch<{ enabled: boolean; message: string | null }>('/api/admin/uploads/status'),
   uploadImage: async (file: File) => {
     const fd = new FormData()

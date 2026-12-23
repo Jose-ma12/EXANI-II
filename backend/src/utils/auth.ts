@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs'
-import { randomBytes, createHash } from 'node:crypto'
+import { randomBytes, randomInt, createHash } from 'node:crypto'
 
 export async function hashPassword(password: string) {
   return bcrypt.hash(password, 12)
@@ -15,6 +15,16 @@ export function sha256(value: string) {
 
 export function createSessionToken() {
   return randomBytes(32).toString('hex')
+}
+
+// No easily confused characters (0/O, 1/l/I), so the temporary password can be dictated or copied by hand
+const TEMP_PASSWORD_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789'
+
+/** Random temporary password (CSPRNG), 16 symbols in groups of 4: about 92 bits of entropy. */
+export function generateTemporaryPassword() {
+  const groups = Array.from({ length: 4 }, () =>
+    Array.from({ length: 4 }, () => TEMP_PASSWORD_ALPHABET[randomInt(TEMP_PASSWORD_ALPHABET.length)]).join(''))
+  return groups.join('-')
 }
 
 export function generateFolio() {

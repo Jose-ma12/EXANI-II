@@ -6,7 +6,7 @@ import { timingSafeEqual } from 'node:crypto'
 import { sha256 } from '../utils/auth.js'
 
 export type AuthRole = 'student' | 'editor' | 'teacher' | 'admin'
-export interface AuthUser { id: number; email: string; name: string; folio: string; role: AuthRole; isActive: boolean }
+export interface AuthUser { id: number; email: string; name: string; folio: string; role: AuthRole; isActive: boolean; mustChangePassword: boolean }
 
 declare global {
   namespace Express {
@@ -65,7 +65,10 @@ async function getUserBySessionToken(token: string): Promise<AuthUser | undefine
   }
   const row = await getUserById(session.user_id)
   if (!row || !row.is_active) return undefined
-  const user: AuthUser = { id: row.id, email: row.email, name: row.name, folio: row.folio, role: row.role, isActive: !!row.is_active }
+  const user: AuthUser = {
+    id: row.id, email: row.email, name: row.name, folio: row.folio, role: row.role, isActive: !!row.is_active,
+    mustChangePassword: !!row.must_change_password,
+  }
   sessionCache.set(tokenHash, { user, sessionExpiresAt: Number(session.expires_at), cachedUntil: now + SESSION_CACHE_MS })
   return user
 }
@@ -77,6 +80,17 @@ export async function attachUser(req: Request, _res: Response, next: NextFunctio
     if (user) { req.user = user; req.sessionToken = token }
   }
   next()
+}
+
+// The only requests a session may make while its account must change the password (paths relative to /api)
+const ALLOWED_DURING_PASSWORD_CHANGE = new Set(['GET /auth/me', 'PATCH /auth/password', 'POST /auth/logout'])
+
+/** After an admin reset, blocks every API request of that session except reading it, changing the password and logging out. */
+export function enforcePasswordChange(req: Request, res: Response, next: NextFunction) {
+  if (!req.user?.mustChangePassword) return next()
+  const route = `${req.method} ${req.path.replace(/\/+$/, '')}`
+  if (ALLOWED_DURING_PASSWORD_CHANGE.has(route)) return next()
+  return res.status(403).json({ error: 'Debes cambiar tu contraseña antes de continuar.', code: 'PASSWORD_CHANGE_REQUIRED' })
 }
 
 export function requireAuth(req: Request, res: Response, next: NextFunction) {
@@ -101,7 +115,7 @@ export function getAdminKeyUser(req: Request): AuthUser | undefined {
   const b = Buffer.from(sha256(env.ADMIN_API_KEY))
   if (!timingSafeEqual(a, b)) return undefined
   // synthetic admin identity for CLI usage
-  return { id: 0, email: 'cli@local', name: 'CLI Admin', folio: 'CLI', role: 'admin', isActive: true }
+  return { id: 0, email: 'cli@local', name: 'CLI Admin', folio: 'CLI', role: 'admin', isActive: true, mustChangePassword: false }
 }
 
 export function requireAuthOrAdminKey(req: Request, res: Response, next: NextFunction) {
@@ -110,6 +124,13 @@ export function requireAuthOrAdminKey(req: Request, res: Response, next: NextFun
   if (cli) { req.user = cli; return next() }
   if (!req.user) return res.status(401).json({ error: 'No autenticado.' })
   return res.status(403).json({ error: 'No autorizado para esta acción.' })
+}
+
+/** Admin with a real session: never the x-admin-key CLI identity, editors or teachers. */
+export function requireSessionAdmin(req: Request, res: Response, next: NextFunction) {
+  if (req.sessionToken && req.user?.role === 'admin') return next()
+  if (!req.user) return res.status(401).json({ error: 'No autenticado.' })
+  return res.status(403).json({ error: 'Solo un administrador con sesión iniciada puede realizar esta acción.' })
 }
 
 export function requireAdminOnly(req: Request, res: Response, next: NextFunction) {

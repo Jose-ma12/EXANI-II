@@ -55,6 +55,10 @@ export interface UserDoc {
   is_active: boolean
   created_at: string
   updated_at: string
+  /** Set by an admin password reset: until it is changed, only the session, password change and logout are allowed. */
+  must_change_password?: boolean
+  /** Expiry (epoch ms) of the temporary password set by that reset. */
+  temp_password_expires_at?: number | null
 }
 
 export interface SessionDoc { user_id: number; token_hash: string; expires_at: number; created_at: string }
