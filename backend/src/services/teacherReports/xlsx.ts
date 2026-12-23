@@ -3,7 +3,7 @@ import { safeText } from '../../utils/csv.js'
 import { isClosedAttempt, percent } from '../attemptStats.js'
 import { assignmentProgress } from '../classrooms.js'
 import type { ClassroomReport, StudentReport } from './build.js'
-import { compliance, completionStatus, dateCell, fmtMinutes, KIND_LABELS, MODE_LABELS, percentOrNull, statusLabel, STUDENT_HEADERS, studentValues, type Cell } from './format.js'
+import { attemptStatusLabel, compliance, mexicoWallTime, completionStatus, dateCell, fmtMinutes, KIND_LABELS, MODE_LABELS, percentOrNull, statusLabel, STUDENT_HEADERS, studentValues, type Cell } from './format.js'
 
 type Sheet = ExcelJS.Worksheet
 
@@ -21,7 +21,9 @@ function writeSheet(wb: ExcelJS.Workbook, name: string, headers: string[], value
 
   values.forEach((row, index) => {
     const excelRow = sheet.getRow(index + 2)
-    excelRow.values = row.map((value) => (typeof value === 'string' ? safeText(value) : value))
+    excelRow.values = row.map((value) => (typeof value === 'string' ? safeText(value) : value instanceof Date ? mexicoWallTime(value) : value))
+    // Dates in columns without their own format (the summary sheets) still show day and time
+    row.forEach((value, i) => { if (value instanceof Date) excelRow.getCell(i + 1).numFmt = 'dd/mm/yyyy hh:mm' })
     if (index % 2 === 1) {
       excelRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8F3E6' } }
     }
@@ -146,6 +148,7 @@ export async function studentXlsx(report: StudentReport): Promise<Buffer> {
   writeSheet(wb, 'Resumen del alumno', ['Campo', 'Valor'], [
     ['Grupo', report.classroom.name],
     ['Código', report.classroom.joinCode],
+    ['Docente', report.teacherName],
     ['Alumno', s.name],
     ['Correo', s.email],
     ['Estado', statusLabel(s)],
@@ -153,7 +156,7 @@ export async function studentXlsx(report: StudentReport): Promise<Buffer> {
     ['Fecha de exportación', report.exportedAt],
     ['Intentos completados', s.completedAttempts],
     ['Intentos en progreso', s.inProgressAttempts],
-    ['Último % evaluable', s.lastAttempt?.percent ?? null],
+    ['Último % evaluable', s.lastFinishedPercent],
     ['Mejor % evaluable', s.bestPercent],
     ['Promedio % evaluable', s.avgPercent],
     ['Promedio inglés diagnóstico %', s.englishPercent],
@@ -178,7 +181,7 @@ export async function studentXlsx(report: StudentReport): Promise<Buffer> {
     'ID', 'Modo', 'Estado', 'Fecha de finalización', 'Duración (min)', 'Aciertos evaluables', 'Total evaluables',
     '% evaluable', 'Aciertos inglés', 'Total inglés', '% inglés', 'Asignación',
   ], report.attempts.map((a) => [
-    a.id, MODE_LABELS[a.mode] ?? a.mode, a.status, dateCell(a.submittedAt), fmtMinutes(a.summary?.durationSeconds ?? null),
+    a.id, MODE_LABELS[a.mode] ?? a.mode, attemptStatusLabel(a.status), dateCell(a.submittedAt), fmtMinutes(a.summary?.durationSeconds ?? null),
     a.summary?.evaluable.correct ?? null, a.summary?.evaluable.total ?? null, percentOrNull(a.summary),
     a.summary?.english?.correct ?? null, a.summary?.english?.total ?? null, percent(a.summary?.english), a.assignmentId ?? '',
   ]), {

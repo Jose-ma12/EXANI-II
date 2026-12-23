@@ -1,7 +1,7 @@
 import { toCsv } from '../../utils/csv.js'
 import { percent } from '../attemptStats.js'
 import type { ClassroomReport, StudentReport } from './build.js'
-import { fmtDate, fmtMinutes, fmtPercent, KIND_LABELS, MODE_LABELS, percentOrNull, statusLabel, STUDENT_HEADERS, studentValues } from './format.js'
+import { attemptStatusLabel, fmtDate, fmtMinutes, fmtPercent, KIND_LABELS, MODE_LABELS, percentOrNull, statusLabel, STUDENT_HEADERS, studentValues } from './format.js'
 
 export function classroomCsv(report: ClassroomReport): string {
   const headers = ['Grupo', 'Código', ...STUDENT_HEADERS, ...report.areaHeaders.map((a) => `% ${a.name}`)]
@@ -18,14 +18,14 @@ export function studentCsv(report: StudentReport): string {
   const s = report.student
   const rows: unknown[][] = [
     ['Reporte individual del alumno'],
-    ['Grupo', report.classroom.name, 'Código', report.classroom.joinCode, 'Docente', '', 'Fecha de exportación', fmtDate(report.exportedAt)],
+    ['Grupo', report.classroom.name, 'Código', report.classroom.joinCode, 'Docente', report.teacherName, 'Fecha de exportación', fmtDate(report.exportedAt)],
     ['Alumno', s.name, 'Correo', s.email, 'Estado', statusLabel(s), 'Ingreso al grupo', fmtDate(s.joinedAt)],
     ['Intentos completados', s.completedAttempts, 'Intentos en progreso', s.inProgressAttempts, 'Promedio evaluable %', fmtPercent(s.avgPercent), 'Mejor % evaluable', fmtPercent(s.bestPercent), 'Promedio inglés diagnóstico %', fmtPercent(s.englishPercent)],
     [],
     ['Historial de intentos'],
     ['ID', 'Modo', 'Estado', 'Fecha de finalización', 'Duración (min)', 'Aciertos evaluables', 'Total evaluables', '% evaluable', 'Aciertos inglés', 'Total inglés', '% inglés', 'Asignación'],
     ...report.attempts.map((a) => [
-      a.id, MODE_LABELS[a.mode] ?? a.mode, a.status, fmtDate(a.submittedAt), fmtMinutes(a.summary?.durationSeconds ?? null),
+      a.id, MODE_LABELS[a.mode] ?? a.mode, attemptStatusLabel(a.status), fmtDate(a.submittedAt), fmtMinutes(a.summary?.durationSeconds ?? null),
       a.summary?.evaluable.correct ?? null, a.summary?.evaluable.total ?? null, fmtPercent(percentOrNull(a.summary)),
       a.summary?.english?.correct ?? null, a.summary?.english?.total ?? null, fmtPercent(percent(a.summary?.english)),
       a.assignmentId ?? '',

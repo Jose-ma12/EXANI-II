@@ -34,6 +34,24 @@ export const dateCell = (value: string | number | Date | null | undefined): Date
   const date = value instanceof Date ? value : new Date(value)
   return Number.isNaN(date.getTime()) ? null : date
 }
+const MEXICO_PARTS = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Mexico_City', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit',
+})
+/**
+ * Excel stores dates without a time zone and exceljs writes the UTC fields, so each date is shifted to the
+ * Mexico City wall time first: Excel then shows the same day and time as the CSV.
+ */
+export function mexicoWallTime(date: Date): Date {
+  const p = Object.fromEntries(MEXICO_PARTS.formatToParts(date).map((x) => [x.type, Number(x.value)]))
+  return new Date(Date.UTC(p.year!, p.month! - 1, p.day!, p.hour!, p.minute!, p.second!, date.getUTCMilliseconds()))
+}
+export const ATTEMPT_STATUS_LABELS: Record<string, string> = {
+  completed: 'Completado',
+  expired: 'Expirado',
+  in_progress: 'En curso',
+  paused: 'Pausado',
+}
+export const attemptStatusLabel = (status: string) => ATTEMPT_STATUS_LABELS[status] ?? status
 export const statusLabel = (s: { inactive: boolean; lowScore: boolean }) => s.inactive
   ? 'Inactivo >7 días'
   : s.lowScore
@@ -58,7 +76,7 @@ export function studentValues(s: StudentReportRow, areaHeaders: AreaHeader[]): C
   const compliancePercent = compliance(s)
   return [
     s.name, s.email, statusLabel(s), dateCell(s.joinedAt), s.completedAttempts, s.inProgressAttempts,
-    s.lastScore, s.lastAttempt?.percent ?? null, s.bestScore, s.bestPercent, s.avgPercent, s.englishPercent,
+    s.lastScore, s.lastFinishedPercent, s.bestScore, s.bestPercent, s.avgPercent, s.englishPercent,
     fmtMinutes(s.avgDurationSeconds), s.assignmentsCompleted, Math.max(0, s.assignmentsTotal - s.assignmentsCompleted),
     compliancePercent, s.weakestArea, dateCell(s.lastActivity), s.notesVisible, s.notesTotal,
     ...areaHeaders.map((a) => s.areaPercents.get(a.slug) ?? null),

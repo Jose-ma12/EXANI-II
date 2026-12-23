@@ -341,7 +341,8 @@ async function studentExport(req: Request, res: Response, format: 'csv' | 'xlsx'
   const studentId = parseUserId(String(req.params.studentId))
   const data = studentId === null ? undefined : await loadStudentData(classroom.id, studentId)
   if (!data) return res.status(404).json(STUDENT_NOT_FOUND)
-  const report = buildStudentReport(classroom, data)
+  const teachers = await getUsersBasic([classroom.teacherId])
+  const report = buildStudentReport(classroom, data, teachers.get(classroom.teacherId)?.name ?? '')
   const extension = format === 'csv' ? 'csv' : 'xlsx'
   downloadHeaders(res, `${fileStem(classroom.name)} - ${fileStem(data.user?.name ?? `alumno-${studentId}`)}.${extension}`, format === 'csv' ? CSV_TYPE : XLSX_TYPE)
   res.send(format === 'csv' ? studentCsv(report) : await studentXlsx(report))

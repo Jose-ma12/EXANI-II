@@ -34,6 +34,7 @@ export type ClassroomReport = {
 
 export type StudentReport = {
   classroom: ClassroomDoc
+  teacherName: string
   exportedAt: Date
   student: StudentReportRow
   attempts: AttemptLite[]
@@ -41,6 +42,8 @@ export type StudentReport = {
   accuracy: ReturnType<typeof aggregateAccuracy>
   notes: TeacherNoteDoc[]
 }
+
+const maxOrNull = (xs: number[]) => (xs.length ? Math.max(...xs) : null)
 
 function accuracyMap(attempts: AttemptLite[]) {
   const result = new Map<string, number | null>()
@@ -89,10 +92,10 @@ export function buildClassroomReport(
     'Fecha de exportación': fmtDate(exportedAt),
     'Alumnos activos': students.length,
     'Inactivos (>7 días)': students.filter((s) => s.inactive).length,
-    'En alerta (<60%)': students.filter((s) => s.lowScore || s.inactive).length,
+    'En alerta (inactivos o <60%)': students.filter((s) => s.lowScore || s.inactive).length,
     'Intentos finalizados': closed.length,
     'Promedio evaluable %': mean(evaluable.map((a) => percentOrNull(a.summary)!).filter((p): p is number => p !== null)),
-    'Mejor promedio': mean(students.map((s) => s.avgPercent).filter((p): p is number => p !== null)),
+    'Mejor promedio': maxOrNull(students.map((s) => s.avgPercent).filter((p): p is number => p !== null)),
     'Promedio inglés diagnóstico %': mean(english.map((a) => percent(a.summary?.english)!).filter((p): p is number => p !== null)),
     'Tiempo promedio (min)': fmtMinutes(mean(durations)),
     'Top áreas más débiles': accuracy.areas.slice(0, 5).map((a) => `${a.areaName} (${fmtPercent(a.percent)}%)`).join(' · ') || '',
@@ -104,6 +107,7 @@ export function buildClassroomReport(
 export function buildStudentReport(
   classroom: ClassroomDoc,
   data: NonNullable<Awaited<ReturnType<typeof import('../classrooms.js')['loadStudentData']>>>,
+  teacherName = '',
   exportedAt = new Date(),
 ): StudentReport {
   const base = studentRow(data.member, data.user, data.attempts, data.assignments, exportedAt.getTime())
@@ -125,5 +129,5 @@ export function buildStudentReport(
       completionDate: progress.completedAt ? new Date(progress.completedAt) : null,
     }
   })
-  return { classroom, exportedAt, student, attempts: data.attempts, assignments, accuracy: aggregateAccuracy(closed), notes: data.notes }
+  return { classroom, teacherName, exportedAt, student, attempts: data.attempts, assignments, accuracy: aggregateAccuracy(closed), notes: data.notes }
 }
