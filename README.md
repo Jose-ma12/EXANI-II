@@ -235,7 +235,7 @@ Los usuarios con rol `teacher` (o `admin`) entran a `/docente`:
 - crean grupos con un código de invitación de 8 caracteres, sin `O/0/I/1/L` para que sea fácil de dictar;
 - ven KPIs, áreas y subáreas por reforzar, el expediente de cada alumno y la revisión de sus intentos ya finalizados;
 - asignan prácticas y dejan observaciones privadas o visibles;
-- exportan el grupo o un alumno a CSV (UTF-8 con BOM) y a Excel, protegidos contra inyección de fórmulas;
+- exportan el grupo o un alumno a CSV (UTF-8 con BOM) y a Excel, protegidos contra inyección de fórmulas. Todas las fechas de ambos formatos están en hora de Ciudad de México (`America/Mexico_City`), y una fecha límite `AAAA-MM-DD` vence a las 23:59:59 de ese día en esa zona;
 - eliminan definitivamente un grupo archivado (membresías, prácticas, notas y código), sin tocar las cuentas ni los intentos de los alumnos.
 
 Los alumnos usan `/mi-clase` para unirse con el código, iniciar las prácticas asignadas y leer la retroalimentación visible.
@@ -298,6 +298,12 @@ Opcional: `SEED_TEACHER_EMAIL` y `SEED_TEACHER_PASSWORD` crean un docente con `n
 - Sin penalización por respuestas incorrectas. Inglés es diagnóstico (*Satisfactorio* con 60 % o más).
 - La API nunca expone `correctOption`, `isCorrect` ni `explanation` mientras el intento esté abierto.
 - La expiración del tiempo se valida en el servidor; guardar respuestas en un intento cerrado devuelve `409`.
+- **Reloj:** cada respuesta de intento incluye `serverNow`; el cliente guarda la diferencia con el reloj del dispositivo y mide el tiempo restante con la hora del servidor, así que un equipo con la hora mal puesta no gana ni pierde minutos.
+- **Pausa (solo práctica):** el reloj se congela mientras está en pausa y el tiempo en pausa no cuenta como transcurrido, ni siquiera al recargar la página. El servidor no conoce las pausas: la duración que guarda va del inicio al envío.
+- **Acceso simulado:** con esa opción, el intento (y sus 270 minutos) se crea al cerrar las instrucciones, no al salir de la configuración.
+- **Vencimiento:** un intento abierto cuyo tiempo y margen de gracia (10 min) ya pasaron se cierra como `expired` al abrirlo, al listar el historial o al cargar los paneles del docente y del alumno (máximo 20 por petición).
+- **Sesión caducada:** si la sesión caduca a mitad del examen, el intento y las respuestas pendientes se guardan en el dispositivo para esa misma cuenta; al volver a entrar se restauran y se envían. Otra cuenta en el mismo equipo no los ve. Cerrar sesión o borrar la cuenta sí borra todo.
+- Antes de reemplazar un examen en curso o en pausa (nuevo simulacro, práctica asignada o repaso de falladas) se pide confirmación; consultar un resultado antiguo nunca reemplaza el examen en curso.
 
 ## Scripts
 
