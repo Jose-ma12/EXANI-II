@@ -42,8 +42,15 @@ const evaluablePercent = computed(() => props.report?.totalEvaluable ? (props.re
               {{ q.isCorrect ? 'Correcta' : q.selected ? 'Incorrecta' : 'Sin responder' }}
             </span>
           </div>
-          <p v-if="q.question.passageTitle" class="mb-1 text-xs text-slate-500">Lectura: {{ q.question.passageTitle }}</p>
+          <details v-if="q.question.passageText" class="mb-2 rounded-lg border border-brand-200 bg-brand-50/60 px-3 py-2 dark:border-brand-900/70 dark:bg-brand-950/20">
+            <summary class="cursor-pointer text-xs font-semibold text-brand-800 dark:text-brand-300">Lectura{{ q.question.passageTitle ? `: ${q.question.passageTitle}` : '' }}</summary>
+            <MathText :text="q.question.passageText" class="mt-2 text-sm text-slate-800 dark:text-slate-200" />
+          </details>
+          <p v-else-if="q.question.passageTitle" class="mb-1 text-xs text-slate-500">Lectura: {{ q.question.passageTitle }}</p>
           <MathText :text="q.question.prompt" class="text-sm text-slate-900 dark:text-slate-100" />
+          <div v-if="q.question.imageUrl" class="mt-3 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700">
+            <img :src="q.question.imageUrl" alt="Imagen de apoyo de la pregunta" class="max-h-80 w-full object-contain bg-white" />
+          </div>
           <ul class="mt-3 space-y-1.5 text-sm">
             <li v-for="o in q.question.options" :key="o.id" class="flex gap-2 rounded-lg px-2 py-1"
               :class="o.id === q.correctOption ? 'bg-emerald-50 dark:bg-emerald-950/30' : o.id === q.selected ? 'bg-amber-50 dark:bg-amber-950/30' : ''">

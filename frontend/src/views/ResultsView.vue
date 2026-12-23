@@ -234,7 +234,14 @@ function newSimulation() {
               </div>
             </div>
 
+            <details v-if="item.question.passageText" class="mt-3 rounded-lg border border-brand-200 bg-brand-50/60 px-3 py-2 dark:border-brand-900/70 dark:bg-brand-950/20">
+              <summary class="cursor-pointer text-sm font-semibold text-brand-800 dark:text-brand-300">Lectura{{ item.question.passageTitle ? `: ${item.question.passageTitle}` : '' }}</summary>
+              <MathText :text="item.question.passageText" class="mt-2 text-sm text-slate-800 dark:text-text-primary" />
+            </details>
             <MathText :text="item.question.prompt" class="mt-3 text-sm text-slate-800 dark:text-text-primary" />
+            <div v-if="item.question.imageUrl" class="mt-3 overflow-hidden rounded-lg border border-border-subtle">
+              <img :src="item.question.imageUrl" alt="Imagen de apoyo de la pregunta" class="max-h-80 w-full object-contain bg-white" />
+            </div>
 
             <div class="mt-4 grid gap-3 sm:grid-cols-2">
               <div class="rounded-lg bg-app px-3 py-3 text-sm dark:bg-slate-800/60">

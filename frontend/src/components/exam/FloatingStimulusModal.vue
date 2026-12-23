@@ -39,6 +39,9 @@ const emit = defineEmits<{
         <div v-if="mode !== 'options'" class="mb-6">
           <p class="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-300">Enunciado</p>
           <MathText :text="question.prompt" class="text-[16px] text-slate-900 dark:text-slate-100" />
+          <div v-if="question.imageUrl" class="mt-4 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700">
+            <img :src="question.imageUrl" alt="Imagen de apoyo de la pregunta" class="max-h-[60vh] w-full object-contain bg-white" />
+          </div>
         </div>
 
         <div v-if="mode !== 'stimulus'" class="space-y-3">
