@@ -92,3 +92,51 @@ describe('retry failed questions (B3)', () => {
     expect(router.currentRoute.value.path).toBe('/examen')
   })
 })
+
+describe('past results during an exam (B4)', () => {
+  const getAttempt = vi.mocked(examService.getAttempt)
+
+  function past(id: string, score: number) {
+    const q = question(`${id}-q`)
+    return { attempt: attempt({ id, status: 'finished', questions: [q] }), report: { ...report(id, [scored(q, 'B')]), estimatedScore: score } }
+  }
+
+  it('shows the past result, never the exam in progress, and leaves the exam untouched', async () => {
+    const store = useExamStore(pinia)
+    store.attempt = attempt({ currentIndex: 1 })
+    let answer!: (v: ReturnType<typeof past>) => void
+    getAttempt.mockReset().mockImplementationOnce(() => new Promise((r) => { answer = r }))
+    const { el } = await mountRoutes(pinia, { '/resultados/:id?': ResultsView }, '/resultados/old-1')
+    await flush()
+    expect(el.textContent).toContain('Cargando…')
+    answer(past('old-1', 1111))
+    await flush()
+    expect(el.textContent).toContain('1111')
+    expect(store.attempt?.id).toBe('att-1')
+    expect(store.attempt?.status).toBe('active')
+    expect(store.attempt?.currentIndex).toBe(1)
+  })
+
+  it('loads the new attempt when the id in the address changes', async () => {
+    getAttempt.mockReset().mockResolvedValueOnce(past('old-1', 1111)).mockResolvedValueOnce(past('old-2', 1222))
+    const { el, router } = await mountRoutes(pinia, { '/resultados/:id?': ResultsView }, '/resultados/old-1')
+    await flush()
+    expect(el.textContent).toContain('1111')
+    await router.push('/resultados/old-2')
+    await flush()
+    expect(getAttempt).toHaveBeenLastCalledWith('old-2', expect.anything(), expect.anything())
+    expect(el.textContent).toContain('1222')
+    expect(el.textContent).not.toContain('1111')
+  })
+
+  it('"retry failed" starts from the attempt being reviewed', async () => {
+    useExamStore(pinia).attempt = attempt()
+    getAttempt.mockReset().mockResolvedValueOnce(past('old-1', 1111))
+    const { el } = await mountRoutes(pinia, { '/resultados/:id?': ResultsView }, '/resultados/old-1')
+    await flush()
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    button(el, 'Repetir solo falladas').click()
+    await flush()
+    expect(retry.mock.calls[0][0].id).toBe('old-1')
+  })
+})

@@ -243,3 +243,60 @@ describe('pause and reload from the server (A2)', () => {
     expect(store.getElapsedMs()).toBe(10_000)
   })
 })
+
+describe('reviewing a past attempt (B4)', () => {
+  function pastAttempt(id = 'old-1') {
+    return { attempt: attempt({ id, status: 'finished' }), report: { ...result, attemptId: id } }
+  }
+
+  it('leaves the attempt in progress, its position and its answers untouched', async () => {
+    const store = setup()
+    store.selectAnswer('q1', 'B')
+    store.goToQuestion(1)
+    vi.mocked(examService.getAttempt).mockResolvedValueOnce(pastAttempt())
+    await store.loadReview('old-1')
+    expect(store.attempt?.id).toBe('att-1')
+    expect(store.attempt?.status).toBe('active')
+    expect(store.attempt?.currentIndex).toBe(1)
+    expect(store.attempt?.answers.q1).toBe('B')
+    expect(store.lastResult).toBeNull()
+    expect(store.review?.attempt.id).toBe('old-1')
+    expect(store.review?.result.attemptId).toBe('old-1')
+  })
+
+  it('sends the pending answers before asking the server', async () => {
+    const store = setup()
+    store.selectAnswer('q1', 'C')
+    vi.mocked(examService.getAttempt).mockResolvedValueOnce(pastAttempt())
+    await store.loadReview('old-1')
+    expect(save).toHaveBeenCalledWith('att-1', [{ questionId: 'q1', selectedOption: 'C' }], {})
+    expect(save.mock.invocationCallOrder[0]).toBeLessThan(vi.mocked(examService.getAttempt).mock.invocationCallOrder[0])
+  })
+
+  it('opening a closed attempt from the history does not replace the one in progress', async () => {
+    const store = setup()
+    vi.mocked(examService.getAttempt).mockResolvedValueOnce(pastAttempt())
+    const res = await store.loadAttemptFromServer('old-1')
+    expect(res?.report?.attemptId).toBe('old-1')
+    expect(store.attempt?.id).toBe('att-1')
+    expect(store.review?.attempt.id).toBe('old-1')
+  })
+
+  it('"retry failed" uses the reviewed attempt as its source', async () => {
+    const store = setup()
+    vi.mocked(examService.getAttempt).mockResolvedValueOnce(pastAttempt())
+    vi.mocked(examService.startRetryAttempt).mockResolvedValueOnce({ attempt: attempt({ id: 'retry-1' }), warnings: [] })
+    await store.loadReview('old-1')
+    await store.startRetryFailed(store.review!.attempt)
+    expect(vi.mocked(examService.startRetryAttempt).mock.calls[0][0].id).toBe('old-1')
+    expect(store.attempt?.id).toBe('retry-1')
+  })
+
+  it('continuing the same attempt from the history keeps the local position', async () => {
+    const store = setup()
+    store.goToQuestion(2)
+    vi.mocked(examService.getAttempt).mockResolvedValueOnce({ attempt: attempt() })
+    await store.loadAttemptFromServer('att-1')
+    expect(store.attempt?.currentIndex).toBe(2)
+  })
+})

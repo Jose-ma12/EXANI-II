@@ -83,18 +83,19 @@ function resumeAttempt(id: string) {
     else toast.error('No se pudo abrir el intento.')
   })
 }
+// Viewing a result never replaces the attempt in progress (it goes to the store's review)
 function viewResult(id: string) {
   return withBusy(id, async () => {
-    const res = await exam.loadAttemptFromServer(id)
+    const res = await exam.loadReview(id)
     if (res?.report) await router.push(`/resultados/${id}`)
     else toast.error('Este intento no tiene resultados.')
   })
 }
 function retryWrong(id: string) {
   return withBusy(id, async () => {
-    const res = await exam.loadAttemptFromServer(id)
+    const res = await exam.loadReview(id)
     if (!res?.report) { toast.error('No se pudo cargar el intento.'); return }
-    const retry = await exam.startRetryFailed()
+    const retry = await exam.startRetryFailed(res.attempt)
     if (retry) await router.push('/examen')
   })
 }

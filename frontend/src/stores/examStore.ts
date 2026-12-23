@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { examService, type PendingAnswer } from '../services/examService'
 import { useAuthStore } from './authStore'
-import type { AccessData, AnswerOptionId, ExamConfig } from '../types/exam'
+import type { AccessData, AnswerOptionId, Attempt, AttemptResult, ExamConfig } from '../types/exam'
 import { defaultAccess, defaultConfig, hasStoredState, loadState, persist, removeStoredState } from './exam/persistence'
 import {
   cancelFlush, clearInflight, getInflight, mergeUndelivered, queueChange, runSave, scheduleFlush, settleSaves, toEntries, trackInflight,
@@ -24,6 +24,8 @@ export const useExamStore = defineStore('exam', {
     submitFailure: null as SubmitFailure | null,
     // Changes on logout or an expired session, so requests still in flight do not write their outcome
     sessionEpoch: 0,
+    // Past attempt shown on the results page; apart from the attempt in progress, never persisted
+    review: null as { attempt: Attempt; result: AttemptResult } | null,
   }),
 
   getters: {
@@ -105,6 +107,7 @@ export const useExamStore = defineStore('exam', {
       this.setupDraft = hasSaved ? loaded.setupDraft : carriedDraft
       this.accessDraft = loaded.accessDraft
       this.warnings = []
+      this.review = null
       this._resetSubmit()
       this.applyTheme()
       // Time ran out while the page was closed, or the submit never arrived: send it now
@@ -136,6 +139,7 @@ export const useExamStore = defineStore('exam', {
       this.attempt = null
       this.pendingSaves = null
       this.lastResult = null
+      this.review = null
       this.warnings = []
       this.loading = false
       this.setupDraft = defaultConfig()
@@ -151,6 +155,7 @@ export const useExamStore = defineStore('exam', {
       this.attempt = null
       this.pendingSaves = null
       this.lastResult = null
+      this.review = null
       this.warnings = []
       this.loading = false
       this.setupDraft = defaultConfig()
@@ -196,13 +201,15 @@ export const useExamStore = defineStore('exam', {
       }
     },
 
-    async startRetryFailed() {
-      if (!this.attempt || !this.lastResult) return null
+    /** `source`: the finished attempt to repeat (by default the one just finished on this device). */
+    async startRetryFailed(source?: Attempt) {
+      const base = source ?? (this.lastResult ? this.attempt : null)
+      if (!base || base.status !== 'finished') return null
       await this.flushAnswers()
       this.loading = true
       try {
         // The server picks the failed questions from its own (frozen) results of the source attempt
-        const res = await examService.startRetryAttempt(this.attempt, { ...this.accessDraft })
+        const res = await examService.startRetryAttempt(base, { ...this.accessDraft })
         this.attempt = res.attempt
         this.warnings = res.warnings
         this.lastResult = null
@@ -213,22 +220,53 @@ export const useExamStore = defineStore('exam', {
       }
     },
 
+    /**
+     * Loads a past attempt into `review` for the results page. The attempt in progress, its position and its
+     * answers are never touched; its pending answers are sent first so the server is up to date.
+     */
+    async loadReview(attemptId: string) {
+      await this.flushAnswers()
+      const res = await examService.getAttempt(attemptId, this.setupDraft, this.accessDraft)
+      if (res?.report) this.review = { attempt: res.attempt, result: res.report }
+      return res
+    },
+
+    /**
+     * Continues an attempt from the history. A closed one is only reviewed (see loadReview), unless it is the
+     * attempt of this device, which the server closed meanwhile.
+     */
     async loadAttemptFromServer(attemptId: string) {
+      await this.flushAnswers()
       this.loading = true
       try {
         const config = this.setupDraft
         const access = this.accessDraft
         const res = await examService.getAttempt(attemptId, config, access)
         if (!res) return null
-        // The server does not know about pauses: keep the local total (an ongoing pause ends here)
         const local = this.attempt?.id === res.attempt.id ? this.attempt : null
+        if (res.attempt.status === 'finished') {
+          if (res.report) this.review = { attempt: res.attempt, result: res.report }
+          if (!local || !res.report) return res
+          this._resetSubmit()
+          this.lastResult = res.report
+        } else {
+          this.lastResult = null
+        }
         if (local) {
+          // The server does not know about pauses: keep the local total (an ongoing pause ends here)
           const ongoing = local.status === 'paused' && local.pausedAt ? Math.max(0, Date.now() + (local.clockOffsetMs ?? 0) - local.pausedAt) : 0
           const pausedTotalMs = (local.pausedTotalMs ?? 0) + ongoing
           if (pausedTotalMs) res.attempt.pausedTotalMs = pausedTotalMs
+          // Same attempt: keep the position and show the answers still waiting to be saved
+          res.attempt.currentIndex = Math.min(local.currentIndex, Math.max(0, res.attempt.questions.length - 1))
+          if (this.pendingSaves?.attemptId === local.id && res.attempt.status !== 'finished') {
+            for (const [id, patch] of Object.entries(this.pendingSaves.items)) {
+              if (patch.selectedOption !== undefined) res.attempt.answers[id] = patch.selectedOption
+              if (patch.isFlagged !== undefined) res.attempt.flagged[id] = patch.isFlagged
+            }
+          }
         }
         this.attempt = res.attempt
-        if (res.report) this.lastResult = res.report
         this._persist()
         return res
       } finally {

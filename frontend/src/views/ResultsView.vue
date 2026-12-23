@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { BarChart3, CheckCircle2, FileText, Home, RefreshCcw, RotateCcw, XCircle } from '@lucide/vue'
 import { useExamStore } from '../stores/examStore'
@@ -12,19 +12,28 @@ const route = useRoute()
 const store = useExamStore()
 const toast = useToastStore()
 
-// /resultados/:id opened directly (bookmark, refresh, history link): fetch it from the server
-onMounted(async () => {
-  const id = typeof route.params.id === 'string' ? route.params.id : ''
-  if (!id || (store.attempt?.id === id && store.lastResult)) return
-  const res = await store.loadAttemptFromServer(id)
-  if (!res?.report) await router.replace({ name: 'history' })
-})
+const routeId = computed(() => (typeof route.params.id === 'string' ? route.params.id : ''))
+// The attempt just finished on this device; any other one is a review that never replaces the attempt in progress
+const showsCurrent = computed(() => !!store.lastResult && store.attempt?.status === 'finished' && (!routeId.value || store.attempt.id === routeId.value))
+const reviewed = computed(() => (routeId.value && store.review?.attempt.id === routeId.value ? store.review : null))
+const result = computed(() => (showsCurrent.value ? store.lastResult : reviewed.value?.result ?? null))
+const attempt = computed(() => (showsCurrent.value ? store.attempt : reviewed.value?.attempt ?? null))
+const loading = ref(false)
+
+// /resultados/:id opened directly (bookmark, refresh, history link) or changed in place: fetch it from the server
+watch(routeId, async (id) => {
+  if (!id || showsCurrent.value || reviewed.value) return
+  loading.value = true
+  try {
+    const res = await store.loadReview(id)
+    if (routeId.value === id && !res?.report) await router.replace({ name: 'history' })
+  } finally {
+    if (routeId.value === id) loading.value = false
+  }
+}, { immediate: true })
 
 const filter = ref<'all' | 'incorrect' | 'unanswered' | 'flagged'>('all')
 const reportQuestionId = ref<string | null>(null)
-
-const result = computed(() => store.lastResult)
-const attempt = computed(() => store.attempt)
 
 const scorePosition = computed(() => {
   if (!result.value) return 0
@@ -68,7 +77,8 @@ async function retryFailed() {
   if (retrying.value || retryableCount.value === 0) return
   retrying.value = true
   try {
-    const res = await store.startRetryFailed()
+    // The source is the attempt shown here (a reviewed one or the one just finished)
+    const res = attempt.value ? await store.startRetryFailed(attempt.value) : null
     if (res) await router.push('/examen')
     else toast.error('No se pudo preparar el repaso de este intento.')
   } catch (e: unknown) {
@@ -308,6 +318,10 @@ function newSimulation() {
       </section>
     </main>
     <ReportQuestionModal :open="!!reportQuestionId" :question-id="reportQuestionId || ''" :attempt-id="attempt.id" @close="reportQuestionId = null" />
+  </div>
+
+  <div v-else-if="loading" class="flex min-h-screen items-center justify-center p-6 text-slate-600 dark:text-text-secondary" role="status">
+    Cargando…
   </div>
 
   <div v-else class="flex min-h-screen items-center justify-center p-6">

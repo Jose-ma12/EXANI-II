@@ -106,3 +106,16 @@ describe('access screen (A4)', () => {
     expect((await go('/acceso')).name).toBe('access')
   })
 })
+
+describe('past results during an exam (B4)', () => {
+  it('opens a past result and still lets the student go back to the exam', async () => {
+    signIn()
+    const store = useExamStore()
+    store.attempt = attempt({ currentIndex: 2, answers: { q1: 'A', q2: null, q3: null } })
+    expect((await go('/resultados/old-1')).name).toBe('results')
+    expect(store.attempt?.id).toBe('att-1')
+    expect((await go('/examen')).name).toBe('exam')
+    expect(store.attempt?.currentIndex).toBe(2)
+    expect(store.attempt?.answers.q1).toBe('A')
+  })
+})
