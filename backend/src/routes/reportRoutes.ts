@@ -4,6 +4,7 @@ import { db } from '../db/firebase.js'
 import { reportSchema } from '../schemas/examSchemas.js'
 import { requireAuth } from '../middleware/auth.js'
 import { getBank } from '../services/bank.js'
+import { isValidDocId } from '../utils/params.js'
 
 export const reportRoutes = Router()
 
@@ -17,6 +18,7 @@ reportRoutes.post('/reports', requireAuth, async (req, res) => {
 
   // Ensure attempt belongs to user if provided
   if (attemptId) {
+    if (!isValidDocId(attemptId)) return res.status(404).json({ error: 'Intento no encontrado.' })
     const a = await col(COL.attempts).doc(attemptId).get()
     if (!a.exists || Number((a.data() as AttemptDoc).user_id) !== req.user!.id) return res.status(404).json({ error: 'Intento no encontrado.' })
   }

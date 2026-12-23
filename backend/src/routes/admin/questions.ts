@@ -12,6 +12,7 @@ import { env, uploadsDir } from '../../config/env.js'
 import { applyQuestion, getBank, invalidateBank, type Bank } from '../../services/bank.js'
 import { WritePlan } from '../../services/questionWriter.js'
 import { commitPlan } from './shared.js'
+import { positiveInt } from '../../utils/params.js'
 
 /** Questions, coverage, import, bank cache and image uploads. */
 export const adminQuestionRoutes = Router()
@@ -97,8 +98,8 @@ adminQuestionRoutes.get('/admin/questions/stats', async (_req, res) => {
 // Questions CRUD
 adminQuestionRoutes.get('/admin/questions', async (req, res) => {
   const bank = await getBank()
-  const page = Math.max(1, Number(req.query.page || 1))
-  const pageSize = Math.min(100, Math.max(1, Number(req.query.pageSize || 20)))
+  const page = positiveInt(req.query.page, 1)
+  const pageSize = Math.min(100, positiveInt(req.query.pageSize, 20))
   const search = String(req.query.search || '').trim().toLowerCase()
   const areaSlug = String(req.query.areaSlug || '').trim()
   const status = String(req.query.status || '').trim()

@@ -7,6 +7,7 @@ import { revokeAllSessions } from '../authRoutes.js'
 import { invalidateUserBasic } from '../../services/users.js'
 import { roleSchema } from '../../schemas/teacherSchemas.js'
 import { parseId } from './shared.js'
+import { positiveInt } from '../../utils/params.js'
 
 /** User accounts (admin only). */
 export const adminUserRoutes = Router()
@@ -28,8 +29,8 @@ function shapeUser(u: UserDoc) {
 adminUserRoutes.get('/admin/users', requireAdminOnly, async (req, res) => {
   const q = String(req.query.q ?? req.query.search ?? '').trim().toLowerCase()
   const role = String(req.query.role ?? '').trim()
-  const page = Math.max(1, Number(req.query.page || 1))
-  const pageSize = Math.min(100, Math.max(1, Number(req.query.pageSize || 50)))
+  const page = positiveInt(req.query.page, 1)
+  const pageSize = Math.min(100, positiveInt(req.query.pageSize, 50))
   const snap = await col(COL.users).get()
   const rows = snap.docs.map((d) => d.data() as UserDoc)
     .filter((u) => !q || u.email.toLowerCase().includes(q) || u.name.toLowerCase().includes(q))

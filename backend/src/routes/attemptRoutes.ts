@@ -14,12 +14,15 @@ import { computeMetrics } from '../services/userStats.js'
 import {
   applyEntries, expireOverdueAttempts, finalizeAttempt, isClosed, isPastDeadline, nowMs, SUBMIT_GRACE_MS,
 } from '../services/attemptFinalize.js'
+import { isValidDocId } from '../utils/params.js'
 
 // Re-exported for the tests that move deadlines around it
 export { SUBMIT_GRACE_MS }
 
 export const attemptRoutes = Router()
 attemptRoutes.use('/attempts', requireAuth, attemptLimiter)
+// An id that is not a document id is simply not found (see isValidDocId)
+attemptRoutes.param('id', (_req, res, next, id) => (isValidDocId(id) ? next() : res.status(404).json({ error: 'Intento no encontrado' })))
 
 async function getAttemptRow(id: string) {
   const snap = await col(COL.attempts).doc(id).get()
@@ -140,6 +143,7 @@ attemptRoutes.get('/attempts', async (req, res) => {
   const cursorId = typeof req.query.cursor === 'string' && req.query.cursor ? req.query.cursor : null
   let cursor: FirebaseFirestore.DocumentSnapshot | null = null
   if (cursorId) {
+    if (!isValidDocId(cursorId)) return res.status(400).json({ error: 'Cursor de historial inválido.' })
     cursor = await col(COL.attempts).doc(cursorId).get()
     if (!cursor.exists || Number(cursor.get('user_id')) !== Number(userId)) return res.status(400).json({ error: 'Cursor de historial inválido.' })
   }
