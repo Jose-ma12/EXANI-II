@@ -65,6 +65,22 @@ async function revokeAllSessions(userId: number) {
   invalidateSessionCache(userId)
 }
 
+/**
+ * Deletes this user's expired sessions. Single-field query (no composite index) filtered in memory: a user has
+ * few sessions. Best effort, so a cleanup failure never blocks the login.
+ */
+export async function deleteExpiredSessions(userId: number, now = Date.now()) {
+  try {
+    const snap = await col(COL.sessions).where('user_id', '==', userId).select('expires_at').get()
+    const expired = snap.docs.filter((d) => Number(d.get('expires_at')) <= now)
+    if (expired.length) await commitInBatches(expired.map((d) => ({ type: 'delete' as const, ref: d.ref })))
+    return expired.length
+  } catch (err) {
+    console.warn('[auth] No se pudieron borrar las sesiones vencidas:', err instanceof Error ? err.message : err)
+    return 0
+  }
+}
+
 authRoutes.use('/auth', authLimiter)
 
 authRoutes.post('/auth/register', registerLimiter, credentialLimiter, async (req, res) => {
@@ -94,6 +110,7 @@ authRoutes.post('/auth/login', credentialLimiter, accountLimiter, async (req, re
   if (!user || !ok || !user.is_active) {
     return res.status(401).json({ error: 'Credenciales inválidas.' })
   }
+  await deleteExpiredSessions(user.id)
   await issueSession(res, user.id)
   return res.json({ user: publicUser(user) })
 })

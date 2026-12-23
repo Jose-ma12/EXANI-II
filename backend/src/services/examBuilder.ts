@@ -1,6 +1,6 @@
 import type { AreaDoc, AttemptDoc, OptionLabel, QuestionDoc } from '../db/collections.js'
 import { getBank, type Bank } from './bank.js'
-import { scoreItem } from './scoring.js'
+import { scoreAttemptItem } from './scoring.js'
 
 export type AttemptMode = 'full' | 'practice' | 'retry_wrong'
 
@@ -242,7 +242,7 @@ export async function buildRetryQuestions(attempt: AttemptDoc): Promise<{ questi
     .filter((item) => {
       const q = bank.questions.get(item.question_id)
       if (!q || bank.areaBySlug.get(q.area_slug)?.is_diagnostic) return false
-      return !scoreItem(q, item.selected_option).isCorrect
+      return !scoreAttemptItem(item, q).isCorrect
     })
 
   const warnings: string[] = []

@@ -24,6 +24,11 @@ const { clearUserBasicCache } = await import('../services/users.js')
 const memory = db as unknown as import('../db/memoryFirestore.js').MemoryFirestore
 
 const app = createApp()
+
+/** Saves one answer/flag through the batched endpoint, the only one the client uses to save answers. */
+function saveAnswer(agent: ReturnType<typeof request.agent>, attemptId: string, questionId: string, patch: { selectedOption?: string | null; isFlagged?: boolean }) {
+  return agent.put(`/api/attempts/${attemptId}/answers/batch`).send({ answers: [{ questionId, ...patch }] })
+}
 const correct = new Map<string, string>()
 const PASSWORD = 'Password123!'
 const USER_COLLECTIONS = ['users', 'user_emails', 'sessions', 'attempts', 'question_reports', 'counters',
@@ -83,7 +88,7 @@ async function finishPractice(student: Awaited<ReturnType<typeof register>>, are
   const create = await student.agent.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: [areaSlug], config })
   expect(create.status).toBe(201)
   const id = create.body.attempt.id as string
-  for (const q of create.body.questions) await student.agent.patch(`/api/attempts/${id}/answers/${q.id}`).send({ selectedOption: correct.get(q.id) })
+  for (const q of create.body.questions) await saveAnswer(student.agent, id, q.id, { selectedOption: correct.get(q.id) })
   expect((await student.agent.post(`/api/attempts/${id}/submit`).send()).status).toBe(200)
   return id
 }

@@ -99,6 +99,9 @@ export interface AttemptItem {
   selected_option: OptionLabel | null
   is_flagged: boolean
   updated_at: number
+  /** Frozen when the attempt is finalized, so later bank edits never change its result (absent on older attempts). */
+  correct_option?: OptionLabel
+  is_correct?: boolean
 }
 
 export interface AttemptDoc {
