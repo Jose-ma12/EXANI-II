@@ -42,6 +42,10 @@ export const useCatalogStore = defineStore('catalog', {
 
   getters: {
     moduleById: (state) => (id: string) => state.modules.find((m) => m.id === id),
+    /** Name of any selectable slug: a module, a transversal area or English. */
+    areaName: (state) => (id: string) => state.modules.find((m) => m.id === id)?.name
+      ?? state.transversalAreas.find((a) => a.id === id)?.name
+      ?? (state.englishArea?.id === id ? state.englishArea.name : undefined),
     /** Questions of the disciplinary part: 48 for two modules or Premedicina. */
     moduleQuestionCount: (state) => {
       const premed = state.modules.find((m) => m.id === 'premedicina')

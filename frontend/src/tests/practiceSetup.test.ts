@@ -1,0 +1,108 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { createPinia, setActivePinia, type Pinia } from 'pinia'
+
+vi.mock('../services/examService', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../services/examService')>()
+  return { ...actual, examService: { startAttempt: vi.fn(), saveAnswersBatch: vi.fn().mockResolvedValue('ok'), getCatalog: vi.fn(() => new Promise(() => {})) } }
+})
+
+const { examService } = await import('../services/examService')
+const { validateModuleSelection } = await import('../data/catalog')
+const { default: SetupView } = await import('../views/SetupView.vue')
+const { useExamStore } = await import('../stores/examStore')
+const { useAuthStore } = await import('../stores/authStore')
+const { useCatalogStore } = await import('../stores/catalogStore')
+const { attempt, user } = await import('./fixtures')
+const { button, flush, mountRoutes, unmountAll } = await import('./mountView')
+
+const startAttempt = vi.mocked(examService.startAttempt)
+let pinia: Pinia
+
+const area = (id: string, name: string, kind: 'transversal' | 'diagnostico' = 'transversal') => ({ id, name, kind, description: '', officialQuestionCount: 30, breakdown: [] })
+const mod = (id: string, type: 'especifico' | 'general' = 'especifico') => ({ id, name: id, type, officialQuestionCount: 24, description: '', available: true })
+const MODULES = [mod('calculo'), mod('fisica'), mod('premedicina'), mod('ciencias-experimentales', 'general'), mod('ciencias-sociales', 'general')]
+
+beforeEach(() => {
+  localStorage.clear()
+  pinia = createPinia()
+  setActivePinia(pinia)
+  useAuthStore(pinia).user = user()
+  const catalog = useCatalogStore(pinia)
+  catalog.status = 'ready'
+  catalog.transversalAreas = [area('lectora', 'Comprensión lectora'), area('redaccion', 'Redacción indirecta'), area('matematica', 'Pensamiento matemático')]
+  catalog.englishArea = area('ingles', 'Inglés', 'diagnostico')
+  catalog.modules = MODULES
+  startAttempt.mockReset().mockResolvedValue({ attempt: attempt(), warnings: [] })
+})
+
+afterEach(() => unmountAll())
+
+describe('selection rules by mode (Fase 1)', () => {
+  it('a practice takes one or more areas without pairing rules', () => {
+    for (const ids of [['lectora'], ['matematica'], ['calculo'], ['ingles'], ['lectora', 'calculo', 'ingles'], ['premedicina', 'fisica'], ['ciencias-sociales']]) {
+      expect(validateModuleSelection(ids, MODULES, 'practica').ok, ids.join('+')).toBe(true)
+    }
+    expect(validateModuleSelection([], MODULES, 'practica').ok).toBe(false)
+  })
+
+  it('the simulacro still rejects invalid combinations', () => {
+    for (const ids of [['calculo'], ['premedicina', 'fisica'], ['ciencias-sociales'], ['ciencias-sociales', 'calculo'], ['calculo', 'fisica', 'premedicina']]) {
+      expect(validateModuleSelection(ids, MODULES, 'simulacro').ok, ids.join('+')).toBe(false)
+    }
+    expect(validateModuleSelection(['calculo', 'fisica'], MODULES).ok).toBe(true)
+  })
+})
+
+describe('setup screen in practice mode (Fase 1)', () => {
+  async function practice() {
+    const store = useExamStore(pinia)
+    store.updateSetupDraft({ mode: 'practica', moduleIds: [], includeEnglish: true })
+    const view = await mountRoutes(pinia, { '/': SetupView }, '/')
+    return { ...view, store }
+  }
+  const check = (el: HTMLElement, name: string) => {
+    const box = [...el.querySelectorAll('label')].find((l) => l.textContent?.includes(name))!.querySelector('input') as HTMLInputElement
+    box.click()
+  }
+
+  it('shows the transversal areas, English and every module, without profiles or the English switch', async () => {
+    const { el } = await practice()
+    expect(el.textContent).toContain('Configura tu práctica')
+    for (const name of ['Comprensión lectora', 'Redacción indirecta', 'Pensamiento matemático', 'Inglés', 'calculo', 'premedicina']) expect(el.textContent).toContain(name)
+    expect(el.textContent).not.toContain('Perfil rápido')
+    expect(el.textContent).not.toContain('Incluir Inglés diagnóstico')
+    expect([...el.querySelectorAll('input[type="checkbox"]')].some((i) => (i as HTMLInputElement).disabled)).toBe(false)
+  })
+
+  it('starts a practice of only Comprensión lectora, sending includeEnglish false', async () => {
+    const { el, router } = await practice()
+    check(el, 'Comprensión lectora')
+    await flush()
+    button(el, 'Iniciar práctica').click()
+    await flush()
+    expect(startAttempt).toHaveBeenCalledTimes(1)
+    expect(startAttempt.mock.calls[0][0]).toMatchObject({ mode: 'practica', moduleIds: ['lectora'], includeEnglish: false })
+    expect(router.currentRoute.value.path).toBe('/examen')
+  })
+
+  it('accepts only English, only one module or a mix', async () => {
+    const { el, store } = await practice()
+    for (const name of ['Inglés', 'calculo', 'Pensamiento matemático']) check(el, name)
+    await flush()
+    expect(store.setupDraft.moduleIds).toEqual(['ingles', 'calculo', 'matematica'])
+    button(el, 'Iniciar práctica').click()
+    await flush()
+    expect(startAttempt).toHaveBeenCalledTimes(1)
+  })
+
+  it('switching to the simulacro drops the transversal areas and English', async () => {
+    const { el, store } = await practice()
+    for (const name of ['Comprensión lectora', 'Inglés', 'calculo']) check(el, name)
+    await flush()
+    button(el, 'Simulacro completo4 h 30 min (270 min) sin receso. Cierre automático al agotar el tiempo.').click()
+    await flush()
+    expect(store.setupDraft.moduleIds).toEqual(['calculo'])
+    expect(el.textContent).toContain('Perfil rápido')
+    expect(el.textContent).toContain('Iniciar simulacro')
+  })
+})

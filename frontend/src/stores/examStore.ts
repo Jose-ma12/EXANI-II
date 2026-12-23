@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { examService, type PendingAnswer } from '../services/examService'
 import { useAuthStore } from './authStore'
 import type { AccessData, AnswerOptionId, Attempt, AttemptResult, ExamConfig } from '../types/exam'
+import { PRACTICE_ONLY_AREA_IDS } from '../data/catalog'
 import { defaultAccess, defaultConfig, hasStoredState, loadState, persist, removeStoredState } from './exam/persistence'
 import {
   cancelFlush, clearInflight, getInflight, mergeUndelivered, queueChange, runSave, scheduleFlush, settleSaves, toEntries, trackInflight,
@@ -78,6 +79,7 @@ export const useExamStore = defineStore('exam', {
       if (this.setupDraft.mode === 'simulacro') {
         this.setupDraft.durationMinutes = 270
         this.setupDraft.pauseAllowed = false
+        this.setupDraft.moduleIds = this.setupDraft.moduleIds.filter((id) => !PRACTICE_ONLY_AREA_IDS.includes(id))
       } else {
         this.setupDraft.pauseAllowed = true
         if (this.setupDraft.durationMinutes === 270) this.setupDraft.durationMinutes = 0
@@ -171,7 +173,9 @@ export const useExamStore = defineStore('exam', {
       this.loading = true
       this.warnings = []
       try {
-        const res = await examService.startAttempt(this.setupDraft, { ...this.accessDraft })
+        // In a practice English is picked as one more area, so the simulacro's switch does not apply
+        const config = this.setupDraft.mode === 'practica' ? { ...this.setupDraft, includeEnglish: false } : this.setupDraft
+        const res = await examService.startAttempt(config, { ...this.accessDraft })
         this.attempt = res.attempt
         this.warnings = res.warnings
         this.lastResult = null

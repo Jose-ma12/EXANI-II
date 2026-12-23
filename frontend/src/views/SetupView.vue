@@ -20,8 +20,11 @@ const submitting = ref(false)
 
 const config = computed(() => store.setupDraft)
 const selectedModules = computed(() => config.value.moduleIds)
-const validation = computed(() => validateModuleSelection(config.value.moduleIds, catalog.modules))
-const selectedModuleDetails = computed(() => config.value.moduleIds.map(getModuleById).filter(Boolean))
+const isPractice = computed(() => config.value.mode === 'practica')
+const validation = computed(() => validateModuleSelection(config.value.moduleIds, catalog.modules, config.value.mode))
+const selectedNames = computed(() => config.value.moduleIds.map((id) => catalog.areaName(id)).filter(Boolean))
+// A practice can also take the transversal areas and English, each as one more area
+const practiceAreas = computed(() => [...catalog.transversalAreas, ...(catalog.englishArea ? [catalog.englishArea] : [])])
 
 const hasPremedicina = computed(() => selectedModules.value.includes('premedicina'))
 const hasGeneral = computed(() => selectedModules.value.some((id) => getModuleById(id)?.type === 'general'))
@@ -41,6 +44,8 @@ function applyProfile(profileId: string) {
 }
 
 function isModuleDisabled(moduleId: string) {
+  // A practice has no pairing rules
+  if (isPractice.value) return false
   const mod = getModuleById(moduleId)
   if (!mod) return true
   const selected = selectedModules.value
@@ -161,7 +166,7 @@ function resetAll() {
     <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
       <!-- Columna izquierda: configuración -->
       <section class="card p-5 sm:p-6">
-        <h1 class="text-xl font-semibold text-text-primary dark:text-text-primary">Configura tu simulacro</h1>
+        <h1 class="text-xl font-semibold text-text-primary dark:text-text-primary">{{ isPractice ? 'Configura tu práctica' : 'Configura tu simulacro' }}</h1>
         <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Elige el modo y los módulos. El banco actual es una muestra inicial con reactivos originales.</p>
 
         <div class="mt-6">
@@ -178,7 +183,7 @@ function resetAll() {
           </div>
         </div>
 
-        <div class="mt-6">
+        <div v-if="!isPractice" class="mt-6">
           <p class="step-title">2. Perfil rápido</p>
           <div class="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
             <button
@@ -197,11 +202,34 @@ function resetAll() {
           </div>
         </div>
 
+        <div v-if="isPractice && catalog.status === 'ready'" class="mt-6">
+          <p class="step-title">2. Áreas</p>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Elige una o más áreas; puedes combinarlas con módulos.</p>
+          <div class="mt-3 grid gap-2.5 md:grid-cols-2 xl:grid-cols-4">
+            <label
+              v-for="area in practiceAreas"
+              :key="area.id"
+              class="flex cursor-pointer gap-2.5 rounded-xl border px-3 py-2.5 transition hover:border-border-subtle dark:hover:border-slate-500"
+              :class="selectedModules.includes(area.id) ? 'border-brand-600 bg-brand-50 ring-1 ring-brand-600 dark:border-brand-500 dark:bg-brand-950/40 dark:ring-brand-500' : 'border-slate-200 bg-white dark:border-border-subtle dark:bg-surface'"
+            >
+              <input type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 rounded border-border-subtle text-brand-700 focus:ring-brand-600" :checked="selectedModules.includes(area.id)" @change="toggleModule(area.id)" />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-medium leading-snug text-text-primary dark:text-slate-50">{{ area.name }}</span>
+                  <span class="shrink-0 text-[11px] font-semibold text-slate-500 dark:text-text-secondary">{{ area.officialQuestionCount }}</span>
+                </div>
+                <p class="mt-0.5 line-clamp-2 text-xs text-slate-600 dark:text-slate-300">{{ area.kind === 'diagnostico' ? 'Diagnóstico: no suma al puntaje global.' : area.description }}</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
         <div class="mt-6">
           <div class="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <p class="step-title">3. Módulos disciplinares</p>
-              <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Elige <strong class="font-semibold text-slate-800 dark:text-text-primary">2 módulos específicos</strong> (24 reactivos c/u), <strong class="font-semibold text-slate-800 dark:text-text-primary">Premedicina</strong> sola (48) o el <strong class="font-semibold text-slate-800 dark:text-text-primary">par de módulos generales</strong>.</p>
+              <p class="step-title">3. {{ isPractice ? 'Módulos' : 'Módulos disciplinares' }}</p>
+              <p v-if="isPractice" class="mt-1 text-sm text-slate-600 dark:text-slate-300">Cualquier combinación: un módulo, varios o ninguno si ya elegiste un área.</p>
+              <p v-else class="mt-1 text-sm text-slate-600 dark:text-slate-300">Elige <strong class="font-semibold text-slate-800 dark:text-text-primary">2 módulos específicos</strong> (24 reactivos c/u), <strong class="font-semibold text-slate-800 dark:text-text-primary">Premedicina</strong> sola (48) o el <strong class="font-semibold text-slate-800 dark:text-text-primary">par de módulos generales</strong>.</p>
             </div>
             <p class="text-xs font-medium text-slate-500 dark:text-text-secondary">Seleccionados: {{ selectedModules.length }}</p>
           </div>
@@ -277,11 +305,11 @@ function resetAll() {
           <h2 class="font-semibold text-text-primary dark:text-text-primary">Tu selección</h2>
           <dl class="mt-3 space-y-2 text-sm">
             <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-text-secondary">Modo</dt><dd class="text-right font-medium text-slate-800 dark:text-text-primary">{{ config.mode === 'simulacro' ? 'Simulacro (270 min)' : 'Práctica' }}</dd></div>
-            <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-text-secondary">Módulos</dt><dd class="text-right font-medium text-slate-800 dark:text-text-primary">{{ selectedModuleDetails.length ? selectedModuleDetails.map(m => m?.name).join(' + ') : 'Sin seleccionar' }}</dd></div>
+            <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-text-secondary">{{ isPractice ? 'Áreas y módulos' : 'Módulos' }}</dt><dd class="text-right font-medium text-slate-800 dark:text-text-primary">{{ selectedNames.length ? selectedNames.join(' + ') : 'Sin seleccionar' }}</dd></div>
           </dl>
 
           <div class="mt-4 space-y-2">
-            <label class="toggle-row">
+            <label v-if="!isPractice" class="toggle-row">
               <input type="checkbox" class="mt-0.5 h-4 w-4 rounded border-border-subtle text-brand-700 focus:ring-brand-600" :checked="config.includeEnglish" @change="store.updateSetupDraft({ includeEnglish: !config.includeEnglish })" />
               <span>
                 <span class="block text-sm font-medium text-text-primary dark:text-text-primary">Incluir Inglés diagnóstico (B1)</span>
@@ -302,7 +330,7 @@ function resetAll() {
           <button type="button" class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-sm font-semibold text-on-primary transition hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-60" :disabled="submitting" @click="start">
             <LoaderCircle v-if="submitting" class="h-4 w-4 animate-spin" />
             <Play v-else class="h-4 w-4" />
-            {{ submitting ? 'Preparando…' : 'Iniciar simulacro' }}
+            {{ submitting ? 'Preparando…' : isPractice ? 'Iniciar práctica' : 'Iniciar simulacro' }}
           </button>
           <button v-if="store.hasActiveAttempt" type="button" class="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border-subtle bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-app dark:border-border-subtle dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700" @click="resume">
             <RotateCcw class="h-4 w-4" />

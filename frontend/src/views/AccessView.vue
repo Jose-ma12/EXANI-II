@@ -21,7 +21,7 @@ const showInstructionsModal = ref(false)
 const access = computed(() => store.accessDraft)
 const config = computed(() => store.setupDraft)
 const modulesLabel = computed(() => {
-  const names = config.value.moduleIds.map((id) => catalog.moduleById(id)?.name ?? id).filter(Boolean)
+  const names = config.value.moduleIds.map((id) => catalog.areaName(id) ?? id).filter(Boolean)
   return names.length ? names.join(', ') : 'Sin módulos seleccionados'
 })
 const modeLabel = computed(() => (config.value.mode === 'simulacro' ? 'Simulacro completo (270 min)' : 'Práctica por área/módulo'))
