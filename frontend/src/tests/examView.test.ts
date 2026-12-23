@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createApp, defineComponent, nextTick, type App } from 'vue'
+import { createApp, nextTick, type App } from 'vue'
 import { createPinia, setActivePinia, type Pinia } from 'pinia'
-import { createMemoryHistory, createRouter } from 'vue-router'
+import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
 
 vi.mock('../services/examService', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../services/examService')>()
@@ -23,7 +23,7 @@ let pinia: Pinia
 async function mountExam(overrides: Parameters<typeof attempt>[0] = {}) {
   const store = useExamStore(pinia)
   store.attempt = attempt(overrides)
-  const empty = defineComponent({ render: () => null })
+  const empty = { render: () => null }
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [{ path: '/', component: empty }, { path: '/examen', component: ExamView }, { path: '/resultados', component: empty }],
@@ -32,7 +32,7 @@ async function mountExam(overrides: Parameters<typeof attempt>[0] = {}) {
   await router.isReady()
   const el = document.createElement('div')
   document.body.appendChild(el)
-  app = createApp({ template: '<RouterView />' })
+  app = createApp(RouterView)
   app.use(pinia).use(router)
   app.mount(el)
   await nextTick()

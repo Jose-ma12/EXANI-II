@@ -54,7 +54,7 @@ async function loadUsers() {
 async function searchUsers() { uPage.value = 1; await loadUsers() }
 async function goToUserPage(n: number) {
   uPage.value = Math.min(Math.max(1, n), uTotalPages.value)
-  try { await loadUsers() } catch (e: any) { toast.error(e?.message || 'Error al cargar.') }
+  try { await loadUsers() } catch (e: unknown) { toast.error(e instanceof Error && e.message ? e.message : 'Error al cargar.') }
 }
 
 async function refresh() {

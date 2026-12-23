@@ -1,8 +1,8 @@
-import { createApp, defineComponent, nextTick, type App, type Component } from 'vue'
+import { createApp, nextTick, type App, type Component } from 'vue'
 import type { Pinia } from 'pinia'
-import { createMemoryHistory, createRouter, type RouteRecordRaw } from 'vue-router'
+import { createMemoryHistory, createRouter, RouterView, type RouteRecordRaw } from 'vue-router'
 
-const empty = defineComponent({ render: () => null })
+const empty = { render: () => null }
 
 let mounted: App | null = null
 
@@ -19,7 +19,7 @@ export async function mountRoutes(pinia: Pinia, views: Record<string, Component>
   await router.isReady()
   const el = document.createElement('div')
   document.body.appendChild(el)
-  mounted = createApp({ template: '<RouterView />' })
+  mounted = createApp(RouterView)
   mounted.use(pinia).use(router)
   mounted.mount(el)
   await nextTick()

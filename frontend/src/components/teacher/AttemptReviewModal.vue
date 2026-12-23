@@ -11,7 +11,7 @@ const onlyWrong = ref(false)
 // Each question keeps its number in the whole attempt when the list is filtered
 const questions = computed(() => (props.report?.questions ?? [])
   .map((q: any, i: number) => ({ ...q, number: i + 1 }))
-  .filter((q: any) => !onlyWrong.value || !q.isCorrect))
+  .filter((q: { isCorrect: boolean }) => !onlyWrong.value || !q.isCorrect))
 const evaluablePercent = computed(() => props.report?.totalEvaluable ? (props.report.totalCorrect / props.report.totalEvaluable) * 100 : null)
 </script>
 
