@@ -85,6 +85,26 @@ function toggleModule(moduleId: string) {
   store.updateSetupDraft({ moduleIds: selected })
 }
 
+// Practice: subareas narrowed per area ("area/subarea" keys; none listed = all) and a total question limit
+const LIMIT_OPTIONS: { value: number | null; label: string }[] = [{ value: 10, label: '10' }, { value: 20, label: '20' }, { value: null, label: 'Todas' }]
+const keysOf = (areaId: string) => (config.value.subareaSlugs ?? []).filter((k) => k.startsWith(`${areaId}/`))
+function isSubareaOn(areaId: string, subSlug: string) {
+  const keys = keysOf(areaId)
+  return !keys.length || keys.includes(`${areaId}/${subSlug}`)
+}
+function toggleSubarea(areaId: string, subSlug: string) {
+  const all = (catalog.subareas[areaId] ?? []).map((s) => `${areaId}/${s.slug}`)
+  const current = new Set(keysOf(areaId).length ? keysOf(areaId) : all)
+  const key = `${areaId}/${subSlug}`
+  if (current.has(key)) {
+    // At least one subarea stays: the checkbox simply keeps its mark
+    if (current.size === 1) return
+    current.delete(key)
+  } else current.add(key)
+  const others = (config.value.subareaSlugs ?? []).filter((k) => !k.startsWith(`${areaId}/`))
+  store.updateSetupDraft({ subareaSlugs: current.size === all.length ? others : [...others, ...current] })
+}
+
 // Modules, quotas and live availability come from /api/catalog
 onMounted(() => { void catalog.load() })
 function hasSample(mod: ModuleDefinition) {
@@ -297,6 +317,33 @@ function resetAll() {
             {{ validation.message }}
           </div>
         </div>
+        <div v-if="isPractice && selectedModules.length" class="mt-6">
+          <p class="step-title">4. Subáreas y cantidad</p>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Por defecto entran todas las subáreas de cada área elegida. Las lecturas siempre entran completas.</p>
+          <div class="mt-3 space-y-2.5">
+            <fieldset v-for="id in selectedModules" :key="id" class="rounded-xl border border-slate-200 px-3 pb-2.5 pt-1 dark:border-border-subtle">
+              <legend class="px-1 text-sm font-medium text-text-primary dark:text-text-primary">{{ catalog.areaName(id) ?? id }}</legend>
+              <div class="flex flex-wrap gap-x-4 gap-y-1.5">
+                <label v-for="sub in catalog.subareas[id] ?? []" :key="sub.slug" class="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
+                  <input type="checkbox" class="h-4 w-4 rounded border-border-subtle text-brand-700 focus:ring-brand-600" :checked="isSubareaOn(id, sub.slug)" @change="toggleSubarea(id, sub.slug); ($event.target as HTMLInputElement).checked = isSubareaOn(id, sub.slug)" />
+                  {{ sub.label }}
+                </label>
+              </div>
+            </fieldset>
+          </div>
+          <p id="limit-label" class="mt-4 text-sm font-medium text-text-primary dark:text-text-primary">Cantidad de reactivos</p>
+          <div class="mt-2 inline-flex rounded-lg border border-slate-200 p-0.5 text-sm dark:border-border-subtle" role="group" aria-labelledby="limit-label">
+            <button
+              v-for="opt in LIMIT_OPTIONS"
+              :key="opt.label"
+              type="button"
+              class="rounded-md px-4 py-1.5 font-medium transition"
+              :class="(config.questionLimit ?? null) === opt.value ? 'bg-brand-700 text-on-primary' : 'text-slate-600 hover:text-text-primary dark:text-slate-300 dark:hover:text-on-primary'"
+              :aria-pressed="(config.questionLimit ?? null) === opt.value"
+              @click="store.updateSetupDraft({ questionLimit: opt.value })"
+            >{{ opt.label }}</button>
+          </div>
+        </div>
       </section>
 
       <!-- Columna derecha: resumen y acción, siempre visible en escritorio -->
@@ -306,6 +353,7 @@ function resetAll() {
           <dl class="mt-3 space-y-2 text-sm">
             <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-text-secondary">Modo</dt><dd class="text-right font-medium text-slate-800 dark:text-text-primary">{{ config.mode === 'simulacro' ? 'Simulacro (270 min)' : 'Práctica' }}</dd></div>
             <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-text-secondary">{{ isPractice ? 'Áreas y módulos' : 'Módulos' }}</dt><dd class="text-right font-medium text-slate-800 dark:text-text-primary">{{ selectedNames.length ? selectedNames.join(' + ') : 'Sin seleccionar' }}</dd></div>
+            <div v-if="isPractice" class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-text-secondary">Reactivos</dt><dd class="text-right font-medium text-slate-800 dark:text-text-primary">{{ config.questionLimit ? `Hasta ${config.questionLimit}` : 'Todos los disponibles' }}</dd></div>
           </dl>
 
           <div class="mt-4 space-y-2">

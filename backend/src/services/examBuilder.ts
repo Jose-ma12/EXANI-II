@@ -8,6 +8,12 @@ export interface BuildAttemptInput {
   mode: AttemptMode
   selectedModuleSlugs: string[]
   includeEnglish: boolean
+  /** Practice only: "area/subarea" keys; an area without any listed keeps every subarea. */
+  subareaSlugs?: string[]
+  /** Practice only: at most this many questions in total, never splitting a reading. */
+  questionLimit?: number | null
+  /** Question id -> how recently the user saw it (higher = more recent); unseen questions come first. */
+  seen?: Map<string, number>
 }
 
 export interface CoverageItem {
@@ -108,16 +114,31 @@ function toBlocks(rows: QuestionDoc[]): QuestionDoc[][] {
   return blocks
 }
 
+function shuffledBlocks<T>(items: T[], random: () => number): T[] {
+  const copy = [...items]
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j]!, copy[i]!]
+  }
+  return copy
+}
+
+/** 0 for a block nobody saw recently; otherwise how recently its most recent question was seen. */
+export type BlockRank = (block: QuestionDoc[]) => number
+const noRank: BlockRank = () => 0
+export function rankBySeen(seen: Map<string, number> | undefined): BlockRank {
+  if (!seen?.size) return noRank
+  return (block) => Math.max(0, ...block.map((q) => seen.get(q.id) ?? 0))
+}
+
 /**
  * Picks shuffled blocks whose sizes add up to exactly `quota` (backtracking, memoizing dead ends).
- * Without an exact combination it targets the largest reachable total below the quota.
+ * Without an exact combination it targets the largest reachable total below the quota. Blocks with a lower
+ * `rank` are tried first (unseen before seen, and the ones seen longest ago before the recent ones).
  */
-function pickBlocks(blocks: QuestionDoc[][], quota: number, random: () => number): { picked: QuestionDoc[][]; exact: boolean } {
-  const shuffled = [...blocks]
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1))
-    ;[shuffled[i], shuffled[j]] = [shuffled[j]!, shuffled[i]!]
-  }
+function pickBlocks(blocks: QuestionDoc[][], quota: number, random: () => number, rank: BlockRank = noRank): { picked: QuestionDoc[][]; exact: boolean } {
+  // Stable sort after the shuffle: random order inside each rank
+  const shuffled = shuffledBlocks(blocks, random).map((b) => ({ b, r: rank(b) })).sort((x, y) => x.r - y.r).map((x) => x.b)
 
   // reachable[s] = some subset of blocks sums to s
   const reachable = new Array<boolean>(quota + 1).fill(false)
@@ -151,7 +172,7 @@ function pickBlocks(blocks: QuestionDoc[][], quota: number, random: () => number
  * Full-mode selection for one area: each subarea is filled up to its own quota, and a shared reading
  * always enters whole and contiguous. Subareas keep the catalog order.
  */
-export function selectFullAreaQuestions(area: AreaDoc, rows: QuestionDoc[], random: () => number = Math.random): { picked: QuestionDoc[]; warnings: string[] } {
+export function selectFullAreaQuestions(area: AreaDoc, rows: QuestionDoc[], random: () => number = Math.random, rank: BlockRank = noRank): { picked: QuestionDoc[]; warnings: string[] } {
   const warnings: string[] = []
   const picked: QuestionDoc[] = []
   const groups = area.subareas.length
@@ -159,7 +180,7 @@ export function selectFullAreaQuestions(area: AreaDoc, rows: QuestionDoc[], rand
     : [{ name: area.name, quota: area.question_quota, rows }]
 
   for (const g of groups) {
-    const { picked: blocks, exact } = pickBlocks(toBlocks(g.rows), g.quota, random)
+    const { picked: blocks, exact } = pickBlocks(toBlocks(g.rows), g.quota, random, rank)
     const count = blocks.reduce((n, b) => n + b.length, 0)
     if (!exact) {
       warnings.push(`"${area.name}" › "${g.name}": no hay una combinación de lecturas que sume ${g.quota} reactivos; se usarán ${count}.`)
@@ -209,28 +230,64 @@ export async function buildAttemptQuestions(input: BuildAttemptInput): Promise<{
     if (input.includeEnglish && !targetAreaSlugs.includes('ingles')) targetAreaSlugs.push('ingles')
   }
 
+  const rank = rankBySeen(input.seen)
+  const practice = input.mode !== 'full'
+  // Practice only: the chosen subareas of each area ("area/subarea"); an area not listed keeps all of them
+  const subareas = new Map<string, Set<string>>()
+  for (const key of practice ? input.subareaSlugs ?? [] : []) {
+    const [areaSlug, subSlug] = key.split('/')
+    if (!areaSlug || !subSlug) continue
+    subareas.set(areaSlug, (subareas.get(areaSlug) ?? new Set()).add(subSlug))
+  }
+  const narrowed = subareas.size > 0 || !!input.questionLimit
+
+  const areas: { area: AreaDoc; blocks: QuestionDoc[][] }[] = []
   for (const areaSlug of targetAreaSlugs) {
     const area = bank.areaBySlug.get(areaSlug)
     if (!area) {
       warnings.push(`Área no encontrada: ${areaSlug}`)
       continue
     }
-    const requested = area.question_quota
-    const rows = [...bank.questions.values()].filter((q) => q.area_slug === area.slug && q.status === 'active').sort(bySlug)
+    const only = subareas.get(area.slug)
+    const rows = [...bank.questions.values()]
+      .filter((q) => q.area_slug === area.slug && q.status === 'active' && (!only || only.has(q.subarea_slug)))
+      .sort(bySlug)
 
-    let picked = rows
-    if (input.mode === 'full') {
-      const full = selectFullAreaQuestions(area, rows)
-      picked = full.picked
+    if (!practice) {
+      const full = selectFullAreaQuestions(area, rows, Math.random, rank)
       warnings.push(...full.warnings)
+      if (full.picked.length < area.question_quota) {
+        warnings.push(`"${area.name}" tiene ${full.picked.length} de ${area.question_quota} reactivos disponibles. Se usarán los disponibles.`)
+      }
+      coverage.push({ areaSlug, requested: area.question_quota, selected: full.picked.length })
+      for (const row of full.picked) selected.push(toBuilt(bank, row))
+      continue
     }
-    if (picked.length < requested) {
-      warnings.push(`"${area.name}" tiene ${picked.length} de ${requested} reactivos disponibles. Se usarán los disponibles.`)
+    if (!narrowed && rows.length < area.question_quota) {
+      warnings.push(`"${area.name}" tiene ${rows.length} de ${area.question_quota} reactivos disponibles. Se usarán los disponibles.`)
     }
-    coverage.push({ areaSlug, requested, selected: picked.length })
-    for (const row of picked) selected.push(toBuilt(bank, row))
+    areas.push({ area, blocks: toBlocks(rows) })
   }
+  if (!practice) return { questions: selected, warnings, coverage }
 
+  // Practice: a limit keeps whole readings, preferring what the user has not seen lately
+  let kept: Set<QuestionDoc[]> | null = null
+  const limit = input.questionLimit ?? null
+  const all = areas.flatMap((a) => a.blocks)
+  const total = all.reduce((n, b) => n + b.length, 0)
+  if (limit && limit < total) {
+    const { picked, exact } = pickBlocks(all, limit, Math.random, rank)
+    kept = new Set(picked)
+    const count = picked.reduce((n, b) => n + b.length, 0)
+    if (!exact) warnings.push(`No hay una combinación de lecturas completas que sume ${limit} reactivos; la práctica tendrá ${count}.`)
+  }
+  // Areas keep their order; inside each one the readings and questions are mixed (a reading stays together)
+  for (const { area, blocks } of areas) {
+    const chosen = shuffledBlocks(blocks.filter((b) => !kept || kept.has(b)), Math.random)
+    const count = chosen.reduce((n, b) => n + b.length, 0)
+    coverage.push({ areaSlug: area.slug, requested: blocks.reduce((n, b) => n + b.length, 0), selected: count })
+    for (const block of chosen) for (const row of block) selected.push(toBuilt(bank, row))
+  }
   return { questions: selected, warnings, coverage }
 }
 

@@ -57,3 +57,68 @@ describe('practice by area (Fase 1)', () => {
     }
   })
 })
+
+describe('subareas, question limit and unseen first (Fase 2)', () => {
+  type Q = { id: string; areaId: string; passageId?: string; topic: string }
+  const create = (agent: ReturnType<typeof request.agent>, body: Record<string, unknown>) => agent.post('/api/attempts').send({ mode: 'practice', ...body })
+
+  it('only the chosen subareas of an area', async () => {
+    const { agent } = await register()
+    const res = await create(agent, { selectedModuleSlugs: ['calculo', 'fisica'], subareaSlugs: ['calculo/calculo-diferencial'] })
+    expect(res.status).toBe(201)
+    const { getBank } = await import('../services/bank.js')
+    const bank = await getBank()
+    const subOf = (slug: string) => bank.questionBySlug.get(slug)!.subarea_slug
+    const calculo = res.body.questions.filter((q: Q) => q.areaId === 'calculo')
+    expect(calculo.length).toBeGreaterThan(0)
+    expect(new Set(calculo.map((q: Q) => subOf(q.id)))).toEqual(new Set(['calculo-diferencial']))
+    // An area without listed subareas keeps all of them
+    expect(res.body.questions.filter((q: Q) => q.areaId === 'fisica')).toHaveLength(24)
+  })
+
+  it('a limit never splits a reading', async () => {
+    const { agent } = await register()
+    const { getBank } = await import('../services/bank.js')
+    const bank = await getBank()
+    const passageSize = new Map<string, number>()
+    for (const q of bank.questions.values()) if (q.passage_id && q.status === 'active') passageSize.set(q.passage_id, (passageSize.get(q.passage_id) ?? 0) + 1)
+    for (const limit of [10, 20]) {
+      const res = await create(agent, { selectedModuleSlugs: ['lectora'], questionLimit: limit })
+      expect(res.status).toBe(201)
+      expect(res.body.questions.length).toBeLessThanOrEqual(limit)
+      const counts = new Map<string, number>()
+      for (const q of res.body.questions as Q[]) if (q.passageId) counts.set(q.passageId, (counts.get(q.passageId) ?? 0) + 1)
+      for (const [slug, n] of counts) {
+        const passage = [...bank.passages.values()].find((p) => p.slug === slug)!
+        expect(n, slug).toBe(passageSize.get(passage.id))
+      }
+      if (res.body.questions.length < limit) expect(res.body.warnings.join(' ')).toContain('lecturas completas')
+    }
+    const exact = await create(agent, { selectedModuleSlugs: ['matematica'], questionLimit: 20 })
+    expect(exact.body.questions).toHaveLength(20)
+  })
+
+  it('two practices in a row do not repeat questions while unseen ones remain', async () => {
+    const { agent } = await register()
+    const first = await create(agent, { selectedModuleSlugs: ['calculo'], questionLimit: 10 })
+    const second = await create(agent, { selectedModuleSlugs: ['calculo'], questionLimit: 10 })
+    const a = new Set(first.body.questions.map((q: Q) => q.id))
+    expect(second.body.questions.filter((q: Q) => a.has(q.id))).toHaveLength(0)
+    // 24 questions: the third one must repeat 6, and those are the oldest seen (from the first practice)
+    const third = await create(agent, { selectedModuleSlugs: ['calculo'], questionLimit: 10 })
+    const b = new Set(second.body.questions.map((q: Q) => q.id))
+    expect(third.body.questions.filter((q: Q) => b.has(q.id))).toHaveLength(0)
+  })
+
+  it('rejects subareas of another area, narrowing a simulacro and narrowing an assignment', async () => {
+    const { agent } = await register()
+    expect((await create(agent, { selectedModuleSlugs: ['calculo'], subareaSlugs: ['fisica/mecanica'] })).status).toBe(400)
+    expect((await create(agent, { selectedModuleSlugs: ['calculo'], subareaSlugs: ['calculo/no-existe'] })).status).toBe(400)
+    expect((await create(agent, { selectedModuleSlugs: ['calculo'], questionLimit: 0 })).status).toBe(400)
+    expect((await create(agent, { selectedModuleSlugs: ['calculo'], questionLimit: 201 })).status).toBe(400)
+    expect((await agent.post('/api/attempts').send({ mode: 'full', selectedModuleSlugs: ['calculo', 'fisica'], questionLimit: 10 })).status).toBe(400)
+    const assigned = await create(agent, { selectedModuleSlugs: ['calculo'], questionLimit: 10, config: { assignmentId: 'cualquiera' } })
+    expect(assigned.status).toBe(400)
+    expect(assigned.body.error).toContain('asignada')
+  })
+})

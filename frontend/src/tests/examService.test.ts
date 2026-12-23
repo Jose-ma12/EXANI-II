@@ -47,3 +47,24 @@ describe('folio of the attempt (B6)', () => {
     expect(created.access.folio).toBe('F-USUARIO')
   })
 })
+
+describe('practice narrowing in the request (Fase 2)', () => {
+  const sent = () => JSON.parse(fetchMock.mock.calls.at(-1)![1].body)
+  const practice = { ...defaultConfig(), mode: 'practica' as const, moduleIds: ['calculo'], subareaSlugs: ['calculo/integral', 'fisica/mecanica'], questionLimit: 10 }
+
+  it('a free practice sends the subareas of its areas and the limit', async () => {
+    fetchMock.mockReturnValueOnce(respond(serverAttempt('F'), 201))
+    await examService.startAttempt(practice, defaultAccess())
+    expect(sent()).toMatchObject({ subareaSlugs: ['calculo/integral'], questionLimit: 10 })
+  })
+
+  it('an assigned practice and a simulacro never send them', async () => {
+    fetchMock.mockReturnValueOnce(respond(serverAttempt('F'), 201))
+    await examService.startAttempt(practice, defaultAccess(), 'as-1')
+    expect(sent().subareaSlugs).toBeUndefined()
+    expect(sent().questionLimit).toBeUndefined()
+    fetchMock.mockReturnValueOnce(respond(serverAttempt('F'), 201))
+    await examService.startAttempt({ ...practice, mode: 'simulacro' }, defaultAccess())
+    expect(sent().questionLimit).toBeUndefined()
+  })
+})

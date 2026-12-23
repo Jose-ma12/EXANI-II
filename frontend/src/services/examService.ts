@@ -101,6 +101,15 @@ export interface StartAttemptResult {
   coverage?: ApiCoverageItem[]
 }
 
+/** Subareas (only of the selected areas) and question limit of a practice, when set. */
+function practiceNarrowing(config: ExamConfig) {
+  const subareaSlugs = (config.subareaSlugs ?? []).filter((key) => config.moduleIds.includes(key.split('/')[0]!))
+  return {
+    ...(subareaSlugs.length ? { subareaSlugs } : {}),
+    ...(config.questionLimit ? { questionLimit: config.questionLimit } : {}),
+  }
+}
+
 export const examService = {
   async getCatalog() {
     return apiFetch<ApiCatalog>('/api/catalog')
@@ -114,6 +123,8 @@ export const examService = {
         mode: mapModeToApi(config.mode),
         selectedModuleSlugs: config.moduleIds,
         includeEnglish: config.includeEnglish,
+        // A free practice can be narrowed; the server rejects narrowing a simulacro or an assignment
+        ...(config.mode === 'practica' && !assignmentId ? practiceNarrowing(config) : {}),
         // assignmentId links the attempt to a practice assigned by a teacher
         config: { nombre: access.nombre, sede: access.sede, ...(assignmentId ? { assignmentId } : {}) },
       }),

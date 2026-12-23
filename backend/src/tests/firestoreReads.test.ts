@@ -203,3 +203,15 @@ describe('db:backup export', () => {
     }
   })
 })
+
+describe('creating an attempt (Fase 2)', () => {
+  it('reads at most the last 10 attempts to put unseen questions first', async () => {
+    const { agent } = await register()
+    for (let i = 0; i < 12; i++) await finishPractice(agent, ['calculo'], 1)
+    const { value: res, reads } = await readsDuring(() => agent.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: ['calculo'], questionLimit: 5 }))
+    expect(res.status).toBe(201)
+    // 10 attempts for the seen questions; the session and the bank come from their caches
+    expect(reads).toBeLessThanOrEqual(10)
+    expect(reads).toBeGreaterThanOrEqual(10)
+  })
+})

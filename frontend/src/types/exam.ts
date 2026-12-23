@@ -68,6 +68,10 @@ export interface ExamConfig {
   simulateAccess: boolean
   durationMinutes: number
   pauseAllowed: boolean
+  // Practice only: "area/subarea" keys of the areas narrowed to some subareas (absent or empty: all)
+  subareaSlugs?: string[]
+  // Practice only: total questions (absent or null: all of them)
+  questionLimit?: number | null
 }
 
 export interface AccessData {

@@ -9,6 +9,9 @@ export const createAttemptSchema = z.object({
   includeEnglish: z.boolean().default(false),
   durationSeconds: z.number().int().positive().nullable().optional(),
   sourceAttemptId: z.string().optional(),
+  // Practice only: "area/subarea" keys (an area without any keeps all its subareas) and a total question limit
+  subareaSlugs: z.array(z.string().regex(/^[a-z0-9-]+\/[a-z0-9-]+$/, 'Subárea inválida: usa el formato área/subárea.')).max(100).optional(),
+  questionLimit: z.number().int().min(1).max(200).nullable().optional(),
   // Only display data plus the assignment link (verified by the route); any other key is dropped
   config: z.object({
     nombre: z.string().max(120).optional(),

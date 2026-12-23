@@ -32,6 +32,7 @@ beforeEach(() => {
   catalog.transversalAreas = [area('lectora', 'Comprensión lectora'), area('redaccion', 'Redacción indirecta'), area('matematica', 'Pensamiento matemático')]
   catalog.englishArea = area('ingles', 'Inglés', 'diagnostico')
   catalog.modules = MODULES
+  catalog.subareas = { lectora: [{ slug: 'estudio', label: 'Ámbito de estudio' }, { slug: 'literario', label: 'Ámbito literario' }, { slug: 'social', label: 'Ámbito social' }], calculo: [{ slug: 'diferencial', label: 'Cálculo diferencial' }, { slug: 'integral', label: 'Cálculo integral' }] }
   startAttempt.mockReset().mockResolvedValue({ attempt: attempt(), warnings: [] })
 })
 
@@ -104,5 +105,50 @@ describe('setup screen in practice mode (Fase 1)', () => {
     expect(store.setupDraft.moduleIds).toEqual(['calculo'])
     expect(el.textContent).toContain('Perfil rápido')
     expect(el.textContent).toContain('Iniciar simulacro')
+  })
+})
+
+describe('subareas and question count (Fase 2)', () => {
+  async function practiceWith(ids: string[]) {
+    const store = useExamStore(pinia)
+    store.updateSetupDraft({ mode: 'practica', moduleIds: ids })
+    const view = await mountRoutes(pinia, { '/': SetupView }, '/')
+    return { ...view, store }
+  }
+  const box = (el: HTMLElement, name: string) => [...el.querySelectorAll('fieldset label')].find((l) => l.textContent?.trim() === name)!.querySelector('input') as HTMLInputElement
+
+  it('every subarea is on by default; unchecking one sends only the rest of that area', async () => {
+    const { el } = await practiceWith(['lectora', 'calculo'])
+    expect(box(el, 'Ámbito literario').checked).toBe(true)
+    box(el, 'Ámbito literario').click()
+    await flush()
+    button(el, 'Iniciar práctica').click()
+    await flush()
+    expect(startAttempt.mock.calls[0][0].subareaSlugs).toEqual(['lectora/estudio', 'lectora/social'])
+  })
+
+  it('the last subarea of an area cannot be unchecked', async () => {
+    const { el, store } = await practiceWith(['calculo'])
+    box(el, 'Cálculo diferencial').click()
+    await flush()
+    box(el, 'Cálculo integral').click()
+    await flush()
+    expect(box(el, 'Cálculo integral').checked).toBe(true)
+    expect(store.setupDraft.subareaSlugs).toEqual(['calculo/integral'])
+  })
+
+  it('chooses 10, 20 or all the questions', async () => {
+    const { el, store } = await practiceWith(['calculo'])
+    button(el, '10').click()
+    await flush()
+    expect(store.setupDraft.questionLimit).toBe(10)
+    button(el, 'Todas').click()
+    await flush()
+    expect(store.setupDraft.questionLimit).toBeNull()
+    button(el, '20').click()
+    await flush()
+    button(el, 'Iniciar práctica').click()
+    await flush()
+    expect(startAttempt.mock.calls[0][0].questionLimit).toBe(20)
   })
 })

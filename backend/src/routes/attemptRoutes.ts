@@ -110,6 +110,26 @@ async function buildAttemptResponse(attempt: AttemptDoc, options: { includeRepor
   return response
 }
 
+// Questions of the last attempts come last when building a new one (unseen first, then the oldest seen)
+const SEEN_WINDOW = 10
+
+/** Questions in the user's last 10 attempts, weighted by how recently (one bounded query). */
+async function recentlySeenQuestions(userId: number): Promise<Map<string, number>> {
+  let docs: FirebaseFirestore.QueryDocumentSnapshot[]
+  try {
+    docs = (await col(COL.attempts).where('user_id', '==', userId).orderBy('started_at', 'desc').limit(SEEN_WINDOW).select('items').get()).docs
+  } catch (err) {
+    // Without the composite index there is no priority, rather than reading every attempt
+    if (!isMissingIndex(err)) throw err
+    return new Map()
+  }
+  const seen = new Map<string, number>()
+  docs.forEach((d, i) => {
+    for (const item of (d.get('items') ?? []) as { question_id: string }[]) if (!seen.has(item.question_id)) seen.set(item.question_id, SEEN_WINDOW - i)
+  })
+  return seen
+}
+
 export const HISTORY_PAGE_SIZE = 20
 const HISTORY_FIELDS = ['id', 'folio', 'mode', 'status', 'selected_module_slugs', 'include_english', 'started_at', 'expires_at',
   'submitted_at', 'raw_score', 'max_evaluable_score', 'estimated_index', 'english_score', 'english_total', 'english_level'] as const
@@ -175,6 +195,13 @@ attemptRoutes.post('/attempts', async (req, res) => {
   let warnings: string[]
   let coverage: any[]
   let selectedModuleSlugs = input.selectedModuleSlugs
+  const narrowsPractice = !!input.subareaSlugs?.length || !!input.questionLimit
+  if (narrowsPractice && input.mode !== 'practice') {
+    return res.status(400).json({ error: 'Las subáreas y el límite de reactivos solo aplican en práctica.' })
+  }
+  if (narrowsPractice && input.config?.assignmentId) {
+    return res.status(400).json({ error: 'Una práctica asignada no se puede reducir por subárea ni por cantidad de reactivos.' })
+  }
   let includeEnglish = input.includeEnglish
   const mode = input.mode
 
@@ -196,7 +223,18 @@ attemptRoutes.post('/attempts', async (req, res) => {
     const validation = await validateModuleSelection(input.mode, selectedModuleSlugs)
     if (!validation.ok) return res.status(400).json({ error: validation.message })
     selectedModuleSlugs = validation.normalized
-    const built = await buildAttemptQuestions({ mode: input.mode, selectedModuleSlugs, includeEnglish })
+    const bank = await getBank()
+    for (const key of input.subareaSlugs ?? []) {
+      const [areaSlug, subSlug] = key.split('/')
+      const area = selectedModuleSlugs.includes(areaSlug!) ? bank.areaBySlug.get(areaSlug!) : undefined
+      if (!area?.subareas.some((s) => s.slug === subSlug)) {
+        return res.status(400).json({ error: `La subárea "${key}" no pertenece a las áreas elegidas.` })
+      }
+    }
+    const built = await buildAttemptQuestions({
+      mode: input.mode, selectedModuleSlugs, includeEnglish,
+      subareaSlugs: input.subareaSlugs, questionLimit: input.questionLimit, seen: await recentlySeenQuestions(user.id),
+    })
     questions = built.questions
     warnings = built.warnings
     coverage = built.coverage
