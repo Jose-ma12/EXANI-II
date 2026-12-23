@@ -103,6 +103,38 @@ export function loadQuestionBank(dir = QUESTIONS_DIR): LoadedBank {
   return result
 }
 
+/** Share of questions above which "the correct option is the longest one" becomes a usable test-taking cue. */
+export const LONGEST_CORRECT_WARN_RATIO = 0.4
+
+export interface LongestCorrectRow {
+  areaSlug: string
+  name: string
+  total: number
+  count: number
+  ratio: number
+  warn: boolean
+  slugs: string[]
+}
+
+/**
+ * Per area, the questions whose correct option is strictly longer (trimmed characters) than both
+ * distractors. Ties do not count. Read-only report: it never blocks the upload.
+ */
+export function longestCorrectReport(questions: ImportQuestionInput[]): LongestCorrectRow[] {
+  return OFFICIAL_AREAS.flatMap((a) => {
+    const rows = questions.filter((q) => q.areaSlug === a.slug)
+    if (!rows.length) return []
+    const slugs = rows.filter((q) => {
+      const correct = q.options.find((o) => o.isCorrect)
+      if (!correct) return false
+      const len = correct.text.trim().length
+      return q.options.every((o) => o === correct || o.text.trim().length < len)
+    }).map((q) => q.slug)
+    const ratio = slugs.length / rows.length
+    return [{ areaSlug: a.slug, name: a.name, total: rows.length, count: slugs.length, ratio, warn: ratio > LONGEST_CORRECT_WARN_RATIO, slugs }]
+  })
+}
+
 export interface CoverageRow {
   areaSlug: string
   name: string

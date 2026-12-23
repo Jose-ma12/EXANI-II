@@ -1,6 +1,6 @@
 import { COL, col, type AttemptDoc, type AttemptSummary, type ScoreTally } from '../db/collections.js'
 import { getBank, type Bank } from './bank.js'
-import { scoreItem } from './scoring.js'
+import { scoreAttemptItem } from './scoring.js'
 
 export const isClosedAttempt = (a: Pick<AttemptDoc, 'status'>) => a.status === 'completed' || a.status === 'expired'
 
@@ -15,7 +15,7 @@ export function summarizeAttempt(attempt: AttemptDoc, bank: Bank): AttemptSummar
     const q = bank.questions.get(item.question_id)
     const area = q ? bank.areaBySlug.get(q.area_slug) : undefined
     if (!q || !area) continue
-    const ok = scoreItem(q, item.selected_option).isCorrect ? 1 : 0
+    const ok = scoreAttemptItem(item, q).isCorrect ? 1 : 0
     if (area.is_diagnostic) {
       english ??= { correct: 0, total: 0 }
       english.correct += ok

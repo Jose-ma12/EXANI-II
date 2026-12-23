@@ -4,28 +4,7 @@ import { useRouter } from 'vue-router'
 import { examService } from '../services/examService'
 import { useExamStore } from '../stores/examStore'
 import { useToastStore } from '../stores/toastStore'
-
-interface HistoryAttempt {
-  id: string
-  mode: 'full' | 'practice' | 'retry_wrong'
-  status: 'in_progress' | 'paused' | 'completed' | 'expired'
-  selectedModuleSlugs: string[]
-  includeEnglish: boolean
-  startedAt: number
-  submittedAt: number | null
-  rawScore: number | null
-  maxEvaluableScore: number | null
-  estimatedIndex: number | null
-  englishLevel: string | null
-}
-interface AccuracyRow { areaSlug: string; areaName: string; subareaName?: string; correct: number; total: number; percent: number }
-interface HistoryMetrics {
-  totalCompleted: number
-  averageIndex: number | null
-  bestIndex: number | null
-  accuracyByArea: AccuracyRow[]
-  accuracyBySubarea: AccuracyRow[]
-}
+import type { HistoryAttempt, HistoryMetrics } from '../types/api'
 
 const router = useRouter()
 const exam = useExamStore()
@@ -35,6 +14,9 @@ const loading = ref(true)
 const busyId = ref<string | null>(null)
 const attempts = ref<HistoryAttempt[]>([])
 const metrics = ref<HistoryMetrics | null>(null)
+// Cursor of the next page (20 attempts per page); null when everything is loaded
+const nextCursor = ref<string | null>(null)
+const loadingMore = ref(false)
 const modeFilter = ref('all')
 const statusFilter = ref('all')
 const showSubareas = ref(false)
@@ -44,12 +26,26 @@ async function load() {
   try {
     const res = await examService.listHistory()
     attempts.value = res.attempts || []
-    metrics.value = res.metrics || null
-  } catch (e: any) {
-    toast.error(e?.message || 'No se pudo cargar el historial.')
+    metrics.value = res.metrics ?? null
+    nextCursor.value = res.nextCursor ?? null
+  } catch (e: unknown) {
+    toast.error(e instanceof Error && e.message ? e.message : 'No se pudo cargar el historial.')
   } finally { loading.value = false }
 }
 onMounted(load)
+
+async function loadMore() {
+  if (!nextCursor.value || loadingMore.value) return
+  loadingMore.value = true
+  try {
+    const res = await examService.listHistory(nextCursor.value)
+    const known = new Set(attempts.value.map((a) => a.id))
+    attempts.value.push(...(res.attempts || []).filter((a) => !known.has(a.id)))
+    nextCursor.value = res.nextCursor ?? null
+  } catch (e: unknown) {
+    toast.error(e instanceof Error && e.message ? e.message : 'No se pudieron cargar más intentos.')
+  } finally { loadingMore.value = false }
+}
 
 const filtered = computed(() => attempts.value.filter((a) => {
   if (modeFilter.value !== 'all' && a.mode !== modeFilter.value) return false
@@ -142,7 +138,7 @@ function barColor(p: number) {
 
     <section class="card p-5">
       <div v-if="loading" class="py-8 text-center text-sm text-slate-500">Cargando historial…</div>
-      <div v-else-if="filtered.length === 0" class="py-8 text-center text-sm text-slate-500">
+      <div v-else-if="filtered.length === 0 && !nextCursor" class="py-8 text-center text-sm text-slate-500">
         No hay intentos para mostrar.
         <RouterLink to="/" class="ml-1 font-medium text-brand-700 hover:underline dark:text-brand-400">Inicia uno nuevo</RouterLink>
       </div>
@@ -191,6 +187,12 @@ function barColor(p: number) {
           </li>
         </ul>
       </template>
+
+      <!-- Filters apply to the loaded pages; older attempts come in pages of 20 -->
+      <div v-if="!loading && nextCursor" class="mt-4 flex flex-col items-center gap-1">
+        <p v-if="filtered.length === 0" class="text-sm text-slate-500">Ningún intento cargado coincide con el filtro.</p>
+        <button type="button" class="action" :disabled="loadingMore" @click="loadMore">{{ loadingMore ? 'Cargando…' : 'Cargar más' }}</button>
+      </div>
 
       <div v-if="metrics?.accuracyByArea?.length" class="mt-6 border-t border-border-subtle pt-5 dark:border-border-subtle">
         <div class="flex flex-wrap items-center justify-between gap-2">

@@ -2,7 +2,7 @@ import type { Firestore } from 'firebase-admin/firestore'
 
 /*
  * Minimal in-memory implementation of the Firestore Admin API subset this backend uses:
- * doc get/set/update/create/delete, where/orderBy/limit/count queries, getAll, WriteBatch and
+ * doc get/set/update/create/delete, where/orderBy/limit/startAfter/select/count queries, getAll, WriteBatch and
  * serialized transactions. Used by the automated tests and by local development without credentials.
  * It also counts document reads and writes (`readCount`, `writeCount`) so tests can assert quota-sensitive behavior.
  */
@@ -129,37 +129,62 @@ class DocRef {
   async delete() { this.writeDelete() }
 }
 
+interface QueryState {
+  filters: Filter[]
+  order: { field: string; dir: 'asc' | 'desc' } | null
+  max: number | null
+  /** startAfter(snapshot): the cursor document's order value and id (Firestore breaks ties by document id). */
+  after: { value: unknown; id: string } | null
+  /** select(...fields): projected fields, or null for whole documents. */
+  fields: string[] | null
+}
+
 class Query {
-  constructor(
-    protected store: Store,
-    protected name: string,
-    private filters: Filter[] = [],
-    private order: { field: string; dir: 'asc' | 'desc' } | null = null,
-    private max: number | null = null,
-  ) {}
+  protected state: QueryState
+  constructor(protected store: Store, protected name: string, state?: Partial<QueryState>) {
+    this.state = { filters: [], order: null, max: null, after: null, fields: null, ...state }
+  }
+  private with(patch: Partial<QueryState>) {
+    return new Query(this.store, this.name, { ...this.state, ...patch })
+  }
   where(field: string, op: Op, value: unknown) {
-    return new Query(this.store, this.name, [...this.filters, { field, op, value }], this.order, this.max)
+    return this.with({ filters: [...this.state.filters, { field, op, value }] })
   }
   orderBy(field: string, dir: 'asc' | 'desc' = 'asc') {
-    return new Query(this.store, this.name, this.filters, { field, dir }, this.max)
+    return this.with({ order: { field, dir } })
   }
   limit(n: number) {
-    return new Query(this.store, this.name, this.filters, this.order, n)
+    return this.with({ max: n })
+  }
+  /** Only the snapshot form is supported; it requires a previous orderBy, as in Firestore. */
+  startAfter(snapshot: DocSnapshot) {
+    if (!this.state.order) throw new FirestoreError(3, 'INVALID_ARGUMENT: startAfter requiere orderBy.')
+    return this.with({ after: { value: snapshot.get(this.state.order.field), id: snapshot.id } })
+  }
+  select(...fields: string[]) {
+    return this.with({ fields })
   }
   private run() {
-    let rows = [...this.store.col(this.name).entries()].filter(([, d]) => this.filters.every((f) => matches(d, f)))
-    if (this.order) {
-      const { field, dir } = this.order
+    const { filters, order, max, after } = this.state
+    let rows = [...this.store.col(this.name).entries()].filter(([, d]) => filters.every((f) => matches(d, f)))
+    if (order) {
+      const { field, dir } = order
+      const sign = dir === 'desc' ? -1 : 1
+      // Same order Firestore uses: the field, then the document id in the same direction
+      const cmp = (a: [string, Data], b: [string, Data]) => (compare(a[1][field], b[1][field]) || compare(a[0], b[0])) * sign
       rows = rows.filter(([, d]) => d[field] !== undefined)
-      rows.sort(([, a], [, b]) => compare(a[field], b[field]) * (dir === 'desc' ? -1 : 1))
+      rows.sort(cmp)
+      if (after) rows = rows.filter((r) => cmp(r, [after.id, { [field]: after.value }]) > 0)
     }
-    if (this.max !== null) rows = rows.slice(0, this.max)
+    if (max !== null) rows = rows.slice(0, max)
     return rows
   }
   read(): QuerySnapshot {
     const rows = this.run()
     this.store.readCount += Math.max(1, rows.length) // Firestore bills at least one read per query
-    return new QuerySnapshot(rows.map(([id, d]) => new DocSnapshot(new DocRef(this.store, this.name, id), d)))
+    const { fields } = this.state
+    const project = (d: Data) => (fields ? Object.fromEntries(fields.filter((f) => d[f] !== undefined).map((f) => [f, d[f]])) : d)
+    return new QuerySnapshot(rows.map(([id, d]) => new DocSnapshot(new DocRef(this.store, this.name, id), project(d))))
   }
   async get() { return this.read() }
   count() {

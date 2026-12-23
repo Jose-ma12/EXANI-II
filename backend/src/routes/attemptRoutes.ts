@@ -1,11 +1,11 @@
 import { Router } from 'express'
 import { randomUUID } from 'node:crypto'
-import { COL, col, type AttemptDoc, type OptionLabel } from '../db/collections.js'
+import { COL, col, type AttemptDoc, type AttemptSummary, type OptionLabel } from '../db/collections.js'
 import { db } from '../db/firebase.js'
-import { createAttemptSchema, saveAnswerSchema, saveAnswersBatchSchema, submitAttemptSchema, type AnswerBatchEntry } from '../schemas/examSchemas.js'
+import { createAttemptSchema, saveAnswersBatchSchema, submitAttemptSchema, type AnswerBatchEntry } from '../schemas/examSchemas.js'
 import { buildAttemptQuestions, buildRetryQuestions, validateModuleSelection, type BuiltQuestion } from '../services/examBuilder.js'
 import { getBank, type Bank } from '../services/bank.js'
-import { scoreAttempt, scoreItem } from '../services/scoring.js'
+import { freezeItemResults, scoreAttempt } from '../services/scoring.js'
 import { requireAuth } from '../middleware/auth.js'
 import { attemptLimiter } from '../middleware/rateLimit.js'
 import { invalidateUserAttempts, summarizeAttempt } from '../services/attemptStats.js'
@@ -15,7 +15,7 @@ attemptRoutes.use('/attempts', requireAuth, attemptLimiter)
 
 function nowMs() { return Date.now() }
 
-const isClosed = (a: AttemptDoc) => a.status === 'completed' || a.status === 'expired'
+const isClosed = (a: Pick<AttemptDoc, 'status'>) => a.status === 'completed' || a.status === 'expired'
 
 // Answers still pending on the client when time runs out arrive with the final submit; this margin covers
 // network latency and small clock drift without extending the exam in any meaningful way.
@@ -141,6 +141,8 @@ async function finalizeAttempt(attemptId: string, status: 'completed' | 'expired
     const attempt = snap.data() as AttemptDoc
     if (isClosed(attempt)) return attempt
     if (pending?.length && !isPastDeadline(attempt, SUBMIT_GRACE_MS)) applyEntries(attempt, pending, bank)
+    // Correct option and result are stored per item, so later bank edits never change this attempt
+    freezeItemResults(attempt, bank)
     const result = scoreAttempt(attempt, bank)
     const patch = {
       status,
@@ -162,49 +164,102 @@ async function finalizeAttempt(attemptId: string, status: 'completed' | 'expired
   })
 }
 
-async function computeMetrics(attempts: AttemptDoc[]) {
+// Fields read for the history metrics: never the per-question items, except for attempts without a summary
+const METRIC_FIELDS = ['status', 'estimated_index', 'english_level', 'started_at', 'submitted_at', 'summary'] as const
+type MetricRow = Pick<AttemptDoc, (typeof METRIC_FIELDS)[number]> & { id: string }
+
+interface AccuracyRow { areaSlug: string; areaName: string; correct: number; total: number; percent: number }
+
+/** Metrics over every attempt of the user (not only the current page). */
+async function computeMetrics(userId: number) {
   const bank = await getBank()
-  const completed = attempts.filter(isClosed)
+  const snap = await col(COL.attempts).where('user_id', '==', userId).select(...METRIC_FIELDS).get()
+  const completed = snap.docs.map((d) => ({ ...(d.data() as Omit<MetricRow, 'id'>), id: d.id })).filter(isClosed)
   const totalCompleted = completed.length
   const scored = completed.filter((a) => typeof a.estimated_index === 'number')
   const averageIndex = scored.length ? Math.round(scored.reduce((s, a) => s + Number(a.estimated_index), 0) / scored.length) : null
   const bestIndex = scored.length ? Math.max(...scored.map((a) => Number(a.estimated_index))) : null
+  const lastEnglish = completed
+    .filter((a) => a.english_level)
+    .sort((a, b) => (Number(b.submitted_at ?? b.started_at)) - (Number(a.submitted_at ?? a.started_at)))[0]
+  const lastEnglishLevel = lastEnglish?.english_level ?? null
 
-  // accuracy by area/subarea across completed attempts (diagnostic English excluded)
-  const groups = new Map<string, { area_slug: string; area_name: string; area_kind: string; subarea_name: string; correct: number; total: number }>()
+  // Attempts finalized before summaries existed are read whole (once) and summarized from their items
+  const legacy = completed.filter((a) => !a.summary)
+  const legacySummaries = new Map<string, AttemptSummary>()
+  for (let i = 0; i < legacy.length; i += 100) {
+    const docs = await db.getAll(...legacy.slice(i, i + 100).map((a) => col(COL.attempts).doc(a.id)))
+    for (const d of docs) if (d.exists) legacySummaries.set(d.id, summarizeAttempt(d.data() as AttemptDoc, bank))
+  }
+
+  // Accuracy by area/subarea across completed attempts (diagnostic English excluded)
+  const groups = new Map<string, AccuracyRow & { kind: string; subareaName: string }>()
   for (const a of completed) {
-    for (const item of a.items) {
-      const q = bank.questions.get(item.question_id)
-      const area = q ? bank.areaBySlug.get(q.area_slug) : undefined
-      if (!q || !area || area.is_diagnostic) continue
-      const subName = area.subareas.find((s) => s.slug === q.subarea_slug)?.name ?? ''
-      const key = `${area.slug}|${subName}`
-      const g = groups.get(key) ?? { area_slug: area.slug, area_name: area.name, area_kind: area.kind, subarea_name: subName, correct: 0, total: 0 }
-      g.total += 1
-      if (scoreItem(q, item.selected_option).isCorrect) g.correct += 1
+    const summary = a.summary ?? legacySummaries.get(a.id)
+    for (const s of summary?.bySubarea ?? []) {
+      const area = bank.areaBySlug.get(s.areaSlug)
+      if (area?.is_diagnostic) continue
+      const subareaName = area?.subareas.find((x) => x.slug === s.subareaSlug)?.name ?? s.subareaName
+      const key = `${s.areaSlug}|${subareaName}`
+      const g = groups.get(key) ?? { areaSlug: s.areaSlug, areaName: area?.name ?? s.areaName, kind: area?.kind ?? 'modulo', subareaName, correct: 0, total: 0, percent: 0 }
+      g.correct += s.correct
+      g.total += s.total
       groups.set(key, g)
     }
   }
 
-  const byAreaMap = new Map<string, any>()
-  const accuracyBySubarea: any[] = []
+  const byAreaMap = new Map<string, AccuracyRow & { kind: string }>()
+  const accuracyBySubarea: (AccuracyRow & { subareaName: string })[] = []
   for (const r of groups.values()) {
     const percent = r.total ? (r.correct / r.total) * 100 : 0
-    accuracyBySubarea.push({ areaSlug: r.area_slug, areaName: r.area_name, subareaName: r.subarea_name, correct: r.correct, total: r.total, percent })
-    const prev = byAreaMap.get(r.area_slug) || { areaSlug: r.area_slug, areaName: r.area_name, kind: r.area_kind, correct: 0, total: 0 }
-    prev.correct += r.correct; prev.total += r.total; byAreaMap.set(r.area_slug, prev)
+    accuracyBySubarea.push({ areaSlug: r.areaSlug, areaName: r.areaName, subareaName: r.subareaName, correct: r.correct, total: r.total, percent })
+    const prev = byAreaMap.get(r.areaSlug) ?? { areaSlug: r.areaSlug, areaName: r.areaName, kind: r.kind, correct: 0, total: 0, percent: 0 }
+    prev.correct += r.correct; prev.total += r.total; byAreaMap.set(r.areaSlug, prev)
   }
   const accuracyByArea = [...byAreaMap.values()].map((a) => ({ ...a, percent: a.total ? (a.correct / a.total) * 100 : 0 }))
 
-  return { totalCompleted, averageIndex, bestIndex, accuracyByArea, accuracyBySubarea }
+  return { totalCompleted, averageIndex, bestIndex, lastEnglishLevel, accuracyByArea, accuracyBySubarea }
+}
+
+export const HISTORY_PAGE_SIZE = 20
+const HISTORY_FIELDS = ['id', 'folio', 'mode', 'status', 'selected_module_slugs', 'include_english', 'started_at', 'expires_at',
+  'submitted_at', 'raw_score', 'max_evaluable_score', 'estimated_index', 'english_score', 'english_total', 'english_level'] as const
+type HistoryRow = Pick<AttemptDoc, (typeof HISTORY_FIELDS)[number]>
+
+const isMissingIndex = (err: unknown) => (err as { code?: unknown } | null)?.code === 9 // FAILED_PRECONDITION
+
+/**
+ * One page of the user's attempts, newest first. Uses the (user_id, started_at desc) composite index; until
+ * that index is published the page is cut from a single-field query sorted in memory, so history keeps working.
+ */
+async function historyPage(userId: number, cursor: FirebaseFirestore.DocumentSnapshot | null) {
+  try {
+    let query = col(COL.attempts).where('user_id', '==', userId).orderBy('started_at', 'desc').select(...HISTORY_FIELDS)
+    if (cursor) query = query.startAfter(cursor)
+    const snap = await query.limit(HISTORY_PAGE_SIZE + 1).get()
+    return snap.docs.map((d) => ({ ...(d.data() as HistoryRow), id: d.id }))
+  } catch (err) {
+    if (!isMissingIndex(err)) throw err
+    console.warn('[attempts] Falta el índice compuesto attempts(user_id, started_at desc); usando orden en memoria. Ver firestore.indexes.json.')
+    const snap = await col(COL.attempts).where('user_id', '==', userId).select(...HISTORY_FIELDS).get()
+    const rows = snap.docs.map((d) => ({ ...(d.data() as HistoryRow), id: d.id }))
+      .sort((a, b) => (b.started_at - a.started_at) || b.id.localeCompare(a.id))
+    const start = cursor ? rows.findIndex((r) => r.id === cursor.id) + 1 : 0
+    return rows.slice(start, start + HISTORY_PAGE_SIZE + 1)
+  }
 }
 
 attemptRoutes.get('/attempts', async (req, res) => {
   const userId = req.user!.id
-  // Single-field query (no composite index needed); sorted in memory
-  const snap = await col(COL.attempts).where('user_id', '==', userId).get()
-  const all = snap.docs.map((d) => d.data() as AttemptDoc).sort((a, b) => b.started_at - a.started_at)
-  const attempts = all.slice(0, 200).map((a) => ({
+  const cursorId = typeof req.query.cursor === 'string' && req.query.cursor ? req.query.cursor : null
+  let cursor: FirebaseFirestore.DocumentSnapshot | null = null
+  if (cursorId) {
+    cursor = await col(COL.attempts).doc(cursorId).get()
+    if (!cursor.exists || Number(cursor.get('user_id')) !== Number(userId)) return res.status(400).json({ error: 'Cursor de historial inválido.' })
+  }
+  const rows = await historyPage(userId, cursor)
+  const page = rows.slice(0, HISTORY_PAGE_SIZE)
+  const attempts = page.map((a) => ({
     id: a.id, folio: a.folio, mode: a.mode, status: a.status,
     selectedModuleSlugs: a.selected_module_slugs ?? [],
     includeEnglish: !!a.include_english,
@@ -212,7 +267,9 @@ attemptRoutes.get('/attempts', async (req, res) => {
     rawScore: a.raw_score, maxEvaluableScore: a.max_evaluable_score, estimatedIndex: a.estimated_index,
     englishScore: a.english_score, englishTotal: a.english_total, englishLevel: a.english_level,
   }))
-  res.json({ attempts, metrics: await computeMetrics(all) })
+  const nextCursor = rows.length > HISTORY_PAGE_SIZE ? page.at(-1)!.id : null
+  // Metrics cover every attempt and only come with the first page; later pages just append rows
+  res.json(cursorId ? { attempts, nextCursor } : { attempts, nextCursor, metrics: await computeMetrics(userId) })
 })
 
 attemptRoutes.post('/attempts', async (req, res) => {
@@ -285,42 +342,10 @@ attemptRoutes.get('/attempts/:id', async (req, res) => {
   res.json(await buildAttemptResponse(attempt, { includeReport: isClosed(attempt) }))
 })
 
-attemptRoutes.patch('/attempts/:id/answers/:questionId', async (req, res) => {
-  const attempt = await maybeExpireAttempt(await getAttemptRow(req.params.id))
-  if (!ensureOwner(attempt, req.user!.id)) return res.status(404).json({ error: 'Intento no encontrado' })
-  if (isClosed(attempt)) {
-    return res.status(409).json({ error: 'El intento ya está cerrado o expirado.' })
-  }
-  const parsed = saveAnswerSchema.safeParse(req.body)
-  if (!parsed.success) return res.status(400).json({ error: 'Payload inválido', details: parsed.error.flatten() })
-
-  const q = (await getBank()).questionBySlug.get(req.params.questionId)
-  if (!q) return res.status(404).json({ error: 'Pregunta no encontrada' })
-
-  // Idempotent update inside a transaction: re-reads the attempt so a concurrent submit is never overwritten
-  const result = await db.runTransaction(async (tx) => {
-    const ref = col(COL.attempts).doc(attempt.id)
-    const snap = await tx.get(ref)
-    const current = snap.data() as AttemptDoc | undefined
-    if (!current || isClosed(current)) return { closed: true as const }
-    const item = current.items.find((i) => i.question_id === q.id)
-    if (!item) return { missing: true as const }
-    item.selected_option = parsed.data.selectedOption !== undefined ? (parsed.data.selectedOption ?? null) : item.selected_option
-    item.is_flagged = parsed.data.isFlagged !== undefined ? parsed.data.isFlagged : !!item.is_flagged
-    item.updated_at = nowMs()
-    tx.update(ref, { items: current.items })
-    return { item }
-  })
-  if ('closed' in result) return res.status(409).json({ error: 'El intento ya está cerrado o expirado.' })
-  if ('missing' in result) return res.status(404).json({ error: 'La pregunta no pertenece a este intento' })
-
-  res.json({ ok: true, questionId: req.params.questionId, selectedOption: result.item.selected_option, isFlagged: !!result.item.is_flagged })
-})
-
 /*
- * Batched autosave: the client queues answer/flag changes and sends them together (every ~25 s, on section
- * changes, before finishing, when the tab is hidden). One transaction = 1 read + at most 1 write, instead of
- * 2 reads + 1 write per click with the single-answer endpoint above (kept for compatibility).
+ * Batched autosave, the only endpoint that saves answers: the client queues answer/flag changes and sends
+ * them together (every ~25 s, on section changes, before finishing, when the tab is hidden).
+ * One transaction = 1 read + at most 1 write.
  */
 attemptRoutes.put('/attempts/:id/answers/batch', async (req, res) => {
   const parsed = saveAnswersBatchSchema.safeParse(req.body)

@@ -170,6 +170,9 @@ async function confirmFinish() {
     await store.finishAttempt(false)
     showConfirmFinish.value = false
     await router.replace('/resultados')
+  } catch {
+    // The notice above the exam shows the reason (and the retries, when they apply)
+    showConfirmFinish.value = false
   } finally {
     finishing.value = false
   }
@@ -226,6 +229,25 @@ function goTo(index: number) {
         <ul class="mt-1 list-disc pl-5">
           <li v-for="(w, i) in store.warnings" :key="i">{{ w }}</li>
         </ul>
+      </div>
+    </div>
+
+    <div v-if="store.submitStatus === 'retrying' || store.submitStatus === 'rejected'" class="mx-auto w-full max-w-[1800px] px-3 pt-3 lg:px-5">
+      <div role="alert" class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-900 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-100">
+        <div class="min-w-0">
+          <p class="font-semibold">
+            {{ store.submitStatus === 'retrying'
+              ? 'No pudimos enviar tu examen. Tus respuestas están guardadas en este dispositivo; reintentando…'
+              : 'No pudimos enviar tu examen. Tus respuestas están guardadas en este dispositivo.' }}
+          </p>
+          <p v-if="store.submitFailure" class="mt-0.5 text-xs">{{ store.submitFailure.message }}</p>
+        </div>
+        <button
+          v-if="store.submitStatus === 'retrying'"
+          type="button"
+          class="shrink-0 rounded-lg border border-rose-400 bg-white px-3 py-1.5 text-xs font-semibold text-rose-800 hover:bg-rose-100 dark:border-rose-700 dark:bg-rose-950 dark:text-rose-100 dark:hover:bg-rose-900"
+          @click="store.retrySubmit()"
+        >Reintentar ahora</button>
       </div>
     </div>
 

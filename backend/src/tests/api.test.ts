@@ -26,6 +26,11 @@ const memory = db as unknown as import('../db/memoryFirestore.js').MemoryFiresto
 
 const app = createApp()
 
+/** Saves one answer/flag through the batched endpoint, the only one the client uses to save answers. */
+function saveAnswer(agent: ReturnType<typeof request.agent>, attemptId: string, questionId: string, patch: { selectedOption?: string | null; isFlagged?: boolean }) {
+  return agent.put(`/api/attempts/${attemptId}/answers/batch`).send({ answers: [{ questionId, ...patch }] })
+}
+
 async function resetData() {
   // user data only; the catalog and the question bank stay loaded
   for (const name of ['users', 'user_emails', 'sessions', 'attempts', 'question_reports', 'counters']) memory.store.collections.delete(name)
@@ -224,9 +229,12 @@ describe('attempt lifecycle & security (anti-fuga)', () => {
     expect(get.body.questions[0].options[0]).not.toHaveProperty('isCorrect')
     expect(get.body.report).toBeUndefined()
 
-    const patch = await agent.patch(`/api/attempts/${create.body.attempt.id}/answers/${q.id}`).send({ selectedOption: 'A', isFlagged: true })
+    const patch = await saveAnswer(agent, create.body.attempt.id, q.id, { selectedOption: 'A', isFlagged: true })
     expect(patch.status).toBe(200)
-    expect(patch.body.isFlagged).toBe(true)
+    expect(patch.body).toMatchObject({ ok: true, changed: 1, ignored: [] })
+    const saved = ((await attemptRef(create.body.attempt.id).get()).get('items') as { selected_option: string | null; is_flagged: boolean }[])
+      .find((i) => i.selected_option === 'A')
+    expect(saved?.is_flagged).toBe(true)
 
     const submit = await agent.post(`/api/attempts/${create.body.attempt.id}/submit`).send()
     expect(submit.status).toBe(200)
@@ -243,7 +251,7 @@ describe('attempt lifecycle & security (anti-fuga)', () => {
     const create = await agent.post('/api/attempts').send({ folio: 'T6', mode: 'practice', selectedModuleSlugs: ['calculo'], includeEnglish: false })
     const q = create.body.questions[0]
     await agent.post(`/api/attempts/${create.body.attempt.id}/submit`).send()
-    const patch = await agent.patch(`/api/attempts/${create.body.attempt.id}/answers/${q.id}`).send({ selectedOption: 'B' })
+    const patch = await saveAnswer(agent, create.body.attempt.id, q.id, { selectedOption: 'B' })
     expect(patch.status).toBe(409)
   })
 
@@ -445,7 +453,7 @@ describe('attempt ownership on writes', () => {
     const create = await a.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: ['calculo'], includeEnglish: false })
     const id = create.body.attempt.id
     const qid = create.body.questions[0].id
-    expect((await b.patch(`/api/attempts/${id}/answers/${qid}`).send({ selectedOption: 'A' })).status).toBe(404)
+    expect((await saveAnswer(b, id, qid, { selectedOption: 'A' })).status).toBe(404)
     expect((await b.post(`/api/attempts/${id}/submit`).send()).status).toBe(404)
     expect((await b.post('/api/reports').send({ questionId: qid, attemptId: id, reason: 'Otro' })).status).toBe(404)
     expect((await request(app).post('/api/reports').send({ questionId: qid, reason: 'Otro' })).status).toBe(401)
@@ -479,7 +487,7 @@ describe('anti-leak on the full payload', () => {
     expect(JSON.stringify(create.body)).not.toMatch(LEAK_KEYS)
     const id = create.body.attempt.id
     const qid = create.body.questions[0].id
-    const patch = await agent.patch(`/api/attempts/${id}/answers/${qid}`).send({ selectedOption: 'B' })
+    const patch = await saveAnswer(agent, id, qid, { selectedOption: 'B' })
     expect(JSON.stringify(patch.body)).not.toMatch(LEAK_KEYS)
 
     await attemptRef(id).update({ status: 'paused' })
@@ -495,12 +503,16 @@ describe('anti-leak on the full payload', () => {
     const create = await agent.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: ['calculo'] })
     const id = create.body.attempt.id
     const qid = create.body.questions[0].id
-    await agent.patch(`/api/attempts/${id}/answers/${qid}`).send({ selectedOption: 'C' })
-    await agent.patch(`/api/attempts/${id}/answers/${qid}`).send({ selectedOption: 'C' })
-    const flag = await agent.patch(`/api/attempts/${id}/answers/${qid}`).send({ isFlagged: true })
-    expect(flag.body.selectedOption).toBe('C')
-    const items = (await attemptRef(id).get()).get('items') as unknown[]
+    await saveAnswer(agent, id, qid, { selectedOption: 'C' })
+    await saveAnswer(agent, id, qid, { selectedOption: 'C' })
+    const repeat = await saveAnswer(agent, id, qid, { selectedOption: 'C' })
+    expect(repeat.body.changed).toBe(0)
+    const flag = await saveAnswer(agent, id, qid, { isFlagged: true })
+    expect(flag.body.changed).toBe(1)
+    const items = (await attemptRef(id).get()).get('items') as { selected_option: string | null; is_flagged: boolean }[]
     expect(items.length).toBe(create.body.questions.length)
+    // Flagging keeps the previous answer
+    expect(items.filter((i) => i.selected_option === 'C' && i.is_flagged)).toHaveLength(1)
   })
 })
 
@@ -511,7 +523,7 @@ describe('scoring (extra)', () => {
     const id = create.body.attempt.id
     for (const q of create.body.questions) {
       const option = q.areaId === 'ingles' ? wrongLabel(q.id) : correctLabel(q.id)
-      await agent.patch(`/api/attempts/${id}/answers/${q.id}`).send({ selectedOption: option })
+      await saveAnswer(agent, id, q.id, { selectedOption: option })
     }
     const report = (await agent.post(`/api/attempts/${id}/submit`).send()).body.report
     expect(report.totalCorrect).toBe(report.totalEvaluable)
@@ -525,7 +537,7 @@ describe('scoring (extra)', () => {
     const { agent } = await registerAgent('Eng', 'eng@test.local', 'Password123!')
     const create = await agent.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: ['ingles'], includeEnglish: true })
     const id = create.body.attempt.id
-    for (const q of create.body.questions) await agent.patch(`/api/attempts/${id}/answers/${q.id}`).send({ selectedOption: correctLabel(q.id) })
+    for (const q of create.body.questions) await saveAnswer(agent, id, q.id, { selectedOption: correctLabel(q.id) })
     const report = (await agent.post(`/api/attempts/${id}/submit`).send()).body.report
     expect(report.englishLevel).toBe('Satisfactorio')
     expect(report.totalEvaluable).toBe(0)
@@ -534,8 +546,8 @@ describe('scoring (extra)', () => {
     const { agent: other } = await registerAgent('Mix', 'mix@test.local', 'Password123!')
     const c2 = await other.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: ['calculo'] })
     const [first, ...rest] = c2.body.questions
-    await other.patch(`/api/attempts/${c2.body.attempt.id}/answers/${first.id}`).send({ selectedOption: correctLabel(first.id) })
-    for (const q of rest) await other.patch(`/api/attempts/${c2.body.attempt.id}/answers/${q.id}`).send({ selectedOption: wrongLabel(q.id) })
+    await saveAnswer(other, c2.body.attempt.id, first.id, { selectedOption: correctLabel(first.id) })
+    for (const q of rest) await saveAnswer(other, c2.body.attempt.id, q.id, { selectedOption: wrongLabel(q.id) })
     const r2 = (await other.post(`/api/attempts/${c2.body.attempt.id}/submit`).send()).body.report
     expect(r2.totalCorrect).toBe(1)
   })
@@ -543,7 +555,7 @@ describe('scoring (extra)', () => {
   it('history metrics reflect completed attempts', async () => {
     const { agent } = await registerAgent('Hist', 'hist@test.local', 'Password123!')
     const create = await agent.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: ['calculo'] })
-    for (const q of create.body.questions) await agent.patch(`/api/attempts/${create.body.attempt.id}/answers/${q.id}`).send({ selectedOption: correctLabel(q.id) })
+    for (const q of create.body.questions) await saveAnswer(agent, create.body.attempt.id, q.id, { selectedOption: correctLabel(q.id) })
     await agent.post(`/api/attempts/${create.body.attempt.id}/submit`).send()
     const { metrics } = (await agent.get('/api/attempts')).body
     expect(metrics.totalCompleted).toBe(1)
@@ -564,7 +576,7 @@ describe('retry_wrong', () => {
     expect((await a.post('/api/attempts').send({ mode: 'retry_wrong', sourceAttemptId: id })).status).toBe(409)
     expect((await a.post('/api/attempts').send({ mode: 'retry_wrong' })).status).toBe(400)
 
-    await a.patch(`/api/attempts/${id}/answers/${qs[0].id}`).send({ selectedOption: correctLabel(qs[0].id) })
+    await saveAnswer(a, id, qs[0].id, { selectedOption: correctLabel(qs[0].id) })
     await a.post(`/api/attempts/${id}/submit`).send()
     expect((await b.post('/api/attempts').send({ mode: 'retry_wrong', sourceAttemptId: id })).status).toBe(404)
 

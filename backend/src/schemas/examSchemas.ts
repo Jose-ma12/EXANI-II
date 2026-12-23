@@ -12,13 +12,6 @@ export const createAttemptSchema = z.object({
   config: z.record(z.string(), z.unknown()).optional(),
 })
 
-export const saveAnswerSchema = z.object({
-  selectedOption: optionLabelSchema.nullable().optional(),
-  isFlagged: z.boolean().optional(),
-}).refine((v) => v.selectedOption !== undefined || v.isFlagged !== undefined, {
-  message: 'Debes enviar selectedOption o isFlagged.',
-})
-
 // A full exam has fewer than 200 items; the cap keeps a single batch request small and bounded
 export const MAX_ANSWER_BATCH = 250
 
@@ -95,7 +88,6 @@ export const reportSchema = z.object({
 })
 
 export type CreateAttemptInput = z.infer<typeof createAttemptSchema>
-export type SaveAnswerInput = z.infer<typeof saveAnswerSchema>
 export type AnswerBatchEntry = z.infer<typeof batchEntrySchema>
 export type ImportQuestionInput = z.infer<typeof importQuestionSchema>
 export type PassageInput = z.infer<typeof passageInputSchema>

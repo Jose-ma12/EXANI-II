@@ -7,11 +7,11 @@ import { useToastStore } from '../stores/toastStore'
 import { authService } from '../services/authService'
 import { profileService } from '../services/profileService'
 import { examService } from '../services/examService'
-import { DISCIPLINARY_MODULES, getModuleById, validateModuleSelection } from '../data/catalog'
+import { validateModuleSelection } from '../data/catalog'
+import { useCatalogStore } from '../stores/catalogStore'
 import { roleLabel, userInitials } from '../utils/user'
 
-interface HistoryAttempt { status: string; englishLevel: string | null; submittedAt: number | null; startedAt: number }
-interface HistoryMetrics { totalCompleted: number; averageIndex: number | null; bestIndex: number | null }
+import type { HistoryMetrics } from '../types/api'
 
 const auth = useAuthStore()
 const toast = useToastStore()
@@ -28,7 +28,7 @@ const savingPassword = ref(false)
 const passwordError = ref('')
 
 const metrics = ref<HistoryMetrics | null>(null)
-const attempts = ref<HistoryAttempt[]>([])
+const catalog = useCatalogStore()
 const loadingMetrics = ref(true)
 
 function syncForm() {
@@ -40,22 +40,18 @@ function syncForm() {
 watch(() => auth.user?.id, syncForm, { immediate: true })
 
 onMounted(async () => {
+  void catalog.load()
   try {
+    // The first page carries the metrics over every attempt (including the latest English level)
     const res = await examService.listHistory()
-    metrics.value = res.metrics
-    attempts.value = res.attempts || []
+    metrics.value = res.metrics ?? null
   } catch { /* KPIs stay empty */ } finally {
     loadingMetrics.value = false
   }
 })
 
 // Most recent finished attempt that included the English diagnostic
-const lastEnglishLevel = computed(() => {
-  const withEnglish = attempts.value
-    .filter((a) => (a.status === 'completed' || a.status === 'expired') && a.englishLevel)
-    .sort((a, b) => (b.submittedAt ?? b.startedAt) - (a.submittedAt ?? a.startedAt))
-  return withEnglish[0]?.englishLevel ?? null
-})
+const lastEnglishLevel = computed(() => metrics.value?.lastEnglishLevel ?? null)
 
 const kpis = computed(() => [
   { label: 'Intentos completados', value: metrics.value?.totalCompleted ?? 0, icon: CheckCircle2, tone: 'text-text-primary dark:text-text-primary' },
@@ -70,9 +66,12 @@ function toggleDefaultModule(id: string) {
   if (idx >= 0) defaultModules.value.splice(idx, 1)
   else if (defaultModules.value.length < 2) defaultModules.value.push(id)
 }
-const modulesValidation = computed(() => defaultModules.value.length === 0
-  ? { ok: true, message: 'Sin módulos predeterminados.' }
-  : validateModuleSelection(defaultModules.value))
+const modulesValidation = computed(() => {
+  if (defaultModules.value.length === 0) return { ok: true, message: 'Sin módulos predeterminados.' }
+  if (catalog.status === 'error') return { ok: false, message: 'No se pudo cargar el catálogo de módulos.' }
+  if (catalog.status !== 'ready') return { ok: false, message: 'Cargando módulos…' }
+  return validateModuleSelection(defaultModules.value, catalog.modules)
+})
 
 async function saveProfile() {
   if (!modulesValidation.value.ok) { toast.error(modulesValidation.value.message); return }
@@ -158,9 +157,13 @@ const createdAt = computed(() => auth.user?.createdAt
           <fieldset>
             <legend class="label">Módulos preferidos</legend>
             <p class="-mt-0.5 mb-2 text-xs text-slate-500 dark:text-text-secondary">Hasta 2. Se aplican las mismas reglas que en el simulacro.</p>
-            <div class="flex max-h-48 flex-wrap gap-1.5 overflow-y-auto">
+            <p v-if="catalog.status === 'loading' || catalog.status === 'idle'" class="text-xs text-slate-500 dark:text-text-secondary">Cargando módulos…</p>
+            <p v-else-if="catalog.status === 'error'" role="alert" class="text-xs text-rose-700 dark:text-rose-300">
+              No se pudo cargar el catálogo. <button type="button" class="font-semibold underline underline-offset-2" @click="catalog.load(true)">Reintentar</button>
+            </p>
+            <div v-else class="flex max-h-48 flex-wrap gap-1.5 overflow-y-auto">
               <button
-                v-for="m in DISCIPLINARY_MODULES"
+                v-for="m in catalog.modules"
                 :key="m.id"
                 type="button"
                 class="rounded-full border px-2.5 py-1 text-xs font-medium transition"
@@ -173,7 +176,7 @@ const createdAt = computed(() => auth.user?.createdAt
               >{{ m.name.replace(' (módulo general)', '') }}</button>
             </div>
             <p class="mt-2 text-xs" :class="modulesValidation.ok ? 'text-slate-500 dark:text-text-secondary' : 'text-amber-700 dark:text-amber-300'">
-              {{ defaultModules.length ? defaultModules.map((id) => getModuleById(id)?.name ?? id).join(' + ') + ' — ' : '' }}{{ modulesValidation.message }}
+              {{ defaultModules.length ? defaultModules.map((id) => catalog.moduleById(id)?.name ?? id).join(' + ') + ' — ' : '' }}{{ modulesValidation.message }}
             </p>
           </fieldset>
           <button type="submit" :disabled="savingProfile || !modulesValidation.ok" class="btn-primary">

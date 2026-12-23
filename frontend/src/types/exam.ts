@@ -42,7 +42,6 @@ export interface AreaDefinition {
   description: string
   officialQuestionCount: number
   breakdown: { label: string; count: number }[]
-  color: string
 }
 
 export interface ModuleDefinition {
@@ -115,7 +114,8 @@ export interface AreaScore {
   correct: number
   total: number
   percent: number
-  breakdown: { label: string; correct: number; total: number; percent: number }[]
+  // One row per official subarea (slug is absent in reports cached before it existed)
+  breakdown: { slug?: string; label: string; correct: number; total: number; percent: number }[]
 }
 
 export interface AttemptResult {
