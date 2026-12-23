@@ -1,4 +1,5 @@
-import { COL, col, type AttemptDoc, type AttemptSummary, type ScoreTally } from '../db/collections.js'
+import { COL, col, commitInBatches, type AttemptDoc, type AttemptSummary, type ScoreTally } from '../db/collections.js'
+import { db } from '../db/firebase.js'
 import { getBank, type Bank } from './bank.js'
 import { scoreAttemptItem } from './scoring.js'
 
@@ -61,8 +62,12 @@ export interface AttemptLite {
   summary: AttemptSummary | null
 }
 
-function toLite(a: AttemptDoc, bank: Bank): AttemptLite {
-  const closed = isClosedAttempt(a)
+/** Fields toLite needs: everything but the per-question items. */
+const LITE_FIELDS = ['user_id', 'mode', 'status', 'started_at', 'submitted_at', 'selected_module_slugs', 'include_english',
+  'config_json', 'estimated_index', 'summary'] as const
+type LiteRow = Pick<AttemptDoc, (typeof LITE_FIELDS)[number]> & { id: string }
+
+function toLite(a: LiteRow, summary: AttemptSummary | null): AttemptLite {
   const assignmentId = typeof a.config_json?.assignmentId === 'string' ? a.config_json.assignmentId : null
   return {
     id: a.id,
@@ -75,9 +80,26 @@ function toLite(a: AttemptDoc, bank: Bank): AttemptLite {
     includeEnglish: !!a.include_english,
     assignmentId,
     estimatedIndex: a.estimated_index ?? null,
-    // Older attempts have no stored summary: it is computed from the items already read (no extra reads)
-    summary: closed ? (a.summary ?? summarizeAttempt(a, bank)) : null,
+    summary: isClosedAttempt(a) ? summary : null,
   }
+}
+
+/**
+ * Closed attempts finalized before summaries existed: read whole once, summarized, and the summary is saved
+ * so the next read only needs the light fields. A failed save is not fatal (it is retried on the next read).
+ */
+async function backfillSummaries(ids: string[], bank: Bank) {
+  const out = new Map<string, AttemptSummary>()
+  for (let i = 0; i < ids.length; i += 100) {
+    const docs = await db.getAll(...ids.slice(i, i + 100).map((id) => col(COL.attempts).doc(id)))
+    for (const d of docs) if (d.exists) out.set(d.id, summarizeAttempt(d.data() as AttemptDoc, bank))
+  }
+  try {
+    await commitInBatches([...out].map(([id, summary]) => ({ type: 'update' as const, ref: col(COL.attempts).doc(id), data: { summary } })))
+  } catch (err) {
+    console.warn('[attempts] No se pudieron guardar los resúmenes calculados:', err instanceof Error ? err.message : err)
+  }
+  return out
 }
 
 /*
@@ -110,13 +132,17 @@ export async function getAttemptsForUsers(userIds: number[]): Promise<Map<number
     const bank = await getBank()
     for (const id of missing) result.set(id, [])
     // Firestore allows up to 30 values in an 'in' filter (single-field index, no composite needed)
+    const rows: LiteRow[] = []
     for (let i = 0; i < missing.length; i += 30) {
       const chunk = missing.slice(i, i + 30)
-      const snap = await col(COL.attempts).where('user_id', 'in', chunk).get()
-      for (const d of snap.docs) {
-        const lite = toLite(d.data() as AttemptDoc, bank)
-        result.get(lite.userId)?.push(lite)
-      }
+      const snap = await col(COL.attempts).where('user_id', 'in', chunk).select(...LITE_FIELDS).get()
+      for (const d of snap.docs) rows.push({ ...(d.data() as Omit<LiteRow, 'id'>), id: d.id })
+    }
+    const legacy = rows.filter((a) => isClosedAttempt(a) && !a.summary).map((a) => a.id)
+    const computed = legacy.length ? await backfillSummaries(legacy, bank) : new Map<string, AttemptSummary>()
+    for (const a of rows) {
+      const lite = toLite(a, a.summary ?? computed.get(a.id) ?? null)
+      result.get(lite.userId)?.push(lite)
     }
     for (const id of missing) {
       const list = result.get(id)!.sort((a, b) => b.startedAt - a.startedAt)

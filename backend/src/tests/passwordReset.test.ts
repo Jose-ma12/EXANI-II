@@ -25,7 +25,7 @@ type Agent = ReturnType<typeof request.agent>
 
 const app = createApp()
 const PASSWORD = 'Password123!'
-const USER_COLLECTIONS = ['users', 'user_emails', 'sessions', 'attempts', 'counters']
+const USER_COLLECTIONS = ['users', 'user_emails', 'sessions', 'attempts', 'counters', 'user_stats']
 
 beforeAll(async () => {
   await runSeed()

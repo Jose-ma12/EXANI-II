@@ -37,15 +37,16 @@ frontend/
 
 | Colección | Documento | Contenido |
 | --- | --- | --- |
-| `users` | id numérico | Perfil, rol y hash de contraseña |
+| `users` | id numérico (aleatorio de 9 dígitos en cuentas nuevas) | Perfil, rol y hash de contraseña |
 | `user_emails` | correo en minúsculas | `{ user_id }`: garantiza correos únicos (se crea en la misma transacción que el usuario) |
 | `sessions` | SHA-256 del token | Usuario y expiración de la sesión |
-| `counters` | `users`, `question_reports` | Contadores para ids numéricos |
+| `counters` | `question_reports` (y `users`, solo de cuentas antiguas) | Contadores para ids numéricos |
 | `areas` | slug | Área o módulo del catálogo con sus subáreas embebidas |
 | `passages` | slug (estable) | Lecturas compartidas |
 | `questions` | slug (estable) | Reactivo con sus 3 opciones embebidas (`is_correct`, `explanation`) |
 | `attempts` | UUID | Intento con sus preguntas, orden de opciones y respuestas embebidas en `items` |
 | `question_reports` | id numérico | Reportes de reactivos |
+| `user_stats` | id del usuario | Métricas del historial; se actualizan al finalizar cada intento |
 
 Los campos conservan los nombres en `snake_case` del esquema anterior, por lo que los contratos JSON del frontend no cambiaron.
 
@@ -54,6 +55,9 @@ Los campos conservan los nombres en `snake_case` del esquema anterior, por lo qu
 - El catálogo, las lecturas y los reactivos se leen una vez al iniciar y quedan en memoria. Armar simulacros, calificar, `/api/catalog` y la cobertura del panel no leen Firestore. Las altas, ediciones, archivados e importaciones de `/admin` actualizan esa caché directamente.
 - Cada intento es un solo documento: abrir un examen cuesta 1 lectura y guardar una respuesta, 1 lectura + 1 escritura.
 - Las sesiones se guardan en caché 60 s, en lugar de leer sesión y usuario en cada petición.
+- Las métricas del historial salen de `user_stats/{userId}` (1 lectura). El documento se actualiza en la misma transacción que cierra el intento y se reconstruye una sola vez, leyendo todos los intentos, si no existe.
+- Los intentos finalizados guardan un resumen. Los antiguos que no lo tienen se leen completos una vez y su resumen se guarda; después el panel docente solo lee los campos ligeros, sin `items`.
+- Las sesiones vencidas se borran al arrancar y cada 6 horas, en lotes de 400.
 - `GET /api/health` responde solo el estado del proceso y **no consulta Firestore**, aunque Render lo revise constantemente.
 - Si ejecutas `npm run seed:questions` mientras el servidor ya corre, recarga su caché con `POST /api/admin/cache/reload` (solo administradores) o reinicia el servicio.
 
@@ -88,6 +92,7 @@ cd backend
 npm run db:seed                          # catálogo (22 áreas/módulos) y cuentas semilla; idempotente
 npx tsx src/scripts/seedQuestions.ts --dry-run   # valida el banco y muestra la tabla de cobertura
 npm run seed:questions                   # sube lecturas y reactivos (WriteBatch de 400); idempotente
+npm run db:backup                        # exporta Firestore a backend/backups/ (ver Respaldo)
 npm run dev                              # API en http://localhost:3000
 
 cd ../frontend && npm run dev            # App en http://localhost:5173
@@ -112,6 +117,21 @@ Hay 22 archivos en `backend/src/db/questions/` con **576 reactivos originales** 
 - **Módulos:** 24 por módulo, salvo Premedicina, que tiene 48.
 
 Los reactivos usan LaTeX (`$...$`), tablas HTML limpias y, cuando hace falta, SVG sencillo. `MathText.vue` los sanea con DOMPurify y bloquea `script`, `foreignObject`, enlaces, imágenes externas y atributos `on*`.
+
+### Respaldo de Firestore
+
+```bash
+cd backend
+npm run db:backup
+```
+
+Exporta cada colección a `backend/backups/<fecha>/<colección>.json`, más un `manifest.json` con los conteos. La carpeta está en `.gitignore`.
+
+- **No incluye** la colección `sessions` ni el campo `password_hash` de los usuarios. Al restaurar, cada usuario necesitará una contraseña nueva (por ejemplo, con "Restablecer contraseña" desde `/admin`).
+- **Cuota:** lee cada documento una vez. Con el banco completo y los intentos, un respaldo puede costar varios miles de lecturas de las 50 000 diarias del plan Spark.
+- **Necesita** las credenciales de Firebase en `backend/.env`; sin ellas se detiene sin exportar nada.
+- **No es una exportación oficial:** no es consistente en un instante (los documentos se leen por colección) y no hay script de restauración. Para respaldos programados y restaurables usa la exportación administrada de Firestore (plan Blaze).
+- **Datos personales:** los archivos contienen nombres, correos e intentos. Guárdalos fuera de carpetas sincronizadas o compartidas.
 
 ### Imágenes
 

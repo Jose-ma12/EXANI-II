@@ -34,7 +34,7 @@ function saveAnswer(agent: ReturnType<typeof request.agent>, attemptId: string, 
 
 async function resetData() {
   // user data only; the catalog and the question bank stay loaded
-  for (const name of ['users', 'user_emails', 'sessions', 'attempts', 'question_reports', 'counters']) memory.store.collections.delete(name)
+  for (const name of ['users', 'user_emails', 'sessions', 'attempts', 'question_reports', 'counters', 'user_stats']) memory.store.collections.delete(name)
   invalidateSessionCache()
   clearAttemptsCache()
   clearUserBasicCache()

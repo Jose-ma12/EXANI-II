@@ -31,7 +31,7 @@ function saveAnswer(agent: ReturnType<typeof request.agent>, attemptId: string, 
 }
 const correct = new Map<string, string>()
 const PASSWORD = 'Password123!'
-const USER_COLLECTIONS = ['users', 'user_emails', 'sessions', 'attempts', 'question_reports', 'counters',
+const USER_COLLECTIONS = ['users', 'user_emails', 'sessions', 'attempts', 'question_reports', 'counters', 'user_stats',
   'classrooms', 'classroomCodes', 'classroomMembers', 'assignments', 'teacherNotes']
 
 beforeAll(async () => {

@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import { randomUUID } from 'node:crypto'
-import { COL, col, type AttemptDoc, type AttemptSummary, type OptionLabel } from '../db/collections.js'
+import { COL, col, type AttemptDoc, type OptionLabel } from '../db/collections.js'
 import { db } from '../db/firebase.js'
 import { createAttemptSchema, saveAnswersBatchSchema, submitAttemptSchema, type AnswerBatchEntry } from '../schemas/examSchemas.js'
 import { buildAttemptQuestions, buildRetryQuestions, validateModuleSelection, type BuiltQuestion } from '../services/examBuilder.js'
@@ -10,6 +10,7 @@ import { requireAuth } from '../middleware/auth.js'
 import { attemptLimiter } from '../middleware/rateLimit.js'
 import { invalidateUserAttempts, summarizeAttempt } from '../services/attemptStats.js'
 import { checkAssignmentForAttempt } from '../services/classrooms.js'
+import { computeMetrics, readStatsForFinalize } from '../services/userStats.js'
 
 export const attemptRoutes = Router()
 attemptRoutes.use('/attempts', requireAuth, attemptLimiter)
@@ -146,6 +147,8 @@ async function finalizeAttempt(attemptId: string, status: 'completed' | 'expired
     if (!snap.exists) throw new Error('Intento no encontrado')
     const attempt = snap.data() as AttemptDoc
     if (isClosed(attempt)) return attempt
+    // Read before any write; only an attempt closing now is added, so it is never counted twice
+    const addToStats = attempt.user_id !== null ? await readStatsForFinalize(tx, attempt.user_id) : null
     if (pending?.length && !isPastDeadline(attempt, SUBMIT_GRACE_MS)) applyEntries(attempt, pending, bank)
     // Correct option and result are stored per item, so later bank edits never change this attempt
     freezeItemResults(attempt, bank)
@@ -163,68 +166,13 @@ async function finalizeAttempt(attemptId: string, status: 'completed' | 'expired
     // Light summary for teacher dashboards, so they never need to re-score attempts
     const summary = summarizeAttempt({ ...attempt, ...patch } as AttemptDoc, bank)
     tx.update(ref, { ...patch, items: attempt.items, summary })
-    return { ...attempt, ...patch, summary } as AttemptDoc
+    const closed = { ...attempt, ...patch, summary } as AttemptDoc
+    addToStats?.(closed)
+    return closed
   }).then((closed) => {
     if (closed.user_id !== null) invalidateUserAttempts(closed.user_id)
     return closed
   })
-}
-
-// Fields read for the history metrics: never the per-question items, except for attempts without a summary
-const METRIC_FIELDS = ['status', 'estimated_index', 'english_level', 'started_at', 'submitted_at', 'summary'] as const
-type MetricRow = Pick<AttemptDoc, (typeof METRIC_FIELDS)[number]> & { id: string }
-
-interface AccuracyRow { areaSlug: string; areaName: string; correct: number; total: number; percent: number }
-
-/** Metrics over every attempt of the user (not only the current page). */
-async function computeMetrics(userId: number) {
-  const bank = await getBank()
-  const snap = await col(COL.attempts).where('user_id', '==', userId).select(...METRIC_FIELDS).get()
-  const completed = snap.docs.map((d) => ({ ...(d.data() as Omit<MetricRow, 'id'>), id: d.id })).filter(isClosed)
-  const totalCompleted = completed.length
-  const scored = completed.filter((a) => typeof a.estimated_index === 'number')
-  const averageIndex = scored.length ? Math.round(scored.reduce((s, a) => s + Number(a.estimated_index), 0) / scored.length) : null
-  const bestIndex = scored.length ? Math.max(...scored.map((a) => Number(a.estimated_index))) : null
-  const lastEnglish = completed
-    .filter((a) => a.english_level)
-    .sort((a, b) => (Number(b.submitted_at ?? b.started_at)) - (Number(a.submitted_at ?? a.started_at)))[0]
-  const lastEnglishLevel = lastEnglish?.english_level ?? null
-
-  // Attempts finalized before summaries existed are read whole (once) and summarized from their items
-  const legacy = completed.filter((a) => !a.summary)
-  const legacySummaries = new Map<string, AttemptSummary>()
-  for (let i = 0; i < legacy.length; i += 100) {
-    const docs = await db.getAll(...legacy.slice(i, i + 100).map((a) => col(COL.attempts).doc(a.id)))
-    for (const d of docs) if (d.exists) legacySummaries.set(d.id, summarizeAttempt(d.data() as AttemptDoc, bank))
-  }
-
-  // Accuracy by area/subarea across completed attempts (diagnostic English excluded)
-  const groups = new Map<string, AccuracyRow & { kind: string; subareaName: string }>()
-  for (const a of completed) {
-    const summary = a.summary ?? legacySummaries.get(a.id)
-    for (const s of summary?.bySubarea ?? []) {
-      const area = bank.areaBySlug.get(s.areaSlug)
-      if (area?.is_diagnostic) continue
-      const subareaName = area?.subareas.find((x) => x.slug === s.subareaSlug)?.name ?? s.subareaName
-      const key = `${s.areaSlug}|${subareaName}`
-      const g = groups.get(key) ?? { areaSlug: s.areaSlug, areaName: area?.name ?? s.areaName, kind: area?.kind ?? 'modulo', subareaName, correct: 0, total: 0, percent: 0 }
-      g.correct += s.correct
-      g.total += s.total
-      groups.set(key, g)
-    }
-  }
-
-  const byAreaMap = new Map<string, AccuracyRow & { kind: string }>()
-  const accuracyBySubarea: (AccuracyRow & { subareaName: string })[] = []
-  for (const r of groups.values()) {
-    const percent = r.total ? (r.correct / r.total) * 100 : 0
-    accuracyBySubarea.push({ areaSlug: r.areaSlug, areaName: r.areaName, subareaName: r.subareaName, correct: r.correct, total: r.total, percent })
-    const prev = byAreaMap.get(r.areaSlug) ?? { areaSlug: r.areaSlug, areaName: r.areaName, kind: r.kind, correct: 0, total: 0, percent: 0 }
-    prev.correct += r.correct; prev.total += r.total; byAreaMap.set(r.areaSlug, prev)
-  }
-  const accuracyByArea = [...byAreaMap.values()].map((a) => ({ ...a, percent: a.total ? (a.correct / a.total) * 100 : 0 }))
-
-  return { totalCompleted, averageIndex, bestIndex, lastEnglishLevel, accuracyByArea, accuracyBySubarea }
 }
 
 export const HISTORY_PAGE_SIZE = 20

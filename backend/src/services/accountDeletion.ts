@@ -72,8 +72,9 @@ export async function deleteAccountData(user: UserDoc) {
   const sessions = await refsWhere(COL.sessions, 'user_id', userId)
   await commitInBatches(sessions.map((ref) => ({ type: 'delete' as const, ref })))
 
-  // 5. The user and its email lock together, last
+  // 5. The user, its history metrics and its email lock together, last
   await commitInBatches([
+    { type: 'delete' as const, ref: col(COL.userStats).doc(String(userId)) },
     { type: 'delete' as const, ref: col(COL.userEmails).doc(normalizeEmail(user.email)) },
     { type: 'delete' as const, ref: col(COL.users).doc(String(userId)) },
   ])

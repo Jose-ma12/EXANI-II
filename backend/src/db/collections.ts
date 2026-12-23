@@ -5,15 +5,16 @@ import { db } from './firebase.js'
  * Firestore model. Field names keep the snake_case column names of the former SQL schema, so the
  * route code and the JSON contracts consumed by the frontend did not change.
  *
- *   users/{id}               numeric id (string), from counters/users
+ *   users/{id}               numeric id (string): random for new accounts, sequential from counters/users before
  *   user_emails/{email}      lowercase email -> { user_id }: guarantees unique emails
  *   sessions/{tokenHash}     SHA-256 of the cookie token
- *   counters/{name}          { value } for numeric ids (users, question_reports)
+ *   counters/{name}          { value } for numeric ids (question_reports; users only for older accounts)
  *   areas/{slug}             catalog area/module with its subareas embedded
  *   passages/{id}            shared reading; id = slug at creation (stable if the slug is renamed)
  *   questions/{id}           question with its 3 options embedded; id = slug at creation
  *   attempts/{uuid}          exam attempt with its questions/answers embedded in `items`
  *   question_reports/{id}    numeric id (string), from counters/question_reports
+ *   user_stats/{userId}      history metrics, updated when an attempt is finalized (see services/userStats.ts)
  *
  * Teacher panel (camelCase fields; every query filters a single field, so no composite indexes):
  *   classrooms/{uuid}                    teacher's group with a unique joinCode and a denormalized studentCount
@@ -32,6 +33,7 @@ export const COL = {
   questions: 'questions',
   attempts: 'attempts',
   reports: 'question_reports',
+  userStats: 'user_stats',
   classrooms: 'classrooms',
   classroomCodes: 'classroomCodes',
   classroomMembers: 'classroomMembers',
@@ -144,6 +146,20 @@ export interface AttemptSummary {
   bySubarea: ({ areaSlug: string; areaName: string; subareaSlug: string; subareaName: string } & ScoreTally)[]
 }
 
+/** Running totals behind the history metrics; per-subarea tallies keep the names stored in the summaries. */
+export interface UserStatsDoc {
+  user_id: number
+  completed: number
+  index_sum: number
+  index_count: number
+  best_index: number | null
+  last_english_level: AttemptDoc['english_level']
+  /** submitted_at (or started_at) of the attempt that set last_english_level. */
+  last_english_at: number | null
+  subareas: ({ areaSlug: string; areaName: string; subareaSlug: string; subareaName: string } & ScoreTally)[]
+  updated_at: string
+}
+
 export interface ClassroomDoc {
   id: string
   name: string
@@ -219,7 +235,7 @@ export function docIdFromSlug(slug: string) {
 }
 
 /** Reserves the next numeric id of `name` inside a transaction (call before any tx write). */
-export async function nextId(tx: Transaction, name: 'users' | 'question_reports') {
+export async function nextId(tx: Transaction, name: 'question_reports') {
   const ref = col(COL.counters).doc(name)
   const snap = await tx.get(ref)
   const value = Number(snap.exists ? snap.get('value') : 0) + 1

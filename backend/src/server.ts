@@ -6,6 +6,7 @@ import { runSeed } from './db/seed.js'
 import { getBank } from './services/bank.js'
 import { uploadQuestionBank } from './services/bankSeeder.js'
 import { loadQuestionBank } from './db/questionBank.js'
+import { startSessionCleanup } from './services/sessionCleanup.js'
 
 // Catalog/seed users only when the catalog is missing (1 read per boot instead of rewriting it every time),
 // then warm the question bank cache. Failures are logged; the server keeps serving /api/health.
@@ -27,16 +28,21 @@ async function bootstrap() {
   if (bank.questions.size === 0) console.warn('AVISO: no hay reactivos cargados. Ejecuta "npm run seed:questions" en backend/.')
 }
 
+let stopSessionCleanup: (() => void) | null = null
+
 const app = createApp()
 const port = Number(process.env.PORT) || env.PORT || 3000
 const server = app.listen(port, '0.0.0.0', () => {
   console.log(`API EXANI-II escuchando en http://0.0.0.0:${port} (${env.NODE_ENV})`)
-  bootstrap().catch((err) => console.error('Error al inicializar los datos:', err instanceof Error ? err.message : err))
+  bootstrap()
+    .then(() => { if (firestoreMode !== 'unconfigured') stopSessionCleanup = startSessionCleanup() })
+    .catch((err) => console.error('Error al inicializar los datos:', err instanceof Error ? err.message : err))
 })
 
 // Render sends SIGTERM on deploys: finish in-flight requests before exiting
 const shutdown = (signal: string) => {
   console.log(`${signal} recibido, cerrando servidor...`)
+  stopSessionCleanup?.()
   server.close(() => process.exit(0))
   setTimeout(() => process.exit(1), 10_000).unref()
 }

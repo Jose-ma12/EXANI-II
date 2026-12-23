@@ -11,7 +11,8 @@
     "test": "vitest run",
     "db:seed": "tsx src/db/seed.ts",
     "import:questions": "tsx src/scripts/importQuestions.ts",
-    "seed:questions": "tsx src/scripts/seedQuestions.ts"
+    "seed:questions": "tsx src/scripts/seedQuestions.ts",
+    "db:backup": "tsx src/scripts/backupFirestore.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
