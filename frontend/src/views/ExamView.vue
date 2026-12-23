@@ -123,13 +123,18 @@ function handleKeydown(e: KeyboardEvent) {
   const target = e.target as HTMLElement | null
   const tag = target?.tagName?.toLowerCase()
   if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) return
-  if (showCalculator.value || showMonitor.value || showHelp.value || showConfirmFinish.value || floatingMode.value) return
+  // Ctrl/Cmd/Alt combinations (copy, select all, reload...) belong to the browser
+  if (e.ctrlKey || e.metaKey || e.altKey) return
+  if (showCalculator.value || showMonitor.value || showHelp.value || showConfirmFinish.value || showReport.value || floatingMode.value) return
   if (!store.attempt || store.attempt.status !== 'active') return
+  const key = e.key.toLowerCase()
+  // A held letter would toggle the flag back and forth
+  if (e.repeat && ['a', 'b', 'c', 'r'].includes(key)) return
 
   if (e.key === 'ArrowRight') { e.preventDefault(); store.nextQuestion() }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); store.prevQuestion() }
-  else if (e.key.toLowerCase() === 'r') { e.preventDefault(); if (question.value) store.toggleFlag(question.value.id) }
-  else if (['a', 'b', 'c'].includes(e.key.toLowerCase())) {
+  else if (key === 'r') { e.preventDefault(); if (question.value) store.toggleFlag(question.value.id) }
+  else if (['a', 'b', 'c'].includes(key)) {
     e.preventDefault()
     if (question.value) store.selectAnswer(question.value.id, e.key.toUpperCase() as AnswerOptionId)
   }

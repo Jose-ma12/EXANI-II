@@ -75,3 +75,54 @@ describe('practice clock (A2)', () => {
     expect(clock(el)).toBe('00:00:10')
   })
 })
+
+function press(key: string, init: KeyboardEventInit = {}) {
+  const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...init })
+  window.dispatchEvent(event)
+  return event
+}
+
+describe('keyboard shortcuts (A3)', () => {
+  it('answers, flags and moves with plain keys', async () => {
+    const { store } = await mountExam()
+    expect(press('b').defaultPrevented).toBe(true)
+    expect(store.attempt?.answers.q1).toBe('B')
+    press('r')
+    expect(store.attempt?.flagged.q1).toBe(true)
+    press('ArrowRight')
+    expect(store.attempt?.currentIndex).toBe(1)
+    press('ArrowLeft')
+    expect(store.attempt?.currentIndex).toBe(0)
+  })
+
+  it('leaves Ctrl, Cmd and Alt combinations to the browser', async () => {
+    const { store } = await mountExam()
+    for (const init of [{ ctrlKey: true }, { metaKey: true }, { altKey: true }]) {
+      for (const key of ['c', 'a', 'r', 'b']) {
+        expect(press(key, init).defaultPrevented).toBe(false)
+      }
+    }
+    expect(store.attempt?.answers.q1).toBeNull()
+    expect(store.attempt?.flagged.q1).toBe(false)
+  })
+
+  it('ignores a held key, so the flag does not toggle back and forth', async () => {
+    const { store } = await mountExam()
+    press('r')
+    press('r', { repeat: true })
+    expect(store.attempt?.flagged.q1).toBe(true)
+  })
+
+  it('does nothing while the report dialog is open', async () => {
+    const { el, store } = await mountExam()
+    const reportButton = [...el.querySelectorAll('button')].find((b) => b.textContent?.trim() === 'Reportar reactivo')!
+    reportButton.click()
+    await nextTick()
+    press('a')
+    press('r')
+    press('ArrowRight')
+    expect(store.attempt?.answers.q1).toBeNull()
+    expect(store.attempt?.flagged.q1).toBe(false)
+    expect(store.attempt?.currentIndex).toBe(0)
+  })
+})
