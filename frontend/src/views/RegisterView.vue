@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { CircleAlert, LoaderCircle } from '@lucide/vue'
 import AuthShell from '../components/common/AuthShell.vue'
 import PasswordField from '../components/common/PasswordField.vue'
@@ -21,6 +21,7 @@ const confirm = ref('')
 const loading = ref(false)
 const error = ref('')
 const submitted = ref(false)
+const acceptedPrivacy = ref(false)
 
 const redirect = computed(() => {
   const r = route.query.redirect
@@ -34,6 +35,7 @@ const fieldErrors = computed(() => ({
   email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Escribe un correo válido.',
   password: password.value.length < 8 ? 'La contraseña debe tener al menos 8 caracteres.' : '',
   confirm: confirm.value !== password.value ? 'Las contraseñas no coinciden.' : '',
+  privacy: acceptedPrivacy.value ? '' : 'Para crear la cuenta debes aceptar el aviso de privacidad.',
 }))
 const hasFieldErrors = computed(() => Object.values(fieldErrors.value).some(Boolean))
 
@@ -75,6 +77,13 @@ async function submit() {
       <div>
         <PasswordField id="reg-confirm" v-model="confirm" label="Confirmar contraseña" autocomplete="new-password" :minlength="8" :invalid="submitted && !!fieldErrors.confirm" />
         <p v-if="submitted && fieldErrors.confirm" class="field-error">{{ fieldErrors.confirm }}</p>
+      </div>
+      <div>
+        <label class="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-200">
+          <input v-model="acceptedPrivacy" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 rounded border-border-subtle accent-brand-700" :aria-invalid="submitted && !!fieldErrors.privacy" />
+          <span>He leído y acepto el <RouterLink to="/privacidad" target="_blank" class="font-medium text-brand-700 underline underline-offset-2 dark:text-brand-400">aviso de privacidad</RouterLink>.</span>
+        </label>
+        <p v-if="submitted && fieldErrors.privacy" class="field-error">{{ fieldErrors.privacy }}</p>
       </div>
 
       <p v-if="error" role="alert" class="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-200">

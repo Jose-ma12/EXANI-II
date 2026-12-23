@@ -10,6 +10,8 @@ const router = createRouter({
     { path: '/', name: 'setup', component: () => import('../views/SetupView.vue'), meta: { requiresAuth: true } },
     { path: '/login', name: 'login', component: () => import('../views/LoginView.vue'), meta: { guestOnly: true } },
     { path: '/registro', name: 'register', component: () => import('../views/RegisterView.vue'), meta: { guestOnly: true } },
+    // Public: linked from the login and registration screens
+    { path: '/privacidad', name: 'privacy', component: () => import('../views/PrivacyView.vue') },
     { path: '/perfil', name: 'profile', component: () => import('../views/ProfileView.vue'), meta: { requiresAuth: true } },
     { path: '/historial', name: 'history', component: () => import('../views/HistoryView.vue'), meta: { requiresAuth: true } },
     { path: '/admin', name: 'admin', component: () => import('../views/AdminView.vue'), meta: { requiresAuth: true, roles: ['editor', 'admin'] } },

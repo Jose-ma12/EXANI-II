@@ -24,6 +24,9 @@ export const authService = {
   logout: () => apiFetch<{ ok: boolean }>('/api/auth/logout', { method: 'POST' }),
   updateProfile: (payload: { name?: string; targetCareer?: string; defaultModuleSlugs?: string[] | null }) =>
     apiFetch<{ user: AuthUser }>('/api/auth/profile', { method: 'PATCH', body: JSON.stringify(payload) }),
+  /** Deletes the account and its data; the server also closes every session. */
+  deleteAccount: (password: string) =>
+    apiFetch<{ ok: true }>('/api/auth/account', { method: 'DELETE', body: JSON.stringify({ password }) }),
   changePassword: (payload: { currentPassword: string; newPassword: string }) =>
     apiFetch<{ ok: boolean; user: AuthUser }>('/api/auth/password', { method: 'PATCH', body: JSON.stringify(payload) }),
 }
