@@ -11,25 +11,12 @@ app.use(router)
 
 // apply persisted theme early
 import { useExamStore } from './stores/examStore'
-import { useAuthStore } from './stores/authStore'
 import { setUnauthorizedHandler } from './services/apiClient'
+import { handleExpiredSession } from './services/sessionExpiry'
 const store = useExamStore(pinia)
 store.applyTheme()
 
-// Session expired or revoked server-side: drop local state and ask to log in again
-setUnauthorizedHandler(() => {
-  const auth = useAuthStore(pinia)
-  if (!auth.user) return
-  // A rejected exam submit keeps its answers on this device and shows the reason; logging in again
-  // reloads the attempt from local storage and submits it automatically
-  if (store.submitStatus === 'sending') {
-    auth.setUser(null)
-    return
-  }
-  store.clearForLogout()
-  auth.clearLocal()
-  const current = router.currentRoute.value
-  if (current.meta.requiresAuth) void router.replace({ name: 'login', query: { redirect: current.fullPath } })
-})
+// Session expired or revoked server-side: keep an exam in progress for this account and ask to log in again
+setUnauthorizedHandler(() => handleExpiredSession(pinia, router))
 
 app.mount('#app')

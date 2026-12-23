@@ -6,6 +6,14 @@ export const AUTOSAVE_INTERVAL_MS = 25_000
 
 let flushTimer: number | null = null
 let inflightSave: Promise<void> | null = null
+// Changes taken from the queue and not yet confirmed by the server (one batch or one submit)
+let inflightChanges: PendingSaves | null = null
+
+export function trackInflight(attemptId: string, items: Record<string, PendingAnswer>) {
+  inflightChanges = Object.keys(items).length ? { attemptId, items } : null
+}
+export function clearInflight() { inflightChanges = null }
+export function getInflight() { return inflightChanges }
 
 export function toEntries(items: Record<string, PendingAnswer>): AnswerBatchEntry[] {
   return Object.entries(items).map(([questionId, patch]) => ({ questionId, ...patch }))

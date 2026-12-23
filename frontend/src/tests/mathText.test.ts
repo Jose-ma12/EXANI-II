@@ -89,13 +89,15 @@ describe('MathText blanks and underline (A1)', () => {
     expect(el.textContent).toContain('He ran ________.')
   })
 
-  it('never turns a blank in the question bank into an underline', async () => {
-    const fs = await import('node:fs')
-    const path = await import('node:path')
-    const dir = path.resolve(__dirname, '../../../backend/src/db/questions')
+  it('never turns a blank in the question bank into an underline', () => {
+    type BankFile = {
+      passages?: { text?: string }[]
+      questions?: { prompt?: string; explanation?: string; options?: { text?: string; explanation?: string }[] }[]
+    }
+    const files = import.meta.glob<BankFile>('../../../backend/src/db/questions/*.json', { eager: true, import: 'default' })
+    expect(Object.keys(files).length).toBeGreaterThan(0)
     const texts: string[] = []
-    for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
-      const data = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'))
+    for (const data of Object.values(files)) {
       for (const p of data.passages ?? []) texts.push(p.text ?? '')
       for (const q of data.questions ?? []) {
         texts.push(q.prompt ?? '', q.explanation ?? '')

@@ -3,7 +3,9 @@ import { examService, type PendingAnswer } from '../services/examService'
 import { useAuthStore } from './authStore'
 import type { AccessData, AnswerOptionId, ExamConfig } from '../types/exam'
 import { defaultAccess, defaultConfig, hasStoredState, loadState, persist, removeStoredState } from './exam/persistence'
-import { cancelFlush, mergeUndelivered, queueChange, runSave, scheduleFlush, settleSaves, toEntries } from './exam/autosave'
+import {
+  cancelFlush, clearInflight, getInflight, mergeUndelivered, queueChange, runSave, scheduleFlush, settleSaves, toEntries, trackInflight,
+} from './exam/autosave'
 import { cancelSubmitRetry, describeSubmitError, scheduleSubmitRetry, type SubmitFailure, type SubmitStatus } from './exam/submit'
 
 export type { SubmitFailure, SubmitStatus } from './exam/submit'
@@ -20,6 +22,8 @@ export const useExamStore = defineStore('exam', {
     // Not persisted: after a reload an expired, unsent attempt is simply submitted again
     submitStatus: 'idle' as SubmitStatus,
     submitFailure: null as SubmitFailure | null,
+    // Changes on logout or an expired session, so requests still in flight do not write their outcome
+    sessionEpoch: 0,
   }),
 
   getters: {
@@ -111,11 +115,39 @@ export const useExamStore = defineStore('exam', {
       }
     },
 
+    /** Whether this device holds an exam in progress or answers the server has not confirmed. */
+    hasUnsavedWork() {
+      return this.hasActiveAttempt || !!this.pendingSaves || !!getInflight()
+    },
+
+    /**
+     * The session expired with an exam on this device: saves it, with the changes still in flight, under the
+     * current account and empties memory only. The same account gets it back on login; another one does not.
+     * Must run while auth.user is still set (the storage key depends on it).
+     */
+    suspendForExpiredSession() {
+      this._cancelFlush()
+      this._resetSubmit()
+      const inflight = getInflight()
+      if (inflight) this.pendingSaves = mergeUndelivered(this.pendingSaves, inflight.attemptId, inflight.items)
+      this._persist()
+      // Requests still in flight must not write their outcome anywhere (see flushAnswers and finishAttempt)
+      this.sessionEpoch++
+      this.attempt = null
+      this.pendingSaves = null
+      this.lastResult = null
+      this.warnings = []
+      this.loading = false
+      this.setupDraft = defaultConfig()
+      this.accessDraft = defaultAccess()
+    },
+
     // Must run while auth.user is still set so the user's own key is removed
     clearForLogout() {
       removeStoredState()
       this._cancelFlush()
       this._resetSubmit()
+      this.sessionEpoch++
       this.attempt = null
       this.pendingSaves = null
       this.lastResult = null
@@ -276,8 +308,16 @@ export const useExamStore = defineStore('exam', {
       const entries = toEntries(items)
       if (!entries.length) return true
       let ok = true
+      const epoch = this.sessionEpoch
+      trackInflight(attemptId, items)
       await runSave(async () => {
         const result = await examService.saveAnswersBatch(attemptId, entries, options)
+        clearInflight()
+        // The session expired meanwhile: these changes were saved under that account for its next login
+        if (this.sessionEpoch !== epoch) {
+          ok = false
+          return
+        }
         if (result === 'failed') {
           ok = false
           this._restorePending(attemptId, items)
@@ -356,8 +396,11 @@ export const useExamStore = defineStore('exam', {
       this._cancelFlush()
       await this._settleSaves()
       const pending = this._takePending(attempt.id)
+      const epoch = this.sessionEpoch
+      trackInflight(attempt.id, pending)
       try {
         const result = await examService.submitAttempt(attempt, toEntries(pending))
+        clearInflight()
         if (this.attempt !== attempt) return { auto, result }
         attempt.status = 'finished'
         attempt.finishedAt = Date.now()
@@ -369,6 +412,12 @@ export const useExamStore = defineStore('exam', {
         this._persist()
         return { auto, result }
       } catch (err) {
+        clearInflight()
+        // The session expired meanwhile: the attempt and these answers are already saved for the next login
+        if (this.sessionEpoch !== epoch) {
+          if (!auto) throw err
+          return null
+        }
         // The answers stay queued (and persisted) so the next submit sends them
         this._restorePending(attempt.id, pending)
         this._persist()
