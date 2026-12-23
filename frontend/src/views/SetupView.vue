@@ -63,7 +63,7 @@ function toggleModule(moduleId: string) {
     return
   }
   let next: string[]
-  let removed: string[] = []
+  let removed: string[]
   if (moduleId === 'premedicina') {
     next = ['premedicina']
     removed = selected
