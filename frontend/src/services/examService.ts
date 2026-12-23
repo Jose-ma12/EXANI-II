@@ -1,4 +1,5 @@
 import { apiFetch, type ApiError } from './apiClient'
+import { useAuthStore } from '../stores/authStore'
 import type { AnswerOptionId, Attempt, AttemptQuestion, AttemptResult, ExamConfig } from '../types/exam'
 import type {
   ApiAttempt, ApiAttemptMode, ApiAttemptResponse, ApiAttemptStatus, ApiCatalog, ApiCoverageItem, ApiCreateAttemptResponse,
@@ -77,8 +78,15 @@ function mapReportFromApi(report: ApiReport, attemptId: string, mode: ExamConfig
   }
 }
 
+/** Folio stored with the attempt by the server; without it, the account's (the access draft is often empty). */
+function attemptFolio(api: ApiAttempt) {
+  if (api.folio) return api.folio
+  try { return useAuthStore().user?.folio ?? '' } catch { return '' }
+}
+
 function attemptFromResponse(data: ApiAttemptResponse, config: ExamConfig, access: Attempt['access']) {
-  return mapAttemptFromApi(data.attempt, config, access, data.questions, data.answers || {}, data.flagged || {}, clockOffset(data.serverNow))
+  const withFolio = { ...access, folio: attemptFolio(data.attempt) || access.folio }
+  return mapAttemptFromApi(data.attempt, config, withFolio, data.questions, data.answers || {}, data.flagged || {}, clockOffset(data.serverNow))
 }
 
 /** Answer/flag change queued on the client until the next batched save. */
