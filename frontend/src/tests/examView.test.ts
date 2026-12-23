@@ -126,3 +126,16 @@ describe('keyboard shortcuts (A3)', () => {
     expect(store.attempt?.currentIndex).toBe(0)
   })
 })
+
+describe('timer with the device clock out of sync (A6)', () => {
+  for (const skew of [5 * 3_600_000, -5 * 3_600_000]) {
+    it(`shows the server's remaining time (device ${skew > 0 ? 'ahead' : 'behind'} by 5 h)`, async () => {
+      const serverNow = Date.now() - skew
+      const simulacro = { ...attempt().config, mode: 'simulacro' as const, durationMinutes: 270, pauseAllowed: false }
+      const { el, store } = await mountExam({ config: simulacro, startedAt: serverNow, expiresAt: serverNow + 270 * 60_000, clockOffsetMs: -skew })
+      await vi.advanceTimersByTimeAsync(1_000)
+      expect(clock(el)).toBe('04:29:59')
+      expect(store.attempt?.status).toBe('active')
+    })
+  }
+})

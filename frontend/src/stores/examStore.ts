@@ -110,7 +110,7 @@ export const useExamStore = defineStore('exam', {
       // Time ran out while the page was closed, or the submit never arrived: send it now
       // (not while the account must change its password: the server would reject it; the exam view retries later)
       const mustChangePassword = !!useAuthStore().user?.credentialChangeRequired
-      if (!mustChangePassword && this.attempt?.status === 'active' && this.attempt.expiresAt && Date.now() >= this.attempt.expiresAt) {
+      if (!mustChangePassword && this.attempt?.status === 'active' && this.attempt.expiresAt && this.serverTime() >= this.attempt.expiresAt) {
         void this.finishAttempt(true)
       }
     },
@@ -223,7 +223,7 @@ export const useExamStore = defineStore('exam', {
         // The server does not know about pauses: keep the local total (an ongoing pause ends here)
         const local = this.attempt?.id === res.attempt.id ? this.attempt : null
         if (local) {
-          const ongoing = local.status === 'paused' && local.pausedAt ? Math.max(0, Date.now() - local.pausedAt) : 0
+          const ongoing = local.status === 'paused' && local.pausedAt ? Math.max(0, Date.now() + (local.clockOffsetMs ?? 0) - local.pausedAt) : 0
           const pausedTotalMs = (local.pausedTotalMs ?? 0) + ongoing
           if (pausedTotalMs) res.attempt.pausedTotalMs = pausedTotalMs
         }
@@ -331,7 +331,7 @@ export const useExamStore = defineStore('exam', {
     pauseAttempt() {
       if (!this.attempt || this.attempt.status !== 'active') return
       if (this.attempt.config.mode !== 'practica') return
-      const now = Date.now()
+      const now = this.serverTime()
       if (this.attempt.expiresAt) {
         this.attempt.remainingMs = Math.max(0, this.attempt.expiresAt - now)
         this.attempt.expiresAt = null
@@ -343,7 +343,7 @@ export const useExamStore = defineStore('exam', {
 
     resumeAttempt() {
       if (!this.attempt || this.attempt.status !== 'paused') return
-      const now = Date.now()
+      const now = this.serverTime()
       if (this.attempt.remainingMs && this.attempt.remainingMs > 0) {
         this.attempt.expiresAt = now + this.attempt.remainingMs
       }
@@ -355,7 +355,13 @@ export const useExamStore = defineStore('exam', {
       this._persist()
     },
 
-    tick(now = Date.now()) {
+    /** `deviceNow` on the server's clock (expiresAt, startedAt and pausedAt are server times). */
+    serverTime(deviceNow = Date.now()): number {
+      return deviceNow + (this.attempt?.clockOffsetMs ?? 0)
+    },
+
+    tick(serverNow?: number) {
+      const now = serverNow ?? this.serverTime()
       if (!this.attempt || this.attempt.status !== 'active') return
       if (!this.attempt.expiresAt) return
       // A submit in flight, waiting for its retry or rejected by the server is not restarted by the clock
@@ -367,14 +373,16 @@ export const useExamStore = defineStore('exam', {
     },
 
     /** Time spent answering, without the pauses; frozen while paused. */
-    getElapsedMs(now = Date.now()): number {
+    getElapsedMs(serverNow?: number): number {
+      const now = serverNow ?? this.serverTime()
       const attempt = this.attempt
       if (!attempt?.startedAt) return 0
       const end = attempt.status === 'paused' && attempt.pausedAt ? attempt.pausedAt : now
       return Math.max(0, end - attempt.startedAt - (attempt.pausedTotalMs ?? 0))
     },
 
-    getRemainingMs(now = Date.now()): number | null {
+    getRemainingMs(serverNow?: number): number | null {
+      const now = serverNow ?? this.serverTime()
       if (!this.attempt) return null
       if (this.attempt.status === 'paused') return this.attempt.remainingMs
       if (!this.attempt.expiresAt) return null
@@ -403,7 +411,7 @@ export const useExamStore = defineStore('exam', {
         clearInflight()
         if (this.attempt !== attempt) return { auto, result }
         attempt.status = 'finished'
-        attempt.finishedAt = Date.now()
+        attempt.finishedAt = Date.now() + (attempt.clockOffsetMs ?? 0)
         if (attempt.expiresAt && attempt.expiresAt < attempt.finishedAt) {
           attempt.finishedAt = attempt.expiresAt
         }

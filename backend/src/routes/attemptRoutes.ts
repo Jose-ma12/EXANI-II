@@ -129,6 +129,8 @@ async function buildAttemptResponse(attempt: AttemptDoc, options: { includeRepor
     questions,
     answers,
     flagged,
+    // The client measures expiresAt against this clock, not the device's (which may be wrong)
+    serverNow: nowMs(),
   }
 
   if (options.includeReport && isClosed(attempt)) {

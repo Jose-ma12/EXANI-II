@@ -40,14 +40,15 @@ const modeLabel = computed(() => {
   return attempt.value.config.mode === 'simulacro' ? 'Simulacro (270 min)' : 'Práctica'
 })
 
-const remainingMs = computed(() => store.getRemainingMs(now.value))
+// `now` is the device clock; the store measures it on the server clock
+const remainingMs = computed(() => store.getRemainingMs(store.serverTime(now.value)))
 
 const timeLabel = computed(() => {
   if (!attempt.value) return '--:--:--'
   // Practice without a time limit shows the elapsed time (a paused timed practice keeps its remaining time)
   const hasLimit = !!attempt.value.expiresAt || (attempt.value.status === 'paused' && attempt.value.remainingMs !== null)
   if (attempt.value.config.mode === 'practica' && !hasLimit) {
-    return formatDuration(store.getElapsedMs(now.value))
+    return formatDuration(store.getElapsedMs(store.serverTime(now.value)))
   }
   if (remainingMs.value === null) return '--:--:--'
   return formatDuration(remainingMs.value)
@@ -67,7 +68,7 @@ function startTimer() {
   stopTimer()
   timer = window.setInterval(() => {
     now.value = Date.now()
-    store.tick(Date.now())
+    store.tick(store.serverTime(now.value))
     // if finished by tick
     if (store.attempt?.status === 'finished' && store.lastResult) {
       router.replace('/resultados')

@@ -17,12 +17,17 @@ function mapStatusFromApi(status: ApiAttemptStatus): Attempt['status'] {
   return 'finished'
 }
 
-function mapAttemptFromApi(api: ApiAttempt, config: ExamConfig, access: Attempt['access'], questions: AttemptQuestion[], answers: Record<string, AnswerOptionId | null>, flagged: Record<string, boolean>): Attempt {
+/** Server clock minus this device's; 0 when the server did not send its time. */
+function clockOffset(serverNow: number | undefined) {
+  return typeof serverNow === 'number' ? serverNow - Date.now() : 0
+}
+
+function mapAttemptFromApi(api: ApiAttempt, config: ExamConfig, access: Attempt['access'], questions: AttemptQuestion[], answers: Record<string, AnswerOptionId | null>, flagged: Record<string, boolean>, clockOffsetMs = 0): Attempt {
   const startedAt = api.startedAt ?? null
   const expiresAt = api.expiresAt ?? null
   const submittedAt = api.submittedAt ?? null
   const status = mapStatusFromApi(api.status)
-  const remainingMs = expiresAt ? Math.max(0, expiresAt - Date.now()) : (api.durationSeconds ? api.durationSeconds * 1000 : null)
+  const remainingMs = expiresAt ? Math.max(0, expiresAt - (Date.now() + clockOffsetMs)) : (api.durationSeconds ? api.durationSeconds * 1000 : null)
   return {
     id: api.id,
     config: {
@@ -43,6 +48,7 @@ function mapAttemptFromApi(api: ApiAttempt, config: ExamConfig, access: Attempt[
     remainingMs,
     finishedAt: submittedAt,
     access,
+    clockOffsetMs,
   }
 }
 
@@ -72,7 +78,7 @@ function mapReportFromApi(report: ApiReport, attemptId: string, mode: ExamConfig
 }
 
 function attemptFromResponse(data: ApiAttemptResponse, config: ExamConfig, access: Attempt['access']) {
-  return mapAttemptFromApi(data.attempt, config, access, data.questions, data.answers || {}, data.flagged || {})
+  return mapAttemptFromApi(data.attempt, config, access, data.questions, data.answers || {}, data.flagged || {}, clockOffset(data.serverNow))
 }
 
 /** Answer/flag change queued on the client until the next batched save. */
@@ -107,7 +113,7 @@ export const examService = {
     const attempt = attemptFromResponse(data, config, access)
     if (data.attempt?.expiresAt) attempt.expiresAt = data.attempt.expiresAt
     if (data.attempt?.startedAt) attempt.startedAt = data.attempt.startedAt
-    attempt.remainingMs = attempt.expiresAt ? Math.max(0, attempt.expiresAt - Date.now()) : null
+    attempt.remainingMs = attempt.expiresAt ? Math.max(0, attempt.expiresAt - (Date.now() + (attempt.clockOffsetMs ?? 0))) : null
     return { attempt, warnings: data.warnings || [], coverage: data.coverage || [] }
   },
 

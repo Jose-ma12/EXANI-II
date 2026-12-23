@@ -99,6 +99,8 @@ export interface Attempt {
   remainingMs: number | null
   finishedAt: number | null
   access: AccessData
+  // Server clock minus the device's, so expiresAt is measured on the server's time (absent: 0)
+  clockOffsetMs?: number
 }
 
 export interface ScoredQuestionResult {

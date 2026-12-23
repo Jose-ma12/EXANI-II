@@ -52,6 +52,8 @@ export interface ApiAttemptResponse {
   answers: Record<string, AnswerOptionId | null>
   flagged: Record<string, boolean>
   report?: ApiReport
+  // Server clock when the response was built (absent from older servers)
+  serverNow?: number
 }
 
 /** POST /api/attempts */
