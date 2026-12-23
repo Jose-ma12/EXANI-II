@@ -41,6 +41,9 @@ const filteredQuestions = computed(() => {
   })
 })
 
+// Number of each question in the whole attempt, so a filter never renumbers them
+const questionNumber = computed(() => new Map((result.value?.questions ?? []).map((q, i) => [q.question.id, i + 1])))
+
 function statusLabel(q: { isCorrect: boolean; selected: string | null }) {
   if (q.selected === null) return 'Sin responder'
   return q.isCorrect ? 'Correcta' : 'Incorrecta'
@@ -220,11 +223,11 @@ function newSimulation() {
         </div>
 
         <div class="mt-5 space-y-4">
-          <article v-for="(item, idx) in filteredQuestions" :key="item.question.id" class="rounded-xl border border-border-subtle p-4 dark:border-border-subtle">
+          <article v-for="item in filteredQuestions" :key="item.question.id" class="rounded-xl border border-border-subtle p-4 dark:border-border-subtle">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-text-secondary">{{ item.question.areaName }} · {{ item.question.topic }}</p>
-                <p class="mt-1 text-sm font-medium text-text-primary dark:text-text-primary">Reactivo {{ idx + 1 }}</p>
+                <p class="mt-1 text-sm font-medium text-text-primary dark:text-text-primary">Reactivo {{ questionNumber.get(item.question.id) }}</p>
               </div>
               <div class="flex items-center gap-2">
                 <button type="button" class="text-xs font-medium text-slate-600 underline-offset-2 hover:underline dark:text-slate-300" @click="reportQuestionId = item.question.id">Reportar</button>

@@ -88,3 +88,31 @@ describe('reading and image in the reviews (B1)', () => {
     expect(el.querySelector('article img')?.getAttribute('src')).toBe('/uploads/faro.png')
   })
 })
+
+describe('numbering with filters (B2)', () => {
+  const qs = [question('q1'), question('q2'), question('q3')] as unknown as typeof READING[]
+
+  it('the results page keeps the original number of each question', async () => {
+    const store = useExamStore(pinia)
+    store.attempt = attempt({ status: 'finished' })
+    store.lastResult = report([scored(qs[0], 'A'), scored(qs[1], 'A'), scored(qs[2], 'B')])
+    const { el } = await mountRoutes(pinia, { '/resultados/:id?': ResultsView }, '/resultados')
+    ;[...el.querySelectorAll('button')].find((b) => b.textContent?.trim() === 'Incorrectas')!.click()
+    await nextTick()
+    const titles = [...el.querySelectorAll('article')].map((a) => a.textContent)
+    expect(titles).toHaveLength(1)
+    expect(titles[0]).toContain('Reactivo 3')
+  })
+
+  it('the teacher review keeps the original number of each question', async () => {
+    const el = mount(AttemptReviewModal, { studentName: 'Ana', attempt: { mode: 'practice', submittedAt: null }, report: report([scored(qs[0], 'A'), scored(qs[1], 'A'), scored(qs[2], 'B')]) })
+    await nextTick()
+    const toggle = el.querySelector('input[type="checkbox"]') as HTMLInputElement
+    toggle.checked = true
+    toggle.dispatchEvent(new Event('change'))
+    await nextTick()
+    const items = [...el.querySelectorAll('ol > li')]
+    expect(items).toHaveLength(1)
+    expect(items[0].textContent).toContain('#3')
+  })
+})

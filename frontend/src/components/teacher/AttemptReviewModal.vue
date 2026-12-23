@@ -8,7 +8,10 @@ const props = defineProps<{ studentName: string; attempt: any; report: any }>()
 const emit = defineEmits<{ close: [] }>()
 
 const onlyWrong = ref(false)
-const questions = computed(() => (props.report?.questions ?? []).filter((q: any) => !onlyWrong.value || !q.isCorrect))
+// Each question keeps its number in the whole attempt when the list is filtered
+const questions = computed(() => (props.report?.questions ?? [])
+  .map((q: any, i: number) => ({ ...q, number: i + 1 }))
+  .filter((q: any) => !onlyWrong.value || !q.isCorrect))
 const evaluablePercent = computed(() => props.report?.totalEvaluable ? (props.report.totalCorrect / props.report.totalEvaluable) * 100 : null)
 </script>
 
@@ -34,9 +37,9 @@ const evaluablePercent = computed(() => props.report?.totalEvaluable ? (props.re
       </div>
 
       <ol class="space-y-4 p-5">
-        <li v-for="(q, idx) in questions" :key="q.question.id" class="rounded-xl border p-4" :class="q.isCorrect ? 'border-emerald-200 dark:border-emerald-900/60' : 'border-amber-200 dark:border-amber-900/60'">
+        <li v-for="q in questions" :key="q.question.id" class="rounded-xl border p-4" :class="q.isCorrect ? 'border-emerald-200 dark:border-emerald-900/60' : 'border-amber-200 dark:border-amber-900/60'">
           <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
-            <span class="font-semibold text-slate-500">#{{ Number(idx) + 1 }}</span>
+            <span class="font-semibold text-slate-500">#{{ q.number }}</span>
             <span class="rounded-md bg-slate-100 px-2 py-0.5 text-slate-700 dark:bg-slate-800 dark:text-slate-300">{{ q.question.areaName }} · {{ q.question.topic }}</span>
             <span class="rounded-md px-2 py-0.5 font-medium" :class="q.isCorrect ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300'">
               {{ q.isCorrect ? 'Correcta' : q.selected ? 'Incorrecta' : 'Sin responder' }}
