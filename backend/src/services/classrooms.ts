@@ -184,15 +184,43 @@ export async function loadStudentData(classroomId: string, studentId: number) {
 
 const sameSet = (a: string[], b: string[]) => a.length === b.length && [...a].sort().join('|') === [...b].sort().join('|')
 
+/** Whether an attempt's mode, modules and English fulfil an assignment's configuration. */
+export function attemptFitsAssignment(attempt: Pick<AttemptLite, 'mode' | 'selectedModuleSlugs' | 'includeEnglish'>, config: AssignmentConfig) {
+  return attempt.mode === config.mode
+    && sameSet(attempt.selectedModuleSlugs, config.selectedModuleSlugs)
+    && (!config.includeEnglish || attempt.includeEnglish)
+}
+
 /** An attempt fulfills an assignment if it was launched from it, or if it was taken afterwards with the same configuration. */
 export function attemptMatchesAssignment(attempt: AttemptLite, assignment: Pick<AssignmentDoc, 'id' | 'config' | 'createdAt'>) {
   if (!isClosedAttempt(attempt)) return false
-  if (attempt.assignmentId === assignment.id) return true
-  const config: AssignmentConfig = assignment.config
-  return attempt.startedAt >= Date.parse(assignment.createdAt)
-    && attempt.mode === config.mode
-    && sameSet(attempt.selectedModuleSlugs, config.selectedModuleSlugs)
-    && (!config.includeEnglish || attempt.includeEnglish)
+  // The assignmentId comes from the client: an attempt tagged with it still needs the assignment's configuration
+  // (discards attempts stored before the server started validating it)
+  if (attempt.assignmentId === assignment.id) return attemptFitsAssignment(attempt, assignment.config)
+  return attempt.startedAt >= Date.parse(assignment.createdAt) && attemptFitsAssignment(attempt, assignment.config)
+}
+
+export type AssignmentCheck = { ok: true } | { ok: false; status: 400 | 403 | 404; message: string }
+
+/**
+ * Validates, before an attempt is created, the assignmentId the client sent: the assignment exists and is
+ * active, the student is an active member of its classroom, and the attempt fulfils its configuration.
+ */
+export async function checkAssignmentForAttempt(
+  assignmentId: string,
+  studentId: number,
+  attempt: Pick<AttemptLite, 'mode' | 'selectedModuleSlugs' | 'includeEnglish'>,
+): Promise<AssignmentCheck> {
+  const snap = assignmentId.includes('/') ? null : await col(COL.assignments).doc(assignmentId).get()
+  const assignment = snap?.exists ? (snap.data() as AssignmentDoc) : undefined
+  if (!assignment || !assignment.isActive) return { ok: false, status: 404, message: 'La práctica asignada no existe o ya no está activa.' }
+  if (!(await getActiveMember(assignment.classroomId, studentId))) {
+    return { ok: false, status: 403, message: 'No perteneces al grupo de esta práctica asignada.' }
+  }
+  if (!attemptFitsAssignment(attempt, assignment.config)) {
+    return { ok: false, status: 400, message: 'El intento no coincide con la configuración de la práctica asignada (modo, módulos o inglés).' }
+  }
+  return { ok: true }
 }
 
 export function assignmentProgress(assignment: AssignmentDoc, attempts: AttemptLite[]) {

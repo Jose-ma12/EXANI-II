@@ -9,6 +9,7 @@ import { freezeItemResults, scoreAttempt } from '../services/scoring.js'
 import { requireAuth } from '../middleware/auth.js'
 import { attemptLimiter } from '../middleware/rateLimit.js'
 import { invalidateUserAttempts, summarizeAttempt } from '../services/attemptStats.js'
+import { checkAssignmentForAttempt } from '../services/classrooms.js'
 
 export const attemptRoutes = Router()
 attemptRoutes.use('/attempts', requireAuth, attemptLimiter)
@@ -312,6 +313,13 @@ attemptRoutes.post('/attempts', async (req, res) => {
     questions = built.questions
     warnings = built.warnings
     coverage = built.coverage
+  }
+
+  // A teacher assignment is only linked after the server checks it (membership and configuration)
+  const assignmentId = input.config?.assignmentId
+  if (assignmentId) {
+    const check = await checkAssignmentForAttempt(assignmentId, user.id, { mode, selectedModuleSlugs, includeEnglish })
+    if (!check.ok) return res.status(check.status).json({ error: check.message })
   }
 
   if (!questions || questions.length === 0) {
