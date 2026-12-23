@@ -1,0 +1,55 @@
+# Pruebas del backend y compilación de backend y frontend en cada push y pull request.
+# No usa secretos: las pruebas corren contra el Firestore en memoria (FIRESTORE_IN_MEMORY) y nunca
+# contactan un proyecto real de Firebase.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FIRESTORE_IN_MEMORY: 'true'
+      NODE_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Instalar dependencias del backend
+        run: npm ci --include=dev
+        working-directory: backend
+
+      - name: Instalar dependencias del frontend
+        run: npm ci --include=dev
+        working-directory: frontend
+
+      - name: Pruebas del backend
+        run: npm test
+        working-directory: backend
+
+      - name: Compilar backend
+        run: npm run build
+        working-directory: backend
+
+      - name: Compilar frontend
+        run: npm run build
+        working-directory: frontend
+        env:
+          NODE_ENV: production
