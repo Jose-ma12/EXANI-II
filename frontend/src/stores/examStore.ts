@@ -105,6 +105,10 @@ export const useExamStore = defineStore('exam', {
       this.showTimer = loaded.showTimer
       // keep the configuration chosen before logging in when the account has nothing saved yet
       this.setupDraft = hasSaved ? loaded.setupDraft : carriedDraft
+      // Nothing saved on this device and no modules picked before logging in: start from the profile's preferred ones
+      const preferred = useAuthStore().user?.defaultModuleSlugs
+      const untouched = carriedDraft.moduleIds.join('|') === defaultConfig().moduleIds.join('|')
+      if (!hasSaved && untouched && preferred?.length) this.setupDraft = { ...this.setupDraft, moduleIds: [...preferred] }
       this.accessDraft = loaded.accessDraft
       this.warnings = []
       this.review = null
