@@ -9,6 +9,7 @@ import { freezeItemResults, scoreAttempt } from '../services/scoring.js'
 import { requireAuth } from '../middleware/auth.js'
 import { attemptLimiter } from '../middleware/rateLimit.js'
 import { invalidateUserAttempts, summarizeAttempt } from '../services/attemptStats.js'
+import { checkAssignmentForAttempt } from '../services/classrooms.js'
 
 export const attemptRoutes = Router()
 attemptRoutes.use('/attempts', requireAuth, attemptLimiter)
@@ -17,9 +18,13 @@ function nowMs() { return Date.now() }
 
 const isClosed = (a: Pick<AttemptDoc, 'status'>) => a.status === 'completed' || a.status === 'expired'
 
-// Answers still pending on the client when time runs out arrive with the final submit; this margin covers
-// network latency and small clock drift without extending the exam in any meaningful way.
-const SUBMIT_GRACE_MS = 60_000
+/*
+ * Answers still pending on the client when time runs out arrive with the final submit (or a last batched
+ * save). The client stops accepting answers at the deadline, so this margin only gives a failed submit
+ * time to be retried (every 15 s and on reconnect): during it no route closes the attempt without those
+ * answers. After it, the attempt is closed with what the server already has.
+ */
+export const SUBMIT_GRACE_MS = 10 * 60_000
 
 const isPastDeadline = (a: AttemptDoc, graceMs = 0) => !!a.expires_at && nowMs() >= Number(a.expires_at) + graceMs
 
@@ -56,9 +61,10 @@ function ensureOwner(attempt: AttemptDoc | undefined, userId: number): attempt i
   return !!attempt && Number(attempt.user_id) === Number(userId)
 }
 
+/** Closes an attempt left open only once the grace period is over, so pending answers can still arrive. */
 async function maybeExpireAttempt(attempt: AttemptDoc | undefined) {
   if (!attempt) return attempt
-  if ((attempt.status === 'in_progress' || attempt.status === 'paused') && isPastDeadline(attempt)) {
+  if ((attempt.status === 'in_progress' || attempt.status === 'paused') && isPastDeadline(attempt, SUBMIT_GRACE_MS)) {
     return finalizeAttempt(attempt.id, 'expired')
   }
   return attempt
@@ -309,6 +315,13 @@ attemptRoutes.post('/attempts', async (req, res) => {
     coverage = built.coverage
   }
 
+  // A teacher assignment is only linked after the server checks it (membership and configuration)
+  const assignmentId = input.config?.assignmentId
+  if (assignmentId) {
+    const check = await checkAssignmentForAttempt(assignmentId, user.id, { mode, selectedModuleSlugs, includeEnglish })
+    if (!check.ok) return res.status(check.status).json({ error: check.message })
+  }
+
   if (!questions || questions.length === 0) {
     return res.status(400).json({ error: 'No hay reactivos disponibles para la configuración seleccionada.', warnings, coverage })
   }
@@ -358,7 +371,8 @@ attemptRoutes.put('/attempts/:id/answers/batch', async (req, res) => {
     const current = snap.exists ? (snap.data() as AttemptDoc) : undefined
     if (!ensureOwner(current, userId)) return { notFound: true as const }
     if (isClosed(current)) return { closed: true as const }
-    if (isPastDeadline(current)) return { expired: true as const }
+    // Within the grace period these are the answers queued before the deadline: keep them for the submit
+    if (isPastDeadline(current, SUBMIT_GRACE_MS)) return { expired: true as const }
     const applied = applyEntries(current, parsed.data.answers, bank)
     if (applied.changed > 0) tx.update(ref, { items: current.items })
     return applied

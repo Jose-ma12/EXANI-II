@@ -9,7 +9,12 @@ export const createAttemptSchema = z.object({
   includeEnglish: z.boolean().default(false),
   durationSeconds: z.number().int().positive().nullable().optional(),
   sourceAttemptId: z.string().optional(),
-  config: z.record(z.string(), z.unknown()).optional(),
+  // Only display data plus the assignment link (verified by the route); any other key is dropped
+  config: z.object({
+    nombre: z.string().max(120).optional(),
+    sede: z.string().max(120).optional(),
+    assignmentId: z.string().min(1).max(100).optional(),
+  }).optional(),
 })
 
 // A full exam has fewer than 200 items; the cap keeps a single batch request small and bounded

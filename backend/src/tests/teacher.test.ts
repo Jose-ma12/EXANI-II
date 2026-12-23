@@ -411,4 +411,64 @@ describe('assignments', () => {
     expect((await teacher.agent.delete(`/api/teacher/classrooms/${classroom.id}/assignments/${assignmentId}`)).status).toBe(200)
     expect((await student.agent.get('/api/attempts')).body.attempts).toHaveLength(1)
   })
+
+  describe('an assignmentId sent by the client is not trusted', () => {
+    /** Classroom with one member and a practice-on-calculo assignment. */
+    async function setup() {
+      const teacher = await makeTeacher('Docente Tareas', 'doc-tareas@test.local')
+      const classroom = await newClassroom(teacher)
+      const student = await register('Alumna Tareas', 'alumna-tareas@test.local')
+      await student.agent.post('/api/student/classrooms/join').send({ joinCode: classroom.joinCode })
+      const created = await teacher.agent.post(`/api/teacher/classrooms/${classroom.id}/assignments`)
+        .send({ title: 'Repaso de cálculo', config: { mode: 'practice', selectedModuleSlugs: ['calculo'], includeEnglish: true } })
+      expect(created.status).toBe(201)
+      return { teacher, classroom, student, assignmentId: created.body.assignment.id as string }
+    }
+    const statusOf = async (student: Awaited<ReturnType<typeof register>>) => (await student.agent.get('/api/student/assignments')).body.items[0].status
+
+    it('rejects an attempt whose mode, modules or English differ from the assignment', async () => {
+      const { student, assignmentId } = await setup()
+      const config = { assignmentId }
+      // A short practice on another area must not complete the assignment
+      expect((await student.agent.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: ['aritmetica'], includeEnglish: true, config })).status).toBe(400)
+      expect((await student.agent.post('/api/attempts').send({ mode: 'full', selectedModuleSlugs: ['calculo', 'fisica'], includeEnglish: true, config })).status).toBe(400)
+      expect((await student.agent.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: ['calculo'], includeEnglish: false, config })).status).toBe(400)
+      expect(await statusOf(student)).toBe('pendiente')
+      // The matching configuration is accepted
+      expect((await student.agent.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: ['calculo'], includeEnglish: true, config })).status).toBe(201)
+    })
+
+    it('rejects unknown assignments and students who are not active members of its group', async () => {
+      const { teacher, classroom, student, assignmentId } = await setup()
+      const body = { mode: 'practice', selectedModuleSlugs: ['calculo'], includeEnglish: true }
+      expect((await student.agent.post('/api/attempts').send({ ...body, config: { assignmentId: 'no-existe' } })).status).toBe(404)
+
+      const outsider = await register('Ajena', 'ajena@test.local')
+      expect((await outsider.agent.post('/api/attempts').send({ ...body, config: { assignmentId } })).status).toBe(403)
+
+      // A removed member can no longer start it either
+      expect((await teacher.agent.delete(`/api/teacher/classrooms/${classroom.id}/members/${student.id}`)).status).toBe(200)
+      expect((await student.agent.post('/api/attempts').send({ ...body, config: { assignmentId } })).status).toBe(403)
+    })
+
+    it('does not count an already stored attempt with the assignmentId but another configuration', async () => {
+      const { student, assignmentId } = await setup()
+      // Saved before this validation existed: a practice on another area tagged with the assignment
+      const id = await finishPractice(student, 'aritmetica')
+      await db.collection('attempts').doc(id).update({ config_json: { assignmentId } })
+      clearAttemptsCache()
+      expect(await statusOf(student)).toBe('pendiente')
+    })
+
+    it('stores only the known config keys', async () => {
+      const { student, assignmentId } = await setup()
+      const create = await student.agent.post('/api/attempts').send({
+        mode: 'practice', selectedModuleSlugs: ['calculo'], includeEnglish: true,
+        config: { assignmentId, nombre: 'Alumna', sede: 'En línea', role: 'admin', score: 100, isCorrect: true },
+      })
+      expect(create.status).toBe(201)
+      const stored = (await db.collection('attempts').doc(create.body.attempt.id).get()).get('config_json')
+      expect(stored).toEqual({ assignmentId, nombre: 'Alumna', sede: 'En línea' })
+    })
+  })
 })
