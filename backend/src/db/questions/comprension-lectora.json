@@ -135,6 +135,11 @@
       "slug": "cl-p27",
       "title": "El río y la piedra (fábula)",
       "text": "Una piedra grande estaba en medio de un río y se burlaba del agua:\n—Mírate: corres de un lado a otro, te desvías ante cualquier obstáculo y nunca te quedas en ningún lugar. Yo, en cambio, soy firme; nada me mueve.\nEl río no respondió. Siguió pasando a su lado, día tras día, año tras año.\nCon el tiempo, la piedra notó que estaba más pequeña y lisa. El agua, que parecía débil, la había ido desgastando sin prisa y sin descanso.\n—¿Cómo lo hiciste, si nunca me empujaste con fuerza? —preguntó la piedra.\n—No necesité fuerza —contestó el río—. Me bastó con no detenerme."
+    },
+    {
+      "slug": "cl-p28",
+      "title": "Carta al editor: el cierre de la calle Hidalgo (carta de opinión)",
+      "text": "Señor editor:\nDesde hace tres semanas, la calle Hidalgo de Río Claro está cerrada al tránsito de vehículos los fines de semana para convertirla en paseo peatonal. Como vecina y dueña de una tienda de abarrotes en esa calle, quiero compartir mi punto de vista.\nReconozco que el paseo ha traído más gente y que las familias disfrutan caminar sin autos. Sin embargo, el cierre empieza a las seis de la mañana, justo cuando los proveedores nos surten la mercancía. Desde que comenzó, he tenido que recibir los pedidos en la esquina y cargarlos a mano, y dos proveedores ya me avisaron que dejarán de venir en sábado.\nNo pido que se cancele el paseo. Pido que el cierre comience a las diez, para que los comercios podamos abastecernos temprano. Una solución así beneficiaría a todos: a los paseantes y a quienes vivimos y trabajamos aquí.\nAtentamente,\nRosa Elena Pacheco"
     }
   ],
   "questions": [
@@ -746,6 +751,27 @@
         { "label": "A", "text": "La timidez de quien no se atreve a hablar con nadie", "isCorrect": false, "explanation": "Incorrecta. La piedra habla con seguridad y se burla del río." },
         { "label": "B", "text": "La soberbia de quien desprecia a los demás", "isCorrect": true, "explanation": "Correcta. Se cree superior por ser firme y se burla del agua, sin advertir el poder de la constancia." },
         { "label": "C", "text": "La pereza de quien no quiere trabajar", "isCorrect": false, "explanation": "Incorrecta. La fábula no presenta a la piedra como perezosa, sino como orgullosa de su firmeza." }
+      ] },
+    { "slug": "cl-088", "subareaSlug": "ambito-participacion-social", "topic": "Propósito de una carta de opinión", "passageSlug": "cl-p28", "difficulty": "easy",
+      "prompt": "¿Cuál es el propósito principal de la carta de Rosa Elena Pacheco?",
+      "options": [
+        { "label": "A", "text": "Pedir que se cancele el paseo peatonal de la calle Hidalgo", "isCorrect": false, "explanation": "Incorrecta. La autora aclara: «No pido que se cancele el paseo»." },
+        { "label": "B", "text": "Proponer que el cierre de la calle empiece más tarde", "isCorrect": true, "explanation": "Correcta. Su petición concreta es que el cierre comience a las diez para que los comercios puedan abastecerse." },
+        { "label": "C", "text": "Felicitar a las autoridades por el éxito del paseo peatonal", "isCorrect": false, "explanation": "Incorrecta. Reconoce los beneficios del paseo, pero la carta busca un cambio de horario, no felicitar." }
+      ] },
+    { "slug": "cl-089", "subareaSlug": "ambito-participacion-social", "topic": "Identificar el argumento que sostiene una petición", "passageSlug": "cl-p28", "difficulty": "medium",
+      "prompt": "¿Qué argumento usa la autora para sostener su petición?",
+      "options": [
+        { "label": "A", "text": "Que el horario actual impide a los proveedores surtir a los comercios", "isCorrect": true, "explanation": "Correcta. Explica que el cierre empieza cuando llegan los proveedores, que debe cargar los pedidos a mano y que dos de ellos dejarán de ir en sábado." },
+        { "label": "B", "text": "Que los paseantes ensucian la calle y dañan las banquetas de todo el centro", "isCorrect": false, "explanation": "Incorrecta. La carta no menciona basura ni daños; al contrario, reconoce que las familias disfrutan el paseo." },
+        { "label": "C", "text": "Que el paseo ha reducido el número de personas que visitan la calle", "isCorrect": false, "explanation": "Incorrecta. La autora afirma que el paseo ha traído más gente." }
+      ] },
+    { "slug": "cl-090", "subareaSlug": "ambito-participacion-social", "topic": "Función de una concesión en un texto argumentativo", "passageSlug": "cl-p28", "difficulty": "hard",
+      "prompt": "¿Para qué reconoce la autora que «el paseo ha traído más gente y que las familias disfrutan caminar sin autos»?",
+      "options": [
+        { "label": "A", "text": "Para demostrar que las ventas de su tienda aumentaron mucho", "isCorrect": false, "explanation": "Incorrecta. No habla de sus ventas; menciona problemas para recibir la mercancía." },
+        { "label": "B", "text": "Para cambiar de tema y dejar de lado el problema del horario", "isCorrect": false, "explanation": "Incorrecta. Inmediatamente después introduce el problema con «Sin embargo»." },
+        { "label": "C", "text": "Para mostrarse justa y hacer más aceptable su propuesta", "isCorrect": true, "explanation": "Correcta. Al conceder los beneficios del paseo, muestra que no se opone a él, lo que da credibilidad a su petición de un ajuste." }
       ] }
   ]
 }

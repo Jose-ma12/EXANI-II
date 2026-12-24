@@ -50,6 +50,51 @@
       "slug": "ri-p10",
       "title": "Borrador de un artículo de opinión: los jóvenes y su comunidad",
       "text": "(1) Se suele decir que los jóvenes de hoy no se interesan por su comunidad. (2) La realidad desmiente ese prejuicio: después de los últimos sismos, fueron miles los estudiantes que organizaron centros de acopio. (3) El problema, a mi juicio, es que las instituciones no les da espacios permanentes para participar. (4) Si los municipios abrieran consejos juveniles con voz y voto, ese entusiasmo no se apagaría al pasar la emergencia."
+    },
+    {
+      "slug": "ri-p11",
+      "title": "Borrador de un informe de laboratorio",
+      "text": "(1) El objetivo de la práctica fue medir la temperatura de ebullición del agua en nuestra ciudad, ubicada a más de 2 000 metros sobre el nivel del mar. (2) Para ello se calentaron 200 mL de agua en un vaso de precipitados y se registro la temperatura cada minuto. (3) Los resultados muestran que, el agua hirvió a 93 °C, un valor menor que los 100 °C esperados al nivel del mar. (4) El agua hirvió a menor temperatura. ________ en la ciudad la presión atmosférica es menor que al nivel del mar."
+    },
+    {
+      "slug": "ri-p12",
+      "title": "Borrador de una reseña de un libro de divulgación",
+      "text": "(1) El libro «Bajo la superficie» explica de manera sencilla cómo funcionan los océanos y por qué son importantes para el clima. (2) En sus páginas hubieron datos sorprendentes sobre las corrientes marinas y los seres que viven en las profundidades. (3) Las ilustraciones acompañan bien el texto y facilitan la comprensión de los temas más complejos. (4) Considero de que es una lectura recomendable para estudiantes de bachillerato."
+    },
+    {
+      "slug": "ri-p13",
+      "title": "Borrador de la introducción de un trabajo escolar",
+      "text": "(1) En este trabajo se analizará porqué el reciclaje es una práctica necesaria en las ciudades. (2) Primero describiremos los tipos de residuos, después explicaremos cómo se separan y por último proponemos algunas acciones para la escuela. (3) El reciclaje reduce la cantidad de basura que llega a los rellenos sanitarios. (4) Además, el reciclaje ahorra energía y materias primas."
+    },
+    {
+      "slug": "ri-p14",
+      "title": "Borrador de un párrafo de ensayo sobre el celular en clase",
+      "text": "(1) Aunque el celular puede distraer a los estudiantes, pero también es una herramienta útil para aprender. (2) Muchos maestros lo prohíben, sin embargo, algunos lo usan para buscar información o resolver ejercicios en línea. (3) Por ejemplo, en la clase de química se consultan tablas y simuladores desde el teléfono. (4) ________"
+    },
+    {
+      "slug": "ri-p15",
+      "title": "Borrador de una ficha de resumen sobre los volcanes de México",
+      "text": "(1) México forma parte del Cinturón de Fuego del Pacífico, una zona con intensa actividad volcánica y sísmica. (2) En los últimos años, la actividad del Popocatépetl a echo que las autoridades emitan alertas para la población cercana. (3) La ceniza volcánica puede afectar la salud respiratoria y reducir la visivilidad en las carreteras. (4) Los especialistas están seguros que la vigilancia constante es la mejor forma de prevenir daños."
+    },
+    {
+      "slug": "ri-p16",
+      "title": "Borrador de un aviso de la asociación de vecinos",
+      "text": "(1) Se informa a los vecinos de la colonia Las Flores que el próximo Sábado se realizarán trabajos de reparación en la red de agua potable. (2) Durante ese día habrán cortes en el suministro de las 8:00 a las 18:00 horas. (3) Porfa, no dejen sus cubetas en la banqueta porque estorban a los trabajadores. (4) Agradecemos su comprensión."
+    },
+    {
+      "slug": "ri-p17",
+      "title": "Borrador de un correo para solicitar una constancia",
+      "text": "(1) Estimada licenciada Gómez, (2) Les escribo para solicitarle una constancia de estudios, ya que la requiero para un trámite de beca. (3) Soy alumna del quinto semestre, grupo B, y mi número de matrícula es 20251847. (4) ________"
+    },
+    {
+      "slug": "ri-p18",
+      "title": "Borrador de una nota para el periódico escolar",
+      "text": "(1) La campaña «Llena la despensa» recaudó mas de 300 kilogramos de víveres durante el mes de octubre. (2) Los alumnos de quinto semestre, quiénes organizaron la colecta, instalaron centros de acopio en la entrada de cada edificio. (3) El director agradeció la participación de estudiantes, maestros y familias. (4) La próxima campaña se realizará en marzo y estará dedicada a reunir útiles escolares."
+    },
+    {
+      "slug": "ri-p19",
+      "title": "Borrador de una publicación de la biblioteca en redes sociales",
+      "text": "(1) ¡Visítanos! Estamos habiertos de lunes a viernes, de 8:00 a 15:00 horas. (2) Puedes llevarte hasta tres libros a la vez durante dos semanas. (3) Si quieres renovar el préstamo, ven antes de la fecha de entrega, sino tendrás que pagar una multa. (4) Les recordamos de nuevo otra vez que los libros de consulta no salen de la sala."
     }
   ],
   "questions": [
@@ -472,6 +517,195 @@
         { "label": "A", "text": "Por cierto, el primer sismo registrado en México ocurrió hace ya varios siglos.", "isCorrect": false, "explanation": "Incorrecta. Introduce una digresión histórica que no cierra ni refuerza el argumento sobre la participación juvenil." },
         { "label": "B", "text": "Así que ya saben, chavos: ¡a ponerse las pilas y dejar de ser tan flojos!", "isCorrect": false, "explanation": "Incorrecta. Usa un registro coloquial y contradice la tesis, pues culpa a los jóvenes en lugar de a las instituciones." },
         { "label": "C", "text": "Confiar en los jóvenes no es un acto de fe, sino una inversión en ciudadanía.", "isCorrect": true, "explanation": "Correcta. Sintetiza la tesis (los jóvenes sí participan si se les dan espacios) con un cierre formal y contundente." }
+      ] },
+    { "slug": "ri-061", "subareaSlug": "estudio", "topic": "Acentuación de palabras agudas en pretérito", "passageSlug": "ri-p11", "difficulty": "easy",
+      "prompt": "En la oración (2) del informe de laboratorio, ¿cómo debe escribirse el verbo de «se registro la temperatura cada minuto»?",
+      "options": [
+        { "label": "A", "text": "se regístro la temperatura", "isCorrect": false, "explanation": "Incorrecta. La sílaba tónica es la última (re-gis-tró); poner la tilde en la «i» cambia la pronunciación y no corresponde a ninguna forma del verbo." },
+        { "label": "B", "text": "se registró la temperatura", "isCorrect": true, "explanation": "Correcta. Es el pretérito en tercera persona: palabra aguda terminada en vocal, por eso lleva tilde. Sin ella, «registro» es el presente en primera persona («yo registro»)." },
+        { "label": "C", "text": "se registro la temperatura", "isCorrect": false, "explanation": "Incorrecta. Sin tilde significa «yo registro» (presente), que no concuerda con el sujeto ni con el tiempo del informe." }
+      ] },
+    { "slug": "ri-062", "subareaSlug": "estudio", "topic": "Coma entre el verbo y su complemento", "passageSlug": "ri-p11", "difficulty": "medium",
+      "prompt": "¿Cómo debe corregirse la puntuación de la oración (3) del informe de laboratorio?",
+      "options": [
+        { "label": "A", "text": "Los resultados, muestran que el agua hirvió a 93 °C, un valor menor…", "isCorrect": false, "explanation": "Incorrecta. Tampoco se pone coma entre el sujeto y el verbo." },
+        { "label": "B", "text": "Los resultados muestran que el agua hirvió a 93 °C, un valor menor…", "isCorrect": true, "explanation": "Correcta. No debe escribirse coma entre el verbo «muestran» y su complemento «que el agua hirvió…». La coma antes de «un valor» sí es correcta porque introduce una aposición." },
+        { "label": "C", "text": "Los resultados muestran que, el agua hirvió a 93 °C un valor menor…", "isCorrect": false, "explanation": "Incorrecta. Mantiene la coma indebida tras «que» y elimina la que sí es necesaria antes de la aposición." }
+      ] },
+    { "slug": "ri-063", "subareaSlug": "estudio", "topic": "Conector causal para explicar un resultado", "passageSlug": "ri-p11", "difficulty": "medium",
+      "prompt": "¿Qué expresión debe ir en el espacio en blanco de la oración (4) del informe para unir el resultado con su explicación?",
+      "options": [
+        { "label": "A", "text": "A pesar de que se sabe que", "isCorrect": false, "explanation": "Incorrecta. Es un conector concesivo: presentaría la menor presión como un obstáculo, cuando en realidad es la causa del resultado." },
+        { "label": "B", "text": "De modo que", "isCorrect": false, "explanation": "Incorrecta. Es consecutivo: haría de la presión una consecuencia de la ebullición, invirtiendo la relación." },
+        { "label": "C", "text": "Esto se debe a que", "isCorrect": true, "explanation": "Correcta. Introduce la causa: a menor presión atmosférica, el agua hierve a menor temperatura." }
+      ] },
+    { "slug": "ri-064", "subareaSlug": "estudio", "topic": "Uso impersonal del verbo haber", "passageSlug": "ri-p12", "difficulty": "medium",
+      "prompt": "En la oración (2) de la reseña, ¿cuál es la forma correcta de «En sus páginas hubieron datos sorprendentes»?",
+      "options": [
+        { "label": "A", "text": "En sus páginas habían datos sorprendentes", "isCorrect": false, "explanation": "Incorrecta. Con el sentido de existencia, «haber» es impersonal y se usa solo en singular; «habían» concuerda indebidamente con «datos»." },
+        { "label": "B", "text": "En sus páginas hay datos sorprendentes", "isCorrect": true, "explanation": "Correcta. «Haber» impersonal va en singular («hay datos»), y el presente concuerda con el resto de la reseña, escrita en presente." },
+        { "label": "C", "text": "En sus páginas hubieron datos sorprendentes", "isCorrect": false, "explanation": "Incorrecta. Repite el error: el «haber» de existencia no tiene plural." }
+      ] },
+    { "slug": "ri-065", "subareaSlug": "estudio", "topic": "Dequeísmo", "passageSlug": "ri-p12", "difficulty": "easy",
+      "prompt": "¿Cómo debe corregirse la oración (4) de la reseña, «Considero de que es una lectura recomendable»?",
+      "options": [
+        { "label": "A", "text": "Considero que es una lectura recomendable", "isCorrect": true, "explanation": "Correcta. «Considerar» se construye sin «de»: se considera algo, no «de algo». Usar «de que» aquí es dequeísmo." },
+        { "label": "B", "text": "Considero de qué es una lectura recomendable", "isCorrect": false, "explanation": "Incorrecta. Mantiene el «de» indebido y además acentúa «qué», que no es interrogativo." },
+        { "label": "C", "text": "Considero en que es una lectura recomendable", "isCorrect": false, "explanation": "Incorrecta. Sustituye una preposición indebida por otra; el verbo no lleva preposición." }
+      ] },
+    { "slug": "ri-066", "subareaSlug": "estudio", "topic": "Cierre adecuado para una reseña", "passageSlug": "ri-p12", "difficulty": "medium",
+      "prompt": "¿Qué oración sería el mejor cierre para la reseña de «Bajo la superficie»?",
+      "options": [
+        { "label": "A", "text": "Los océanos cubren gran parte del planeta y en ellos viven muchas especies distintas.", "isCorrect": false, "explanation": "Incorrecta. Es un dato sobre el tema, no una valoración del libro; no cierra una reseña." },
+        { "label": "B", "text": "La neta, está bien padre y deberían leerlo todos los que puedan conseguirlo.", "isCorrect": false, "explanation": "Incorrecta. El registro coloquial no es adecuado para una reseña escolar." },
+        { "label": "C", "text": "En resumen, es un libro claro y atractivo que despierta el interés por los océanos.", "isCorrect": true, "explanation": "Correcta. Resume la valoración de la reseña (claridad, ilustraciones, interés) con un registro adecuado." }
+      ] },
+    { "slug": "ri-067", "subareaSlug": "estudio", "topic": "Uso de por qué en interrogativas indirectas", "passageSlug": "ri-p13", "difficulty": "medium",
+      "prompt": "En la oración (1) de la introducción, ¿cómo debe escribirse «se analizará porqué el reciclaje es una práctica necesaria»?",
+      "options": [
+        { "label": "A", "text": "se analizará porque el reciclaje es una práctica necesaria", "isCorrect": false, "explanation": "Incorrecta. «Porque» es causal y responde a una pregunta; aquí se introduce lo que se analizará, que equivale a una pregunta indirecta." },
+        { "label": "B", "text": "se analizará porqué el reciclaje es una práctica necesaria", "isCorrect": false, "explanation": "Incorrecta. «Porqué» es un sustantivo («el porqué») y necesitaría artículo." },
+        { "label": "C", "text": "se analizará por qué el reciclaje es una práctica necesaria", "isCorrect": true, "explanation": "Correcta. Es una interrogativa indirecta («¿por qué es necesario?»): se escribe en dos palabras y con tilde." }
+      ] },
+    { "slug": "ri-068", "subareaSlug": "estudio", "topic": "Correlación de tiempos verbales en una enumeración", "passageSlug": "ri-p13", "difficulty": "medium",
+      "prompt": "¿Qué cambio corrige la oración (2) de la introducción, que anuncia los pasos del trabajo?",
+      "options": [
+        { "label": "A", "text": "Cambiar «proponemos» por «propondremos»", "isCorrect": true, "explanation": "Correcta. Los otros dos verbos están en futuro («describiremos», «explicaremos»); el tercero debe mantener el mismo tiempo." },
+        { "label": "B", "text": "Cambiar «describiremos» por «describimos»", "isCorrect": false, "explanation": "Incorrecta. Dejaría dos tiempos distintos en la enumeración («describimos», «explicaremos»)." },
+        { "label": "C", "text": "Cambiar «explicaremos» por «explicamos»", "isCorrect": false, "explanation": "Incorrecta. También rompería el paralelismo de los tiempos." }
+      ] },
+    { "slug": "ri-069", "subareaSlug": "estudio", "topic": "Evitar la repetición con una expresión equivalente", "passageSlug": "ri-p13", "difficulty": "easy",
+      "prompt": "Para evitar repetir «el reciclaje» en la oración (4) de la introducción, ¿qué expresión es la más adecuada?",
+      "options": [
+        { "label": "A", "text": "Además, ellos también ahorran energía y materias primas.", "isCorrect": false, "explanation": "Incorrecta. «Ellos» es plural y no concuerda con «el reciclaje»." },
+        { "label": "B", "text": "Además, esta práctica ahorra energía y materias primas.", "isCorrect": true, "explanation": "Correcta. «Esta práctica» retoma «el reciclaje» sin repetirlo y concuerda en número con el verbo." },
+        { "label": "C", "text": "Además, la basura ahorra energía y materias primas.", "isCorrect": false, "explanation": "Incorrecta. Cambia el sujeto y el sentido: no es la basura la que ahorra energía." }
+      ] },
+    { "slug": "ri-070", "subareaSlug": "estudio", "topic": "Redundancia de conectores concesivo y adversativo", "passageSlug": "ri-p14", "difficulty": "medium",
+      "prompt": "¿Cómo debe corregirse la oración (1) del párrafo sobre el celular?",
+      "options": [
+        { "label": "A", "text": "Aunque el celular puede distraer, pero es una herramienta útil para aprender.", "isCorrect": false, "explanation": "Incorrecta. Conserva juntos «aunque» y «pero», que expresan la misma oposición." },
+        { "label": "B", "text": "Aunque el celular puede distraer, también es una herramienta útil para aprender.", "isCorrect": true, "explanation": "Correcta. «Aunque» ya introduce la concesión; añadir «pero» duplica la relación de contraste. Se elimina «pero»." },
+        { "label": "C", "text": "Aunque el celular puede distraer, por lo tanto es una herramienta útil para aprender.", "isCorrect": false, "explanation": "Incorrecta. «Por lo tanto» indica consecuencia y no tiene sentido después de una concesión." }
+      ] },
+    { "slug": "ri-071", "subareaSlug": "estudio", "topic": "Punto y coma ante sin embargo", "passageSlug": "ri-p14", "difficulty": "hard",
+      "prompt": "¿Cuál es la puntuación correcta de la oración (2) del párrafo sobre el celular?",
+      "options": [
+        { "label": "A", "text": "Muchos maestros lo prohíben, sin embargo algunos lo usan para buscar información…", "isCorrect": false, "explanation": "Incorrecta. Une dos oraciones solo con coma y deja «sin embargo» sin la coma que lo sigue." },
+        { "label": "B", "text": "Muchos maestros lo prohíben; sin embargo, algunos lo usan para buscar información…", "isCorrect": true, "explanation": "Correcta. Ante un conector como «sin embargo» que une dos oraciones se usa punto y coma (o punto), y después del conector, coma." },
+        { "label": "C", "text": "Muchos maestros lo prohíben sin embargo, algunos lo usan para buscar información…", "isCorrect": false, "explanation": "Incorrecta. Falta la pausa que separa las dos oraciones antes del conector." }
+      ] },
+    { "slug": "ri-072", "subareaSlug": "estudio", "topic": "Oración de conclusión coherente con el párrafo", "passageSlug": "ri-p14", "difficulty": "medium",
+      "prompt": "¿Qué oración es la más adecuada para cerrar el párrafo sobre el celular en la posición (4)?",
+      "options": [
+        { "label": "A", "text": "Por eso, más que prohibirlo, conviene enseñar a usarlo con un propósito claro.", "isCorrect": true, "explanation": "Correcta. Retoma la tensión entre distracción y utilidad y propone una conclusión coherente con los ejemplos." },
+        { "label": "B", "text": "En la clase de química también se usan batas, guantes y lentes de seguridad especiales.", "isCorrect": false, "explanation": "Incorrecta. Se desvía del tema del párrafo, que es el uso del celular." },
+        { "label": "C", "text": "Los primeros teléfonos celulares eran grandes, pesados y muy costosos.", "isCorrect": false, "explanation": "Incorrecta. Introduce un dato histórico que no se relaciona con la discusión del párrafo." }
+      ] },
+    { "slug": "ri-073", "subareaSlug": "estudio", "topic": "Homófonos: ha hecho y a echo", "passageSlug": "ri-p15", "difficulty": "easy",
+      "prompt": "En la oración (2) de la ficha sobre los volcanes, ¿cómo debe escribirse «la actividad del Popocatépetl a echo que las autoridades emitan alertas»?",
+      "options": [
+        { "label": "A", "text": "la actividad del Popocatépetl ha echo que…", "isCorrect": false, "explanation": "Incorrecta. Corrige el auxiliar, pero «echo» (de echar) no es el participio de hacer." },
+        { "label": "B", "text": "la actividad del Popocatépetl a hecho que…", "isCorrect": false, "explanation": "Incorrecta. Corrige el participio, pero «a» es una preposición; el auxiliar es «ha», del verbo haber." },
+        { "label": "C", "text": "la actividad del Popocatépetl ha hecho que…", "isCorrect": true, "explanation": "Correcta. Es el pretérito perfecto compuesto de «hacer»: auxiliar «ha» con hache y participio «hecho» con hache." }
+      ] },
+    { "slug": "ri-074", "subareaSlug": "estudio", "topic": "Ortografía: palabras terminadas en -bilidad", "passageSlug": "ri-p15", "difficulty": "easy",
+      "prompt": "¿Qué palabra de la oración (3) de la ficha sobre los volcanes está mal escrita y cuál es su forma correcta?",
+      "options": [
+        { "label": "A", "text": "«respiratoria»; debe escribirse «respiratória»", "isCorrect": false, "explanation": "Incorrecta. «Respiratoria» es grave terminada en vocal y no lleva tilde." },
+        { "label": "B", "text": "«carreteras»; debe escribirse «carreterras»", "isCorrect": false, "explanation": "Incorrecta. «Carreteras» está bien escrita; entre vocales el sonido suave se escribe con una sola «r»." },
+        { "label": "C", "text": "«visivilidad»; debe escribirse «visibilidad»", "isCorrect": true, "explanation": "Correcta. Las palabras terminadas en -bilidad se escriben con «b» (excepto «movilidad» y «civilidad»); además, deriva de «visible»." }
+      ] },
+    { "slug": "ri-075", "subareaSlug": "estudio", "topic": "Queísmo con estar seguro de", "passageSlug": "ri-p15", "difficulty": "medium",
+      "prompt": "¿Cómo debe corregirse la oración (4) de la ficha, «Los especialistas están seguros que la vigilancia constante es la mejor forma de prevenir daños»?",
+      "options": [
+        { "label": "A", "text": "Los especialistas están seguros en que la vigilancia…", "isCorrect": false, "explanation": "Incorrecta. «Estar seguro» no se construye con «en»." },
+        { "label": "B", "text": "Los especialistas están seguros de que la vigilancia…", "isCorrect": true, "explanation": "Correcta. Se está seguro «de algo»; omitir la preposición ante «que» es queísmo." },
+        { "label": "C", "text": "Los especialistas están seguros, que la vigilancia…", "isCorrect": false, "explanation": "Incorrecta. La coma no sustituye a la preposición necesaria y separa indebidamente el complemento." }
+      ] },
+    { "slug": "ri-076", "subareaSlug": "participacion-social", "topic": "Mayúsculas en los días de la semana", "passageSlug": "ri-p16", "difficulty": "easy",
+      "prompt": "En la oración (1) del aviso de los vecinos, ¿qué corrección es necesaria?",
+      "options": [
+        { "label": "A", "text": "Escribir «colonia» con mayúscula inicial", "isCorrect": false, "explanation": "Incorrecta. «Colonia» es un sustantivo común que precede al nombre propio; el nombre propio es «Las Flores»." },
+        { "label": "B", "text": "Escribir «agua potable» con mayúsculas iniciales", "isCorrect": false, "explanation": "Incorrecta. Son sustantivo y adjetivo comunes; no llevan mayúscula." },
+        { "label": "C", "text": "Escribir «sábado» con minúscula inicial", "isCorrect": true, "explanation": "Correcta. En español, los días de la semana se escriben con minúscula, salvo al inicio de un enunciado." }
+      ] },
+    { "slug": "ri-077", "subareaSlug": "participacion-social", "topic": "Haber impersonal en futuro", "passageSlug": "ri-p16", "difficulty": "medium",
+      "prompt": "¿Cuál es la forma correcta de la oración (2) del aviso de los vecinos?",
+      "options": [
+        { "label": "A", "text": "Durante ese día habrá cortes en el suministro…", "isCorrect": true, "explanation": "Correcta. El «haber» que indica existencia es impersonal y se usa en singular aunque lo que sigue esté en plural." },
+        { "label": "B", "text": "Durante ese día habrán cortes en el suministro…", "isCorrect": false, "explanation": "Incorrecta. Concuerda el verbo con «cortes», pero «cortes» no es el sujeto: el verbo es impersonal." },
+        { "label": "C", "text": "Durante ese día abrán cortes en el suministro…", "isCorrect": false, "explanation": "Incorrecta. Además de usar el plural, omite la hache del verbo haber." }
+      ] },
+    { "slug": "ri-078", "subareaSlug": "participacion-social", "topic": "Adecuación del registro en un aviso formal", "passageSlug": "ri-p16", "difficulty": "medium",
+      "prompt": "¿Qué versión de la oración (3) es más adecuada para el registro del aviso de los vecinos?",
+      "options": [
+        { "label": "A", "text": "Porfis, no dejen sus cubetas en la banqueta, que luego nomás estorban.", "isCorrect": false, "explanation": "Incorrecta. Conserva el registro coloquial («porfis», «nomás»), impropio de un aviso formal." },
+        { "label": "B", "text": "Les pedimos no dejar cubetas en la banqueta para no estorbar a los trabajadores.", "isCorrect": true, "explanation": "Correcta. Mantiene la petición con un registro formal y cortés, acorde con el resto del aviso." },
+        { "label": "C", "text": "Queda terminantemente prohibido dejar cubetas afuera, so pena de una sanción ejemplar.", "isCorrect": false, "explanation": "Incorrecta. Es un tono amenazante y excesivamente rígido para un aviso entre vecinos." }
+      ] },
+    { "slug": "ri-079", "subareaSlug": "participacion-social", "topic": "Puntuación del saludo en una carta formal", "passageSlug": "ri-p17", "difficulty": "easy",
+      "prompt": "En el correo para solicitar la constancia, ¿cómo debe puntuarse el saludo (1)?",
+      "options": [
+        { "label": "A", "text": "Estimada licenciada Gómez:", "isCorrect": true, "explanation": "Correcta. En español, el saludo de las cartas y correos formales va seguido de dos puntos, y el texto empieza en la línea siguiente con mayúscula." },
+        { "label": "B", "text": "Estimada licenciada Gómez;", "isCorrect": false, "explanation": "Incorrecta. El punto y coma no se usa después del saludo." },
+        { "label": "C", "text": "Estimada licenciada Gómez.", "isCorrect": false, "explanation": "Incorrecta. El punto cerraría el enunciado; la norma para el saludo son los dos puntos." }
+      ] },
+    { "slug": "ri-080", "subareaSlug": "participacion-social", "topic": "Concordancia del verbo con el destinatario", "passageSlug": "ri-p17", "difficulty": "medium",
+      "prompt": "¿Qué error hay en la oración (2) del correo, «Les escribo para solicitarle una constancia de estudios»?",
+      "options": [
+        { "label": "A", "text": "«Les» está en plural, pero el correo se dirige a una sola persona", "isCorrect": true, "explanation": "Correcta. La destinataria es una sola (la licenciada Gómez), como muestra «solicitarle»; debe decir «Le escribo»." },
+        { "label": "B", "text": "«Constancia» debería escribirse con mayúscula por ser un documento", "isCorrect": false, "explanation": "Incorrecta. «Constancia» es un sustantivo común y va con minúscula." },
+        { "label": "C", "text": "«Solicitarle» debería escribirse separado: «solicitar le»", "isCorrect": false, "explanation": "Incorrecta. Los pronombres que siguen al infinitivo se escriben unidos a él." }
+      ] },
+    { "slug": "ri-081", "subareaSlug": "participacion-social", "topic": "Despedida adecuada en un correo formal", "passageSlug": "ri-p17", "difficulty": "medium",
+      "prompt": "¿Qué cierre es el más adecuado para el correo de la estudiante en la posición (4)?",
+      "options": [
+        { "label": "A", "text": "Ahí me avisa cuando la tenga lista, gracias. Bye.", "isCorrect": false, "explanation": "Incorrecta. El registro es demasiado informal para dirigirse a una autoridad escolar." },
+        { "label": "B", "text": "Necesito la constancia mañana mismo, sin falta y urgentemente.", "isCorrect": false, "explanation": "Incorrecta. Suena exigente y es redundante («sin falta» y «urgentemente»); no es una despedida cortés." },
+        { "label": "C", "text": "Agradezco de antemano su atención. Atentamente, Sofía Ruiz", "isCorrect": true, "explanation": "Correcta. Agradece con cortesía, usa una fórmula de despedida formal e incluye el nombre de quien escribe." }
+      ] },
+    { "slug": "ri-082", "subareaSlug": "participacion-social", "topic": "Tilde diacrítica en más", "passageSlug": "ri-p18", "difficulty": "easy",
+      "prompt": "En la oración (1) de la nota para el periódico escolar, ¿qué palabra necesita tilde?",
+      "options": [
+        { "label": "A", "text": "«mas», porque aquí significa cantidad: «más de 300 kilogramos»", "isCorrect": true, "explanation": "Correcta. «Más» con tilde es adverbio de cantidad; «mas» sin tilde es una conjunción equivalente a «pero»." },
+        { "label": "B", "text": "«durante», porque todas las palabras graves terminadas en vocal la llevan", "isCorrect": false, "explanation": "Incorrecta. Las graves terminadas en vocal no llevan tilde." },
+        { "label": "C", "text": "«mes», porque es un monosílabo que indica tiempo", "isCorrect": false, "explanation": "Incorrecta. Los monosílabos no llevan tilde, salvo los casos de tilde diacrítica, y «mes» no es uno de ellos." }
+      ] },
+    { "slug": "ri-083", "subareaSlug": "participacion-social", "topic": "Relativo quienes sin tilde", "passageSlug": "ri-p18", "difficulty": "medium",
+      "prompt": "¿Cómo debe escribirse la oración (2) de la nota, «Los alumnos de quinto semestre, quiénes organizaron la colecta…»?",
+      "options": [
+        { "label": "A", "text": "Los alumnos de quinto semestre, quienes organizaron la colecta…", "isCorrect": true, "explanation": "Correcta. «Quienes» es aquí un relativo que introduce una explicación; solo lleva tilde cuando es interrogativo o exclamativo." },
+        { "label": "B", "text": "Los alumnos de quinto semestre, ¿quiénes organizaron la colecta?…", "isCorrect": false, "explanation": "Incorrecta. Convierte la explicación en una pregunta que no tiene sentido en la nota." },
+        { "label": "C", "text": "Los alumnos de quinto semestre quiénes, organizaron la colecta…", "isCorrect": false, "explanation": "Incorrecta. Mantiene la tilde indebida y además desplaza la coma." }
+      ] },
+    { "slug": "ri-084", "subareaSlug": "participacion-social", "topic": "Ubicar una oración en un texto informativo", "passageSlug": "ri-p18", "difficulty": "hard",
+      "prompt": "Se quiere agregar a la nota la oración «Los víveres se entregarán el lunes al albergue municipal». ¿Dónde es más coherente colocarla?",
+      "options": [
+        { "label": "A", "text": "Antes de la oración (1), justo al inicio de toda la nota", "isCorrect": false, "explanation": "Incorrecta. Hablaría de «los víveres» antes de presentar la campaña que los reunió." },
+        { "label": "B", "text": "Después de la oración (2), tras explicar la colecta", "isCorrect": true, "explanation": "Correcta. Tras informar cuánto se reunió y cómo se organizó, lo lógico es decir a dónde se entregará; luego siguen el agradecimiento y la próxima campaña." },
+        { "label": "C", "text": "Después de la oración (4), al final de la nota", "isCorrect": false, "explanation": "Incorrecta. La oración (4) ya habla de la próxima campaña; volver a los víveres de octubre rompería el orden temporal." }
+      ] },
+    { "slug": "ri-085", "subareaSlug": "participacion-social", "topic": "Ortografía: uso de h en abierto", "passageSlug": "ri-p19", "difficulty": "easy",
+      "prompt": "¿Qué corrección necesita la oración (1) de la publicación de la biblioteca?",
+      "options": [
+        { "label": "A", "text": "Escribir «abiertos» sin hache", "isCorrect": true, "explanation": "Correcta. «Abierto» viene de «abrir», que no lleva hache." },
+        { "label": "B", "text": "Escribir «lunes» con mayúscula", "isCorrect": false, "explanation": "Incorrecta. Los días de la semana van con minúscula." },
+        { "label": "C", "text": "Escribir «visítanos» sin tilde", "isCorrect": false, "explanation": "Incorrecta. «Visítanos» es esdrújula y siempre lleva tilde." }
+      ] },
+    { "slug": "ri-086", "subareaSlug": "participacion-social", "topic": "Diferencia entre sino y si no", "passageSlug": "ri-p19", "difficulty": "medium",
+      "prompt": "En la oración (3) de la publicación, ¿cómo debe escribirse «ven antes de la fecha de entrega, sino tendrás que pagar una multa»?",
+      "options": [
+        { "label": "A", "text": "ven antes de la fecha de entrega, sí no, tendrás que pagar…", "isCorrect": false, "explanation": "Incorrecta. «Sí» con tilde es afirmación o pronombre; aquí se necesita la conjunción condicional «si»." },
+        { "label": "B", "text": "ven antes de la fecha de entrega, sino tendrás que pagar…", "isCorrect": false, "explanation": "Incorrecta. «Sino» es adversativo y se usa tras una negación («no es esto, sino aquello»)." },
+        { "label": "C", "text": "ven antes de la fecha de entrega; si no, tendrás que pagar…", "isCorrect": true, "explanation": "Correcta. Equivale a «si no vienes»: es la conjunción condicional «si» más el adverbio «no», en dos palabras." }
+      ] },
+    { "slug": "ri-087", "subareaSlug": "participacion-social", "topic": "Redundancia en un mensaje breve", "passageSlug": "ri-p19", "difficulty": "easy",
+      "prompt": "¿Cuál es la versión más concisa y correcta de la oración (4) de la publicación de la biblioteca?",
+      "options": [
+        { "label": "A", "text": "Les recordamos otra vez de nuevo que los libros de consulta no salen…", "isCorrect": false, "explanation": "Incorrecta. Mantiene la redundancia: «otra vez» y «de nuevo» significan lo mismo." },
+        { "label": "B", "text": "Les recordamos que los libros de consulta no salen de la sala.", "isCorrect": true, "explanation": "Correcta. «Recordar» ya implica repetir algo dicho antes; eliminar «de nuevo otra vez» hace el mensaje claro y breve." },
+        { "label": "C", "text": "Les recordamos de nuevo que los libros de consulta no salen…", "isCorrect": false, "explanation": "Incorrecta. Elimina una repetición, pero «de nuevo» sigue siendo innecesario con «recordar»." }
       ] }
   ]
 }
