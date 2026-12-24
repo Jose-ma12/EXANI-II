@@ -12,6 +12,7 @@ import { env, uploadsDir } from '../../config/env.js'
 import { applyQuestion, getBank, invalidateBank, type Bank } from '../../services/bank.js'
 import { WritePlan } from '../../services/questionWriter.js'
 import { commitPlan } from './shared.js'
+import { zodIssues } from '../../config/zodSpanish.js'
 import { positiveInt } from '../../utils/params.js'
 
 /** Questions, coverage, import, bank cache and image uploads. */
@@ -32,15 +33,15 @@ const questionUpsertSchema = z.object({
   passageSlug: z.string().optional().nullable(),
   prompt: z.string().min(1),
   // URL absoluta http(s) o ruta local subida en /uploads/<uuid>.<ext>
-  imageUrl: z.union([z.string().url().regex(/^https?:\/\//i), z.string().regex(/^\/uploads\/[\w-]+\.(png|jpe?g|webp)$/i), z.literal('')]).optional().nullable(),
+  imageUrl: z.union([z.string().url().regex(/^https?:\/\//i), z.string().regex(/^\/uploads\/[\w-]+\.(png|jpe?g|webp)$/i), z.literal('')], { error: 'Usa una URL que empiece con http(s):// o sube la imagen.' }).optional().nullable(),
   difficulty: z.enum(['easy','medium','hard']).default('medium'),
   status: questionStatusSchema.default('active'),
   options: z.array(optionSchema).length(3),
 }).superRefine((q, ctx) => {
   const labels = q.options.map((o) => o.label).sort().join(',')
-  if (labels !== 'A,B,C') ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Las opciones deben ser exactamente A, B y C.' })
+  if (labels !== 'A,B,C') ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['options'], message: 'Las opciones deben ser exactamente A, B y C.' })
   const correctCount = q.options.filter((o) => o.isCorrect).length
-  if (correctCount !== 1) ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Debe haber exactamente una opción correcta.' })
+  if (correctCount !== 1) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['options'], message: 'Elige cuál de las tres opciones es la correcta.' })
   addDuplicateOptionIssues(q.options, ctx)
 })
 
@@ -125,7 +126,7 @@ adminQuestionRoutes.get('/admin/questions/:slug', async (req, res) => {
 adminQuestionRoutes.post('/admin/questions', async (req, res) => {
   const input = questionUpsertSchema.parse(req.body)
   const bank = await getBank()
-  if (bank.questionBySlug.has(input.slug)) return res.status(409).json({ error: 'Ya existe una pregunta con ese slug.' })
+  if (bank.questionBySlug.has(input.slug)) return res.status(409).json({ error: 'Ya existe una pregunta con ese slug.', issues: [{ path: 'slug', message: 'Ya existe una pregunta con ese slug.' }] })
   const plan = new WritePlan(bank)
   const { id } = plan.upsertQuestion(input)
   await commitPlan(plan)
@@ -138,7 +139,7 @@ adminQuestionRoutes.put('/admin/questions/:slug', async (req, res) => {
   const existing = bank.questionBySlug.get(req.params.slug)
   if (!existing) return res.status(404).json({ error: 'Pregunta no encontrada.' })
   const clash = bank.questionBySlug.get(input.slug)
-  if (clash && clash.id !== existing.id) return res.status(409).json({ error: 'Ya existe una pregunta con ese slug.' })
+  if (clash && clash.id !== existing.id) return res.status(409).json({ error: 'Ya existe una pregunta con ese slug.', issues: [{ path: 'slug', message: 'Ya existe una pregunta con ese slug.' }] })
   // The document keeps its id, so attempts that reference it stay valid after a slug change
   const plan = new WritePlan(bank)
   plan.upsertQuestion(input, existing.id)
@@ -161,7 +162,7 @@ adminQuestionRoutes.delete('/admin/questions/:slug', async (req, res) => {
 // Import: every question is validated against the bank first; valid ones are written in batches of 400
 adminQuestionRoutes.post('/admin/questions/import', async (req, res) => {
   const parsed = importBatchSchema.safeParse(req.body)
-  if (!parsed.success) return res.status(400).json({ error: 'Payload inválido', details: parsed.error.flatten() })
+  if (!parsed.success) return res.status(400).json({ error: 'Payload inválido', details: parsed.error.flatten(), issues: zodIssues(parsed.error) })
   const plan = new WritePlan(await getBank())
   const results: { slug: string; status: 'inserted' | 'updated' | 'error'; message?: string }[] = []
   for (const q of parsed.data.questions) {

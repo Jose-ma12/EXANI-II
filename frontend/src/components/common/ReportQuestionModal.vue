@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue'
 import { examService } from '../../services/examService'
 import { useToastStore } from '../../stores/toastStore'
+import { REPORT_REASONS } from '../../utils/reportReasons'
 
 const props = defineProps<{ open: boolean; questionId: string; attemptId?: string }>()
 const emit = defineEmits<{ (e: 'close'): void; (e: 'submitted'): void }>()
@@ -11,14 +12,7 @@ const reason = ref('Reactivo confuso o ambiguo')
 const notes = ref('')
 const sending = ref(false)
 
-const reasons = [
-  'Reactivo confuso o ambiguo',
-  'La respuesta correcta parece incorrecta',
-  'Error de redacción u ortografía',
-  'Imagen o fórmula no se ve bien',
-  'El contenido no corresponde al tema',
-  'Otro',
-]
+const reasons = REPORT_REASONS
 
 watch(() => props.open, (v) => {
   if (v) { reason.value = reasons[0]; notes.value = '' }

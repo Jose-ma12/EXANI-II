@@ -80,18 +80,18 @@ export const importQuestionSchema = z.object({
 }).superRefine((q, ctx) => {
   const labels = q.options.map((o) => o.label).sort().join(',')
   if (labels !== 'A,B,C') {
-    ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Las opciones deben ser exactamente A, B y C.' })
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['options'], message: 'Las opciones deben ser exactamente A, B y C.' })
   }
   const correctCount = q.options.filter((o) => o.isCorrect).length
   if (correctCount !== 1) {
-    ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Debe haber exactamente una opción correcta.' })
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['options'], message: 'Debe haber exactamente una opción correcta.' })
   }
   addDuplicateOptionIssues(q.options, ctx)
   if ((q.passageSlug && !q.passageText) || (!q.passageSlug && q.passageText)) {
     // allow passageSlug referencing existing passage without text; but if text provided slug required
   }
   if (q.passageText && !q.passageSlug) {
-    ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'passageSlug es requerido cuando se envía passageText.' })
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['passageSlug'], message: 'passageSlug es requerido cuando se envía passageText.' })
   }
 })
 

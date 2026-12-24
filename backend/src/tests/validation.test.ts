@@ -145,3 +145,41 @@ describe('repeated options', () => {
     expect(bank.questions.some((q) => q.slug === 'ri-007')).toBe(true)
   })
 })
+
+describe('admin validation messages', () => {
+  it('reports each invalid field with its path, in Spanish', async () => {
+    const admin = await asAdmin()
+    const res = await admin.post('/api/admin/questions').send({
+      slug: '', areaSlug: 'calculo', subareaSlug: 'calculo-diferencial', prompt: '', imageUrl: 'ftp://x', status: 'draft',
+      options: ['A', 'B', 'C'].map((label) => ({ label, text: label === 'B' ? '' : `Opción ${label}`, isCorrect: false, explanation: 'x' })),
+    })
+    expect(res.status).toBe(400)
+    const byPath = Object.fromEntries((res.body.issues as { path: string; message: string }[]).map((i) => [i.path, i.message]))
+    expect(byPath).toMatchObject({
+      slug: 'Este campo es obligatorio.',
+      prompt: 'Este campo es obligatorio.',
+      'options.1.text': 'Este campo es obligatorio.',
+      imageUrl: 'Usa una URL que empiece con http(s):// o sube la imagen.',
+    })
+    expect(JSON.stringify(res.body)).not.toMatch(/Too small|Required|Invalid input|expected/)
+    // Cross-field rules run once the fields themselves are valid
+    const noCorrect = await admin.post('/api/admin/questions').send({
+      slug: 'sin-correcta', areaSlug: 'calculo', subareaSlug: 'calculo-diferencial', prompt: 'Sin correcta', status: 'draft',
+      options: ['A', 'B', 'C'].map((label) => ({ label, text: `Opción ${label}`, isCorrect: false, explanation: 'x' })),
+    })
+    expect(noCorrect.body.issues).toEqual([{ path: 'options', message: 'Elige cuál de las tres opciones es la correcta.' }])
+  })
+
+  it('points bank errors (unknown subarea, taken slug) at their field', async () => {
+    const admin = await asAdmin()
+    const base = { slug: 'campo-subarea', areaSlug: 'calculo', subareaSlug: 'no-existe', prompt: 'Enunciado de subárea', status: 'draft',
+      options: ['A', 'B', 'C'].map((label) => ({ label, text: `Opción ${label}`, isCorrect: label === 'A', explanation: 'x' })) }
+    const res = await admin.post('/api/admin/questions').send(base)
+    expect(res.status).toBe(400)
+    expect(res.body.issues).toEqual([{ path: 'subareaSlug', message: expect.stringContaining('Subárea no encontrada') }])
+    const slug = loadQuestionBank().questions[0]!.slug
+    const taken = await admin.post('/api/admin/questions').send({ ...base, slug, subareaSlug: 'calculo-diferencial' })
+    expect(taken.status).toBe(409)
+    expect(taken.body.issues[0].path).toBe('slug')
+  })
+})
