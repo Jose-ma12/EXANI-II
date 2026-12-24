@@ -38,9 +38,13 @@ async function register() {
 }
 
 describe('practice by area (Fase 1)', () => {
-  const cases: [string[], number][] = [[['lectora'], 30], [['matematica'], 30], [['redaccion'], 30], [['calculo'], 24], [['ingles'], 30], [['lectora', 'calculo', 'ingles'], 84]]
-  for (const [slugs, count] of cases) {
-    it(`a practice of ${slugs.join(' + ')} has ${count} questions`, async () => {
+  // A practice without a limit takes every active question of its areas (the bank grows, so it is counted)
+  const cases: string[][] = [['lectora'], ['matematica'], ['redaccion'], ['calculo'], ['ingles'], ['lectora', 'calculo', 'ingles']]
+  for (const slugs of cases) {
+    it(`a practice of ${slugs.join(' + ')} has every active question of those areas`, async () => {
+      const { getBank } = await import('../services/bank.js')
+      const count = [...(await getBank()).questions.values()].filter((q) => slugs.includes(q.area_slug) && q.status === 'active').length
+      expect(count).toBeGreaterThanOrEqual(24)
       const { agent } = await register()
       const res = await agent.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: slugs, includeEnglish: false })
       expect(res.status).toBe(201)
