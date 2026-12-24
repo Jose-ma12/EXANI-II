@@ -34,6 +34,7 @@ const attempt = computed(() => store.attempt)
 const question = computed(() => store.currentQuestion)
 const questions = computed(() => attempt.value?.questions ?? [])
 const questionIds = computed(() => questions.value.map((q) => q.id))
+const questionAreas = computed(() => questions.value.map((q) => ({ areaId: q.areaId, areaName: q.areaName })))
 
 const modeLabel = computed(() => {
   if (!attempt.value) return ''
@@ -214,6 +215,7 @@ function goTo(index: number) {
       @toggle-theme="store.toggleDarkMode()"
       @prev="store.prevQuestion()"
       @next="store.nextQuestion()"
+      @report="showReport = true"
     />
 
     <QuestionNavigator
@@ -222,6 +224,7 @@ function goTo(index: number) {
       :answers="attempt.answers"
       :flagged="attempt.flagged"
       :question-ids="questionIds"
+      :question-areas="questionAreas"
       @go="goTo"
     />
 
@@ -259,13 +262,14 @@ function goTo(index: number) {
       </div>
     </div>
 
-    <main class="mx-auto flex w-full max-w-[1800px] flex-1 flex-col px-3 py-3 lg:px-5 lg:py-4">
-      <div class="mb-3 flex items-center justify-between gap-3">
+    <main class="mx-auto flex w-full max-w-[1800px] flex-1 flex-col px-3 py-2 lg:px-5 lg:py-4">
+      <!-- On small screens "Reportar reactivo" is in the toolbar menu -->
+      <div class="mb-3 hidden items-center justify-between gap-3 md:flex">
         <p class="text-xs text-slate-500 dark:text-slate-400">Si detectas un error en el reactivo, repórtalo.</p>
         <button type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-app dark:border-border-subtle dark:bg-surface dark:text-slate-200" @click="showReport = true">Reportar reactivo</button>
       </div>
       <!-- Mobile tabs -->
-      <div class="mb-3 flex gap-2 lg:hidden">
+      <div class="mb-2 flex gap-2 lg:hidden">
         <button type="button" class="mobile-tab" :class="mobileTab === 'pregunta' ? 'mobile-tab-active' : ''" @click="mobileTab = 'pregunta'">Pregunta</button>
         <button type="button" class="mobile-tab" :class="mobileTab === 'opciones' ? 'mobile-tab-active' : ''" @click="mobileTab = 'opciones'">Opciones</button>
       </div>
@@ -332,7 +336,7 @@ function goTo(index: number) {
 <style scoped>
 @reference "../style.css";
 .mobile-tab {
-  @apply flex-1 rounded-lg border border-border-subtle bg-white px-4 py-2.5 text-sm font-medium text-slate-700 dark:border-border-subtle dark:bg-surface dark:text-slate-200;
+  @apply flex-1 rounded-lg border border-border-subtle bg-white px-4 py-1.5 text-sm font-medium text-slate-700 dark:border-border-subtle dark:bg-surface dark:text-slate-200;
 }
 .mobile-tab-active {
   @apply border-brand-600 bg-brand-50 text-brand-800 dark:border-brand-500 dark:bg-brand-950/30 dark:text-brand-300 light:border-brand-antique;
