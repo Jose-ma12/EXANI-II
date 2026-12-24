@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { askConfirm } from '../utils/dialog'
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { examService } from '../services/examService'
@@ -6,7 +7,7 @@ import { useExamStore } from '../stores/examStore'
 import { useToastStore } from '../stores/toastStore'
 import { useCatalogStore } from '../stores/catalogStore'
 import type { HistoryAttempt, HistoryMetrics } from '../types/api'
-import { confirmReplaceActive } from '../utils/confirmReplace'
+import { askReplaceActive } from '../utils/confirmReplace'
 
 const router = useRouter()
 const exam = useExamStore()
@@ -96,8 +97,8 @@ function viewResult(id: string) {
     else toast.error('Este intento no tiene resultados.')
   })
 }
-function retryWrong(id: string) {
-  if (!confirmReplaceActive(exam.hasActiveAttempt)) return
+async function retryWrong(id: string) {
+  if (!(await askReplaceActive(exam.hasActiveAttempt))) return
   return withBusy(id, async () => {
     const res = await exam.loadReview(id)
     if (!res?.report) { toast.error('No se pudo cargar el intento.'); return }
@@ -122,7 +123,7 @@ function indexLabel(a: HistoryAttempt) {
 
 /** Discards an attempt in progress or paused, here and on this device if it is the local one. */
 async function discard(a: HistoryAttempt) {
-  if (!confirm('¿Descartar este intento? Se borrará y no podrás retomarlo.')) return
+  if (!(await askConfirm('¿Descartar este intento? Se borrará y no podrás retomarlo.'))) return
   await withBusy(a.id, async () => {
     await examService.discardAttempt(a.id)
     attempts.value = attempts.value.filter((x) => x.id !== a.id)
@@ -139,7 +140,7 @@ const recommended = computed(() => (metrics.value?.accuracyBySubarea ?? [])
 const startingKey = ref('')
 async function practiceSubarea(row: { areaSlug: string; subareaSlug?: string }) {
   if (!row.subareaSlug || startingKey.value) return
-  if (!confirmReplaceActive(exam.hasActiveAttempt)) return
+  if (!(await askReplaceActive(exam.hasActiveAttempt))) return
   startingKey.value = `${row.areaSlug}/${row.subareaSlug}`
   try {
     exam.updateSetupDraft({ mode: 'practica', moduleIds: [row.areaSlug], subareaSlugs: [startingKey.value], questionLimit: null })

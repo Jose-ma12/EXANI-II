@@ -129,8 +129,8 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
 <style scoped>
 @reference "../../style.css";
 /* Discreet text links: they must not compete with the solid action button */
-.nav-link { @apply border-b-2 border-transparent py-1 text-sm font-medium text-text-secondary transition hover:text-text-primary dark:text-slate-300 dark:hover:text-on-primary light:text-text-primary light:hover:text-brand-old; }
-.nav-link-active { @apply border-brand-600 text-text-primary dark:border-brand-400 dark:text-on-primary light:border-brand-antique light:text-brand-bronze; }
+.nav-link { @apply border-b-2 border-transparent py-1 text-sm font-medium text-text-secondary transition hover:text-text-primary dark:text-slate-300 dark:hover:text-text-primary light:text-text-primary light:hover:text-brand-old; }
+.nav-link-active { @apply border-brand-600 text-text-primary dark:border-brand-400 dark:text-brand-bright light:border-brand-antique light:text-brand-bronze; }
 .icon-btn { @apply inline-flex items-center justify-center rounded-lg border border-border-subtle bg-white p-2 text-text-secondary hover:bg-slate-50 dark:border-border-subtle dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 light:text-text-primary light:hover:bg-brand-ivory; }
 .avatar { @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-700 text-xs font-bold text-on-primary dark:bg-brand-600 light:bg-brand-navy light:text-brand-bright; }
 .menu-item { @apply flex items-center gap-2.5 px-4 py-2 text-sm text-text-secondary hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800 light:hover:bg-brand-ivory; }

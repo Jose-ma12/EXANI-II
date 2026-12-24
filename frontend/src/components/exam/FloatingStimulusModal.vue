@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { optionLetter } from '../../utils/optionLetter'
 import { X } from '@lucide/vue'
 import MathText from '../common/MathText.vue'
 import type { AnswerOptionId, AttemptQuestion } from '../../types/exam'
@@ -58,7 +59,7 @@ const emit = defineEmits<{
           >
             <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-sm font-bold"
               :class="selected === opt.id ? 'bg-brand-700 text-on-primary dark:bg-brand-600' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'">
-              {{ opt.id }}
+              {{ optionLetter(question, opt.id) }}
             </span>
             <MathText :text="opt.text" class="pt-0.5 text-[16px] text-slate-800 dark:text-slate-100" />
           </button>

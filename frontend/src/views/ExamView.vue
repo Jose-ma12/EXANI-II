@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { dialogState, showNotice } from '../utils/dialog'
+import { useAuthStore } from '../stores/authStore'
+const auth = useAuthStore()
+import { optionIdForKey } from '../utils/optionLetter'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useExamStore } from '../stores/examStore'
@@ -122,6 +126,7 @@ watch(
 )
 
 function handleKeydown(e: KeyboardEvent) {
+  if (dialogState.open) return
   const target = e.target as HTMLElement | null
   const tag = target?.tagName?.toLowerCase()
   if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) return
@@ -138,7 +143,8 @@ function handleKeydown(e: KeyboardEvent) {
   else if (key === 'r') { e.preventDefault(); if (question.value) store.toggleFlag(question.value.id) }
   else if (['a', 'b', 'c'].includes(key)) {
     e.preventDefault()
-    if (question.value) store.selectAnswer(question.value.id, e.key.toUpperCase() as AnswerOptionId)
+    const id = question.value && optionIdForKey(question.value, key)
+    if (question.value && id) store.selectAnswer(question.value.id, id)
   }
 }
 
@@ -158,7 +164,7 @@ function onInterrupt() {
     if (attempt.value.status === 'paused') store.resumeAttempt()
     else store.pauseAttempt()
   } else {
-    alert('En el modo simulacro el tiempo no se puede pausar. Puedes usar "Terminar" para finalizar el intento.')
+    showNotice('En el modo simulacro el tiempo no se puede pausar. Puedes usar "Terminar" para finalizar el intento.')
   }
 }
 
@@ -195,7 +201,7 @@ function goTo(index: number) {
   <div v-if="attempt && question" class="flex min-h-screen flex-col bg-slate-100 dark:bg-slate-950">
     <ExamToolbar
       :folio="attempt.access.folio"
-      :nombre="attempt.access.nombre || 'Sustentante'"
+      :nombre="attempt.access.nombre || auth.user?.name || 'Sustentante'"
       :mode-label="modeLabel"
       :time-label="timeLabel"
       :show-timer="store.showTimer"

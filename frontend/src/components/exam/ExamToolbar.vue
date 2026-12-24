@@ -64,7 +64,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
 </script>
 
 <template>
-  <header class="border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
+  <header class="relative z-30 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
     <!-- Compact bar below 768 px -->
     <div class="flex items-center gap-1.5 px-3 py-2 md:hidden">
       <button type="button" class="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2 py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100" :title="showTimer ? 'Ocultar tiempo' : 'Ver tiempo'" :aria-label="showTimer ? `Tiempo ${timeLabel}. Ocultar tiempo` : 'Ver tiempo'" @click="emit('toggle-timer')">

@@ -94,7 +94,7 @@ function backToSetup() {
           <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400">Simulador EXANI-II</p>
           <h1 class="text-lg font-bold text-text-primary dark:text-text-primary">Acceso al examen</h1>
         </div>
-        <button type="button" class="text-sm font-medium text-slate-600 hover:text-text-primary dark:text-slate-300 dark:hover:text-on-primary" @click="backToSetup">
+        <button type="button" class="text-sm font-medium text-slate-600 hover:text-text-primary dark:text-slate-300 dark:hover:text-text-primary" @click="backToSetup">
           Volver a configuración
         </button>
       </div>
@@ -132,7 +132,7 @@ function backToSetup() {
                     :value="access.folio"
                     type="text"
                     autocomplete="username"
-                    class="field pl-10"
+                    class="field pl-10!"
                     placeholder="Ej. EXA-2026-001234"
                     @input="store.updateAccessDraft({ folio: ($event.target as HTMLInputElement).value })"
                   />
@@ -147,7 +147,7 @@ function backToSetup() {
                     :value="access.password"
                     type="password"
                     autocomplete="current-password"
-                    class="field pl-10"
+                    class="field pl-10!"
                     placeholder="Contraseña"
                     @input="store.updateAccessDraft({ password: ($event.target as HTMLInputElement).value })"
                     @keydown="onPasswordKeyEvent"

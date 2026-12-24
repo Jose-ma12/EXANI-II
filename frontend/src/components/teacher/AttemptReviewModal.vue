@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { optionLetter } from '../../utils/optionLetter'
 import { computed, ref } from 'vue'
 import { X } from '@lucide/vue'
 import MathText from '../common/MathText.vue'
@@ -57,7 +58,7 @@ const evaluablePercent = computed(() => props.report?.totalEvaluable ? (props.re
           <ul class="mt-3 space-y-1.5 text-sm">
             <li v-for="o in q.question.options" :key="o.id" class="flex gap-2 rounded-lg px-2 py-1"
               :class="o.id === q.correctOption ? 'bg-emerald-50 dark:bg-emerald-950/30' : o.id === q.selected ? 'bg-amber-50 dark:bg-amber-950/30' : ''">
-              <span class="font-semibold">{{ o.id }})</span>
+              <span class="font-semibold">{{ optionLetter(q.question, o.id) }})</span>
               <MathText :text="o.text" class="min-w-0 flex-1" />
               <span v-if="o.id === q.correctOption" class="shrink-0 text-xs font-semibold text-emerald-700 dark:text-emerald-300">Correcta</span>
               <span v-else-if="o.id === q.selected" class="shrink-0 text-xs font-semibold text-amber-700 dark:text-amber-300">Elegida</span>

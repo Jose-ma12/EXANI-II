@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { askConfirm } from '../utils/dialog'
 import { computed, onMounted, ref, watch } from 'vue'
 import { ChevronDown, Copy, Download, FileSpreadsheet, FileText, Plus, Printer, RefreshCw } from '@lucide/vue'
 import { examService } from '../services/examService'
@@ -102,7 +103,7 @@ function printReport() {
 }
 
 async function regenerate() {
-  if (!selected.value || !confirm('El código actual dejará de funcionar. ¿Generar uno nuevo?')) return
+  if (!selected.value || !(await askConfirm('El código actual dejará de funcionar. ¿Generar uno nuevo?'))) return
   try {
     const { classroom } = await teacherService.updateClassroom(selected.value.id, { regenerateCode: true })
     Object.assign(selected.value, classroom)
@@ -113,7 +114,7 @@ async function regenerate() {
 async function toggleArchived() {
   if (!selected.value) return
   const next = !selected.value.isActive
-  if (!next && !confirm('Al archivar el grupo nadie más podrá unirse. Los datos se conservan. ¿Continuar?')) return
+  if (!next && !(await askConfirm('Al archivar el grupo nadie más podrá unirse. Los datos se conservan. ¿Continuar?'))) return
   try {
     const { classroom } = await teacherService.updateClassroom(selected.value.id, { isActive: next })
     Object.assign(selected.value, classroom)
@@ -124,7 +125,7 @@ async function toggleArchived() {
 async function deleteClassroom() {
   if (!selected.value || selected.value.isActive) return
   const name = selected.value.name
-  if (!confirm(`¿Eliminar definitivamente el grupo «${name}»?\n\nSe borrarán sus membresías, prácticas asignadas, notas y su código de invitación. Las cuentas e intentos de los alumnos se conservan. Esta acción no se puede deshacer.`)) return
+  if (!(await askConfirm(`¿Eliminar definitivamente el grupo «${name}»?\n\nSe borrarán sus membresías, prácticas asignadas, notas y su código de invitación. Las cuentas e intentos de los alumnos se conservan. Esta acción no se puede deshacer.`))) return
   try {
     await teacherService.deleteClassroom(selected.value.id)
     toast.success(`Grupo «${name}» eliminado.`)
@@ -133,7 +134,7 @@ async function deleteClassroom() {
 }
 
 async function removeStudent(s: StudentRow) {
-  if (!selected.value || !confirm(`¿Retirar a ${s.name} del grupo? Su cuenta y sus intentos se conservan.`)) return
+  if (!selected.value || !(await askConfirm(`¿Retirar a ${s.name} del grupo? Su cuenta y sus intentos se conservan.`))) return
   try {
     await teacherService.removeStudent(selected.value.id, s.id)
     toast.success('Alumno retirado del grupo.')
@@ -199,7 +200,7 @@ async function removeStudent(s: StudentRow) {
       <nav class="mb-5 flex gap-1 overflow-x-auto border-b border-slate-200 dark:border-border-subtle" aria-label="Secciones del grupo">
         <button v-for="t in ([['summary','Resumen'],['students','Alumnos'],['assignments','Prácticas asignadas']] as const)" :key="t[0]" type="button"
           class="-mb-px whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium transition"
-          :class="tab === t[0] ? 'border-brand-600 text-text-primary dark:border-brand-400 dark:text-on-primary' : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-text-secondary dark:hover:text-slate-200'"
+          :class="tab === t[0] ? 'border-brand-600 text-text-primary dark:border-brand-400 dark:text-brand-bright' : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-text-secondary dark:hover:text-slate-200'"
           @click="tab = t[0]">{{ t[1] }}<span v-if="t[0] === 'students' && overview" class="ml-1.5 text-xs text-slate-400">{{ overview.students.length }}</span></button>
       </nav>
 

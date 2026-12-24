@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { askConfirm } from '../utils/dialog'
+const STATUS_LABELS: Record<string, string> = { active: 'Activo', draft: 'Borrador', pilot: 'Piloto', archived: 'Archivado', open: 'Abierto', resolved: 'Resuelto', dismissed: 'Descartado' }
 import { onMounted, ref, computed } from 'vue'
 import { adminService } from '../services/adminService'
 import { useAuthStore } from '../stores/authStore'
@@ -101,7 +103,7 @@ async function saveQuestion() {
   finally { saving.value = false }
 }
 async function archiveQuestion(slug: string) {
-  if (!confirm(`¿Archivar ${slug}?`)) return
+  if (!(await askConfirm(`¿Archivar ${slug}?`))) return
   try { await adminService.archiveQuestion(slug); toast.success('Pregunta archivada.'); await loadQuestions() } catch(e:any){ toast.error(e?.message||'Error') }
 }
 async function onUpload(ev: Event) {
@@ -125,7 +127,7 @@ async function savePassage() {
     toast.success('Lectura guardada.'); passageOpen.value=false; await loadPassages()
   } catch(e:any){ toast.error(e?.message||'No se pudo guardar.') }
 }
-async function deletePassage(slug:string){ if(!confirm(`¿Eliminar lectura ${slug}?`)) return; try{ await adminService.deletePassage(slug); toast.success('Lectura eliminada.'); await loadPassages() } catch(e:any){ toast.error(e?.message||'No se pudo eliminar.') } }
+async function deletePassage(slug:string){ if(!(await askConfirm(`¿Eliminar lectura ${slug}?`))) return; try{ await adminService.deletePassage(slug); toast.success('Lectura eliminada.'); await loadPassages() } catch(e:any){ toast.error(e?.message||'No se pudo eliminar.') } }
 
 async function runImport() {
   try {
@@ -146,7 +148,7 @@ async function toggleUser(u:any) {
   catch(e:any){ toast.error(e?.message||'No se pudo actualizar.') }
 }
 async function resetPassword(u:any) {
-  if (!confirm(`¿Restablecer la contraseña de ${u.name} (${u.email})?\n\nSe cerrarán todas sus sesiones y deberá cambiarla al entrar. La contraseña temporal caduca en 24 horas y solo se mostrará una vez.`)) return
+  if (!(await askConfirm(`¿Restablecer la contraseña de ${u.name} (${u.email})?\n\nSe cerrarán todas sus sesiones y deberá cambiarla al entrar. La contraseña temporal caduca en 24 horas y solo se mostrará una vez.`))) return
   resettingId.value = u.id
   try {
     const res = await adminService.resetUserPassword(u.id)
@@ -209,7 +211,7 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
         <div class="mb-4 flex flex-wrap items-center gap-2">
           <input v-model="qSearch" placeholder="Buscar por slug/prompt/tema" class="field max-w-xs" @keyup.enter="qPage=1; refresh()" />
           <select v-model="qArea" class="field max-w-[220px]"><option value="">Todas las áreas</option><option v-for="a in areaOptions" :key="a.slug" :value="a.slug">{{ a.name }}</option></select>
-          <select v-model="qStatus" class="field max-w-[180px]"><option value="">Todos los estados</option><option value="active">active</option><option value="draft">draft</option><option value="pilot">pilot</option><option value="archived">archived</option></select>
+          <select v-model="qStatus" class="field max-w-[180px]"><option value="">Todos los estados</option><option value="active">Activo</option><option value="draft">Borrador</option><option value="pilot">Piloto</option><option value="archived">Archivado</option></select>
           <button class="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-border-subtle" @click="qPage=1; refresh()">Filtrar</button>
           <button class="ml-auto rounded-lg bg-brand-700 px-3 py-2 text-sm font-semibold text-on-primary hover:bg-brand-800" @click="openNewQuestion">Nuevo reactivo</button>
         </div>
@@ -220,7 +222,7 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
               <tr v-for="q in questions" :key="q.slug" class="border-b border-slate-100 align-top dark:border-border-subtle">
                 <td class="py-2 pr-3 font-mono text-xs">{{ q.slug }}</td>
                 <td class="py-2 pr-3">{{ q.areaName }}</td>
-                <td class="py-2 pr-3">{{ q.status }}</td>
+                <td class="py-2 pr-3">{{ STATUS_LABELS[q.status] ?? q.status }}</td>
                 <td class="py-2 pr-3 max-w-md truncate">{{ q.prompt }}</td>
                 <td class="py-2 whitespace-nowrap"><button class="mr-2 text-brand-700 dark:text-brand-400 hover:underline" @click="editQuestion(q.slug)">Editar</button><button class="text-rose-700 dark:text-rose-400 hover:underline" @click="archiveQuestion(q.slug)">Archivar</button></td>
               </tr>
@@ -295,14 +297,14 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
 
       <div v-else-if="tab==='reports'">
         <div class="mb-3 flex items-center gap-2">
-          <select v-model="reportStatus" class="field max-w-[200px]"><option value="">Todos</option><option value="open">open</option><option value="resolved">resolved</option><option value="dismissed">dismissed</option></select>
+          <select v-model="reportStatus" class="field max-w-[200px]"><option value="">Todos</option><option value="open">Abierto</option><option value="resolved">Resuelto</option><option value="dismissed">Descartado</option></select>
           <button class="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-border-subtle" @click="refresh()">Filtrar</button>
         </div>
         <div class="space-y-3">
           <div v-for="r in reports" :key="r.id" class="rounded-xl border border-border-subtle p-4 dark:border-border-subtle">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p class="font-medium">{{ r.questionSlug }} <span class="ml-2 rounded bg-slate-100 px-2 py-0.5 text-xs dark:bg-slate-800">{{ r.status }}</span></p>
+                <p class="font-medium">{{ r.questionSlug }} <span class="ml-2 rounded bg-slate-100 px-2 py-0.5 text-xs dark:bg-slate-800">{{ STATUS_LABELS[r.status] ?? r.status }}</span></p>
                 <p class="text-xs text-slate-500">{{ r.reason }} · {{ r.reporterEmail || 'anónimo' }} · {{ new Date(r.createdAt.includes('T') ? r.createdAt : r.createdAt.replace(' ', 'T') + 'Z').toLocaleString('es-MX') }}</p>
                 <p v-if="r.notes" class="mt-2 text-sm text-slate-700 dark:text-slate-300">{{ r.notes }}</p>
               </div>
@@ -323,7 +325,7 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
           <form class="mb-3 flex flex-wrap items-center gap-2" @submit.prevent="searchUsers">
             <input v-model="userSearch" type="search" placeholder="Buscar por nombre o correo" aria-label="Buscar usuarios" class="field max-w-xs" />
             <button type="submit" class="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-border-subtle">Buscar</button>
-            <p class="text-xs text-slate-500">Asigna «teacher» para dar acceso al Panel docente.</p>
+            <p class="text-xs text-slate-500">Asigna «Docente» para dar acceso al Panel docente.</p>
           </form>
           <div v-if="tempPassword" role="alert" class="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
             <p class="font-semibold">Contraseña temporal de {{ tempPassword.name }} ({{ tempPassword.email }})</p>
@@ -341,7 +343,7 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
                 <td class="py-2 pr-3">{{ u.name }}</td><td class="py-2 pr-3">{{ u.email }}</td>
                 <td class="py-2 pr-3">
                   <select :value="u.role" class="rounded border border-slate-300 bg-white px-2 py-1 text-xs dark:border-border-subtle dark:bg-surface" @change="changeRole(u, ($event.target as HTMLSelectElement).value)">
-                    <option value="student">student</option><option value="teacher">teacher</option><option value="editor">editor</option><option value="admin">admin</option>
+                    <option value="student">Estudiante</option><option value="teacher">Docente</option><option value="editor">Editor</option><option value="admin">Administrador</option>
                   </select>
                 </td>
                 <td class="py-2 pr-3">{{ u.isActive ? 'Sí' : 'No' }}<span v-if="u.credentialChangeRequired" class="ml-2 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">Debe cambiar contraseña</span></td>

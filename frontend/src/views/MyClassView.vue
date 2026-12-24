@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import { askConfirm } from '../utils/dialog'
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { classService, type MyAssignment, type MyClassroom, type MyFeedback } from '../services/classService'
 import { useExamStore } from '../stores/examStore'
 import { useToastStore } from '../stores/toastStore'
 import { fmtDate, fmtPercent, MODE_LABELS } from '../utils/format'
-import { confirmReplaceActive } from '../utils/confirmReplace'
+import { askReplaceActive } from '../utils/confirmReplace'
 
 const router = useRouter()
 const exam = useExamStore()
@@ -44,13 +45,13 @@ async function join() {
 }
 
 async function leave(c: MyClassroom) {
-  if (!confirm(`¿Salir de «${c.name}»? Tu historial de intentos se conserva.`)) return
+  if (!(await askConfirm(`¿Salir de «${c.name}»? Tu historial de intentos se conserva.`))) return
   try { await classService.leave(c.id); toast.success('Saliste del grupo.'); await load() }
   catch (e: any) { toast.error(e?.message || 'No se pudo salir del grupo.') }
 }
 
 async function start(a: MyAssignment) {
-  if (!confirmReplaceActive(exam.hasActiveAttempt)) return
+  if (!(await askReplaceActive(exam.hasActiveAttempt))) return
   starting.value = a.id
   try {
     await exam.startAssignment(a.config, a.id)
