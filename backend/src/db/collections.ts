@@ -13,6 +13,7 @@ import { db } from './firebase.js'
  *   passages/{id}            shared reading; id = slug at creation (stable if the slug is renamed)
  *   questions/{id}           question with its 3 options embedded; id = slug at creation
  *   attempts/{uuid}          exam attempt with its questions/answers embedded in `items`
+ *   attempt_snapshots/{uuid} what the student saw in a closed attempt (see services/attemptSnapshot.ts)
  *   question_reports/{id}    numeric id (string), from counters/question_reports
  *   user_stats/{userId}      history metrics, updated when an attempt is finalized (see services/userStats.ts)
  *
@@ -32,6 +33,7 @@ export const COL = {
   passages: 'passages',
   questions: 'questions',
   attempts: 'attempts',
+  attemptSnapshots: 'attempt_snapshots',
   reports: 'question_reports',
   userStats: 'user_stats',
   classrooms: 'classrooms',

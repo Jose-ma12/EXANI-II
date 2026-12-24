@@ -133,7 +133,8 @@ describe('frozen results', () => {
 
   it('still scores older attempts without frozen fields against the current bank', async () => {
     const { agent, id, q1 } = await finishedAttempt()
-    // Simulate an attempt finalized before this change: no frozen fields, no summary
+    // Simulate an attempt finalized before this change: no frozen fields, no summary, no snapshot
+    await db.collection('attempt_snapshots').doc(id).delete()
     const items = ((await attemptRef(id).get()).get('items') as AttemptItem[])
       .map(({ correct_option: _c, is_correct: _i, ...rest }) => rest)
     await attemptRef(id).update({ items, summary: null })

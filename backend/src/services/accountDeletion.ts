@@ -40,9 +40,12 @@ const refsWhere = async (name: (typeof COL)[keyof typeof COL], field: string, va
 export async function deleteAccountData(user: UserDoc) {
   const userId = user.id
 
-  // 1. Exam attempts and the teachers' notes about this student
+  // 1. Exam attempts (with their snapshots) and the teachers' notes about this student
   const attempts = await refsWhere(COL.attempts, 'user_id', userId)
-  await commitInBatches(attempts.map((ref) => ({ type: 'delete' as const, ref })))
+  await commitInBatches(attempts.flatMap((ref) => [
+    { type: 'delete' as const, ref: col(COL.attemptSnapshots).doc(ref.id) },
+    { type: 'delete' as const, ref },
+  ]))
   const notes = await refsWhere(COL.teacherNotes, 'studentId', userId)
   await commitInBatches(notes.map((ref) => ({ type: 'delete' as const, ref })))
 

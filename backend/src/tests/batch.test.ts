@@ -221,7 +221,8 @@ describe('batched autosave', () => {
     const writes = memory.writeCount
     const submit = await agent.post(`/api/attempts/${id}/submit`).send({ answers })
     expect(submit.status).toBe(200)
-    expect(memory.writeCount - writes).toBe(1)
+    // The attempt and its snapshot (attempt_snapshots), in the same transaction
+    expect(memory.writeCount - writes).toBe(2)
     expect(submit.body.report.totalCorrect).toBe(questions.length)
 
     const stored = (await attemptRef(id).get()).data()!

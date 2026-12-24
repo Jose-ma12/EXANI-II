@@ -16,6 +16,7 @@ import {
   buildClassroomReport, buildStudentReport, classroomCsv, classroomXlsx, studentCsv, studentXlsx,
 } from '../services/teacherReports.js'
 import { scoreAttempt } from '../services/scoring.js'
+import { getAttemptSnapshot } from '../services/attemptSnapshot.js'
 import { getUsersBasic } from '../services/users.js'
 
 export const teacherRoutes = Router()
@@ -165,7 +166,7 @@ teacherRoutes.get('/teacher/classrooms/:id/students/:studentId/attempts/:attempt
       id: attempt.id, mode: attempt.mode, status: attempt.status, startedAt: attempt.started_at, submittedAt: attempt.submitted_at,
       selectedModuleSlugs: attempt.selected_module_slugs, includeEnglish: attempt.include_english, estimatedIndex: attempt.estimated_index,
     },
-    report: scoreAttempt(attempt, await getBank()),
+    report: scoreAttempt(attempt, await getBank(), await getAttemptSnapshot(attempt.id)),
   })
 })
 
