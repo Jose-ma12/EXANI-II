@@ -166,3 +166,68 @@ Tomadas con cuentas de prueba del Firestore en memoria (sin datos reales), en `d
   (`backend/src/db/catalog.ts`).
 - **Fase 10.2** (ampliar el banco a unas 1 700 activas): en la rama `feature/banco-ampliado`, con su propio PR.
 - Observación: al iniciar sesión, la notificación tapa unos segundos la barra móvil de Inicio.
+
+## Fase 10.2 — Ampliación del banco (rama `feature/banco-ampliado`, sin merge)
+
+Meta: activas ≥ 3 × el cupo de cada subárea (1728 en total). Se empezó por lectora, redacción y matemáticas,
+como pide el plan, en lotes de 30 como máximo con validación y commit por lote. Avance: **145 preguntas nuevas y
+31 lecturas o textos**; el banco pasa de 786 a 931 activas. Faltan **797**.
+
+| Lote | Preguntas nuevas | Lecturas o textos |
+| --- | --- | --- |
+| 1 | cl-058 a cl-087 | cl-p18 a cl-p27 |
+| 2 | cl-088 a cl-090, ri-061 a ri-087 | cl-p28, ri-p11 a ri-p19 |
+| 3 | ri-088 a ri-117 | ri-p20 a ri-p29 |
+| 4 | ri-118 a ri-120, pm-057 a pm-083 | ri-p30 |
+| 5 | pm-084 a pm-090, in-043 a in-060 | — |
+
+Cumplen la meta: lectora/ambito-estudio, lectora/ambito-literario, lectora/ambito-participacion-social, redaccion/estudio, redaccion/participacion-social, matematica/comprension-matematica, matematica/matematizacion, ingles/redaccion-indirecta.
+
+En todos los lotes: cálculos y distractores verificados ejecutándolos, fórmulas renderizadas con KaTeX sin errores,
+explicaciones que concuerdan con la clave y no citan letras, correcta más larga en 19 de 145 y posiciones de la
+correcta repartidas. Datos de encuestas, lugares y personas, ficticios.
+
+### Lo que falta por subárea
+
+| Subárea | Cupo | Activas | Meta (3×) | Faltan |
+| --- | --- | --- | --- | --- |
+| ingles/comprension-lectora | 15 | 15 | 45 | 30 |
+| administracion/fundamentos | 10 | 12 | 30 | 18 |
+| administracion/proceso-administrativo | 14 | 14 | 42 | 28 |
+| aritmetica/principios-numeros-reales | 14 | 16 | 42 | 26 |
+| aritmetica/problemas-numeros-racionales | 10 | 12 | 30 | 18 |
+| biologia/la-celula | 12 | 18 | 36 | 18 |
+| biologia/biodiversidad | 12 | 18 | 36 | 18 |
+| calculo/calculo-diferencial | 12 | 12 | 36 | 24 |
+| calculo/calculo-integral | 12 | 12 | 36 | 24 |
+| salud/proceso-salud-enfermedad | 11 | 13 | 33 | 20 |
+| salud/morfofisiologia | 13 | 15 | 39 | 24 |
+| derecho/nociones-derecho | 10 | 10 | 30 | 20 |
+| derecho/ramas-derecho | 14 | 14 | 42 | 28 |
+| economia/principios-economia | 10 | 12 | 30 | 18 |
+| economia/micro-macro | 14 | 18 | 42 | 24 |
+| filosofia/fundamentos | 10 | 18 | 30 | 12 |
+| filosofia/quehacer-filosofico | 14 | 20 | 42 | 22 |
+| fisica/mecanica | 10 | 18 | 30 | 12 |
+| fisica/optica-ondas-electromagnetismo | 14 | 14 | 42 | 28 |
+| historia/historia-mexico | 14 | 14 | 42 | 28 |
+| historia/historia-universal | 10 | 10 | 30 | 20 |
+| literatura/ubicacion-espacio-temporal | 10 | 10 | 30 | 20 |
+| literatura/generos-literarios | 14 | 14 | 42 | 28 |
+| mate-financieras/elementos-financieros-basicos | 14 | 16 | 42 | 26 |
+| mate-financieras/interes-simple | 10 | 17 | 30 | 13 |
+| premedicina/salud-publica | 10 | 14 | 30 | 16 |
+| premedicina/anatomia-fisiologia | 18 | 26 | 54 | 28 |
+| premedicina/biologia-celular-microbiologia | 10 | 11 | 30 | 19 |
+| premedicina/bioquimica-biologia-molecular | 10 | 15 | 30 | 15 |
+| prob-estadistica/estadistica | 12 | 18 | 36 | 18 |
+| prob-estadistica/probabilidad | 12 | 14 | 36 | 22 |
+| psicologia/bases-biopsicosociales | 14 | 19 | 42 | 23 |
+| psicologia/aportaciones-psicologia | 10 | 15 | 30 | 15 |
+| quimica/fundamentos-generales | 14 | 18 | 42 | 24 |
+| quimica/quimica-organica | 10 | 22 | 30 | 8 |
+| ciencias-experimentales/quimica | 8 | 12 | 24 | 12 |
+| ciencias-experimentales/fisica | 8 | 14 | 24 | 10 |
+| ciencias-experimentales/biologia | 8 | 14 | 24 | 10 |
+| ciencias-sociales/construccion-conocimiento | 12 | 24 | 36 | 12 |
+| ciencias-sociales/fenomenos-sociales | 12 | 18 | 36 | 18 |
