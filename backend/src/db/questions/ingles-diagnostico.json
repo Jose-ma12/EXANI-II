@@ -20,6 +20,26 @@
       "slug": "in-p04",
       "title": "City Science Museum — Visitor information",
       "text": "<table><thead><tr><th>Day</th><th>Opening hours</th><th>Notes</th></tr></thead><tbody><tr><td>Monday</td><td>Closed</td><td>—</td></tr><tr><td>Tuesday to Friday</td><td>10:00 – 18:00</td><td>Free entry for students on Wednesdays (show your student card)</td></tr><tr><td>Saturday and Sunday</td><td>9:00 – 20:00</td><td>Planetarium shows every two hours from 10:00</td></tr></tbody></table>\nTickets: adults 120 pesos; students and seniors 60 pesos; children under 6 free.\nPlease note: the last entry is one hour before closing time. Large bags must be left in the lockers next to the entrance."
+    },
+    {
+      "slug": "in-p05",
+      "title": "Draft of a short report",
+      "text": "(1) This report presents the results of the recycling program that started at our school in February. (2) During the first three months, students collected 420 kg of paper and 95 kg of plastic. (3) However, many bins were contaminated with food, so part of the material could not be recycled. (4) We recommend placing clear signs above each bin and training one student volunteer per classroom."
+    },
+    {
+      "slug": "in-p06",
+      "title": "Draft of an opinion essay",
+      "text": "(1) Some people believe that homework should be banned. (2) In my opinion, homework is useful when it is short and meaningful. (3) For example, reading a chapter at home lets students use class time for discussion. (4) On the other hand, too much homework can cause stress and leave no time for sports or family. (5) To sum up, schools should limit homework, not eliminate it."
+    },
+    {
+      "slug": "in-p07",
+      "title": "Draft of a short story",
+      "text": "(1) The storm had knocked out the electricity, so the whole street was dark. (2) Lena lit a candle and opened her grandfather's old notebook. (3) Inside, she found a map of the town with a small red X drawn next to the river. (4) Suddenly, someone knocked at the door. (5) She held her breath and..."
+    },
+    {
+      "slug": "in-p08",
+      "title": "Draft of an email to a teacher",
+      "text": "(1) Dear Ms. Rivera,\n(2) I am writing to ask for an extension for the history project. (3) Last week I was sick, and my doctor told me to stay at home for four days. (4) I have already finished the research, but I still need to write the final part of it. (5) Could I hand it in next Monday? (6) Thank you for your understanding.\n(7) Best regards,\nDaniel"
     }
   ],
   "questions": [
@@ -232,6 +252,90 @@
         { "label": "A", "text": "is going to", "isCorrect": true, "explanation": "Correct. \"Be going to\" is used for predictions based on present evidence (the dark clouds)." },
         { "label": "B", "text": "rains", "isCorrect": false, "explanation": "Incorrect. The present simple does not express this kind of prediction." },
         { "label": "C", "text": "is raining to", "isCorrect": false, "explanation": "Incorrect. This structure does not exist in English." }
+      ] },
+    { "slug": "in-031", "subareaSlug": "redaccion-indirecta", "topic": "Writing reports: titles", "passageSlug": "in-p05", "difficulty": "easy",
+      "prompt": "Which title is the most appropriate for this report?",
+      "options": [
+        { "label": "A", "text": "My Favorite Day at School During This Year", "isCorrect": false, "explanation": "Incorrect. This title fits a personal narrative, not a report that presents results and recommendations." },
+        { "label": "B", "text": "Recycling Program: Results and Next Steps", "isCorrect": true, "explanation": "Correct. A report title should be clear and formal and tell the reader what the document is about: the program's results and recommendations." },
+        { "label": "C", "text": "How to Make Recycled Paper at Home", "isCorrect": false, "explanation": "Incorrect. This title announces instructions; the text does not explain how to make paper." }
+      ] },
+    { "slug": "in-032", "subareaSlug": "redaccion-indirecta", "topic": "Cohesion: linking words", "passageSlug": "in-p05", "difficulty": "easy",
+      "prompt": "In sentence (3), what is the function of \"However\"?",
+      "options": [
+        { "label": "A", "text": "It adds another example of the material collected", "isCorrect": false, "explanation": "Incorrect. To add an example, the writer would use \"for example\" or \"also\"." },
+        { "label": "B", "text": "It shows the month when the recycling program first started", "isCorrect": false, "explanation": "Incorrect. \"However\" is not a time expression; the start date is in sentence (1)." },
+        { "label": "C", "text": "It introduces a problem that contrasts with the results", "isCorrect": true, "explanation": "Correct. \"However\" marks a contrast: after the good results in sentence (2), it introduces a problem (contaminated bins)." }
+      ] },
+    { "slug": "in-033", "subareaSlug": "redaccion-indirecta", "topic": "Writing reports: vocabulary", "passageSlug": "in-p05", "difficulty": "easy",
+      "prompt": "Which word could replace \"recommend\" in sentence (4) without changing the meaning?",
+      "options": [
+        { "label": "A", "text": "suggest", "isCorrect": true, "explanation": "Correct. \"Suggest\" also introduces an idea or action that the writer thinks is a good option: \"We suggest placing clear signs…\"." },
+        { "label": "B", "text": "regret", "isCorrect": false, "explanation": "Incorrect. \"Regret\" means to feel sorry about something, which changes the meaning completely." },
+        { "label": "C", "text": "remember", "isCorrect": false, "explanation": "Incorrect. \"Remember\" refers to keeping something in mind, not to proposing an action." }
+      ] },
+    { "slug": "in-034", "subareaSlug": "redaccion-indirecta", "topic": "Essays: thesis statement", "passageSlug": "in-p06", "difficulty": "medium",
+      "prompt": "What is the function of sentence (2) in the essay?",
+      "options": [
+        { "label": "A", "text": "It gives a statistic that supports the argument", "isCorrect": false, "explanation": "Incorrect. Sentence (2) does not include any numbers or data." },
+        { "label": "B", "text": "It states the writer's main opinion, or thesis", "isCorrect": true, "explanation": "Correct. \"In my opinion, homework is useful when it is short and meaningful\" is the central idea that the rest of the essay develops." },
+        { "label": "C", "text": "It tells a personal story from the writer's past", "isCorrect": false, "explanation": "Incorrect. The sentence expresses an opinion; it does not narrate any personal experience." }
+      ] },
+    { "slug": "in-035", "subareaSlug": "redaccion-indirecta", "topic": "Cohesion: linking words", "passageSlug": "in-p06", "difficulty": "easy",
+      "prompt": "Which expression introduces the conclusion of the essay?",
+      "options": [
+        { "label": "A", "text": "On the other hand", "isCorrect": false, "explanation": "Incorrect. \"On the other hand\" introduces a contrasting point in sentence (4), not the conclusion." },
+        { "label": "B", "text": "For example", "isCorrect": false, "explanation": "Incorrect. \"For example\" introduces a specific case that supports an idea, in sentence (3)." },
+        { "label": "C", "text": "To sum up", "isCorrect": true, "explanation": "Correct. \"To sum up\" signals that the writer is closing the essay with a final position." }
+      ] },
+    { "slug": "in-036", "subareaSlug": "redaccion-indirecta", "topic": "Essays: supporting evidence", "passageSlug": "in-p06", "difficulty": "medium",
+      "prompt": "Which sentence would best support the idea in sentence (4)?",
+      "options": [
+        { "label": "A", "text": "A school survey found that 60 % of students sleep less on days with a lot of homework.", "isCorrect": true, "explanation": "Correct. It gives evidence that too much homework affects students, which supports the idea of stress and lack of time." },
+        { "label": "B", "text": "Homework has existed in schools for more than one hundred years in many different countries.", "isCorrect": false, "explanation": "Incorrect. This is a historical fact that does not show any negative effect of too much homework." },
+        { "label": "C", "text": "My cousin never does his homework because he is lazy and he does not like school.", "isCorrect": false, "explanation": "Incorrect. It is a personal anecdote that judges a person; it does not support the claim about stress." }
+      ] },
+    { "slug": "in-037", "subareaSlug": "redaccion-indirecta", "topic": "Creative writing: past perfect", "passageSlug": "in-p07", "difficulty": "medium",
+      "prompt": "Why does sentence (1) use the past perfect \"had knocked out\"?",
+      "options": [
+        { "label": "A", "text": "Because the action is happening at this very moment", "isCorrect": false, "explanation": "Incorrect. An action in progress now would need the present continuous, and the story is told in the past." },
+        { "label": "B", "text": "Because the storm took place before Lena lit the candle", "isCorrect": true, "explanation": "Correct. The past perfect shows that one past action (the storm cut the electricity) happened before another past action (Lena lit a candle)." },
+        { "label": "C", "text": "Because the writer is describing a plan for the near future", "isCorrect": false, "explanation": "Incorrect. Future plans use forms like \"going to\" or \"will\", not the past perfect." }
+      ] },
+    { "slug": "in-038", "subareaSlug": "redaccion-indirecta", "topic": "Creative writing: suspense", "passageSlug": "in-p07", "difficulty": "medium",
+      "prompt": "What is the effect of ending the story with \"She held her breath and...\"?",
+      "options": [
+        { "label": "A", "text": "It gives the reader the solution to the mystery", "isCorrect": false, "explanation": "Incorrect. The story stops before anything is explained, so the mystery remains open." },
+        { "label": "B", "text": "It explains clearly what the small red X on the map means", "isCorrect": false, "explanation": "Incorrect. The meaning of the red X is never revealed in the text." },
+        { "label": "C", "text": "It creates suspense and lets the reader imagine more", "isCorrect": true, "explanation": "Correct. The open ending, with the ellipsis, keeps the tension and invites the reader to imagine what happens next." }
+      ] },
+    { "slug": "in-039", "subareaSlug": "redaccion-indirecta", "topic": "Creative writing: word choice", "passageSlug": "in-p07", "difficulty": "easy",
+      "prompt": "Which expression could replace \"Suddenly\" in sentence (4) with a similar meaning?",
+      "options": [
+        { "label": "A", "text": "All of a sudden", "isCorrect": true, "explanation": "Correct. \"All of a sudden\" also describes something that happens quickly and unexpectedly." },
+        { "label": "B", "text": "Eventually, after a long time", "isCorrect": false, "explanation": "Incorrect. \"Eventually\" means after a long time, which removes the surprise." },
+        { "label": "C", "text": "Usually", "isCorrect": false, "explanation": "Incorrect. \"Usually\" describes a habit, not a single unexpected event." }
+      ] },
+    { "slug": "in-040", "subareaSlug": "redaccion-indirecta", "topic": "Cohesion: reference", "passageSlug": "in-p08", "difficulty": "medium",
+      "prompt": "In sentence (4), what does \"it\" refer to in \"the final part of it\"?",
+      "options": [
+        { "label": "A", "text": "The doctor's advice", "isCorrect": false, "explanation": "Incorrect. The doctor's advice is mentioned in sentence (3), but it does not have a \"final part\" that Daniel must write." },
+        { "label": "B", "text": "The history project", "isCorrect": true, "explanation": "Correct. Daniel still needs to write the final part of the history project mentioned in sentence (2)." },
+        { "label": "C", "text": "The finished research", "isCorrect": false, "explanation": "Incorrect. Daniel says the research is already finished, so it is not what he still needs to write." }
+      ] },
+    { "slug": "in-041", "subareaSlug": "redaccion-indirecta", "topic": "Register: formal emails", "passageSlug": "in-p08", "difficulty": "easy",
+      "prompt": "Which sentence would be too informal for this email?",
+      "options": [
+        { "label": "A", "text": "I would be grateful if you could accept my request.", "isCorrect": false, "explanation": "Incorrect. This is a polite, formal sentence that fits an email to a teacher." },
+        { "label": "B", "text": "I am sorry for any trouble this may cause you.", "isCorrect": false, "explanation": "Incorrect. This is a polite and appropriate way to apologize in a formal email." },
+        { "label": "C", "text": "Hey, can u give me more time pls? Thx!!", "isCorrect": true, "explanation": "Correct. \"Hey\", \"u\", \"pls\" and \"Thx\" belong to informal text messages, not to a formal request to a teacher." }
+      ] },
+    { "slug": "in-042", "subareaSlug": "redaccion-indirecta", "topic": "Cohesion: linking words", "passageSlug": "in-p08", "difficulty": "easy",
+      "prompt": "In sentence (4), what does \"but\" express?",
+      "options": [
+        { "label": "A", "text": "A contrast between work that is done and work still missing", "isCorrect": true, "explanation": "Correct. \"But\" contrasts the finished research with the part of the project that Daniel still needs to write." },
+        { "label": "B", "text": "The reason why Daniel was sick during the previous week", "isCorrect": false, "explanation": "Incorrect. The reason for his absence is in sentence (3); \"but\" does not express a cause." },
+        { "label": "C", "text": "The result of finishing all of the research for the project", "isCorrect": false, "explanation": "Incorrect. To show a result, the writer would use \"so\" or \"therefore\", not \"but\"." }
       ] }
   ]
 }

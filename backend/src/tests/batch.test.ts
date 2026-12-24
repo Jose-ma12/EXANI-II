@@ -27,7 +27,7 @@ const memory = db as unknown as import('../db/memoryFirestore.js').MemoryFiresto
 const app = createApp()
 const correct = new Map<string, string>()
 const PASSWORD = 'Password123!'
-const USER_COLLECTIONS = ['users', 'user_emails', 'sessions', 'attempts', 'question_reports', 'counters',
+const USER_COLLECTIONS = ['users', 'user_emails', 'sessions', 'attempts', 'question_reports', 'counters', 'user_stats',
   'classrooms', 'classroomCodes', 'classroomMembers', 'assignments', 'teacherNotes']
 
 const attemptRef = (id: string) => db.collection('attempts').doc(id)

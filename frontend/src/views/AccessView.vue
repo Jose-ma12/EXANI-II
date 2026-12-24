@@ -21,7 +21,7 @@ const showInstructionsModal = ref(false)
 const access = computed(() => store.accessDraft)
 const config = computed(() => store.setupDraft)
 const modulesLabel = computed(() => {
-  const names = config.value.moduleIds.map((id) => catalog.moduleById(id)?.name ?? id).filter(Boolean)
+  const names = config.value.moduleIds.map((id) => catalog.areaName(id) ?? id).filter(Boolean)
   return names.length ? names.join(', ') : 'Sin módulos seleccionados'
 })
 const modeLabel = computed(() => (config.value.mode === 'simulacro' ? 'Simulacro completo (270 min)' : 'Práctica por área/módulo'))
@@ -62,9 +62,23 @@ function closeNotice() {
   showInstructionsModal.value = true
 }
 
-function closeInstructions() {
-  showInstructionsModal.value = false
-  router.push('/examen')
+const starting = ref(false)
+const startError = ref('')
+
+// The attempt (and its clock) starts here, not when leaving the setup screen
+async function closeInstructions() {
+  if (starting.value) return
+  starting.value = true
+  startError.value = ''
+  try {
+    await store.startNewAttempt()
+    showInstructionsModal.value = false
+    await router.push('/examen')
+  } catch (e: unknown) {
+    startError.value = e instanceof Error && e.message ? e.message : 'No se pudo iniciar el intento.'
+  } finally {
+    starting.value = false
+  }
 }
 
 function backToSetup() {
@@ -301,8 +315,13 @@ function backToSetup() {
           <div class="rounded-lg bg-app p-3 dark:bg-slate-800/60"><p class="font-medium text-text-primary dark:text-text-primary">Tiempo</p><p class="mt-1">En simulacro el cronómetro corre continuamente. Al llegar a 00:00:00 se cierra automáticamente.</p></div>
         </div>
         <p class="mt-4 text-sm text-slate-600 dark:text-text-secondary">Atajos: <kbd class="kbd">←</kbd> <kbd class="kbd">→</kbd> navegar, <kbd class="kbd">A</kbd><kbd class="kbd">B</kbd><kbd class="kbd">C</kbd> responder, <kbd class="kbd">R</kbd> resaltar.</p>
+        <p v-if="startError" role="alert" class="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/20 dark:text-rose-300">
+          No se pudo iniciar el examen: {{ startError }}
+        </p>
         <div class="mt-6 flex justify-end gap-3">
-          <button type="button" class="rounded-lg bg-brand-700 px-5 py-2.5 text-sm font-semibold text-on-primary hover:bg-brand-800" @click="closeInstructions">Comenzar examen</button>
+          <button type="button" class="rounded-lg bg-brand-700 px-5 py-2.5 text-sm font-semibold text-on-primary hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-60" :disabled="starting" @click="closeInstructions">
+            {{ starting ? 'Preparando…' : startError ? 'Reintentar' : 'Comenzar examen' }}
+          </button>
         </div>
       </div>
     </div>

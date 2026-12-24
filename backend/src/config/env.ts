@@ -22,6 +22,8 @@ const envSchema = z.object({
   FIREBASE_PRIVATE_KEY: optionalString,
   // 'true' uses an in-memory Firestore (automated tests). Never in production.
   FIRESTORE_IN_MEMORY: z.enum(['true', 'false']).optional(),
+  // host:port of the local Firestore emulator (npm run test:emulator). Never in production.
+  FIRESTORE_EMULATOR_HOST: optionalString,
   // Optional: without it, CLI access through the x-admin-key header is disabled
   ADMIN_API_KEY: optionalString,
   SESSION_COOKIE_NAME: z.string().min(1).default('exani_session'),
@@ -36,6 +38,9 @@ const envSchema = z.object({
 }).refine((v) => !(v.NODE_ENV === 'production' && v.FIRESTORE_IN_MEMORY === 'true'), {
   message: 'FIRESTORE_IN_MEMORY=true no está permitido en producción.',
   path: ['FIRESTORE_IN_MEMORY'],
+}).refine((v) => !(v.NODE_ENV === 'production' && v.FIRESTORE_EMULATOR_HOST), {
+  message: 'FIRESTORE_EMULATOR_HOST no está permitido en producción.',
+  path: ['FIRESTORE_EMULATOR_HOST'],
 })
 
 export const env = envSchema.parse(process.env)

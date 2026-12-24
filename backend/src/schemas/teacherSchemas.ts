@@ -18,9 +18,10 @@ export const assignmentConfigSchema = z.object({
   includeEnglish: z.boolean().default(false),
 })
 
-// Accepts "2026-12-31" or a full ISO timestamp; stored normalized as ISO
+// Accepts "2026-12-31" or a full ISO timestamp; stored normalized as ISO. A bare date is the end of that day in
+// Mexico City (UTC-6, no daylight saving time since 2022), whatever the time zone of the server
 const dueDateSchema = z.string().trim().refine((v) => !Number.isNaN(Date.parse(v)), { message: 'Fecha límite inválida.' })
-  .transform((v) => new Date(/^\d{4}-\d{2}-\d{2}$/.test(v) ? `${v}T23:59:59` : v).toISOString())
+  .transform((v) => new Date(/^\d{4}-\d{2}-\d{2}$/.test(v) ? `${v}T23:59:59-06:00` : v).toISOString())
 
 export const assignmentCreateSchema = z.object({
   title: z.string().trim().min(2).max(160),

@@ -1,4 +1,5 @@
 import { apiFetch, type ApiError } from './apiClient'
+import { useAuthStore } from '../stores/authStore'
 import type { AnswerOptionId, Attempt, AttemptQuestion, AttemptResult, ExamConfig } from '../types/exam'
 import type {
   ApiAttempt, ApiAttemptMode, ApiAttemptResponse, ApiAttemptStatus, ApiCatalog, ApiCoverageItem, ApiCreateAttemptResponse,
@@ -17,12 +18,17 @@ function mapStatusFromApi(status: ApiAttemptStatus): Attempt['status'] {
   return 'finished'
 }
 
-function mapAttemptFromApi(api: ApiAttempt, config: ExamConfig, access: Attempt['access'], questions: AttemptQuestion[], answers: Record<string, AnswerOptionId | null>, flagged: Record<string, boolean>): Attempt {
+/** Server clock minus this device's; 0 when the server did not send its time. */
+function clockOffset(serverNow: number | undefined) {
+  return typeof serverNow === 'number' ? serverNow - Date.now() : 0
+}
+
+function mapAttemptFromApi(api: ApiAttempt, config: ExamConfig, access: Attempt['access'], questions: AttemptQuestion[], answers: Record<string, AnswerOptionId | null>, flagged: Record<string, boolean>, clockOffsetMs = 0): Attempt {
   const startedAt = api.startedAt ?? null
   const expiresAt = api.expiresAt ?? null
   const submittedAt = api.submittedAt ?? null
   const status = mapStatusFromApi(api.status)
-  const remainingMs = expiresAt ? Math.max(0, expiresAt - Date.now()) : (api.durationSeconds ? api.durationSeconds * 1000 : null)
+  const remainingMs = expiresAt ? Math.max(0, expiresAt - (Date.now() + clockOffsetMs)) : (api.durationSeconds ? api.durationSeconds * 1000 : null)
   return {
     id: api.id,
     config: {
@@ -43,6 +49,7 @@ function mapAttemptFromApi(api: ApiAttempt, config: ExamConfig, access: Attempt[
     remainingMs,
     finishedAt: submittedAt,
     access,
+    clockOffsetMs,
   }
 }
 
@@ -71,8 +78,15 @@ function mapReportFromApi(report: ApiReport, attemptId: string, mode: ExamConfig
   }
 }
 
+/** Folio stored with the attempt by the server; without it, the account's (the access draft is often empty). */
+function attemptFolio(api: ApiAttempt) {
+  if (api.folio) return api.folio
+  try { return useAuthStore().user?.folio ?? '' } catch { return '' }
+}
+
 function attemptFromResponse(data: ApiAttemptResponse, config: ExamConfig, access: Attempt['access']) {
-  return mapAttemptFromApi(data.attempt, config, access, data.questions, data.answers || {}, data.flagged || {})
+  const withFolio = { ...access, folio: attemptFolio(data.attempt) || access.folio }
+  return mapAttemptFromApi(data.attempt, config, withFolio, data.questions, data.answers || {}, data.flagged || {}, clockOffset(data.serverNow))
 }
 
 /** Answer/flag change queued on the client until the next batched save. */
@@ -85,6 +99,15 @@ export interface StartAttemptResult {
   attempt: Attempt
   warnings: string[]
   coverage?: ApiCoverageItem[]
+}
+
+/** Subareas (only of the selected areas) and question limit of a practice, when set. */
+function practiceNarrowing(config: ExamConfig) {
+  const subareaSlugs = (config.subareaSlugs ?? []).filter((key) => config.moduleIds.includes(key.split('/')[0]!))
+  return {
+    ...(subareaSlugs.length ? { subareaSlugs } : {}),
+    ...(config.questionLimit ? { questionLimit: config.questionLimit } : {}),
+  }
 }
 
 export const examService = {
@@ -100,6 +123,8 @@ export const examService = {
         mode: mapModeToApi(config.mode),
         selectedModuleSlugs: config.moduleIds,
         includeEnglish: config.includeEnglish,
+        // A free practice can be narrowed; the server rejects narrowing a simulacro or an assignment
+        ...(config.mode === 'practica' && !assignmentId ? practiceNarrowing(config) : {}),
         // assignmentId links the attempt to a practice assigned by a teacher
         config: { nombre: access.nombre, sede: access.sede, ...(assignmentId ? { assignmentId } : {}) },
       }),
@@ -107,7 +132,7 @@ export const examService = {
     const attempt = attemptFromResponse(data, config, access)
     if (data.attempt?.expiresAt) attempt.expiresAt = data.attempt.expiresAt
     if (data.attempt?.startedAt) attempt.startedAt = data.attempt.startedAt
-    attempt.remainingMs = attempt.expiresAt ? Math.max(0, attempt.expiresAt - Date.now()) : null
+    attempt.remainingMs = attempt.expiresAt ? Math.max(0, attempt.expiresAt - (Date.now() + (attempt.clockOffsetMs ?? 0))) : null
     return { attempt, warnings: data.warnings || [], coverage: data.coverage || [] }
   },
 
@@ -167,6 +192,11 @@ export const examService = {
     const attempt = attemptFromResponse(data, config, access)
     attempt.config.mode = 'practica'
     return { attempt, warnings: data.warnings || [], coverage: data.coverage || [] }
+  },
+
+  /** Deletes an attempt still in progress or paused (the server refuses a finished one). */
+  async discardAttempt(attemptId: string) {
+    return apiFetch<{ ok: true; id: string }>(`/api/attempts/${encodeURIComponent(attemptId)}`, { method: 'DELETE' })
   },
 
   async reportQuestion(payload: { questionId: string; attemptId?: string; reason: string; notes?: string }) {

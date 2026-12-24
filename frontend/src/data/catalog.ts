@@ -1,9 +1,12 @@
-import type { ModuleDefinition, QuickProfile } from '../types/exam'
+import type { ExamMode, ModuleDefinition, QuickProfile } from '../types/exam'
 
 /*
  * Areas, modules and quotas are not repeated here: they come from /api/catalog (stores/catalogStore.ts).
  * This file only keeps UI presets and the selection rules shown before the server validates them.
  */
+
+/** Areas only a practice selects: the simulacro always includes the transversal ones and has its own English switch. */
+export const PRACTICE_ONLY_AREA_IDS = ['lectora', 'redaccion', 'matematica', 'ingles']
 
 export const QUICK_PROFILES: QuickProfile[] = [
   { id: 'ingenieria', name: 'Ingeniería', description: 'Cálculo + Física', moduleIds: ['calculo', 'fisica'], includeEnglish: false },
@@ -12,8 +15,16 @@ export const QUICK_PROFILES: QuickProfile[] = [
   { id: 'derecho-admin', name: 'Derecho / Admin', description: 'Derecho + Administración', moduleIds: ['derecho', 'administracion'], includeEnglish: false },
 ]
 
-/** Same rules as backend validateModuleSelection (examBuilder.ts), over the modules loaded from the catalog. */
-export function validateModuleSelection(moduleIds: string[], catalog: ModuleDefinition[]): { ok: boolean; message: string } {
+/**
+ * Same rules as backend validateModuleSelection (examBuilder.ts), over the modules loaded from the catalog.
+ * A practice takes any 1 or more areas (transversal, English or modules) without the pairing rules.
+ */
+export function validateModuleSelection(moduleIds: string[], catalog: ModuleDefinition[], mode: ExamMode = 'simulacro'): { ok: boolean; message: string } {
+  if (mode === 'practica') {
+    const count = new Set(moduleIds).size
+    if (count === 0) return { ok: false, message: 'Selecciona al menos un área o módulo para practicar.' }
+    return { ok: true, message: count === 1 ? 'Práctica de 1 área o módulo.' : `Práctica de ${count} áreas o módulos.` }
+  }
   const modules = moduleIds.map((id) => catalog.find((m) => m.id === id)).filter((m): m is ModuleDefinition => !!m)
   if (modules.length === 0) {
     return { ok: false, message: 'Selecciona al menos una opción de módulos (o un perfil) para continuar.' }

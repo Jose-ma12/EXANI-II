@@ -8,91 +8,91 @@
         { "label": "B", "text": "400 pesos", "isCorrect": false, "explanation": "Incorrecta. Es solo el monto del impuesto." },
         { "label": "C", "text": "2 516 pesos", "isCorrect": false, "explanation": "Incorrecta. Se sumaron 16 pesos en lugar del 16 %." }
       ] },
-    { "slug": "mf-002", "subareaSlug": "elementos-financieros-basicos", "topic": "Interés compuesto", "difficulty": "medium",
+    { "slug": "mf-002", "subareaSlug": "elementos-financieros-basicos", "topic": "Interés compuesto", "difficulty": "medium", "status": "draft",
       "prompt": "Se invierten 10 000 pesos al 10 % anual con capitalización anual. ¿Cuál es el monto al cabo de 2 años?",
       "options": [
         { "label": "A", "text": "12 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el resultado con interés simple; no considera los intereses sobre intereses." },
         { "label": "B", "text": "12 100 pesos", "isCorrect": true, "explanation": "Correcta. $M = C(1 + i)^n = 10000(1.10)^2 = 10000 \\times 1.21 = 12100$ pesos." },
         { "label": "C", "text": "11 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el monto después de un solo año." }
       ] },
-    { "slug": "mf-003", "subareaSlug": "elementos-financieros-basicos", "topic": "Valor presente", "difficulty": "medium",
+    { "slug": "mf-003", "subareaSlug": "elementos-financieros-basicos", "topic": "Valor presente", "difficulty": "medium", "status": "draft",
       "prompt": "¿Cuánto se debe invertir hoy al 10 % anual para tener 11 000 pesos dentro de un año?",
       "options": [
         { "label": "A", "text": "9 900 pesos", "isCorrect": false, "explanation": "Incorrecta. Se restó el 10 % de 11 000, pero el interés se calcula sobre el capital inicial." },
         { "label": "B", "text": "11 000 pesos", "isCorrect": false, "explanation": "Incorrecta. No descuenta el interés que generará la inversión." },
         { "label": "C", "text": "10 000 pesos", "isCorrect": true, "explanation": "Correcta. $C = \\frac{M}{1 + i} = \\frac{11000}{1.10} = 10000$ pesos." }
       ] },
-    { "slug": "mf-004", "subareaSlug": "elementos-financieros-basicos", "topic": "Tasa efectiva", "difficulty": "hard",
+    { "slug": "mf-004", "subareaSlug": "elementos-financieros-basicos", "topic": "Tasa efectiva", "difficulty": "hard", "status": "draft",
       "prompt": "Una tasa nominal del 12 % anual capitalizable mensualmente equivale a una tasa efectiva anual de aproximadamente:",
       "options": [
         { "label": "A", "text": "$12\\%$", "isCorrect": false, "explanation": "Incorrecta. Ignora el efecto de la capitalización mensual." },
         { "label": "B", "text": "$12.68\\%$", "isCorrect": true, "explanation": "Correcta. Tasa mensual: $\\frac{12\\%}{12} = 1\\%$. Efectiva: $(1.01)^{12} - 1 \\approx 0.1268 = 12.68\\%$." },
         { "label": "C", "text": "$144\\%$", "isCorrect": false, "explanation": "Incorrecta. Se multiplicó 12 por 12." }
       ] },
-    { "slug": "mf-005", "subareaSlug": "elementos-financieros-basicos", "topic": "Tasa real", "difficulty": "hard",
+    { "slug": "mf-005", "subareaSlug": "elementos-financieros-basicos", "topic": "Tasa real", "difficulty": "hard", "status": "draft",
       "prompt": "Una inversión rinde 9 % anual y la inflación del periodo es de 4 %. ¿Cuál es aproximadamente el rendimiento real?",
       "options": [
         { "label": "A", "text": "Alrededor de 5 %", "isCorrect": true, "explanation": "Correcta. De forma aproximada, $9\\% - 4\\% = 5\\%$; con la fórmula exacta, $\\frac{1.09}{1.04} - 1 \\approx 4.8\\%$." },
         { "label": "B", "text": "13 %", "isCorrect": false, "explanation": "Incorrecta. La inflación reduce el rendimiento real, no lo aumenta." },
         { "label": "C", "text": "9 %", "isCorrect": false, "explanation": "Incorrecta. Es el rendimiento nominal." }
       ] },
-    { "slug": "mf-006", "subareaSlug": "elementos-financieros-basicos", "topic": "Tasas proporcionales", "difficulty": "easy",
+    { "slug": "mf-006", "subareaSlug": "interes-simple", "topic": "Tasas proporcionales", "difficulty": "easy",
       "prompt": "Una tasa de interés simple del 24 % anual equivale a una tasa mensual de:",
       "options": [
         { "label": "A", "text": "$24\\%$", "isCorrect": false, "explanation": "Incorrecta. Confunde la tasa anual con la mensual." },
         { "label": "B", "text": "$12\\%$", "isCorrect": false, "explanation": "Incorrecta. Correspondería a una tasa semestral." },
         { "label": "C", "text": "$2\\%$", "isCorrect": true, "explanation": "Correcta. En interés simple, las tasas son proporcionales: $\\frac{24\\%}{12} = 2\\%$ mensual." }
       ] },
-    { "slug": "mf-007", "subareaSlug": "elementos-financieros-basicos", "topic": "Conceptos básicos", "difficulty": "easy",
+    { "slug": "mf-007", "subareaSlug": "interes-simple", "topic": "Monto e interés", "difficulty": "easy",
       "prompt": "En matemáticas financieras, el monto es:",
       "options": [
         { "label": "A", "text": "la suma del capital y los intereses generados.", "isCorrect": true, "explanation": "Correcta. $M = C + I$: es el valor acumulado al final del plazo." },
         { "label": "B", "text": "el porcentaje que se cobra por un préstamo.", "isCorrect": false, "explanation": "Incorrecta. Esa es la tasa de interés." },
         { "label": "C", "text": "el tiempo que dura la inversión.", "isCorrect": false, "explanation": "Incorrecta. Ese es el plazo." }
       ] },
-    { "slug": "mf-008", "subareaSlug": "elementos-financieros-basicos", "topic": "Depreciación en línea recta", "difficulty": "medium",
+    { "slug": "mf-008", "subareaSlug": "elementos-financieros-basicos", "topic": "Depreciación en línea recta", "difficulty": "medium", "status": "draft",
       "prompt": "Una máquina cuesta 50 000 pesos, tiene una vida útil de 5 años y un valor de rescate de 10 000 pesos. ¿Cuál es su depreciación anual en línea recta?",
       "options": [
         { "label": "A", "text": "10 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Divide el costo entre 5 sin restar el valor de rescate." },
         { "label": "B", "text": "8 000 pesos", "isCorrect": true, "explanation": "Correcta. $D = \\frac{\\text{costo} - \\text{rescate}}{\\text{vida útil}} = \\frac{50000 - 10000}{5} = 8000$ pesos por año." },
         { "label": "C", "text": "12 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Se sumó el valor de rescate al costo." }
       ] },
-    { "slug": "mf-009", "subareaSlug": "elementos-financieros-basicos", "topic": "Anualidades", "difficulty": "easy",
+    { "slug": "mf-009", "subareaSlug": "elementos-financieros-basicos", "topic": "Anualidades", "difficulty": "easy", "status": "draft",
       "prompt": "¿Qué es una anualidad en matemáticas financieras?",
       "options": [
         { "label": "A", "text": "Un pago único que se realiza al final de un año.", "isCorrect": false, "explanation": "Incorrecta. Una anualidad implica varios pagos." },
         { "label": "B", "text": "El impuesto anual sobre una propiedad.", "isCorrect": false, "explanation": "Incorrecta. No es un concepto fiscal." },
         { "label": "C", "text": "Una serie de pagos iguales realizados a intervalos de tiempo iguales.", "isCorrect": true, "explanation": "Correcta. Los pagos pueden ser mensuales, bimestrales, anuales, etc.; el nombre no exige periodicidad anual." }
       ] },
-    { "slug": "mf-010", "subareaSlug": "elementos-financieros-basicos", "topic": "Capitalización mensual", "difficulty": "medium",
+    { "slug": "mf-010", "subareaSlug": "elementos-financieros-basicos", "topic": "Capitalización mensual", "difficulty": "medium", "status": "draft",
       "prompt": "Se depositan 5 000 pesos al 1 % mensual con capitalización mensual. ¿Cuál es el monto aproximado a los 3 meses?",
       "options": [
         { "label": "A", "text": "5 150.00 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el resultado con interés simple." },
         { "label": "B", "text": "5 151.51 pesos", "isCorrect": true, "explanation": "Correcta. $M = 5000(1.01)^3 = 5000 \\times 1.030301 \\approx 5151.51$ pesos." },
         { "label": "C", "text": "5 300.00 pesos", "isCorrect": false, "explanation": "Incorrecta. Supone una tasa del 2 % mensual simple." }
       ] },
-    { "slug": "mf-011", "subareaSlug": "elementos-financieros-basicos", "topic": "Regla del 72", "difficulty": "medium",
+    { "slug": "mf-011", "subareaSlug": "elementos-financieros-basicos", "topic": "Regla del 72", "difficulty": "medium", "status": "draft",
       "prompt": "Según la regla del 72, ¿en cuántos años se duplica aproximadamente una inversión al 8 % anual compuesto?",
       "options": [
         { "label": "A", "text": "En unos 9 años", "isCorrect": true, "explanation": "Correcta. $\\frac{72}{8} = 9$ años. Comprobación: $(1.08)^9 \\approx 2.0$." },
         { "label": "B", "text": "En unos 12.5 años", "isCorrect": false, "explanation": "Incorrecta. Corresponde a duplicar con interés simple ($\\frac{100}{8}$)." },
         { "label": "C", "text": "En unos 5 años", "isCorrect": false, "explanation": "Incorrecta. En 5 años crece aproximadamente 47 %." }
       ] },
-    { "slug": "mf-012", "subareaSlug": "elementos-financieros-basicos", "topic": "Amortización", "difficulty": "hard",
+    { "slug": "mf-012", "subareaSlug": "interes-simple", "topic": "Amortización", "difficulty": "hard",
       "prompt": "En un crédito con pagos fijos mensuales (amortización francesa), durante los primeros meses:",
       "options": [
         { "label": "A", "text": "la mayor parte de cada pago abona al capital.", "isCorrect": false, "explanation": "Incorrecta. Al inicio el saldo es alto y el interés absorbe una parte mayor." },
         { "label": "B", "text": "una mayor proporción de cada pago corresponde a intereses.", "isCorrect": true, "explanation": "Correcta. El interés se calcula sobre el saldo insoluto; al disminuir el saldo, aumenta la parte que abona al capital." },
         { "label": "C", "text": "no se pagan intereses.", "isCorrect": false, "explanation": "Incorrecta. Cada pago incluye interés sobre el saldo pendiente." }
       ] },
-    { "slug": "mf-013", "subareaSlug": "elementos-financieros-basicos", "topic": "Costo anual total", "difficulty": "medium",
+    { "slug": "mf-013", "subareaSlug": "elementos-financieros-basicos", "topic": "Costo anual total", "difficulty": "medium", "status": "draft",
       "prompt": "Para comparar créditos en México, el indicador que incluye tasa de interés, comisiones y otros cargos es el:",
       "options": [
         { "label": "A", "text": "Costo Anual Total (CAT)", "isCorrect": true, "explanation": "Correcta. El CAT expresa en un solo porcentaje anual el costo total de financiamiento, por lo que permite comparar ofertas." },
         { "label": "B", "text": "Índice Nacional de Precios al Consumidor", "isCorrect": false, "explanation": "Incorrecta. Mide la inflación." },
         { "label": "C", "text": "Producto Interno Bruto", "isCorrect": false, "explanation": "Incorrecta. Mide la producción de un país." }
       ] },
-    { "slug": "mf-014", "subareaSlug": "elementos-financieros-basicos", "topic": "Monto de una anualidad", "difficulty": "hard",
+    { "slug": "mf-014", "subareaSlug": "elementos-financieros-basicos", "topic": "Monto de una anualidad", "difficulty": "hard", "status": "draft",
       "prompt": "Se depositan 1 000 pesos al final de cada año durante 3 años en una cuenta que paga 10 % anual compuesto. ¿Cuánto hay al final del tercer año?",
       "options": [
         { "label": "A", "text": "3 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Solo suma los depósitos, sin intereses." },
@@ -168,6 +168,139 @@
         { "label": "A", "text": "1 080 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el interés de un año completo." },
         { "label": "B", "text": "4 320 pesos", "isCorrect": false, "explanation": "Incorrecta. Se multiplicó por 4 años en lugar de 4 meses." },
         { "label": "C", "text": "360 pesos", "isCorrect": true, "explanation": "Correcta. $I = 6000 \\times 0.18 \\times \\frac{4}{12} = 1080 \\times \\frac{1}{3} = 360$ pesos." }
+      ] },
+    { "slug": "mf-025", "subareaSlug": "elementos-financieros-basicos", "topic": "Razón aritmética", "difficulty": "easy",
+      "prompt": "Dos computadoras cuestan 1 250 y 875 pesos de enganche, respectivamente. ¿Cuál es la razón aritmética entre la primera cantidad y la segunda?",
+      "options": [
+        { "label": "A", "text": "$2\\,125$", "isCorrect": false, "explanation": "Incorrecta. Es la suma de las dos cantidades; una razón compara cantidades, no las junta." },
+        { "label": "B", "text": "$375$", "isCorrect": true, "explanation": "Correcta. La razón aritmética es la diferencia entre las cantidades: $1\\,250 - 875 = 375$." },
+        { "label": "C", "text": "$1.43$", "isCorrect": false, "explanation": "Incorrecta. Es aproximadamente el cociente $1\\,250 \\div 875$, que corresponde a la razón geométrica, no a la aritmética." }
+      ] },
+    { "slug": "mf-026", "subareaSlug": "elementos-financieros-basicos", "topic": "Razón geométrica", "difficulty": "easy",
+      "prompt": "En una caja de ahorro, Ana aportó 18 000 pesos y Beto 12 000. ¿Cuál es la razón geométrica entre lo que aportó Ana y lo que aportó Beto?",
+      "options": [
+        { "label": "A", "text": "$6\\,000$", "isCorrect": false, "explanation": "Incorrecta. Es la diferencia entre las aportaciones, es decir, la razón aritmética." },
+        { "label": "B", "text": "$2 : 3$", "isCorrect": false, "explanation": "Incorrecta. Invierte el orden: compara lo de Beto con lo de Ana, y la pregunta pide lo de Ana respecto a lo de Beto." },
+        { "label": "C", "text": "$3 : 2$", "isCorrect": true, "explanation": "Correcta. La razón geométrica es el cociente: $18\\,000 \\div 12\\,000 = 1.5$, que simplificado es $3 : 2$." }
+      ] },
+    { "slug": "mf-027", "subareaSlug": "elementos-financieros-basicos", "topic": "Proporción directa", "difficulty": "easy",
+      "prompt": "Si 8 metros de una tela cuestan 1 240 pesos, ¿cuánto cuestan 14 metros de la misma tela?",
+      "options": [
+        { "label": "A", "text": "2 480 pesos", "isCorrect": false, "explanation": "Incorrecta. Duplica el precio como si 14 metros fueran el doble de 8; en realidad son 1.75 veces." },
+        { "label": "B", "text": "708.57 pesos", "isCorrect": false, "explanation": "Incorrecta. Trata la relación como inversa ($1\\,240 \\times 8 \\div 14$); a más metros, el precio total debe ser mayor." },
+        { "label": "C", "text": "2 170 pesos", "isCorrect": true, "explanation": "Correcta. Es una proporción directa: el metro cuesta $1\\,240 \\div 8 = 155$ pesos y $155 \\times 14 = 2\\,170$." }
+      ] },
+    { "slug": "mf-028", "subareaSlug": "elementos-financieros-basicos", "topic": "Proporción inversa", "difficulty": "medium",
+      "prompt": "Cuatro cajeros atienden una fila de clientes en 45 minutos. Si seis cajeros trabajaran al mismo ritmo, ¿en cuánto tiempo atenderían la misma fila?",
+      "options": [
+        { "label": "A", "text": "67.5 minutos", "isCorrect": false, "explanation": "Incorrecta. Trata la relación como directa; con más cajeros el tiempo debe disminuir, no aumentar." },
+        { "label": "B", "text": "30 minutos", "isCorrect": true, "explanation": "Correcta. Es una proporción inversa: el trabajo total es $4 \\times 45 = 180$ minutos-cajero, y $180 \\div 6 = 30$ minutos." },
+        { "label": "C", "text": "22.5 minutos", "isCorrect": false, "explanation": "Incorrecta. Divide el tiempo entre 2 como si se duplicara el número de cajeros; pasar de 4 a 6 lo multiplica por 1.5." }
+      ] },
+    { "slug": "mf-029", "subareaSlug": "elementos-financieros-basicos", "topic": "Proporción inversa", "difficulty": "medium",
+      "prompt": "Una cuadrilla de 12 trabajadores termina una obra en 20 días. Con el mismo rendimiento por persona, ¿cuántos trabajadores se necesitan para terminarla en 15 días?",
+      "options": [
+        { "label": "A", "text": "16 trabajadores", "isCorrect": true, "explanation": "Correcta. A menos días, más trabajadores (proporción inversa): $12 \\times 20 = 240$ jornadas, y $240 \\div 15 = 16$." },
+        { "label": "B", "text": "9 trabajadores", "isCorrect": false, "explanation": "Incorrecta. Aplica una proporción directa ($12 \\times 15 \\div 20$); con menos días harían falta más personas, no menos." },
+        { "label": "C", "text": "17 trabajadores", "isCorrect": false, "explanation": "Incorrecta. Suma un trabajador por cada día que se reduce el plazo, sin considerar la proporción entre personas y días." }
+      ] },
+    { "slug": "mf-030", "subareaSlug": "elementos-financieros-basicos", "topic": "Porcentajes", "difficulty": "easy",
+      "prompt": "De un pedido de 240 productos, 36 llegaron dañados. ¿Qué porcentaje del pedido llegó dañado?",
+      "options": [
+        { "label": "A", "text": "36 %", "isCorrect": false, "explanation": "Incorrecta. Toma la cantidad de productos dañados como si ya fuera un porcentaje, sin compararla con el total." },
+        { "label": "B", "text": "6.7 %", "isCorrect": false, "explanation": "Incorrecta. Resulta de dividir el total entre los dañados ($240 \\div 36$), en el orden equivocado." },
+        { "label": "C", "text": "15 %", "isCorrect": true, "explanation": "Correcta. $36 \\div 240 = 0.15$, es decir, el 15 % del pedido." }
+      ] },
+    { "slug": "mf-031", "subareaSlug": "elementos-financieros-basicos", "topic": "Porcentajes", "difficulty": "medium",
+      "prompt": "El 35 % de los clientes de un banco usa su aplicación móvil, y eso equivale a 2 100 personas. ¿Cuántos clientes tiene el banco?",
+      "options": [
+        { "label": "A", "text": "735 clientes", "isCorrect": false, "explanation": "Incorrecta. Es el 35 % de 2 100; las 2 100 personas ya son el 35 % del total que se busca." },
+        { "label": "B", "text": "6 000 clientes", "isCorrect": true, "explanation": "Correcta. Si $0.35 \\times T = 2\\,100$, entonces $T = 2\\,100 \\div 0.35 = 6\\,000$ clientes." },
+        { "label": "C", "text": "2 835 clientes", "isCorrect": false, "explanation": "Incorrecta. Aumenta 2 100 en un 35 %; el total no se obtiene sumando el porcentaje a la parte." }
+      ] },
+    { "slug": "mf-032", "subareaSlug": "elementos-financieros-basicos", "topic": "Aumentos porcentuales", "difficulty": "easy",
+      "prompt": "El precio de un litro de leche pasó de 24 a 27 pesos. ¿De qué porcentaje fue el aumento?",
+      "options": [
+        { "label": "A", "text": "Un aumento del 12.5 %", "isCorrect": true, "explanation": "Correcta. El aumento es de 3 pesos sobre el precio original: $3 \\div 24 = 0.125$, es decir, 12.5 %." },
+        { "label": "B", "text": "Un aumento del 11.1 %", "isCorrect": false, "explanation": "Incorrecta. Divide el aumento entre el precio nuevo ($3 \\div 27$); el porcentaje se calcula sobre el precio original." },
+        { "label": "C", "text": "Un aumento del 3 %", "isCorrect": false, "explanation": "Incorrecta. Confunde el aumento en pesos con el aumento porcentual." }
+      ] },
+    { "slug": "mf-033", "subareaSlug": "elementos-financieros-basicos", "topic": "Aumentos y disminuciones sucesivos", "difficulty": "medium",
+      "prompt": "Un salario de 15 000 pesos aumenta un 10 % y, meses después, disminuye un 10 %. ¿Cuál es el salario final?",
+      "options": [
+        { "label": "A", "text": "15 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Supone que el aumento y la disminución se compensan; el 10 % de baja se calcula sobre un salario mayor." },
+        { "label": "B", "text": "13 500 pesos", "isCorrect": false, "explanation": "Incorrecta. Aplica solo la disminución al salario original y omite el aumento previo." },
+        { "label": "C", "text": "14 850 pesos", "isCorrect": true, "explanation": "Correcta. $15\\,000 \\times 1.10 = 16\\,500$ y $16\\,500 \\times 0.90 = 14\\,850$ pesos." }
+      ] },
+    { "slug": "mf-034", "subareaSlug": "elementos-financieros-basicos", "topic": "Descuentos", "difficulty": "easy",
+      "prompt": "Un refrigerador tiene un precio de lista de 12 800 pesos y se vende con 15 % de descuento. ¿Cuál es el precio con descuento?",
+      "options": [
+        { "label": "A", "text": "10 880 pesos", "isCorrect": true, "explanation": "Correcta. Se paga el 85 % del precio de lista: $12\\,800 \\times 0.85 = 10\\,880$ pesos." },
+        { "label": "B", "text": "1 920 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el monto del descuento ($12\\,800 \\times 0.15$), no el precio que se paga." },
+        { "label": "C", "text": "12 785 pesos", "isCorrect": false, "explanation": "Incorrecta. Resta 15 pesos en lugar del 15 % del precio." }
+      ] },
+    { "slug": "mf-035", "subareaSlug": "elementos-financieros-basicos", "topic": "Descuentos sucesivos", "difficulty": "hard",
+      "prompt": "Una tienda ofrece 20 % de descuento y, sobre el precio ya rebajado, otro 25 % al pagar con tarjeta. ¿Qué descuento único equivale a los dos?",
+      "options": [
+        { "label": "A", "text": "45 %", "isCorrect": false, "explanation": "Incorrecta. Suma los porcentajes, pero el segundo descuento se aplica sobre un precio ya rebajado." },
+        { "label": "B", "text": "40 %", "isCorrect": true, "explanation": "Correcta. Se paga $0.80 \\times 0.75 = 0.60$ del precio, es decir, el 60 %; el descuento equivalente es del 40 %." },
+        { "label": "C", "text": "22.5 %", "isCorrect": false, "explanation": "Incorrecta. Es el promedio de los dos descuentos, que no tiene relación con el precio final." }
+      ] },
+    { "slug": "mf-036", "subareaSlug": "elementos-financieros-basicos", "topic": "Sucesiones aritméticas", "difficulty": "medium",
+      "prompt": "Un estudiante ahorra 50 pesos la primera semana y cada semana ahorra 15 pesos más que la anterior. ¿Cuánto ahorrará en la semana 12?",
+      "options": [
+        { "label": "A", "text": "230 pesos", "isCorrect": false, "explanation": "Incorrecta. Suma 12 incrementos; de la semana 1 a la 12 solo hay 11 aumentos de 15 pesos." },
+        { "label": "B", "text": "180 pesos", "isCorrect": false, "explanation": "Incorrecta. Multiplica $12 \\times 15$ y olvida los 50 pesos de la primera semana." },
+        { "label": "C", "text": "215 pesos", "isCorrect": true, "explanation": "Correcta. En una sucesión aritmética $a_n = a_1 + (n - 1)d = 50 + 11 \\times 15 = 215$ pesos." }
+      ] },
+    { "slug": "mf-037", "subareaSlug": "elementos-financieros-basicos", "topic": "Sucesiones geométricas", "difficulty": "medium",
+      "prompt": "Un fondo de inversión duplica su valor cada 9 años. Si hoy vale 25 000 pesos y mantiene ese ritmo, ¿cuánto valdrá dentro de 36 años?",
+      "options": [
+        { "label": "A", "text": "400 000 pesos", "isCorrect": true, "explanation": "Correcta. En 36 años se duplica $36 \\div 9 = 4$ veces: $25\\,000 \\times 2^4 = 400\\,000$ pesos." },
+        { "label": "B", "text": "100 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Multiplica por 4 como si el crecimiento fuera lineal; cada periodo duplica el valor ya acumulado." },
+        { "label": "C", "text": "200 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Cuenta solo tres duplicaciones ($2^3$); en 36 años hay cuatro periodos de 9 años." }
+      ] },
+    { "slug": "mf-038", "subareaSlug": "interes-simple", "topic": "Saldo insoluto", "difficulty": "easy",
+      "prompt": "Un crédito de 30 000 pesos se paga con abonos mensuales de 2 500 pesos a capital, más los intereses del mes. Después del sexto abono, ¿cuál es el saldo insoluto?",
+      "options": [
+        { "label": "A", "text": "27 500 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el saldo después del primer abono; faltan cinco abonos más." },
+        { "label": "B", "text": "15 000 pesos", "isCorrect": true, "explanation": "Correcta. El saldo insoluto es lo que aún se debe del capital: $30\\,000 - 6 \\times 2\\,500 = 15\\,000$ pesos." },
+        { "label": "C", "text": "12 500 pesos", "isCorrect": false, "explanation": "Incorrecta. Corresponde a siete abonos, no a seis." }
+      ] },
+    { "slug": "mf-039", "subareaSlug": "interes-simple", "topic": "Saldo insoluto", "difficulty": "easy",
+      "prompt": "El saldo insoluto de una tarjeta de crédito es de 10 000 pesos y la tasa de interés es del 3 % mensual sobre ese saldo. ¿Cuánto interés se genera en un mes?",
+      "options": [
+        { "label": "A", "text": "300 pesos", "isCorrect": true, "explanation": "Correcta. $10\\,000 \\times 0.03 = 300$ pesos de interés en el mes." },
+        { "label": "B", "text": "3 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Equivale al 30 % del saldo; se recorrió el punto decimal al convertir el porcentaje." },
+        { "label": "C", "text": "30 pesos", "isCorrect": false, "explanation": "Incorrecta. Equivale al 0.3 % del saldo, diez veces menos que el interés real." }
+      ] },
+    { "slug": "mf-040", "subareaSlug": "interes-simple", "topic": "Tasa y periodo de interés", "difficulty": "medium",
+      "prompt": "Una tasa de interés simple del 18 % anual, ¿a qué tasa trimestral equivale?",
+      "options": [
+        { "label": "A", "text": "6 % trimestral", "isCorrect": false, "explanation": "Incorrecta. Divide entre 3, pero un año tiene cuatro trimestres." },
+        { "label": "B", "text": "1.5 % trimestral", "isCorrect": false, "explanation": "Incorrecta. Es la tasa mensual ($18 \\% \\div 12$), no la trimestral." },
+        { "label": "C", "text": "4.5 % trimestral", "isCorrect": true, "explanation": "Correcta. En interés simple las tasas son proporcionales: $18 \\% \\div 4 = 4.5 \\%$ por trimestre." }
+      ] },
+    { "slug": "mf-041", "subareaSlug": "interes-simple", "topic": "Tasa y periodo de interés", "difficulty": "medium",
+      "prompt": "¿En cuánto tiempo un capital de 5 000 pesos, al 10 % de interés simple anual, genera 2 000 pesos de interés?",
+      "options": [
+        { "label": "A", "text": "En 2.5 años", "isCorrect": false, "explanation": "Incorrecta. Divide el capital entre el interés ($5\\,000 \\div 2\\,000$), una operación sin sentido en esta fórmula." },
+        { "label": "B", "text": "En 4 años", "isCorrect": true, "explanation": "Correcta. $t = \\frac{I}{C \\times i} = \\frac{2\\,000}{5\\,000 \\times 0.10} = 4$ años." },
+        { "label": "C", "text": "En 0.4 años", "isCorrect": false, "explanation": "Incorrecta. Equivale a unos cinco meses; en ese tiempo el interés sería de solo 200 pesos." }
+      ] },
+    { "slug": "mf-042", "subareaSlug": "elementos-financieros-basicos", "topic": "Inversión", "difficulty": "medium",
+      "prompt": "Se invierten 20 000 pesos a interés simple del 8 % anual durante 18 meses. ¿Cuál es el monto al final del plazo?",
+      "options": [
+        { "label": "A", "text": "22 400 pesos", "isCorrect": true, "explanation": "Correcta. 18 meses son 1.5 años: $I = 20\\,000 \\times 0.08 \\times 1.5 = 2\\,400$, y el monto es $20\\,000 + 2\\,400 = 22\\,400$ pesos." },
+        { "label": "B", "text": "2 400 pesos", "isCorrect": false, "explanation": "Incorrecta. Es solo el interés; el monto incluye también el capital invertido." },
+        { "label": "C", "text": "48 800 pesos", "isCorrect": false, "explanation": "Incorrecta. Usa 18 como si fueran años; el tiempo debe expresarse en la misma unidad que la tasa anual." }
+      ] },
+    { "slug": "mf-043", "subareaSlug": "elementos-financieros-basicos", "topic": "Inversión", "difficulty": "hard",
+      "prompt": "Para invertir 10 000 pesos durante un año a interés simple, ¿cuál de estas opciones da mayor rendimiento?",
+      "options": [
+        { "label": "A", "text": "2.6 % trimestral", "isCorrect": false, "explanation": "Incorrecta. Equivale a $2.6 \\% \\times 4 = 10.4 \\%$ anual, menos que la opción mensual." },
+        { "label": "B", "text": "10 % anual", "isCorrect": false, "explanation": "Incorrecta. Es la tasa anual más baja de las tres opciones al compararlas en el mismo periodo." },
+        { "label": "C", "text": "0.9 % mensual", "isCorrect": true, "explanation": "Correcta. Al llevar todo a tasa anual: $0.9 \\% \\times 12 = 10.8 \\%$, mayor que 10 % y que $2.6 \\% \\times 4 = 10.4 \\%$." }
       ] }
   ]
 }

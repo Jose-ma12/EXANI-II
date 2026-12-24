@@ -18,7 +18,7 @@
     { "slug": "li-003", "subareaSlug": "ubicacion-espacio-temporal", "topic": "Literatura novohispana", "difficulty": "medium",
       "prompt": "¿Qué autora novohispana del siglo XVII escribió el poema *Primero sueño* y las redondillas «Hombres necios que acusáis»?",
       "options": [
-        { "label": "A", "text": "Rosario Castellanos", "isCorrect": false, "explanation": "Incorrecta. Es una escritora mexicana del siglo XX." },
+        { "label": "A", "text": "Rosario Castellanos Figueroa", "isCorrect": false, "explanation": "Incorrecta. Es una escritora mexicana del siglo XX." },
         { "label": "B", "text": "Sor Juana Inés de la Cruz", "isCorrect": true, "explanation": "Correcta. Es la figura más destacada de la literatura barroca novohispana." },
         { "label": "C", "text": "Elena Garro", "isCorrect": false, "explanation": "Incorrecta. Es una autora mexicana del siglo XX." }
       ] },
@@ -40,7 +40,7 @@
       "prompt": "*Los de abajo*, de Mariano Azuela, pertenece a la corriente conocida como:",
       "options": [
         { "label": "A", "text": "novela de la Revolución mexicana", "isCorrect": true, "explanation": "Correcta. Narra la participación de campesinos en la lucha armada y el desencanto que provocó." },
-        { "label": "B", "text": "novela de caballerías", "isCorrect": false, "explanation": "Incorrecta. Es un género de los siglos XV y XVI." },
+        { "label": "B", "text": "novela de caballerías del Siglo de Oro", "isCorrect": false, "explanation": "Incorrecta. Es un género de los siglos XV y XVI." },
         { "label": "C", "text": "novela pastoril", "isCorrect": false, "explanation": "Incorrecta. Idealiza la vida de pastores; es renacentista." }
       ] },
     { "slug": "li-007", "subareaSlug": "ubicacion-espacio-temporal", "topic": "Boom latinoamericano", "difficulty": "medium",
@@ -48,7 +48,7 @@
       "options": [
         { "label": "A", "text": "realismo mágico", "isCorrect": true, "explanation": "Correcta. Integra elementos sobrenaturales en la vida cotidiana de Macondo como si fueran normales." },
         { "label": "B", "text": "naturalismo", "isCorrect": false, "explanation": "Incorrecta. El naturalismo explica la conducta por la herencia y el medio, sin elementos fantásticos." },
-        { "label": "C", "text": "culteranismo", "isCorrect": false, "explanation": "Incorrecta. Es una corriente barroca del siglo XVII." }
+        { "label": "C", "text": "culteranismo barroco", "isCorrect": false, "explanation": "Incorrecta. Es una corriente barroca del siglo XVII." }
       ] },
     { "slug": "li-008", "subareaSlug": "ubicacion-espacio-temporal", "topic": "Literatura mexicana del siglo XX", "difficulty": "medium",
       "prompt": "¿Qué escritor mexicano es autor de la novela *Pedro Páramo* (1955)?",
@@ -62,7 +62,7 @@
       "options": [
         { "label": "A", "text": "náhuatl", "isCorrect": false, "explanation": "Incorrecta. La tradición náhuatl tiene otras obras, como los cantares." },
         { "label": "B", "text": "maya quiché (k'iche')", "isCorrect": true, "explanation": "Correcta. Es el libro sagrado de los mayas quichés de Guatemala, transcrito en alfabeto latino en la época colonial." },
-        { "label": "C", "text": "griega clásica", "isCorrect": false, "explanation": "Incorrecta. Es una obra mesoamericana." }
+        { "label": "C", "text": "griega de la Antigüedad clásica", "isCorrect": false, "explanation": "Incorrecta. Es una obra mesoamericana." }
       ] },
     { "slug": "li-010", "subareaSlug": "ubicacion-espacio-temporal", "topic": "Clasicismo grecolatino", "difficulty": "easy",
       "prompt": "La *Ilíada* y la *Odisea*, atribuidas a Homero, son epopeyas de:",
@@ -109,7 +109,7 @@
     { "slug": "li-016", "subareaSlug": "generos-literarios", "topic": "Figuras retóricas: símil", "difficulty": "medium",
       "prompt": "En «la ciudad dormía como un animal cansado», ¿qué figura retórica se emplea?",
       "options": [
-        { "label": "A", "text": "Hipérbole", "isCorrect": false, "explanation": "Incorrecta. Consiste en una exageración." },
+        { "label": "A", "text": "Hipérbole o exageración", "isCorrect": false, "explanation": "Incorrecta. Consiste en una exageración." },
         { "label": "B", "text": "Símil o comparación", "isCorrect": true, "explanation": "Correcta. Relaciona dos elementos mediante el nexo «como». También hay personificación de la ciudad, pero la estructura comparativa define al símil." },
         { "label": "C", "text": "Aliteración", "isCorrect": false, "explanation": "Incorrecta. Repite sonidos semejantes." }
       ] },
@@ -138,7 +138,7 @@
       "prompt": "En una obra de teatro, las indicaciones entre paréntesis sobre los movimientos de los personajes o el escenario se llaman:",
       "options": [
         { "label": "A", "text": "acotaciones", "isCorrect": true, "explanation": "Correcta. Orientan la puesta en escena: gestos, entradas, salidas, iluminación y decorado." },
-        { "label": "B", "text": "estrofas", "isCorrect": false, "explanation": "Incorrecta. Son agrupaciones de versos." },
+        { "label": "B", "text": "estrofas en verso", "isCorrect": false, "explanation": "Incorrecta. Son agrupaciones de versos." },
         { "label": "C", "text": "epílogos", "isCorrect": false, "explanation": "Incorrecta. Un epílogo es una sección final." }
       ] },
     { "slug": "li-021", "subareaSlug": "generos-literarios", "topic": "Subgéneros líricos", "difficulty": "medium",

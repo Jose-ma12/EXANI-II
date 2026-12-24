@@ -38,10 +38,16 @@ export const useCatalogStore = defineStore('catalog', {
     transversalAreas: [] as AreaDefinition[],
     englishArea: null as AreaDefinition | null,
     modules: [] as ModuleDefinition[],
+    // Subareas of every area and module, for narrowing a practice
+    subareas: {} as Record<string, { slug: string; label: string }[]>,
   }),
 
   getters: {
     moduleById: (state) => (id: string) => state.modules.find((m) => m.id === id),
+    /** Name of any selectable slug: a module, a transversal area or English. */
+    areaName: (state) => (id: string) => state.modules.find((m) => m.id === id)?.name
+      ?? state.transversalAreas.find((a) => a.id === id)?.name
+      ?? (state.englishArea?.id === id ? state.englishArea.name : undefined),
     /** Questions of the disciplinary part: 48 for two modules or Premedicina. */
     moduleQuestionCount: (state) => {
       const premed = state.modules.find((m) => m.id === 'premedicina')
@@ -59,6 +65,8 @@ export const useCatalogStore = defineStore('catalog', {
         this.transversalAreas = cat.areas.map(toArea)
         this.englishArea = cat.englishArea ? toArea(cat.englishArea) : null
         this.modules = cat.modules.map(toModule)
+        this.subareas = Object.fromEntries([...cat.areas, ...cat.modules, ...(cat.englishArea ? [cat.englishArea] : [])]
+          .map((a) => [a.slug, a.breakdown.map((b) => ({ slug: b.slug, label: b.label }))]))
         this.status = 'ready'
       } catch (err) {
         this.error = err instanceof Error && err.message ? err.message : 'No se pudo cargar el catálogo.'

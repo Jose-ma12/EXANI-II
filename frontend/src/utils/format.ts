@@ -7,7 +7,8 @@ export function fmtDate(value: string | number | null | undefined, withTime = fa
   if (value === null || value === undefined || value === '') return '—'
   const d = new Date(value)
   if (Number.isNaN(d.getTime())) return '—'
-  return d.toLocaleDateString('es-MX', withTime ? { dateStyle: 'medium', timeStyle: 'short' } : { dateStyle: 'medium' })
+  // toLocaleDateString rejects timeStyle (TypeError), so a date with time goes through toLocaleString
+  return withTime ? d.toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' }) : d.toLocaleDateString('es-MX', { dateStyle: 'medium' })
 }
 
 export function fmtDuration(seconds: number | null | undefined) {

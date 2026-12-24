@@ -1,28 +1,40 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { BarChart3, CheckCircle2, FileText, Home, RefreshCcw, RotateCcw, XCircle } from '@lucide/vue'
+import { BarChart3, CheckCircle2, ChevronDown, FileText, Home, RefreshCcw, RotateCcw, XCircle } from '@lucide/vue'
 import { useExamStore } from '../stores/examStore'
+import { useToastStore } from '../stores/toastStore'
+import { confirmReplaceActive } from '../utils/confirmReplace'
 import MathText from '../components/common/MathText.vue'
 import ReportQuestionModal from '../components/common/ReportQuestionModal.vue'
 
 const router = useRouter()
 const route = useRoute()
 const store = useExamStore()
+const toast = useToastStore()
 
-// /resultados/:id opened directly (bookmark, refresh, history link): fetch it from the server
-onMounted(async () => {
-  const id = typeof route.params.id === 'string' ? route.params.id : ''
-  if (!id || (store.attempt?.id === id && store.lastResult)) return
-  const res = await store.loadAttemptFromServer(id)
-  if (!res?.report) await router.replace({ name: 'history' })
-})
+const routeId = computed(() => (typeof route.params.id === 'string' ? route.params.id : ''))
+// The attempt just finished on this device; any other one is a review that never replaces the attempt in progress
+const showsCurrent = computed(() => !!store.lastResult && store.attempt?.status === 'finished' && (!routeId.value || store.attempt.id === routeId.value))
+const reviewed = computed(() => (routeId.value && store.review?.attempt.id === routeId.value ? store.review : null))
+const result = computed(() => (showsCurrent.value ? store.lastResult : reviewed.value?.result ?? null))
+const attempt = computed(() => (showsCurrent.value ? store.attempt : reviewed.value?.attempt ?? null))
+const loading = ref(false)
+
+// /resultados/:id opened directly (bookmark, refresh, history link) or changed in place: fetch it from the server
+watch(routeId, async (id) => {
+  if (!id || showsCurrent.value || reviewed.value) return
+  loading.value = true
+  try {
+    const res = await store.loadReview(id)
+    if (routeId.value === id && !res?.report) await router.replace({ name: 'history' })
+  } finally {
+    if (routeId.value === id) loading.value = false
+  }
+}, { immediate: true })
 
 const filter = ref<'all' | 'incorrect' | 'unanswered' | 'flagged'>('all')
 const reportQuestionId = ref<string | null>(null)
-
-const result = computed(() => store.lastResult)
-const attempt = computed(() => store.attempt)
 
 const scorePosition = computed(() => {
   if (!result.value) return 0
@@ -41,6 +53,40 @@ const filteredQuestions = computed(() => {
   })
 })
 
+// Review folded by area (closed by default) with its incorrect and unanswered counts; a filter other than
+// "Todas" shows only the areas with matches and opens them
+const reviewGroups = computed(() => {
+  const groups: { areaId: string; areaName: string; items: typeof filteredQuestions.value; incorrect: number; unanswered: number }[] = []
+  const byArea = new Map<string, (typeof groups)[number]>()
+  for (const q of result.value?.questions ?? []) {
+    let g = byArea.get(q.question.areaId)
+    if (!g) {
+      g = { areaId: q.question.areaId, areaName: q.question.areaName, items: [], incorrect: 0, unanswered: 0 }
+      byArea.set(q.question.areaId, g)
+      groups.push(g)
+    }
+    if (q.selected === null) g.unanswered++
+    else if (!q.isCorrect) g.incorrect++
+  }
+  for (const item of filteredQuestions.value) byArea.get(item.question.areaId)?.items.push(item)
+  return filter.value === 'all' ? groups : groups.filter((g) => g.items.length)
+})
+const openAreas = ref<Set<string>>(new Set())
+watch(filter, (f) => {
+  openAreas.value = f === 'all' ? new Set() : new Set(reviewGroups.value.map((g) => g.areaId))
+})
+function toggleArea(areaId: string) {
+  const next = new Set(openAreas.value)
+  if (next.has(areaId)) next.delete(areaId)
+  else next.add(areaId)
+  openAreas.value = next
+}
+// A practice has no 700–1,300 index: it shows hits and percent
+const isPracticeResult = computed(() => result.value?.mode === 'practica')
+
+// Number of each question in the whole attempt, so a filter never renumbers them
+const questionNumber = computed(() => new Map((result.value?.questions ?? []).map((q, i) => [q.question.id, i + 1])))
+
 function statusLabel(q: { isCorrect: boolean; selected: string | null }) {
   if (q.selected === null) return 'Sin responder'
   return q.isCorrect ? 'Correcta' : 'Incorrecta'
@@ -55,10 +101,23 @@ function formatDate(ts: number) {
   return new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeStyle: 'short' }).format(new Date(ts))
 }
 
+// Same rule as the server: failed or unanswered questions outside the English diagnostic
+const retryableCount = computed(() => (result.value?.questions ?? []).filter((q) => q.question.areaKind !== 'diagnostico' && !q.isCorrect).length)
+const retrying = ref(false)
+
 async function retryFailed() {
-  const res = await store.startRetryFailed()
-  if (res) {
-    await router.push('/examen')
+  if (retrying.value || retryableCount.value === 0) return
+  if (!confirmReplaceActive(store.hasActiveAttempt)) return
+  retrying.value = true
+  try {
+    // The source is the attempt shown here (a reviewed one or the one just finished)
+    const res = attempt.value ? await store.startRetryFailed(attempt.value) : null
+    if (res) await router.push('/examen')
+    else toast.error('No se pudo preparar el repaso de este intento.')
+  } catch (e: unknown) {
+    toast.error(e instanceof Error && e.message ? e.message : 'No se pudo iniciar el repaso de falladas.')
+  } finally {
+    retrying.value = false
   }
 }
 
@@ -96,7 +155,7 @@ function newSimulation() {
               <div><dt class="text-slate-500 dark:text-text-secondary">Modo</dt><dd class="text-text-primary dark:text-text-primary">{{ result.mode === 'simulacro' ? 'Simulacro completo' : 'Práctica por área/módulo' }}</dd></div>
             </dl>
           </div>
-          <div class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-200 max-w-md">
+          <div v-if="!isPracticeResult" class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-200 max-w-md">
             <p class="font-semibold">Puntaje orientativo de práctica</p>
             <p class="mt-1 text-xs">Escala estimada 700–1,300; no corresponde a la fórmula psicométrica oficial del Ceneval. No afiliado al Ceneval.</p>
           </div>
@@ -108,17 +167,21 @@ function newSimulation() {
         <div class="rounded-2xl border border-border-subtle bg-white p-6 shadow-sm dark:border-border-subtle dark:bg-surface">
           <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200">
             <BarChart3 class="h-5 w-5 text-brand-700 dark:text-brand-400" />
-            <h2 class="text-lg font-semibold text-text-primary dark:text-text-primary">Puntaje global estimado</h2>
+            <h2 class="text-lg font-semibold text-text-primary dark:text-text-primary">{{ isPracticeResult ? 'Resultado de la práctica' : 'Puntaje global estimado' }}</h2>
           </div>
-          <div class="mt-6 flex items-end gap-3">
+          <div v-if="isPracticeResult" class="mt-6 flex items-end gap-3">
+            <p class="text-5xl font-bold tracking-tight text-brand-700 dark:text-brand-400">{{ result.globalPercent.toFixed(0) }}%</p>
+            <p class="mb-1 text-sm text-slate-500 dark:text-text-secondary">{{ result.totalCorrect }} de {{ result.totalEvaluable }} aciertos</p>
+          </div>
+          <div v-else class="mt-6 flex items-end gap-3">
             <p class="text-5xl font-bold tracking-tight text-brand-700 dark:text-brand-400">{{ result.estimatedScore }}</p>
             <p class="mb-1 text-sm text-slate-500 dark:text-text-secondary">/ 1,300</p>
           </div>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+          <p v-if="!isPracticeResult" class="mt-2 text-sm text-slate-600 dark:text-slate-300">
             {{ result.totalCorrect }} aciertos de {{ result.totalEvaluable }} reactivos evaluables ({{ result.globalPercent.toFixed(1) }}%).
           </p>
 
-          <div class="mt-6">
+          <div v-if="!isPracticeResult" class="mt-6">
             <div class="flex justify-between text-xs text-slate-500 dark:text-text-secondary">
               <span>700</span><span>1,000</span><span>1,300</span>
             </div>
@@ -154,7 +217,8 @@ function newSimulation() {
                 <p class="font-medium text-slate-800 dark:text-text-primary">{{ area.areaName }}</p>
                 <p class="text-slate-600 dark:text-slate-300"><span class="font-semibold text-text-primary dark:text-text-primary">{{ area.correct }}/{{ area.total }}</span> ({{ area.percent.toFixed(0) }}%)</p>
               </div>
-              <div class="mt-2 h-2.5 rounded-full bg-slate-200 dark:bg-slate-800">
+              <!-- Same light track as the subarea bars, so 0 % reads as empty in both themes -->
+              <div class="mt-2 h-2.5 rounded-full bg-slate-100 dark:bg-slate-800">
                 <div class="h-2.5 rounded-full bg-brand-600 dark:bg-brand-500" :style="{ width: `${area.percent}%` }"></div>
               </div>
               <div class="mt-2 space-y-1.5 pl-1">
@@ -199,9 +263,18 @@ function newSimulation() {
         <button type="button" class="inline-flex items-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-sm font-semibold text-on-primary hover:bg-brand-800" @click="newSimulation">
           <RefreshCcw class="h-4 w-4" /> Nuevo simulacro
         </button>
-        <button type="button" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-app dark:border-border-subtle dark:bg-slate-800 dark:text-slate-200" @click="retryFailed">
-          <RotateCcw class="h-4 w-4" /> Repetir solo falladas
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-app disabled:cursor-not-allowed disabled:opacity-60 dark:border-border-subtle dark:bg-slate-800 dark:text-slate-200"
+          :disabled="retrying || retryableCount === 0"
+          :aria-describedby="retryableCount === 0 ? 'retry-hint' : undefined"
+          @click="retryFailed"
+        >
+          <RotateCcw class="h-4 w-4" /> {{ retrying ? 'Preparando…' : 'Repetir solo falladas' }}
         </button>
+        <p v-if="retryableCount === 0" id="retry-hint" class="text-sm text-slate-600 dark:text-text-secondary">
+          No hay reactivos fallados ni sin responder para repetir (el diagnóstico de inglés no cuenta).
+        </p>
       </section>
 
       <!-- Review -->
@@ -219,12 +292,24 @@ function newSimulation() {
           </div>
         </div>
 
-        <div class="mt-5 space-y-4">
-          <article v-for="(item, idx) in filteredQuestions" :key="item.question.id" class="rounded-xl border border-border-subtle p-4 dark:border-border-subtle">
+        <div class="mt-5 space-y-3">
+          <section v-for="g in reviewGroups" :key="g.areaId" class="rounded-xl border border-border-subtle dark:border-border-subtle">
+            <h3>
+              <button type="button" class="flex w-full flex-wrap items-center justify-between gap-2 px-4 py-3 text-left" :aria-expanded="openAreas.has(g.areaId)" @click="toggleArea(g.areaId)">
+                <span class="font-semibold text-text-primary dark:text-text-primary">{{ g.areaName }}</span>
+                <span class="flex items-center gap-3 text-xs text-slate-600 dark:text-text-secondary">
+                  <span>{{ g.incorrect }} incorrectas · {{ g.unanswered }} sin responder</span>
+                  <span v-if="filter !== 'all'" class="font-medium text-text-primary dark:text-text-primary">{{ g.items.length }} con este filtro</span>
+                  <ChevronDown class="h-4 w-4 transition" :class="openAreas.has(g.areaId) ? 'rotate-180' : ''" />
+                </span>
+              </button>
+            </h3>
+            <div v-if="openAreas.has(g.areaId)" class="space-y-4 border-t border-border-subtle p-3 dark:border-border-subtle">
+          <article v-for="item in g.items" :key="item.question.id" class="rounded-xl border border-border-subtle p-4 dark:border-border-subtle">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-text-secondary">{{ item.question.areaName }} · {{ item.question.topic }}</p>
-                <p class="mt-1 text-sm font-medium text-text-primary dark:text-text-primary">Reactivo {{ idx + 1 }}</p>
+                <p class="mt-1 text-sm font-medium text-text-primary dark:text-text-primary">Reactivo {{ questionNumber.get(item.question.id) }}</p>
               </div>
               <div class="flex items-center gap-2">
                 <button type="button" class="text-xs font-medium text-slate-600 underline-offset-2 hover:underline dark:text-slate-300" @click="reportQuestionId = item.question.id">Reportar</button>
@@ -234,7 +319,14 @@ function newSimulation() {
               </div>
             </div>
 
+            <details v-if="item.question.passageText" class="mt-3 rounded-lg border border-brand-200 bg-brand-50/60 px-3 py-2 dark:border-brand-900/70 dark:bg-brand-950/20">
+              <summary class="cursor-pointer text-sm font-semibold text-brand-800 dark:text-brand-300">Lectura{{ item.question.passageTitle ? `: ${item.question.passageTitle}` : '' }}</summary>
+              <MathText :text="item.question.passageText" class="mt-2 text-sm text-slate-800 dark:text-text-primary" />
+            </details>
             <MathText :text="item.question.prompt" class="mt-3 text-sm text-slate-800 dark:text-text-primary" />
+            <div v-if="item.question.imageUrl" class="mt-3 overflow-hidden rounded-lg border border-border-subtle">
+              <img :src="item.question.imageUrl" alt="Imagen de apoyo de la pregunta" class="max-h-80 w-full object-contain bg-white" />
+            </div>
 
             <div class="mt-4 grid gap-3 sm:grid-cols-2">
               <div class="rounded-lg bg-app px-3 py-3 text-sm dark:bg-slate-800/60">
@@ -268,6 +360,8 @@ function newSimulation() {
               </div>
             </div>
           </article>
+            </div>
+          </section>
 
           <div v-if="filteredQuestions.length === 0" class="rounded-lg border border-border-subtle bg-app px-4 py-8 text-center text-sm text-slate-600 dark:border-border-subtle dark:bg-slate-800/50 dark:text-slate-300">
             No hay reactivos para este filtro.
@@ -276,6 +370,10 @@ function newSimulation() {
       </section>
     </main>
     <ReportQuestionModal :open="!!reportQuestionId" :question-id="reportQuestionId || ''" :attempt-id="attempt.id" @close="reportQuestionId = null" />
+  </div>
+
+  <div v-else-if="loading" class="flex min-h-screen items-center justify-center p-6 text-slate-600 dark:text-text-secondary" role="status">
+    Cargando…
   </div>
 
   <div v-else class="flex min-h-screen items-center justify-center p-6">

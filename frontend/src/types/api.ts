@@ -52,6 +52,8 @@ export interface ApiAttemptResponse {
   answers: Record<string, AnswerOptionId | null>
   flagged: Record<string, boolean>
   report?: ApiReport
+  // Server clock when the response was built (absent from older servers)
+  serverNow?: number
 }
 
 /** POST /api/attempts */
@@ -85,7 +87,8 @@ export interface HistoryAttempt {
   englishLevel: ApiEnglishLevel
 }
 
-export interface AccuracyRow { areaSlug: string; areaName: string; subareaName?: string; kind?: QuestionAreaKind; correct: number; total: number; percent: number }
+// subareaSlug and answered come with the subarea rows (absent from older servers)
+export interface AccuracyRow { areaSlug: string; areaName: string; subareaName?: string; subareaSlug?: string; answered?: number; kind?: QuestionAreaKind; correct: number; total: number; percent: number }
 
 /** Metrics over every attempt of the user (only sent with the first page). */
 export interface HistoryMetrics {

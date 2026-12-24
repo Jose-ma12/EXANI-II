@@ -26,7 +26,7 @@
       "prompt": "La bomba de sodio-potasio mueve iones en contra de su gradiente de concentración. ¿Qué tipo de transporte es?",
       "options": [
         { "label": "A", "text": "Transporte activo, porque requiere energía (ATP).", "isCorrect": true, "explanation": "Correcta. Mover sustancias de baja a alta concentración exige gasto de energía, que la bomba obtiene del ATP." },
-        { "label": "B", "text": "Difusión simple, porque no requiere proteínas.", "isCorrect": false, "explanation": "Incorrecta. La difusión va a favor del gradiente y la bomba es una proteína." },
+        { "label": "B", "text": "Difusión simple, porque no requiere proteínas ni energía.", "isCorrect": false, "explanation": "Incorrecta. La difusión va a favor del gradiente y la bomba es una proteína." },
         { "label": "C", "text": "Ósmosis, porque mueve agua.", "isCorrect": false, "explanation": "Incorrecta. La ósmosis es el paso de agua, no de iones." }
       ] },
     { "slug": "bi-005", "subareaSlug": "la-celula", "topic": "Fotosíntesis", "difficulty": "easy",
@@ -40,14 +40,14 @@
       "prompt": "¿Qué relación existe entre la fotosíntesis y la respiración celular aerobia?",
       "options": [
         { "label": "A", "text": "Ambas ocurren exclusivamente en animales.", "isCorrect": false, "explanation": "Incorrecta. Las plantas realizan ambos procesos; los animales, solo la respiración." },
-        { "label": "B", "text": "Son procesos idénticos que liberan oxígeno.", "isCorrect": false, "explanation": "Incorrecta. La respiración consume oxígeno." },
+        { "label": "B", "text": "Son procesos idénticos que liberan oxígeno a la atmósfera.", "isCorrect": false, "explanation": "Incorrecta. La respiración consume oxígeno." },
         { "label": "C", "text": "Los productos de una son los reactivos de la otra.", "isCorrect": true, "explanation": "Correcta. La fotosíntesis produce glucosa y $\\text{O}_2$, que la respiración usa para liberar energía, $\\text{CO}_2$ y agua, que a su vez usa la fotosíntesis." }
       ] },
     { "slug": "bi-007", "subareaSlug": "la-celula", "topic": "Meiosis", "difficulty": "medium",
       "prompt": "¿Cuál es una consecuencia del entrecruzamiento (crossing-over) durante la meiosis?",
       "options": [
         { "label": "A", "text": "Aumenta la variabilidad genética de los gametos.", "isCorrect": true, "explanation": "Correcta. Los cromosomas homólogos intercambian segmentos, lo que genera nuevas combinaciones de alelos." },
-        { "label": "B", "text": "Duplica el número de cromosomas de la especie.", "isCorrect": false, "explanation": "Incorrecta. La meiosis reduce el número de cromosomas a la mitad." },
+        { "label": "B", "text": "Duplica el número de cromosomas propio de la especie.", "isCorrect": false, "explanation": "Incorrecta. La meiosis reduce el número de cromosomas a la mitad." },
         { "label": "C", "text": "Produce células idénticas a la célula madre.", "isCorrect": false, "explanation": "Incorrecta. Eso ocurre en la mitosis." }
       ] },
     { "slug": "bi-008", "subareaSlug": "la-celula", "topic": "Herencia mendeliana", "difficulty": "medium",
@@ -55,7 +55,7 @@
       "options": [
         { "label": "A", "text": "1 morada : 1 blanca", "isCorrect": false, "explanation": "Incorrecta. Es la proporción de una cruza $Aa \\times aa$." },
         { "label": "B", "text": "3 moradas : 1 blanca", "isCorrect": true, "explanation": "Correcta. El cuadro de Punnett da $AA$, $Aa$, $Aa$, $aa$: tres genotipos con al menos un $A$ (moradas) y uno $aa$ (blanca)." },
-        { "label": "C", "text": "Todas moradas", "isCorrect": false, "explanation": "Incorrecta. Ocurriría si un progenitor fuera $AA$." }
+        { "label": "C", "text": "Todas moradas, sin ninguna blanca", "isCorrect": false, "explanation": "Incorrecta. Ocurriría si un progenitor fuera $AA$." }
       ] },
     { "slug": "bi-009", "subareaSlug": "la-celula", "topic": "Genotipo y fenotipo", "difficulty": "easy",
       "prompt": "¿Qué es el fenotipo de un organismo?",
@@ -111,7 +111,7 @@
       "options": [
         { "label": "A", "text": "Productor", "isCorrect": false, "explanation": "Incorrecta. El productor es el pasto." },
         { "label": "B", "text": "Consumidor secundario", "isCorrect": true, "explanation": "Correcta. El pasto es productor, el conejo consumidor primario (herbívoro) y el coyote, que se come al conejo, consumidor secundario." },
-        { "label": "C", "text": "Consumidor primario", "isCorrect": false, "explanation": "Incorrecta. Ese lugar corresponde al conejo." }
+        { "label": "C", "text": "Consumidor primario o herbívoro", "isCorrect": false, "explanation": "Incorrecta. Ese lugar corresponde al conejo." }
       ] },
     { "slug": "bi-017", "subareaSlug": "biodiversidad", "topic": "Flujo de energía", "difficulty": "hard",
       "prompt": "Si los productores de un ecosistema fijan 10 000 kcal, ¿cuántas llegarán aproximadamente a los consumidores secundarios, según la regla del 10 %?",
@@ -158,7 +158,7 @@
     { "slug": "bi-023", "subareaSlug": "biodiversidad", "topic": "Evidencias de la evolución", "difficulty": "hard",
       "prompt": "El brazo humano, el ala de un murciélago y la aleta de una ballena tienen la misma estructura ósea básica. Estas estructuras son:",
       "options": [
-        { "label": "A", "text": "análogas, porque cumplen la misma función.", "isCorrect": false, "explanation": "Incorrecta. Las análogas tienen función similar pero distinto origen, y aquí las funciones son diferentes." },
+        { "label": "A", "text": "análogas, porque cumplen la misma función aunque su origen difiera.", "isCorrect": false, "explanation": "Incorrecta. Las análogas tienen función similar pero distinto origen, y aquí las funciones son diferentes." },
         { "label": "B", "text": "vestigiales, porque ya no tienen función.", "isCorrect": false, "explanation": "Incorrecta. Las tres son funcionales." },
         { "label": "C", "text": "homólogas, porque comparten un origen evolutivo común.", "isCorrect": true, "explanation": "Correcta. Tienen el mismo patrón de huesos heredado de un ancestro común, aunque se adaptaron a funciones distintas." }
       ] },
@@ -168,6 +168,90 @@
         { "label": "A", "text": "La destrucción y fragmentación de hábitats por actividades humanas.", "isCorrect": true, "explanation": "Correcta. La conversión de bosques y selvas en zonas agrícolas, urbanas o ganaderas elimina los espacios donde viven las especies." },
         { "label": "B", "text": "El exceso de lluvias en zonas tropicales.", "isCorrect": false, "explanation": "Incorrecta. Las lluvias forman parte natural de esos ecosistemas." },
         { "label": "C", "text": "La reproducción excesiva de especies nativas.", "isCorrect": false, "explanation": "Incorrecta. No es una causa reconocida de pérdida global de biodiversidad." }
+      ] },
+    { "slug": "bi-025", "subareaSlug": "la-celula", "topic": "ADN y ARN", "difficulty": "easy",
+      "prompt": "¿Qué base nitrogenada se encuentra en el ARN, pero no en el ADN?",
+      "options": [
+        { "label": "A", "text": "La timina", "isCorrect": false, "explanation": "Incorrecta. La timina es exclusiva del ADN; en el ARN la sustituye el uracilo." },
+        { "label": "B", "text": "El uracilo", "isCorrect": true, "explanation": "Correcta. En el ARN el uracilo ocupa el lugar de la timina y se aparea con la adenina." },
+        { "label": "C", "text": "La guanina", "isCorrect": false, "explanation": "Incorrecta. La guanina está presente tanto en el ADN como en el ARN." }
+      ] },
+    { "slug": "bi-026", "subareaSlug": "la-celula", "topic": "ADN y ARN", "difficulty": "medium",
+      "prompt": "¿Cuál es una diferencia entre el ADN y el ARN?",
+      "options": [
+        { "label": "A", "text": "El ARN contiene desoxirribosa y el ADN contiene ribosa", "isCorrect": false, "explanation": "Incorrecta. Es al revés: el ADN (ácido desoxirribonucleico) tiene desoxirribosa y el ARN tiene ribosa." },
+        { "label": "B", "text": "El ADN suele ser de doble cadena y el ARN, de una sola", "isCorrect": true, "explanation": "Correcta. El ADN forma una doble hélice, mientras que el ARN generalmente es una sola cadena." },
+        { "label": "C", "text": "Solo el ADN está formado por cadenas de nucleótidos", "isCorrect": false, "explanation": "Incorrecta. Ambos son ácidos nucleicos formados por nucleótidos." }
+      ] },
+    { "slug": "bi-027", "subareaSlug": "la-celula", "topic": "Ingeniería genética", "difficulty": "medium",
+      "prompt": "En ingeniería genética, ¿qué herramientas permiten cortar el ADN en secuencias específicas para insertar un gen en otro organismo?",
+      "options": [
+        { "label": "A", "text": "Las mitocondrias de la célula", "isCorrect": false, "explanation": "Incorrecta. Las mitocondrias producen energía en la célula; no se usan para cortar ADN." },
+        { "label": "B", "text": "Los ribosomas", "isCorrect": false, "explanation": "Incorrecta. Los ribosomas sintetizan proteínas a partir del ARN mensajero; no cortan ADN." },
+        { "label": "C", "text": "Las enzimas de restricción", "isCorrect": true, "explanation": "Correcta. Las enzimas de restricción reconocen secuencias concretas del ADN y lo cortan; así se aísla un gen para insertarlo en otro ADN." }
+      ] },
+    { "slug": "bi-028", "subareaSlug": "la-celula", "topic": "Ingeniería genética", "difficulty": "medium",
+      "prompt": "Gran parte de la insulina que usan hoy las personas con diabetes se produce con bacterias modificadas genéticamente. ¿En qué consiste ese procedimiento?",
+      "options": [
+        { "label": "A", "text": "En insertar el gen humano de la insulina en el ADN de las bacterias", "isCorrect": true, "explanation": "Correcta. Las bacterias con el gen humano insertado fabrican insulina humana, que después se purifica." },
+        { "label": "B", "text": "En extraer la insulina que producen naturalmente todas las bacterias", "isCorrect": false, "explanation": "Incorrecta. Las bacterias no producen insulina humana por sí mismas; por eso se modifican genéticamente." },
+        { "label": "C", "text": "En cruzar bacterias de varias especies hasta obtener la insulina", "isCorrect": false, "explanation": "Incorrecta. Las bacterias no se reproducen por cruza sexual; el gen se introduce de forma dirigida en el laboratorio." }
+      ] },
+    { "slug": "bi-029", "subareaSlug": "la-celula", "topic": "Ciclo celular", "difficulty": "medium",
+      "prompt": "¿En qué fase del ciclo celular se duplica el ADN?",
+      "options": [
+        { "label": "A", "text": "En la anafase de la mitosis", "isCorrect": false, "explanation": "Incorrecta. En la anafase se separan las cromátidas, que ya se habían duplicado antes." },
+        { "label": "B", "text": "En la fase S de la interfase", "isCorrect": true, "explanation": "Correcta. En la fase S (síntesis) de la interfase se replica el ADN, antes de que empiece la división." },
+        { "label": "C", "text": "En la fase G1 de la interfase", "isCorrect": false, "explanation": "Incorrecta. En G1 la célula crece y realiza sus funciones; la replicación ocurre después, en la fase S." }
+      ] },
+    { "slug": "bi-030", "subareaSlug": "la-celula", "topic": "Ciclo celular", "difficulty": "medium",
+      "prompt": "¿Qué ocurre durante la anafase de la mitosis?",
+      "options": [
+        { "label": "A", "text": "Los cromosomas se alinean en el centro de la célula", "isCorrect": false, "explanation": "Incorrecta. Eso ocurre en la metafase, la fase anterior a la anafase." },
+        { "label": "B", "text": "Se forma una envoltura nuclear alrededor de cada núcleo", "isCorrect": false, "explanation": "Incorrecta. La nueva envoltura nuclear se forma en la telofase." },
+        { "label": "C", "text": "Las cromátidas hermanas se separan hacia polos opuestos", "isCorrect": true, "explanation": "Correcta. En la anafase, el huso mitótico separa las cromátidas hermanas y las lleva a los polos de la célula." }
+      ] },
+    { "slug": "bi-031", "subareaSlug": "biodiversidad", "topic": "Estructura de las plantas", "difficulty": "easy",
+      "prompt": "¿Qué tejido vegetal transporta el agua y las sales minerales desde la raíz hasta las hojas?",
+      "options": [
+        { "label": "A", "text": "El xilema", "isCorrect": true, "explanation": "Correcta. El xilema conduce la savia bruta (agua y minerales) desde la raíz hacia el resto de la planta." },
+        { "label": "B", "text": "El floema", "isCorrect": false, "explanation": "Incorrecta. El floema transporta la savia elaborada, con los azúcares producidos en la fotosíntesis." },
+        { "label": "C", "text": "La epidermis", "isCorrect": false, "explanation": "Incorrecta. La epidermis es el tejido de protección que cubre la planta." }
+      ] },
+    { "slug": "bi-032", "subareaSlug": "biodiversidad", "topic": "Estructura de las plantas", "difficulty": "easy",
+      "prompt": "¿Qué estructuras de la hoja regulan el intercambio de gases y la pérdida de agua?",
+      "options": [
+        { "label": "A", "text": "Los cloroplastos", "isCorrect": false, "explanation": "Incorrecta. Los cloroplastos realizan la fotosíntesis, pero no controlan la entrada y salida de gases." },
+        { "label": "B", "text": "Los pelos absorbentes", "isCorrect": false, "explanation": "Incorrecta. Los pelos absorbentes están en la raíz y toman agua del suelo." },
+        { "label": "C", "text": "Los estomas", "isCorrect": true, "explanation": "Correcta. Los estomas son poros que se abren y se cierran para intercambiar $\\mathrm{CO_2}$ y oxígeno y regular la transpiración." }
+      ] },
+    { "slug": "bi-033", "subareaSlug": "biodiversidad", "topic": "Estructura de los animales", "difficulty": "easy",
+      "prompt": "¿Qué característica comparten todos los animales vertebrados?",
+      "options": [
+        { "label": "A", "text": "Una columna vertebral formada por vértebras", "isCorrect": true, "explanation": "Correcta. Los vertebrados (peces, anfibios, reptiles, aves y mamíferos) tienen un esqueleto interno con columna vertebral." },
+        { "label": "B", "text": "Un esqueleto externo de quitina que mudan", "isCorrect": false, "explanation": "Incorrecta. El exoesqueleto de quitina es propio de los artrópodos, como los insectos, que son invertebrados." },
+        { "label": "C", "text": "La respiración solamente a través de branquias", "isCorrect": false, "explanation": "Incorrecta. Solo algunos vertebrados respiran por branquias; aves, reptiles y mamíferos lo hacen por pulmones." }
+      ] },
+    { "slug": "bi-034", "subareaSlug": "biodiversidad", "topic": "Estructura de los animales", "difficulty": "medium",
+      "prompt": "Los animales con simetría radial, como las medusas y las estrellas de mar adultas, se caracterizan porque:",
+      "options": [
+        { "label": "A", "text": "Tienen un lado derecho y un lado izquierdo iguales", "isCorrect": false, "explanation": "Incorrecta. Eso describe la simetría bilateral, como la de los vertebrados y los insectos." },
+        { "label": "B", "text": "Sus partes se distribuyen alrededor de un eje central", "isCorrect": true, "explanation": "Correcta. En la simetría radial las partes del cuerpo se repiten alrededor de un eje, como los rayos de una rueda." },
+        { "label": "C", "text": "No presentan ningún tipo de simetría en todo su cuerpo", "isCorrect": false, "explanation": "Incorrecta. Los organismos sin simetría, como muchas esponjas, se llaman asimétricos." }
+      ] },
+    { "slug": "bi-035", "subareaSlug": "biodiversidad", "topic": "Ecosistemas de México", "difficulty": "easy",
+      "prompt": "¿Qué ecosistema mexicano, presente en costas de estados como Campeche, Nayarit y Quintana Roo, protege el litoral y sirve de criadero a muchas especies marinas?",
+      "options": [
+        { "label": "A", "text": "El matorral xerófilo", "isCorrect": false, "explanation": "Incorrecta. Es un ecosistema de zonas áridas y semiáridas, típico del norte del país." },
+        { "label": "B", "text": "El bosque de coníferas", "isCorrect": false, "explanation": "Incorrecta. Se encuentra en zonas montañosas templadas y frías, no en la costa." },
+        { "label": "C", "text": "El manglar", "isCorrect": true, "explanation": "Correcta. Los manglares crecen entre el mar y la tierra; sus raíces frenan la erosión y el oleaje y resguardan crías de peces y crustáceos." }
+      ] },
+    { "slug": "bi-036", "subareaSlug": "biodiversidad", "topic": "Ecosistemas de México", "difficulty": "easy",
+      "prompt": "México es considerado un país megadiverso. ¿Qué significa?",
+      "options": [
+        { "label": "A", "text": "Que alberga una proporción muy alta de las especies del planeta", "isCorrect": true, "explanation": "Correcta. Junto con unos pocos países, México concentra una gran parte de la diversidad biológica del mundo." },
+        { "label": "B", "text": "Que tiene más ecosistemas acuáticos que terrestres en su territorio", "isCorrect": false, "explanation": "Incorrecta. La megadiversidad se refiere a la cantidad de especies, no a la proporción entre ecosistemas." },
+        { "label": "C", "text": "Que todas las especies que viven en el país son endémicas", "isCorrect": false, "explanation": "Incorrecta. México tiene muchas especies endémicas, pero no todas lo son." }
       ] }
   ]
 }

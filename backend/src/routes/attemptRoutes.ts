@@ -1,56 +1,28 @@
 import { Router } from 'express'
 import { randomUUID } from 'node:crypto'
-import { COL, col, type AttemptDoc, type AttemptSummary, type OptionLabel } from '../db/collections.js'
+import { COL, col, type AttemptDoc, type OptionLabel } from '../db/collections.js'
 import { db } from '../db/firebase.js'
-import { createAttemptSchema, saveAnswersBatchSchema, submitAttemptSchema, type AnswerBatchEntry } from '../schemas/examSchemas.js'
+import { createAttemptSchema, saveAnswersBatchSchema, submitAttemptSchema } from '../schemas/examSchemas.js'
 import { buildAttemptQuestions, buildRetryQuestions, validateModuleSelection, type BuiltQuestion } from '../services/examBuilder.js'
-import { getBank, type Bank } from '../services/bank.js'
-import { freezeItemResults, scoreAttempt } from '../services/scoring.js'
+import { getBank } from '../services/bank.js'
+import { scoreAttempt } from '../services/scoring.js'
 import { requireAuth } from '../middleware/auth.js'
 import { attemptLimiter } from '../middleware/rateLimit.js'
-import { invalidateUserAttempts, summarizeAttempt } from '../services/attemptStats.js'
+import { invalidateUserAttempts } from '../services/attemptStats.js'
 import { checkAssignmentForAttempt } from '../services/classrooms.js'
+import { computeMetrics } from '../services/userStats.js'
+import {
+  applyEntries, expireOverdueAttempts, finalizeAttempt, isClosed, isPastDeadline, nowMs, SUBMIT_GRACE_MS,
+} from '../services/attemptFinalize.js'
+import { isValidDocId } from '../utils/params.js'
+
+// Re-exported for the tests that move deadlines around it
+export { SUBMIT_GRACE_MS }
 
 export const attemptRoutes = Router()
 attemptRoutes.use('/attempts', requireAuth, attemptLimiter)
-
-function nowMs() { return Date.now() }
-
-const isClosed = (a: Pick<AttemptDoc, 'status'>) => a.status === 'completed' || a.status === 'expired'
-
-/*
- * Answers still pending on the client when time runs out arrive with the final submit (or a last batched
- * save). The client stops accepting answers at the deadline, so this margin only gives a failed submit
- * time to be retried (every 15 s and on reconnect): during it no route closes the attempt without those
- * answers. After it, the attempt is closed with what the server already has.
- */
-export const SUBMIT_GRACE_MS = 10 * 60_000
-
-const isPastDeadline = (a: AttemptDoc, graceMs = 0) => !!a.expires_at && nowMs() >= Number(a.expires_at) + graceMs
-
-/**
- * Applies answer/flag changes in order (the last entry for a question wins) and returns how many items
- * actually changed, so an unchanged batch costs no write. Unknown questions are reported, not fatal.
- */
-function applyEntries(attempt: AttemptDoc, entries: AnswerBatchEntry[], bank: Bank) {
-  const items = new Map(attempt.items.map((i) => [i.question_id, i]))
-  const ignored: string[] = []
-  const changedIds = new Set<string>()
-  const now = nowMs()
-  for (const entry of entries) {
-    const q = bank.questionBySlug.get(entry.questionId)
-    const item = q ? items.get(q.id) : undefined
-    if (!item) { ignored.push(entry.questionId); continue }
-    const selected = entry.selectedOption !== undefined ? (entry.selectedOption ?? null) : (item.selected_option ?? null)
-    const flagged = entry.isFlagged !== undefined ? entry.isFlagged : !!item.is_flagged
-    if (selected === (item.selected_option ?? null) && flagged === !!item.is_flagged) continue
-    item.selected_option = selected
-    item.is_flagged = flagged
-    item.updated_at = now
-    changedIds.add(item.question_id)
-  }
-  return { changed: changedIds.size, ignored }
-}
+// An id that is not a document id is simply not found (see isValidDocId)
+attemptRoutes.param('id', (_req, res, next, id) => (isValidDocId(id) ? next() : res.status(404).json({ error: 'Intento no encontrado' })))
 
 async function getAttemptRow(id: string) {
   const snap = await col(COL.attempts).doc(id).get()
@@ -128,6 +100,8 @@ async function buildAttemptResponse(attempt: AttemptDoc, options: { includeRepor
     questions,
     answers,
     flagged,
+    // The client measures expiresAt against this clock, not the device's (which may be wrong)
+    serverNow: nowMs(),
   }
 
   if (options.includeReport && isClosed(attempt)) {
@@ -136,95 +110,24 @@ async function buildAttemptResponse(attempt: AttemptDoc, options: { includeRepor
   return response
 }
 
-// Transaction so two concurrent submits/expirations of the same attempt score it only once.
-// `pending` are the client's last unsaved answers: applied before scoring, in the same single write.
-async function finalizeAttempt(attemptId: string, status: 'completed' | 'expired', pending?: AnswerBatchEntry[]) {
-  const bank = await getBank()
-  return db.runTransaction(async (tx) => {
-    const ref = col(COL.attempts).doc(attemptId)
-    const snap = await tx.get(ref)
-    if (!snap.exists) throw new Error('Intento no encontrado')
-    const attempt = snap.data() as AttemptDoc
-    if (isClosed(attempt)) return attempt
-    if (pending?.length && !isPastDeadline(attempt, SUBMIT_GRACE_MS)) applyEntries(attempt, pending, bank)
-    // Correct option and result are stored per item, so later bank edits never change this attempt
-    freezeItemResults(attempt, bank)
-    const result = scoreAttempt(attempt, bank)
-    const patch = {
-      status,
-      submitted_at: nowMs(),
-      raw_score: result.totalCorrect,
-      max_evaluable_score: result.totalEvaluable,
-      estimated_index: result.estimatedIndex,
-      english_score: result.englishDiagnostic?.correct ?? null,
-      english_total: result.englishDiagnostic?.total ?? null,
-      english_level: result.englishLevel,
-    }
-    // Light summary for teacher dashboards, so they never need to re-score attempts
-    const summary = summarizeAttempt({ ...attempt, ...patch } as AttemptDoc, bank)
-    tx.update(ref, { ...patch, items: attempt.items, summary })
-    return { ...attempt, ...patch, summary } as AttemptDoc
-  }).then((closed) => {
-    if (closed.user_id !== null) invalidateUserAttempts(closed.user_id)
-    return closed
+// Questions of the last attempts come last when building a new one (unseen first, then the oldest seen)
+const SEEN_WINDOW = 10
+
+/** Questions in the user's last 10 attempts, weighted by how recently (one bounded query). */
+async function recentlySeenQuestions(userId: number): Promise<Map<string, number>> {
+  let docs: FirebaseFirestore.QueryDocumentSnapshot[]
+  try {
+    docs = (await col(COL.attempts).where('user_id', '==', userId).orderBy('started_at', 'desc').limit(SEEN_WINDOW).select('items').get()).docs
+  } catch (err) {
+    // Without the composite index there is no priority, rather than reading every attempt
+    if (!isMissingIndex(err)) throw err
+    return new Map()
+  }
+  const seen = new Map<string, number>()
+  docs.forEach((d, i) => {
+    for (const item of (d.get('items') ?? []) as { question_id: string }[]) if (!seen.has(item.question_id)) seen.set(item.question_id, SEEN_WINDOW - i)
   })
-}
-
-// Fields read for the history metrics: never the per-question items, except for attempts without a summary
-const METRIC_FIELDS = ['status', 'estimated_index', 'english_level', 'started_at', 'submitted_at', 'summary'] as const
-type MetricRow = Pick<AttemptDoc, (typeof METRIC_FIELDS)[number]> & { id: string }
-
-interface AccuracyRow { areaSlug: string; areaName: string; correct: number; total: number; percent: number }
-
-/** Metrics over every attempt of the user (not only the current page). */
-async function computeMetrics(userId: number) {
-  const bank = await getBank()
-  const snap = await col(COL.attempts).where('user_id', '==', userId).select(...METRIC_FIELDS).get()
-  const completed = snap.docs.map((d) => ({ ...(d.data() as Omit<MetricRow, 'id'>), id: d.id })).filter(isClosed)
-  const totalCompleted = completed.length
-  const scored = completed.filter((a) => typeof a.estimated_index === 'number')
-  const averageIndex = scored.length ? Math.round(scored.reduce((s, a) => s + Number(a.estimated_index), 0) / scored.length) : null
-  const bestIndex = scored.length ? Math.max(...scored.map((a) => Number(a.estimated_index))) : null
-  const lastEnglish = completed
-    .filter((a) => a.english_level)
-    .sort((a, b) => (Number(b.submitted_at ?? b.started_at)) - (Number(a.submitted_at ?? a.started_at)))[0]
-  const lastEnglishLevel = lastEnglish?.english_level ?? null
-
-  // Attempts finalized before summaries existed are read whole (once) and summarized from their items
-  const legacy = completed.filter((a) => !a.summary)
-  const legacySummaries = new Map<string, AttemptSummary>()
-  for (let i = 0; i < legacy.length; i += 100) {
-    const docs = await db.getAll(...legacy.slice(i, i + 100).map((a) => col(COL.attempts).doc(a.id)))
-    for (const d of docs) if (d.exists) legacySummaries.set(d.id, summarizeAttempt(d.data() as AttemptDoc, bank))
-  }
-
-  // Accuracy by area/subarea across completed attempts (diagnostic English excluded)
-  const groups = new Map<string, AccuracyRow & { kind: string; subareaName: string }>()
-  for (const a of completed) {
-    const summary = a.summary ?? legacySummaries.get(a.id)
-    for (const s of summary?.bySubarea ?? []) {
-      const area = bank.areaBySlug.get(s.areaSlug)
-      if (area?.is_diagnostic) continue
-      const subareaName = area?.subareas.find((x) => x.slug === s.subareaSlug)?.name ?? s.subareaName
-      const key = `${s.areaSlug}|${subareaName}`
-      const g = groups.get(key) ?? { areaSlug: s.areaSlug, areaName: area?.name ?? s.areaName, kind: area?.kind ?? 'modulo', subareaName, correct: 0, total: 0, percent: 0 }
-      g.correct += s.correct
-      g.total += s.total
-      groups.set(key, g)
-    }
-  }
-
-  const byAreaMap = new Map<string, AccuracyRow & { kind: string }>()
-  const accuracyBySubarea: (AccuracyRow & { subareaName: string })[] = []
-  for (const r of groups.values()) {
-    const percent = r.total ? (r.correct / r.total) * 100 : 0
-    accuracyBySubarea.push({ areaSlug: r.areaSlug, areaName: r.areaName, subareaName: r.subareaName, correct: r.correct, total: r.total, percent })
-    const prev = byAreaMap.get(r.areaSlug) ?? { areaSlug: r.areaSlug, areaName: r.areaName, kind: r.kind, correct: 0, total: 0, percent: 0 }
-    prev.correct += r.correct; prev.total += r.total; byAreaMap.set(r.areaSlug, prev)
-  }
-  const accuracyByArea = [...byAreaMap.values()].map((a) => ({ ...a, percent: a.total ? (a.correct / a.total) * 100 : 0 }))
-
-  return { totalCompleted, averageIndex, bestIndex, lastEnglishLevel, accuracyByArea, accuracyBySubarea }
+  return seen
 }
 
 export const HISTORY_PAGE_SIZE = 20
@@ -260,10 +163,14 @@ attemptRoutes.get('/attempts', async (req, res) => {
   const cursorId = typeof req.query.cursor === 'string' && req.query.cursor ? req.query.cursor : null
   let cursor: FirebaseFirestore.DocumentSnapshot | null = null
   if (cursorId) {
+    if (!isValidDocId(cursorId)) return res.status(400).json({ error: 'Cursor de historial inválido.' })
     cursor = await col(COL.attempts).doc(cursorId).get()
     if (!cursor.exists || Number(cursor.get('user_id')) !== Number(userId)) return res.status(400).json({ error: 'Cursor de historial inválido.' })
   }
-  const rows = await historyPage(userId, cursor)
+  // Open attempts whose time (and grace period) ran out are closed now, before the metrics are read
+  const listed = await historyPage(userId, cursor)
+  const expired = await expireOverdueAttempts(listed)
+  const rows = listed.map((r) => (expired.has(r.id) ? { ...r, ...expired.get(r.id)!, id: r.id } : r))
   const page = rows.slice(0, HISTORY_PAGE_SIZE)
   const attempts = page.map((a) => ({
     id: a.id, folio: a.folio, mode: a.mode, status: a.status,
@@ -285,9 +192,16 @@ attemptRoutes.post('/attempts', async (req, res) => {
   const user = req.user!
 
   let questions: BuiltQuestion[]
-  let warnings: string[] = []
-  let coverage: any[] = []
+  let warnings: string[]
+  let coverage: any[]
   let selectedModuleSlugs = input.selectedModuleSlugs
+  const narrowsPractice = !!input.subareaSlugs?.length || !!input.questionLimit
+  if (narrowsPractice && input.mode !== 'practice') {
+    return res.status(400).json({ error: 'Las subáreas y el límite de reactivos solo aplican en práctica.' })
+  }
+  if (narrowsPractice && input.config?.assignmentId) {
+    return res.status(400).json({ error: 'Una práctica asignada no se puede reducir por subárea ni por cantidad de reactivos.' })
+  }
   let includeEnglish = input.includeEnglish
   const mode = input.mode
 
@@ -309,7 +223,18 @@ attemptRoutes.post('/attempts', async (req, res) => {
     const validation = await validateModuleSelection(input.mode, selectedModuleSlugs)
     if (!validation.ok) return res.status(400).json({ error: validation.message })
     selectedModuleSlugs = validation.normalized
-    const built = await buildAttemptQuestions({ mode: input.mode, selectedModuleSlugs, includeEnglish })
+    const bank = await getBank()
+    for (const key of input.subareaSlugs ?? []) {
+      const [areaSlug, subSlug] = key.split('/')
+      const area = selectedModuleSlugs.includes(areaSlug!) ? bank.areaBySlug.get(areaSlug!) : undefined
+      if (!area?.subareas.some((s) => s.slug === subSlug)) {
+        return res.status(400).json({ error: `La subárea "${key}" no pertenece a las áreas elegidas.` })
+      }
+    }
+    const built = await buildAttemptQuestions({
+      mode: input.mode, selectedModuleSlugs, includeEnglish,
+      subareaSlugs: input.subareaSlugs, questionLimit: input.questionLimit, seen: await recentlySeenQuestions(user.id),
+    })
     questions = built.questions
     warnings = built.warnings
     coverage = built.coverage
@@ -393,4 +318,19 @@ attemptRoutes.post('/attempts/:id/submit', async (req, res) => {
     : await finalizeAttempt(attempt.id, isPastDeadline(attempt) ? 'expired' : 'completed', parsed.data.answers)
   const response = await buildAttemptResponse(closed, { includeReport: true })
   res.json({ ok: true, ...response })
+})
+
+/*
+ * Discards an attempt still in progress or paused (only its owner). A finished or expired one is part of the
+ * history and the stats, so it is never deleted; one whose time and grace period ran out is closed instead.
+ */
+attemptRoutes.delete('/attempts/:id', async (req, res) => {
+  const userId = req.user!.id
+  const attempt = await getAttemptRow(req.params.id)
+  if (!ensureOwner(attempt, userId)) return res.status(404).json({ error: 'Intento no encontrado' })
+  const checked = (await maybeExpireAttempt(attempt))!
+  if (isClosed(checked)) return res.status(409).json({ error: 'Solo se pueden descartar intentos en curso o en pausa.' })
+  await col(COL.attempts).doc(checked.id).delete()
+  invalidateUserAttempts(userId)
+  res.json({ ok: true, id: checked.id })
 })

@@ -88,7 +88,7 @@
     { "slug": "sa-013", "subareaSlug": "morfofisiologia", "topic": "Tejidos", "difficulty": "medium",
       "prompt": "¿Qué tipo de tejido recubre las superficies del cuerpo y reviste cavidades internas?",
       "options": [
-        { "label": "A", "text": "Tejido nervioso", "isCorrect": false, "explanation": "Incorrecta. Transmite impulsos eléctricos." },
+        { "label": "A", "text": "Tejido nervioso o neural", "isCorrect": false, "explanation": "Incorrecta. Transmite impulsos eléctricos." },
         { "label": "B", "text": "Tejido muscular", "isCorrect": false, "explanation": "Incorrecta. Produce movimiento por contracción." },
         { "label": "C", "text": "Tejido epitelial", "isCorrect": true, "explanation": "Correcta. El epitelio forma la piel y reviste órganos y cavidades, con funciones de protección, absorción y secreción." }
       ] },
@@ -110,7 +110,7 @@
       "prompt": "¿Dónde ocurre normalmente la fecundación del óvulo en el ser humano?",
       "options": [
         { "label": "A", "text": "En el útero", "isCorrect": false, "explanation": "Incorrecta. En el útero se implanta el embrión, días después de la fecundación." },
-        { "label": "B", "text": "En el ovario", "isCorrect": false, "explanation": "Incorrecta. El ovario libera el ovocito." },
+        { "label": "B", "text": "En el ovario, en el momento en que se libera el óvulo", "isCorrect": false, "explanation": "Incorrecta. El ovario libera el ovocito." },
         { "label": "C", "text": "En las trompas uterinas (de Falopio)", "isCorrect": true, "explanation": "Correcta. El espermatozoide se encuentra con el ovocito en el tercio externo de la trompa uterina." }
       ] },
     { "slug": "sa-017", "subareaSlug": "morfofisiologia", "topic": "Sistema endocrino", "difficulty": "hard",
@@ -144,14 +144,14 @@
     { "slug": "sa-021", "subareaSlug": "morfofisiologia", "topic": "Presión arterial", "difficulty": "medium",
       "prompt": "En una medición de presión arterial de 120/80 mmHg, ¿qué representa el valor 120?",
       "options": [
-        { "label": "A", "text": "La presión diastólica, cuando el corazón se relaja.", "isCorrect": false, "explanation": "Incorrecta. La diastólica es el valor menor (80)." },
+        { "label": "A", "text": "La presión diastólica, en el momento en que el corazón se relaja.", "isCorrect": false, "explanation": "Incorrecta. La diastólica es el valor menor (80)." },
         { "label": "B", "text": "La frecuencia cardiaca.", "isCorrect": false, "explanation": "Incorrecta. La frecuencia se mide en latidos por minuto." },
         { "label": "C", "text": "La presión sistólica, durante la contracción ventricular.", "isCorrect": true, "explanation": "Correcta. La sistólica es la presión máxima en las arterias cuando los ventrículos se contraen." }
       ] },
     { "slug": "sa-022", "subareaSlug": "morfofisiologia", "topic": "Hígado", "difficulty": "medium",
       "prompt": "¿Cuál de las siguientes es una función del hígado?",
       "options": [
-        { "label": "A", "text": "Filtrar el aire que respiramos.", "isCorrect": false, "explanation": "Incorrecta. Las vías respiratorias filtran y humedecen el aire." },
+        { "label": "A", "text": "Filtrar y humedecer el aire que respiramos antes de los pulmones.", "isCorrect": false, "explanation": "Incorrecta. Las vías respiratorias filtran y humedecen el aire." },
         { "label": "B", "text": "Metabolizar fármacos y toxinas, y almacenar glucógeno.", "isCorrect": true, "explanation": "Correcta. El hígado detoxifica sustancias, regula la glucosa, sintetiza proteínas plasmáticas y produce la bilis." },
         { "label": "C", "text": "Producir insulina.", "isCorrect": false, "explanation": "Incorrecta. La insulina la produce el páncreas." }
       ] },
@@ -165,9 +165,37 @@
     { "slug": "sa-024", "subareaSlug": "morfofisiologia", "topic": "Homeostasis", "difficulty": "hard",
       "prompt": "Cuando la temperatura corporal sube, el organismo produce sudor para enfriarse. Este es un ejemplo de:",
       "options": [
-        { "label": "A", "text": "retroalimentación positiva", "isCorrect": false, "explanation": "Incorrecta. La retroalimentación positiva amplifica el cambio en lugar de contrarrestarlo." },
+        { "label": "A", "text": "retroalimentación positiva que amplifica el cambio inicial", "isCorrect": false, "explanation": "Incorrecta. La retroalimentación positiva amplifica el cambio en lugar de contrarrestarlo." },
         { "label": "B", "text": "metabolismo anaerobio", "isCorrect": false, "explanation": "Incorrecta. Es un tipo de obtención de energía sin oxígeno." },
         { "label": "C", "text": "retroalimentación negativa para mantener la homeostasis", "isCorrect": true, "explanation": "Correcta. La respuesta contrarresta el cambio (el calor) para regresar la temperatura a su valor de referencia." }
+      ] },
+    { "slug": "sa-025", "subareaSlug": "proceso-salud-enfermedad", "topic": "Tríada ecológica", "difficulty": "easy",
+      "prompt": "Según el modelo de la tríada ecológica, ¿qué tres elementos interactúan para que se produzca una enfermedad?",
+      "options": [
+        { "label": "A", "text": "El agente, el huésped y el ambiente", "isCorrect": true, "explanation": "Correcta. La enfermedad surge del desequilibrio entre el agente causal, el huésped susceptible y el ambiente que los relaciona." },
+        { "label": "B", "text": "Los virus, las bacterias y los hongos", "isCorrect": false, "explanation": "Incorrecta. Son ejemplos de agentes, solo uno de los tres elementos de la tríada." },
+        { "label": "C", "text": "El médico, el paciente y el hospital", "isCorrect": false, "explanation": "Incorrecta. Son elementos de la atención médica, no los factores que causan la enfermedad." }
+      ] },
+    { "slug": "sa-026", "subareaSlug": "proceso-salud-enfermedad", "topic": "Tríada ecológica", "difficulty": "medium",
+      "prompt": "En la tríada ecológica de la tuberculosis, ¿qué papel tiene la bacteria *Mycobacterium tuberculosis*?",
+      "options": [
+        { "label": "A", "text": "Es el huésped", "isCorrect": false, "explanation": "Incorrecta. El huésped es la persona susceptible que puede enfermar." },
+        { "label": "B", "text": "Es el agente", "isCorrect": true, "explanation": "Correcta. La bacteria es el agente causal: sin ella no hay tuberculosis, aunque su presencia no basta para enfermar." },
+        { "label": "C", "text": "Es el ambiente", "isCorrect": false, "explanation": "Incorrecta. El ambiente incluye condiciones como el hacinamiento o la ventilación que favorecen el contagio." }
+      ] },
+    { "slug": "sa-027", "subareaSlug": "morfofisiologia", "topic": "Planos anatómicos", "difficulty": "easy",
+      "prompt": "¿Qué plano anatómico divide al cuerpo en una mitad derecha y una mitad izquierda?",
+      "options": [
+        { "label": "A", "text": "El plano frontal o coronal", "isCorrect": false, "explanation": "Incorrecta. El plano frontal divide el cuerpo en una parte anterior y otra posterior." },
+        { "label": "B", "text": "El plano transversal", "isCorrect": false, "explanation": "Incorrecta. El plano transversal divide el cuerpo en una parte superior y otra inferior." },
+        { "label": "C", "text": "El plano sagital medio", "isCorrect": true, "explanation": "Correcta. El plano sagital es vertical y va de adelante hacia atrás; el sagital medio separa las mitades derecha e izquierda." }
+      ] },
+    { "slug": "sa-028", "subareaSlug": "morfofisiologia", "topic": "Posiciones anatómicas", "difficulty": "easy",
+      "prompt": "¿Cómo se llama la posición en la que una persona está acostada boca arriba?",
+      "options": [
+        { "label": "A", "text": "Decúbito supino", "isCorrect": true, "explanation": "Correcta. En decúbito supino (o dorsal) la persona está acostada sobre la espalda, con la cara hacia arriba." },
+        { "label": "B", "text": "Decúbito prono", "isCorrect": false, "explanation": "Incorrecta. En decúbito prono la persona está acostada boca abajo." },
+        { "label": "C", "text": "Decúbito lateral", "isCorrect": false, "explanation": "Incorrecta. En decúbito lateral la persona está acostada de costado." }
       ] }
   ]
 }

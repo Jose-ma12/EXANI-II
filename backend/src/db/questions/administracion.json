@@ -47,7 +47,7 @@
       "prompt": "¿Qué área funcional de una empresa se encarga del reclutamiento, la selección y la capacitación del personal?",
       "options": [
         { "label": "A", "text": "Finanzas", "isCorrect": false, "explanation": "Incorrecta. Gestiona los recursos monetarios." },
-        { "label": "B", "text": "Mercadotecnia", "isCorrect": false, "explanation": "Incorrecta. Se ocupa del mercado, los productos y la promoción." },
+        { "label": "B", "text": "Mercadotecnia y ventas", "isCorrect": false, "explanation": "Incorrecta. Se ocupa del mercado, los productos y la promoción." },
         { "label": "C", "text": "Recursos humanos", "isCorrect": true, "explanation": "Correcta. Recursos humanos administra al personal: reclutamiento, selección, capacitación y relaciones laborales." }
       ] },
     { "slug": "ad-008", "subareaSlug": "fundamentos", "topic": "Teoría de sistemas", "difficulty": "hard",
@@ -61,7 +61,7 @@
       "prompt": "¿Qué nivel administrativo define la misión y las estrategias generales de largo plazo?",
       "options": [
         { "label": "A", "text": "El nivel operativo", "isCorrect": false, "explanation": "Incorrecta. Supervisa tareas diarias y concretas." },
-        { "label": "B", "text": "El nivel medio o táctico", "isCorrect": false, "explanation": "Incorrecta. Traduce las estrategias en planes de área." },
+        { "label": "B", "text": "El nivel medio, intermedio o táctico de la empresa", "isCorrect": false, "explanation": "Incorrecta. Traduce las estrategias en planes de área." },
         { "label": "C", "text": "La alta dirección o nivel estratégico", "isCorrect": true, "explanation": "Correcta. La alta dirección fija el rumbo de la organización y las decisiones de mayor alcance." }
       ] },
     { "slug": "ad-010", "subareaSlug": "fundamentos", "topic": "Responsabilidad social", "difficulty": "medium",
@@ -83,7 +83,7 @@
       "options": [
         { "label": "A", "text": "Mejorar mucho la empresa.", "isCorrect": false, "explanation": "Incorrecta. Es vago: no es medible ni tiene plazo." },
         { "label": "B", "text": "Aumentar las ventas en línea un 15 % durante el próximo semestre.", "isCorrect": true, "explanation": "Correcta. Es específico (ventas en línea), medible (15 %), alcanzable, relevante y con plazo (un semestre)." },
-        { "label": "C", "text": "Ser los mejores del mundo algún día.", "isCorrect": false, "explanation": "Incorrecta. Es aspiracional, no medible y sin plazo." }
+        { "label": "C", "text": "Ser la empresa más reconocida y admirada de todo el mundo algún día.", "isCorrect": false, "explanation": "Incorrecta. Es aspiracional, no medible y sin plazo." }
       ] },
     { "slug": "ad-013", "subareaSlug": "proceso-administrativo", "topic": "Análisis FODA", "difficulty": "medium",
       "prompt": "En un análisis FODA, la llegada de un competidor extranjero con precios bajos se clasifica como:",
@@ -109,7 +109,7 @@
     { "slug": "ad-016", "subareaSlug": "proceso-administrativo", "topic": "Departamentalización", "difficulty": "medium",
       "prompt": "Una cadena de tiendas organiza sus áreas en «Región Norte», «Región Centro» y «Región Sur». ¿Qué tipo de departamentalización usa?",
       "options": [
-        { "label": "A", "text": "Por producto", "isCorrect": false, "explanation": "Incorrecta. Agruparía por líneas de productos." },
+        { "label": "A", "text": "Por producto o línea de productos", "isCorrect": false, "explanation": "Incorrecta. Agruparía por líneas de productos." },
         { "label": "B", "text": "Funcional", "isCorrect": false, "explanation": "Incorrecta. Agruparía por funciones como finanzas o ventas." },
         { "label": "C", "text": "Geográfica o territorial", "isCorrect": true, "explanation": "Correcta. Agrupa las actividades según la zona donde opera la empresa." }
       ] },
@@ -117,7 +117,7 @@
       "prompt": "Si una empresa amplía el tramo de control de sus gerentes (más subordinados por jefe), lo más probable es que:",
       "options": [
         { "label": "A", "text": "su estructura se vuelva más plana, con menos niveles jerárquicos.", "isCorrect": true, "explanation": "Correcta. Si cada jefe supervisa a más personas, se necesitan menos jefes y menos niveles: la estructura se aplana." },
-        { "label": "B", "text": "aumente el número de niveles jerárquicos.", "isCorrect": false, "explanation": "Incorrecta. Ocurre al reducir el tramo de control." },
+        { "label": "B", "text": "aumente el número de niveles jerárquicos y de mandos intermedios en la empresa.", "isCorrect": false, "explanation": "Incorrecta. Ocurre al reducir el tramo de control." },
         { "label": "C", "text": "desaparezca la necesidad de supervisión.", "isCorrect": false, "explanation": "Incorrecta. La supervisión continúa, solo que distribuida de otra forma." }
       ] },
     { "slug": "ad-018", "subareaSlug": "proceso-administrativo", "topic": "Delegación", "difficulty": "medium",
@@ -132,20 +132,20 @@
       "options": [
         { "label": "A", "text": "autocrático", "isCorrect": false, "explanation": "Incorrecta. El líder autocrático decide solo y espera obediencia." },
         { "label": "B", "text": "democrático o participativo", "isCorrect": true, "explanation": "Correcta. Involucra al equipo en el proceso de decisión." },
-        { "label": "C", "text": "laissez-faire", "isCorrect": false, "explanation": "Incorrecta. Este estilo delega casi todo y apenas interviene." }
+        { "label": "C", "text": "laissez-faire o de rienda suelta", "isCorrect": false, "explanation": "Incorrecta. Este estilo delega casi todo y apenas interviene." }
       ] },
     { "slug": "ad-020", "subareaSlug": "proceso-administrativo", "topic": "Motivación: Maslow", "difficulty": "medium",
       "prompt": "Según la jerarquía de necesidades de Maslow, ¿qué necesidad se encuentra en la cima de la pirámide?",
       "options": [
         { "label": "A", "text": "Seguridad", "isCorrect": false, "explanation": "Incorrecta. Es el segundo nivel, después de las fisiológicas." },
-        { "label": "B", "text": "Fisiológicas", "isCorrect": false, "explanation": "Incorrecta. Son la base de la pirámide." },
+        { "label": "B", "text": "Fisiológicas o básicas", "isCorrect": false, "explanation": "Incorrecta. Son la base de la pirámide." },
         { "label": "C", "text": "Autorrealización", "isCorrect": true, "explanation": "Correcta. La autorrealización (desarrollar el propio potencial) ocupa la cima, tras las fisiológicas, de seguridad, sociales y de estima." }
       ] },
     { "slug": "ad-021", "subareaSlug": "proceso-administrativo", "topic": "Motivación: Herzberg", "difficulty": "hard",
       "prompt": "Según Herzberg, un buen salario y condiciones de trabajo adecuadas son factores:",
       "options": [
         { "label": "A", "text": "higiénicos: evitan la insatisfacción, pero por sí solos no motivan.", "isCorrect": true, "explanation": "Correcta. Herzberg distingue factores higiénicos (salario, condiciones) de los motivadores (logro, reconocimiento, responsabilidad)." },
-        { "label": "B", "text": "motivadores: generan la mayor satisfacción.", "isCorrect": false, "explanation": "Incorrecta. Los motivadores son intrínsecos al trabajo, como el logro." },
+        { "label": "B", "text": "motivadores: generan por sí solos la mayor satisfacción en el trabajo.", "isCorrect": false, "explanation": "Incorrecta. Los motivadores son intrínsecos al trabajo, como el logro." },
         { "label": "C", "text": "irrelevantes para el desempeño.", "isCorrect": false, "explanation": "Incorrecta. Su ausencia provoca insatisfacción." }
       ] },
     { "slug": "ad-022", "subareaSlug": "proceso-administrativo", "topic": "Comunicación organizacional", "difficulty": "easy",
@@ -168,6 +168,20 @@
         { "label": "A", "text": "posterior o de retroalimentación", "isCorrect": false, "explanation": "Incorrecta. Se aplica después de terminar la actividad." },
         { "label": "B", "text": "preventivo o anticipado", "isCorrect": true, "explanation": "Correcta. Se aplica antes de que inicie el proceso para prevenir problemas." },
         { "label": "C", "text": "concurrente", "isCorrect": false, "explanation": "Incorrecta. Se aplica mientras la actividad se realiza." }
+      ] },
+    { "slug": "ad-025", "subareaSlug": "fundamentos", "topic": "Emprendimiento", "difficulty": "medium",
+      "prompt": "Antes de lanzar su negocio, una emprendedora ofrece una versión sencilla de su producto a un grupo pequeño de clientes para comprobar si les interesa. ¿Qué está haciendo?",
+      "options": [
+        { "label": "A", "text": "Elabora el balance general de su empresa", "isCorrect": false, "explanation": "Incorrecta. El balance general es un estado financiero que muestra activos, pasivos y capital; no prueba el interés de los clientes." },
+        { "label": "B", "text": "Valida su idea con un producto mínimo viable", "isCorrect": true, "explanation": "Correcta. Un producto mínimo viable es una versión básica que permite comprobar, con poca inversión, si la idea responde a una necesidad real." },
+        { "label": "C", "text": "Registra su marca ante el instituto oficial del ramo", "isCorrect": false, "explanation": "Incorrecta. Registrar la marca la protege legalmente, pero no le dice si a los clientes les interesa el producto." }
+      ] },
+    { "slug": "ad-026", "subareaSlug": "fundamentos", "topic": "Emprendimiento", "difficulty": "easy",
+      "prompt": "¿Qué documento describe la idea de negocio, el mercado, la operación y las proyecciones financieras de un emprendimiento?",
+      "options": [
+        { "label": "A", "text": "El organigrama de la empresa", "isCorrect": false, "explanation": "Incorrecta. El organigrama muestra la estructura jerárquica y los puestos, no el negocio completo." },
+        { "label": "B", "text": "El estado de resultados anual", "isCorrect": false, "explanation": "Incorrecta. El estado de resultados resume ingresos, costos y utilidades de un periodo ya ocurrido." },
+        { "label": "C", "text": "El plan de negocios", "isCorrect": true, "explanation": "Correcta. El plan de negocios reúne la propuesta, el análisis de mercado, la operación y las finanzas para guiar el proyecto y conseguir financiamiento." }
       ] }
   ]
 }

@@ -168,6 +168,62 @@
         { "label": "A", "text": "Que sea exactamente 0.5 después de 10 lanzamientos.", "isCorrect": false, "explanation": "Incorrecta. En pocos lanzamientos la proporción puede variar bastante." },
         { "label": "B", "text": "Que se aleje cada vez más de 0.5.", "isCorrect": false, "explanation": "Incorrecta. Ocurre lo contrario." },
         { "label": "C", "text": "Que tienda a acercarse a 0.5 conforme aumenta el número de lanzamientos.", "isCorrect": true, "explanation": "Correcta. Por la ley de los grandes números, la frecuencia relativa se aproxima a la probabilidad teórica." }
+      ] },
+    { "slug": "pe-025", "subareaSlug": "estadistica", "topic": "Frecuencias acumuladas", "difficulty": "easy",
+      "prompt": "La tabla muestra las calificaciones de un grupo. ¿Cuál es la frecuencia acumulada hasta la calificación 8? <table><thead><tr><th>Calificación</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead><tbody><tr><td>Estudiantes</td><td>3</td><td>5</td><td>8</td><td>4</td></tr></tbody></table>",
+      "options": [
+        { "label": "A", "text": "8", "isCorrect": false, "explanation": "Incorrecta. Es la frecuencia absoluta de la calificación 8, sin acumular las anteriores." },
+        { "label": "B", "text": "20", "isCorrect": false, "explanation": "Incorrecta. Es el total de estudiantes; incluye a los 4 que sacaron 9." },
+        { "label": "C", "text": "16", "isCorrect": true, "explanation": "Correcta. Se suman las frecuencias hasta la calificación 8: $3 + 5 + 8 = 16$." }
+      ] },
+    { "slug": "pe-026", "subareaSlug": "estadistica", "topic": "Frecuencias acumuladas", "difficulty": "medium",
+      "prompt": "En una muestra de 50 familias, la frecuencia acumulada hasta «3 hijos» es 40. ¿Qué porcentaje de las familias tiene más de 3 hijos?",
+      "options": [
+        { "label": "A", "text": "20 %", "isCorrect": true, "explanation": "Correcta. Tienen más de 3 hijos $50 - 40 = 10$ familias, y $10 \\div 50 = 0.20$." },
+        { "label": "B", "text": "80 %", "isCorrect": false, "explanation": "Incorrecta. Es el porcentaje de familias con 3 hijos o menos ($40 \\div 50$)." },
+        { "label": "C", "text": "10 %", "isCorrect": false, "explanation": "Incorrecta. 10 es el número de familias con más de 3 hijos, no su porcentaje." }
+      ] },
+    { "slug": "pe-027", "subareaSlug": "estadistica", "topic": "Gráficas estadísticas", "difficulty": "easy",
+      "prompt": "Se agruparon en intervalos las estaturas, en centímetros, de 200 estudiantes. ¿Qué gráfica es la más adecuada para representar su distribución?",
+      "options": [
+        { "label": "A", "text": "Un pictograma", "isCorrect": false, "explanation": "Incorrecta. El pictograma representa cantidades con dibujos y se usa para datos de categorías, no para intervalos de una variable continua." },
+        { "label": "B", "text": "Un histograma", "isCorrect": true, "explanation": "Correcta. El histograma usa barras contiguas sobre intervalos de una variable continua, como la estatura." },
+        { "label": "C", "text": "Una de pastel", "isCorrect": false, "explanation": "Incorrecta. La gráfica de pastel muestra partes de un todo, pero no conserva el orden de los intervalos ni la forma de la distribución." }
+      ] },
+    { "slug": "pe-028", "subareaSlug": "estadistica", "topic": "Gráficas estadísticas", "difficulty": "medium",
+      "prompt": "En un diagrama de caja y bigotes, ¿qué representa la línea que divide la caja?",
+      "options": [
+        { "label": "A", "text": "La media aritmética", "isCorrect": false, "explanation": "Incorrecta. El diagrama de caja se construye con cuartiles; la media no forma parte de su estructura básica." },
+        { "label": "B", "text": "La moda de todos los datos", "isCorrect": false, "explanation": "Incorrecta. La moda es el valor más frecuente y no se representa en un diagrama de caja." },
+        { "label": "C", "text": "La mediana de los datos", "isCorrect": true, "explanation": "Correcta. La caja va del primer al tercer cuartil y la línea interior marca la mediana (segundo cuartil)." }
+      ] },
+    { "slug": "pe-029", "subareaSlug": "estadistica", "topic": "Percentiles", "difficulty": "medium",
+      "prompt": "En una prueba, el percentil 25 es de 60 puntos y el percentil 75 es de 80 puntos. ¿Cuál es el rango intercuartílico?",
+      "options": [
+        { "label": "A", "text": "20 puntos", "isCorrect": true, "explanation": "Correcta. El rango intercuartílico es $Q_3 - Q_1 = P_{75} - P_{25} = 80 - 60 = 20$ puntos." },
+        { "label": "B", "text": "70 puntos", "isCorrect": false, "explanation": "Incorrecta. Es el promedio de los dos percentiles, no la distancia entre ellos." },
+        { "label": "C", "text": "140 puntos", "isCorrect": false, "explanation": "Incorrecta. Suma los percentiles; el rango intercuartílico es su diferencia." }
+      ] },
+    { "slug": "pe-030", "subareaSlug": "estadistica", "topic": "Percentiles", "difficulty": "easy",
+      "prompt": "El percentil 50 de un conjunto de datos coincide siempre con:",
+      "options": [
+        { "label": "A", "text": "El promedio de los datos", "isCorrect": false, "explanation": "Incorrecta. La media puede coincidir con la mediana en datos simétricos, pero no siempre." },
+        { "label": "B", "text": "La mediana de los datos", "isCorrect": true, "explanation": "Correcta. El percentil 50 deja la mitad de los datos por debajo y la mitad por encima: es la mediana." },
+        { "label": "C", "text": "La mitad del valor máximo", "isCorrect": false, "explanation": "Incorrecta. Los percentiles dependen de la posición de los datos, no de dividir el valor máximo." }
+      ] },
+    { "slug": "pe-031", "subareaSlug": "probabilidad", "topic": "Teoría de conjuntos", "difficulty": "easy",
+      "prompt": "Si $A = \\{1, 2, 3, 4\\}$ y $B = \\{3, 4, 5\\}$, ¿cuál es $A \\cap B$?",
+      "options": [
+        { "label": "A", "text": "$\\{1, 2, 3, 4, 5\\}$", "isCorrect": false, "explanation": "Incorrecta. Es la unión $A \\cup B$: reúne todos los elementos de ambos conjuntos." },
+        { "label": "B", "text": "$\\{3, 4\\}$", "isCorrect": true, "explanation": "Correcta. La intersección contiene solo los elementos que están en ambos conjuntos: 3 y 4." },
+        { "label": "C", "text": "$\\{1, 2\\}$", "isCorrect": false, "explanation": "Incorrecta. Es la diferencia $A - B$: los elementos de $A$ que no están en $B$." }
+      ] },
+    { "slug": "pe-032", "subareaSlug": "probabilidad", "topic": "Teoría de conjuntos", "difficulty": "medium",
+      "prompt": "En un grupo de 40 estudiantes, 25 practican futbol, 18 practican basquetbol y 8 practican ambos deportes. ¿Cuántos no practican ninguno de los dos?",
+      "options": [
+        { "label": "A", "text": "8", "isCorrect": false, "explanation": "Incorrecta. 8 son los que practican ambos deportes, no los que no practican ninguno." },
+        { "label": "B", "text": "15", "isCorrect": false, "explanation": "Incorrecta. Resta solo a quienes juegan futbol ($40 - 25$) y olvida a quienes solo juegan basquetbol." },
+        { "label": "C", "text": "5", "isCorrect": true, "explanation": "Correcta. Practican al menos uno $25 + 18 - 8 = 35$ (se resta la intersección para no contarla dos veces); ninguno, $40 - 35 = 5$." }
       ] }
   ]
 }

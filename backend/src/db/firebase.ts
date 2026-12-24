@@ -28,14 +28,19 @@ function readServiceAccount(): ServiceAccount | null {
   return null
 }
 
-export type FirestoreMode = 'firestore' | 'memory' | 'unconfigured'
+export type FirestoreMode = 'firestore' | 'emulator' | 'memory' | 'unconfigured'
+
+/** Project used with the local emulator. Firebase never connects a "demo-" project to a real one. */
+export const EMULATOR_PROJECT_ID = 'demo-exani'
 
 /** Resolved without touching the network, so /api/health and startup logs can report it. */
 export const firestoreMode: FirestoreMode = env.FIRESTORE_IN_MEMORY === 'true'
   ? 'memory'
-  : readServiceAccount()
-    ? 'firestore'
-    : env.NODE_ENV === 'production' ? 'unconfigured' : 'memory'
+  : env.FIRESTORE_EMULATOR_HOST
+    ? 'emulator'
+    : readServiceAccount()
+      ? 'firestore'
+      : env.NODE_ENV === 'production' ? 'unconfigured' : 'memory'
 
 let instance: Firestore | null = null
 
@@ -50,6 +55,13 @@ function getDb(): Firestore {
   if (firestoreMode === 'memory') {
     if (env.NODE_ENV !== 'test') console.warn('AVISO: sin credenciales de Firebase. Se usa un Firestore en memoria: los datos se pierden al reiniciar.')
     instance = createMemoryFirestore()
+    return instance
+  }
+  if (firestoreMode === 'emulator') {
+    // No credentials: the SDK sends every request to FIRESTORE_EMULATOR_HOST
+    const app = getApps()[0] ?? initializeApp({ projectId: EMULATOR_PROJECT_ID })
+    instance = getFirestore(app)
+    instance.settings({ ignoreUndefinedProperties: true })
     return instance
   }
   const account = readServiceAccount()!

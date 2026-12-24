@@ -10,8 +10,16 @@ const previous = ref<number | null>(null)
 const operator = ref<string | null>(null)
 const waitingForOperand = ref(false)
 const error = ref(false)
+// True once a number is entered after the last operator (digit, point, √, %, sign change)
+const hasNewOperand = ref(true)
+
+/** Hides floating point noise such as 0.30000000000000004. */
+function round(value: number) {
+  return parseFloat(value.toPrecision(12))
+}
 
 function inputDigit(digit: string) {
+  hasNewOperand.value = true
   if (error.value) {
     display.value = digit
     error.value = false
@@ -26,7 +34,9 @@ function inputDigit(digit: string) {
 }
 
 function inputDot() {
-  if (waitingForOperand.value) {
+  hasNewOperand.value = true
+  if (error.value || waitingForOperand.value) {
+    error.value = false
     display.value = '0.'
     waitingForOperand.value = false
     return
@@ -40,6 +50,7 @@ function clearAll() {
   operator.value = null
   waitingForOperand.value = false
   error.value = false
+  hasNewOperand.value = true
 }
 
 function backspace() {
@@ -56,12 +67,14 @@ function toggleSign() {
   const val = parseFloat(display.value)
   if (val === 0) return
   display.value = String(-val)
+  hasNewOperand.value = true
 }
 
 function percent() {
   if (error.value) return
   const val = parseFloat(display.value)
   display.value = String(val / 100)
+  hasNewOperand.value = true
   waitingForOperand.value = true
 }
 
@@ -73,11 +86,17 @@ function sqrt() {
     error.value = true
     return
   }
-  display.value = String(Math.sqrt(val))
+  display.value = String(round(Math.sqrt(val)))
+  hasNewOperand.value = true
   waitingForOperand.value = true
 }
 
 function performOperation(nextOperator: string) {
+  // Two operators in a row: the second one only replaces the first
+  if (previous.value !== null && operator.value && !hasNewOperand.value) {
+    operator.value = nextOperator
+    return
+  }
   const inputValue = parseFloat(display.value)
   if (previous.value === null) {
     previous.value = inputValue
@@ -91,11 +110,12 @@ function performOperation(nextOperator: string) {
       waitingForOperand.value = true
       return
     }
-    display.value = String(result)
-    previous.value = result
+    display.value = String(round(result))
+    previous.value = round(result)
   }
   waitingForOperand.value = true
   operator.value = nextOperator
+  hasNewOperand.value = false
 }
 
 function calculate(left: number, right: number, op: string): number | null {
@@ -116,11 +136,12 @@ function equals() {
     display.value = 'Error'
     error.value = true
   } else {
-    display.value = String(parseFloat(result.toPrecision(12)))
+    display.value = String(round(result))
   }
   previous.value = null
   operator.value = null
   waitingForOperand.value = true
+  hasNewOperand.value = true
 }
 
 function handleOp(op: string) {

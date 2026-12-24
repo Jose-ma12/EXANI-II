@@ -34,24 +34,22 @@ const attempt = computed(() => store.attempt)
 const question = computed(() => store.currentQuestion)
 const questions = computed(() => attempt.value?.questions ?? [])
 const questionIds = computed(() => questions.value.map((q) => q.id))
+const questionAreas = computed(() => questions.value.map((q) => ({ areaId: q.areaId, areaName: q.areaName })))
 
 const modeLabel = computed(() => {
   if (!attempt.value) return ''
   return attempt.value.config.mode === 'simulacro' ? 'Simulacro (270 min)' : 'Práctica'
 })
 
-const remainingMs = computed(() => {
-  // depend on now
-  void now.value
-  return store.getRemainingMs(Date.now())
-})
+// `now` is the device clock; the store measures it on the server clock
+const remainingMs = computed(() => store.getRemainingMs(store.serverTime(now.value)))
 
 const timeLabel = computed(() => {
   if (!attempt.value) return '--:--:--'
-  if (attempt.value.config.mode === 'practica' && !attempt.value.expiresAt && attempt.value.status !== 'paused') {
-    // practice without timer: show elapsed
-    const start = attempt.value.startedAt ?? Date.now()
-    return formatDuration(Date.now() - start)
+  // Practice without a time limit shows the elapsed time (a paused timed practice keeps its remaining time)
+  const hasLimit = !!attempt.value.expiresAt || (attempt.value.status === 'paused' && attempt.value.remainingMs !== null)
+  if (attempt.value.config.mode === 'practica' && !hasLimit) {
+    return formatDuration(store.getElapsedMs(store.serverTime(now.value)))
   }
   if (remainingMs.value === null) return '--:--:--'
   return formatDuration(remainingMs.value)
@@ -71,7 +69,7 @@ function startTimer() {
   stopTimer()
   timer = window.setInterval(() => {
     now.value = Date.now()
-    store.tick(Date.now())
+    store.tick(store.serverTime(now.value))
     // if finished by tick
     if (store.attempt?.status === 'finished' && store.lastResult) {
       router.replace('/resultados')
@@ -127,13 +125,18 @@ function handleKeydown(e: KeyboardEvent) {
   const target = e.target as HTMLElement | null
   const tag = target?.tagName?.toLowerCase()
   if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) return
-  if (showCalculator.value || showMonitor.value || showHelp.value || showConfirmFinish.value || floatingMode.value) return
+  // Ctrl/Cmd/Alt combinations (copy, select all, reload...) belong to the browser
+  if (e.ctrlKey || e.metaKey || e.altKey) return
+  if (showCalculator.value || showMonitor.value || showHelp.value || showConfirmFinish.value || showReport.value || floatingMode.value) return
   if (!store.attempt || store.attempt.status !== 'active') return
+  const key = e.key.toLowerCase()
+  // A held letter would toggle the flag back and forth
+  if (e.repeat && ['a', 'b', 'c', 'r'].includes(key)) return
 
   if (e.key === 'ArrowRight') { e.preventDefault(); store.nextQuestion() }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); store.prevQuestion() }
-  else if (e.key.toLowerCase() === 'r') { e.preventDefault(); if (question.value) store.toggleFlag(question.value.id) }
-  else if (['a', 'b', 'c'].includes(e.key.toLowerCase())) {
+  else if (key === 'r') { e.preventDefault(); if (question.value) store.toggleFlag(question.value.id) }
+  else if (['a', 'b', 'c'].includes(key)) {
     e.preventDefault()
     if (question.value) store.selectAnswer(question.value.id, e.key.toUpperCase() as AnswerOptionId)
   }
@@ -212,6 +215,7 @@ function goTo(index: number) {
       @toggle-theme="store.toggleDarkMode()"
       @prev="store.prevQuestion()"
       @next="store.nextQuestion()"
+      @report="showReport = true"
     />
 
     <QuestionNavigator
@@ -220,6 +224,7 @@ function goTo(index: number) {
       :answers="attempt.answers"
       :flagged="attempt.flagged"
       :question-ids="questionIds"
+      :question-areas="questionAreas"
       @go="goTo"
     />
 
@@ -257,18 +262,20 @@ function goTo(index: number) {
       </div>
     </div>
 
-    <main class="mx-auto flex w-full max-w-[1800px] flex-1 flex-col px-3 py-3 lg:px-5 lg:py-4">
-      <div class="mb-3 flex items-center justify-between gap-3">
+    <main class="mx-auto flex w-full max-w-[1800px] flex-1 flex-col px-3 py-2 lg:px-5 lg:py-4">
+      <!-- On small screens "Reportar reactivo" is in the toolbar menu -->
+      <div class="mb-3 hidden items-center justify-between gap-3 md:flex">
         <p class="text-xs text-slate-500 dark:text-slate-400">Si detectas un error en el reactivo, repórtalo.</p>
         <button type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-app dark:border-border-subtle dark:bg-surface dark:text-slate-200" @click="showReport = true">Reportar reactivo</button>
       </div>
       <!-- Mobile tabs -->
-      <div class="mb-3 flex gap-2 lg:hidden">
+      <div class="mb-2 flex gap-2 lg:hidden">
         <button type="button" class="mobile-tab" :class="mobileTab === 'pregunta' ? 'mobile-tab-active' : ''" @click="mobileTab = 'pregunta'">Pregunta</button>
         <button type="button" class="mobile-tab" :class="mobileTab === 'opciones' ? 'mobile-tab-active' : ''" @click="mobileTab = 'opciones'">Opciones</button>
       </div>
 
-      <div class="grid min-h-0 flex-1 gap-4 lg:grid-cols-2">
+      <!-- grid-cols-1 (minmax(0, 1fr)) keeps long truncated titles from widening the page on mobile -->
+      <div class="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-2">
         <div :class="['min-h-[320px]', mobileTab === 'pregunta' ? 'block' : 'hidden lg:block']">
           <StimulusPanel
             :question="question"
@@ -330,7 +337,7 @@ function goTo(index: number) {
 <style scoped>
 @reference "../style.css";
 .mobile-tab {
-  @apply flex-1 rounded-lg border border-border-subtle bg-white px-4 py-2.5 text-sm font-medium text-slate-700 dark:border-border-subtle dark:bg-surface dark:text-slate-200;
+  @apply flex-1 rounded-lg border border-border-subtle bg-white px-4 py-1.5 text-sm font-medium text-slate-700 dark:border-border-subtle dark:bg-surface dark:text-slate-200;
 }
 .mobile-tab-active {
   @apply border-brand-600 bg-brand-50 text-brand-800 dark:border-brand-500 dark:bg-brand-950/30 dark:text-brand-300 light:border-brand-antique;

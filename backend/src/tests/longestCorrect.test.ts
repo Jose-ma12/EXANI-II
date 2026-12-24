@@ -48,3 +48,11 @@ describe('longestCorrectReport', () => {
     expect(row).toMatchObject({ count: 2, total: 5, warn: false })
   })
 })
+
+describe('longestCorrectReport and drafts (Fase 9)', () => {
+  it('leaves draft questions out of the count', () => {
+    const draft = { ...q('h-9', 'historia', 'la más larga de todas', 'b', 'c'), status: 'draft' as const }
+    const [row] = longestCorrectReport([q('h-1', 'historia', 'a', 'bbbb', 'c'), draft])
+    expect(row).toMatchObject({ total: 1, count: 0, slugs: [] })
+  })
+})

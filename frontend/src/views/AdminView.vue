@@ -21,6 +21,9 @@ const reports = ref<any[]>([])
 const reportStatus = ref('open')
 const users = ref<any[]>([])
 const userSearch = ref('')
+// Changing a role, the status or a password reloads the same page
+const uPage = ref(1)
+const uTotalPages = ref(1)
 // Temporary password of the last reset: shown once, never stored or fetched again
 const tempPassword = ref<{ name: string; email: string; password: string; expiresAt: number } | null>(null)
 const resettingId = ref<number | null>(null)
@@ -43,7 +46,16 @@ async function loadQuestions() {
 }
 async function loadPassages() { const res = await adminService.listPassages(); passages.value = res.items }
 async function loadReports() { const res = await adminService.listReports(reportStatus.value || undefined); reports.value = res.items }
-async function loadUsers() { if (!auth.isAdmin) return; const res = await adminService.listUsers({ q: userSearch.value.trim() || undefined, pageSize: 100 }); users.value = res.items }
+async function loadUsers() {
+  if (!auth.isAdmin) return
+  const res = await adminService.listUsers({ q: userSearch.value.trim() || undefined, page: uPage.value, pageSize: 100 })
+  users.value = res.items; uTotalPages.value = res.totalPages ?? 1
+}
+async function searchUsers() { uPage.value = 1; await loadUsers() }
+async function goToUserPage(n: number) {
+  uPage.value = Math.min(Math.max(1, n), uTotalPages.value)
+  try { await loadUsers() } catch (e: unknown) { toast.error(e instanceof Error && e.message ? e.message : 'Error al cargar.') }
+}
 
 async function refresh() {
   loading.value = true
@@ -308,7 +320,7 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
       <div v-else-if="tab==='users'">
         <div v-if="!auth.isAdmin" class="text-sm text-slate-500">Solo administradores.</div>
         <div v-else class="overflow-x-auto">
-          <form class="mb-3 flex flex-wrap items-center gap-2" @submit.prevent="loadUsers">
+          <form class="mb-3 flex flex-wrap items-center gap-2" @submit.prevent="searchUsers">
             <input v-model="userSearch" type="search" placeholder="Buscar por nombre o correo" aria-label="Buscar usuarios" class="field max-w-xs" />
             <button type="submit" class="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-border-subtle">Buscar</button>
             <p class="text-xs text-slate-500">Asigna «teacher» para dar acceso al Panel docente.</p>
@@ -342,6 +354,7 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
               </tr>
             </tbody>
           </table>
+          <div class="mt-3 flex items-center gap-2 text-sm"><button class="rounded border px-2 py-1 disabled:opacity-50 dark:border-border-subtle" :disabled="uPage<=1" @click="goToUserPage(uPage - 1)">Anterior</button><span>Página {{ uPage }} / {{ uTotalPages }}</span><button class="rounded border px-2 py-1 disabled:opacity-50 dark:border-border-subtle" :disabled="uPage>=uTotalPages" @click="goToUserPage(uPage + 1)">Siguiente</button></div>
         </div>
       </div>
     </section>

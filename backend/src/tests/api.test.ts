@@ -34,7 +34,7 @@ function saveAnswer(agent: ReturnType<typeof request.agent>, attemptId: string, 
 
 async function resetData() {
   // user data only; the catalog and the question bank stay loaded
-  for (const name of ['users', 'user_emails', 'sessions', 'attempts', 'question_reports', 'counters']) memory.store.collections.delete(name)
+  for (const name of ['users', 'user_emails', 'sessions', 'attempts', 'question_reports', 'counters', 'user_stats']) memory.store.collections.delete(name)
   invalidateSessionCache()
   clearAttemptsCache()
   clearUserBasicCache()
@@ -104,6 +104,15 @@ describe('catalog & health', () => {
     expect(res.body.areas.length).toBe(3)
     expect(res.body.englishArea.slug).toBe('ingles')
     expect(res.body.modules.length).toBe(18)
+  })
+
+  it('compresses large JSON responses when the client accepts gzip', async () => {
+    const gzip = await request(app).get('/api/catalog').set('Accept-Encoding', 'gzip')
+    expect(gzip.status).toBe(200)
+    expect(gzip.headers['content-encoding']).toBe('gzip')
+    expect(gzip.body.modules.length).toBe(18)
+    const plain = await request(app).get('/api/catalog').set('Accept-Encoding', 'identity')
+    expect(plain.headers['content-encoding']).toBeUndefined()
   })
 
   it('GET / returns API info', async () => {
@@ -560,8 +569,10 @@ describe('scoring (extra)', () => {
     await agent.post(`/api/attempts/${create.body.attempt.id}/submit`).send()
     const { metrics } = (await agent.get('/api/attempts')).body
     expect(metrics.totalCompleted).toBe(1)
-    expect(metrics.bestIndex).toBe(1300)
-    expect(metrics.averageIndex).toBe(1300)
+    // A practice has no 700–1,300 index, so it is not part of the average or the best (Fase 4);
+    // practiceAreas.test.ts checks both with a simulacro
+    expect(metrics.bestIndex).toBeNull()
+    expect(metrics.averageIndex).toBeNull()
     expect(metrics.accuracyByArea[0].areaSlug).toBe('calculo')
     expect(metrics.accuracyBySubarea.length).toBeGreaterThan(0)
   })

@@ -17,6 +17,9 @@ data/*.db*
 backend/data/*.db*
 *.bak
 
+# Respaldos de Firestore (npm run db:backup)
+backend/backups/
+
 # Imágenes subidas (se conserva la carpeta)
 backend/uploads/*
 !backend/uploads/.gitkeep

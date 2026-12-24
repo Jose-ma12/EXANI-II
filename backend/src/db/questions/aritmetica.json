@@ -124,7 +124,7 @@
       "prompt": "Si 5 cuadernos cuestan 140 pesos, ¿cuánto cuestan 8 cuadernos?",
       "options": [
         { "label": "A", "text": "224 pesos", "isCorrect": true, "explanation": "Correcta. Cada cuaderno cuesta $\\frac{140}{5} = 28$ pesos; 8 cuadernos cuestan $8 \\times 28 = 224$ pesos." },
-        { "label": "B", "text": "175 pesos", "isCorrect": false, "explanation": "Incorrecta. No corresponde a la proporción entre cuadernos y precio." },
+        { "label": "B", "text": "175 pesos", "isCorrect": false, "explanation": "Incorrecta. Equivale a multiplicar 140 por 1.25; en realidad 8 cuadernos son 1.6 veces 5, así que el precio debe multiplicarse por 1.6." },
         { "label": "C", "text": "143 pesos", "isCorrect": false, "explanation": "Incorrecta. Se sumó la diferencia de cuadernos (3) al precio." }
       ] },
     { "slug": "ar-019", "subareaSlug": "problemas-numeros-racionales", "topic": "Operaciones con decimales", "difficulty": "easy",
@@ -168,6 +168,34 @@
         { "label": "A", "text": "es 1 % menor.", "isCorrect": true, "explanation": "Correcta. Factor total: $1.10 \\times 0.90 = 0.99$. El precio final es el 99 % del original, 1 % menor." },
         { "label": "B", "text": "es igual.", "isCorrect": false, "explanation": "Incorrecta. El 10 % de bajada se aplica sobre un precio mayor, por lo que descuenta más de lo que subió." },
         { "label": "C", "text": "es 1 % mayor.", "isCorrect": false, "explanation": "Incorrecta. El resultado neto es una disminución." }
+      ] },
+    { "slug": "ar-025", "subareaSlug": "principios-numeros-reales", "topic": "Progresiones aritméticas", "difficulty": "easy",
+      "prompt": "¿Cuál es el término número 20 de la progresión 7, 11, 15, 19, …?",
+      "options": [
+        { "label": "A", "text": "87", "isCorrect": false, "explanation": "Incorrecta. Suma 20 veces la diferencia; del primer término al vigésimo solo hay 19 diferencias." },
+        { "label": "B", "text": "83", "isCorrect": true, "explanation": "Correcta. La diferencia es 4: $a_{20} = 7 + (20 - 1) \\times 4 = 7 + 76 = 83$." },
+        { "label": "C", "text": "80", "isCorrect": false, "explanation": "Incorrecta. Multiplica $20 \\times 4$ y olvida el primer término de la progresión." }
+      ] },
+    { "slug": "ar-026", "subareaSlug": "principios-numeros-reales", "topic": "Progresiones geométricas", "difficulty": "medium",
+      "prompt": "En la progresión geométrica 3, 6, 12, 24, …, ¿cuál es el octavo término?",
+      "options": [
+        { "label": "A", "text": "384", "isCorrect": true, "explanation": "Correcta. La razón es 2: $a_8 = 3 \\times 2^{8 - 1} = 3 \\times 128 = 384$." },
+        { "label": "B", "text": "768", "isCorrect": false, "explanation": "Incorrecta. Usa $2^8$; del primer al octavo término hay solo 7 multiplicaciones por 2. Es el noveno término." },
+        { "label": "C", "text": "192", "isCorrect": false, "explanation": "Incorrecta. Es el séptimo término ($3 \\times 2^6$); faltó una multiplicación por 2." }
+      ] },
+    { "slug": "ar-027", "subareaSlug": "problemas-numeros-racionales", "topic": "Interés simple", "difficulty": "easy",
+      "prompt": "¿Qué interés simple genera un capital de 8 000 pesos al 5 % anual durante 3 años?",
+      "options": [
+        { "label": "A", "text": "400 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el interés de un solo año; faltó multiplicar por los 3 años." },
+        { "label": "B", "text": "1 261 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el interés compuesto aproximado, que capitaliza los intereses; con interés simple se calcula siempre sobre el capital inicial." },
+        { "label": "C", "text": "1 200 pesos", "isCorrect": true, "explanation": "Correcta. $I = C \\times i \\times t = 8\\,000 \\times 0.05 \\times 3 = 1\\,200$ pesos." }
+      ] },
+    { "slug": "ar-028", "subareaSlug": "problemas-numeros-racionales", "topic": "Interés simple", "difficulty": "medium",
+      "prompt": "Un préstamo de 12 000 pesos genera 1 800 pesos de interés simple en 2 años. ¿Cuál es la tasa de interés anual?",
+      "options": [
+        { "label": "A", "text": "7.5 %", "isCorrect": true, "explanation": "Correcta. $i = \\frac{I}{C \\times t} = \\frac{1\\,800}{12\\,000 \\times 2} = 0.075$, es decir, 7.5 % anual." },
+        { "label": "B", "text": "15 %", "isCorrect": false, "explanation": "Incorrecta. Es la tasa de todo el periodo de 2 años; falta dividir entre el número de años." },
+        { "label": "C", "text": "3.75 %", "isCorrect": false, "explanation": "Incorrecta. Divide el interés entre 4 periodos en lugar de entre 2 años." }
       ] }
   ]
 }

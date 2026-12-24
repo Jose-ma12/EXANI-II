@@ -85,35 +85,35 @@
         { "label": "B", "text": "$0.25$ s", "isCorrect": true, "explanation": "Correcta. $T = \\frac{1}{f} = \\frac{1}{4} = 0.25$ s." },
         { "label": "C", "text": "$0.4$ s", "isCorrect": false, "explanation": "Incorrecta. No corresponde a $\\frac{1}{4}$." }
       ] },
-    { "slug": "fs-013", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Ley de Ohm", "difficulty": "easy",
+    { "slug": "fs-013", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Ley de Ohm", "difficulty": "easy", "status": "draft",
       "prompt": "Una resistencia de $4\\ \\Omega$ se conecta a una fuente de 12 V. ¿Qué corriente circula?",
       "options": [
         { "label": "A", "text": "$48$ A", "isCorrect": false, "explanation": "Incorrecta. Se multiplicaron voltaje y resistencia." },
         { "label": "B", "text": "$0.33$ A", "isCorrect": false, "explanation": "Incorrecta. Se dividió la resistencia entre el voltaje." },
         { "label": "C", "text": "$3$ A", "isCorrect": true, "explanation": "Correcta. $I = \\frac{V}{R} = \\frac{12\\ \\text{V}}{4\\ \\Omega} = 3$ A." }
       ] },
-    { "slug": "fs-014", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Circuitos en serie", "difficulty": "medium",
+    { "slug": "fs-014", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Circuitos en serie", "difficulty": "medium", "status": "draft",
       "prompt": "Tres resistencias de $2\\ \\Omega$, $3\\ \\Omega$ y $5\\ \\Omega$ se conectan en serie a una fuente de 20 V. ¿Qué corriente circula?",
       "options": [
         { "label": "A", "text": "$2$ A", "isCorrect": true, "explanation": "Correcta. En serie: $R_T = 2 + 3 + 5 = 10\\ \\Omega$. Entonces $I = \\frac{20}{10} = 2$ A." },
         { "label": "B", "text": "$10$ A", "isCorrect": false, "explanation": "Incorrecta. Se dividió 20 V entre la resistencia de 2 Ω únicamente." },
         { "label": "C", "text": "$200$ A", "isCorrect": false, "explanation": "Incorrecta. Se multiplicaron voltaje y resistencia total." }
       ] },
-    { "slug": "fs-015", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Circuitos en paralelo", "difficulty": "medium",
+    { "slug": "fs-015", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Circuitos en paralelo", "difficulty": "medium", "status": "draft",
       "prompt": "¿Cuál es la resistencia equivalente de dos resistencias de $6\\ \\Omega$ y $3\\ \\Omega$ conectadas en paralelo?",
       "options": [
         { "label": "A", "text": "$9\\ \\Omega$", "isCorrect": false, "explanation": "Incorrecta. Es la suma, que corresponde a una conexión en serie." },
         { "label": "B", "text": "$2\\ \\Omega$", "isCorrect": true, "explanation": "Correcta. $\\frac{1}{R} = \\frac{1}{6} + \\frac{1}{3} = \\frac{1}{6} + \\frac{2}{6} = \\frac{3}{6}$, así que $R = 2\\ \\Omega$." },
         { "label": "C", "text": "$4.5\\ \\Omega$", "isCorrect": false, "explanation": "Incorrecta. Es el promedio; en paralelo la equivalente es menor que la menor resistencia." }
       ] },
-    { "slug": "fs-016", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Potencia eléctrica", "difficulty": "easy",
+    { "slug": "fs-016", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Potencia eléctrica", "difficulty": "easy", "status": "draft",
       "prompt": "Un aparato conectado a 120 V consume 0.5 A. ¿Qué potencia consume?",
       "options": [
         { "label": "A", "text": "$60$ W", "isCorrect": true, "explanation": "Correcta. $P = VI = 120 \\times 0.5 = 60$ W." },
         { "label": "B", "text": "$240$ W", "isCorrect": false, "explanation": "Incorrecta. Se dividió el voltaje entre la corriente (eso da una resistencia de 240 Ω)." },
         { "label": "C", "text": "$120.5$ W", "isCorrect": false, "explanation": "Incorrecta. Se sumaron voltaje y corriente." }
       ] },
-    { "slug": "fs-017", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Ley de Coulomb", "difficulty": "hard",
+    { "slug": "fs-017", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Ley de Coulomb", "difficulty": "hard", "status": "draft",
       "prompt": "Si la distancia entre dos cargas puntuales se duplica, ¿qué ocurre con la fuerza eléctrica entre ellas?",
       "options": [
         { "label": "A", "text": "Se reduce a la mitad.", "isCorrect": false, "explanation": "Incorrecta. La fuerza depende del inverso del cuadrado de la distancia, no del inverso simple." },
@@ -168,6 +168,97 @@
         { "label": "A", "text": "$4$ N", "isCorrect": false, "explanation": "Incorrecta. Omite la longitud del alambre." },
         { "label": "B", "text": "$0.1$ N", "isCorrect": false, "explanation": "Incorrecta. Omite la corriente." },
         { "label": "C", "text": "$0.4$ N", "isCorrect": true, "explanation": "Correcta. $F = BIL\\sin\\theta = 0.5 \\times 4 \\times 0.2 \\times \\sin 90^\\circ = 0.4$ N." }
+      ] },
+    { "slug": "fs-025", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Movimiento armónico simple", "difficulty": "medium",
+      "prompt": "Un bloque de 0.5 kg unido a un resorte de constante $k = 50$ N/m oscila con movimiento armónico simple. ¿Cuál es aproximadamente su periodo? Usa $T = 2\\pi\\sqrt{\\frac{m}{k}}$.",
+      "options": [
+        { "label": "A", "text": "$0.10$ s", "isCorrect": false, "explanation": "Incorrecta. Es solo $\\sqrt{m/k} = \\sqrt{0.01} = 0.1$; falta multiplicar por $2\\pi$." },
+        { "label": "B", "text": "$1.59$ s", "isCorrect": false, "explanation": "Incorrecta. Es el inverso del periodo, es decir, la frecuencia en hertz ($1 \\div 0.63$), no el tiempo de una oscilación." },
+        { "label": "C", "text": "$0.63$ s", "isCorrect": true, "explanation": "Correcta. $T = 2\\pi\\sqrt{0.5/50} = 2\\pi \\times 0.1 \\approx 0.63$ s." }
+      ] },
+    { "slug": "fs-026", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Movimiento armónico simple", "difficulty": "medium",
+      "prompt": "Un péndulo simple oscila con amplitud pequeña. Si la longitud del hilo se cuadruplica, ¿qué ocurre con su periodo? Usa $T = 2\\pi\\sqrt{\\frac{L}{g}}$.",
+      "options": [
+        { "label": "A", "text": "Se cuadruplica", "isCorrect": false, "explanation": "Incorrecta. El periodo no es proporcional a la longitud, sino a su raíz cuadrada." },
+        { "label": "B", "text": "Se duplica", "isCorrect": true, "explanation": "Correcta. El periodo es proporcional a $\\sqrt{L}$; si $L$ se multiplica por 4, el periodo se multiplica por $\\sqrt{4} = 2$." },
+        { "label": "C", "text": "No cambia", "isCorrect": false, "explanation": "Incorrecta. Lo que no influye en el periodo (para amplitudes pequeñas) es la masa del péndulo, no su longitud." }
+      ] },
+    { "slug": "fs-027", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Ondas electromagnéticas", "difficulty": "easy",
+      "prompt": "¿Qué tienen en común las ondas de radio, la luz visible y los rayos X?",
+      "options": [
+        { "label": "A", "text": "Son ondas electromagnéticas y en el vacío viajan a la misma velocidad", "isCorrect": true, "explanation": "Correcta. Las tres forman parte del espectro electromagnético; difieren en frecuencia y longitud de onda, pero en el vacío todas viajan a unos $3 \\times 10^8$ m/s." },
+        { "label": "B", "text": "Son ondas mecánicas y necesitan un medio material para propagarse", "isCorrect": false, "explanation": "Incorrecta. Las ondas electromagnéticas se propagan también en el vacío; por eso la luz del Sol llega a la Tierra." },
+        { "label": "C", "text": "Tienen la misma frecuencia, pero en el vacío viajan a distinta velocidad", "isCorrect": false, "explanation": "Incorrecta. Es al revés: sus frecuencias son muy distintas y su velocidad en el vacío es la misma." }
+      ] },
+    { "slug": "fs-028", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Fuerza entre corrientes", "difficulty": "medium",
+      "prompt": "Dos alambres largos y paralelos conducen corrientes eléctricas en el mismo sentido. ¿Qué ocurre entre ellos?",
+      "options": [
+        { "label": "A", "text": "Se repelen debido a sus campos eléctricos", "isCorrect": false, "explanation": "Incorrecta. Los alambres son eléctricamente neutros; la interacción se debe al campo magnético de cada corriente, y con corrientes del mismo sentido es de atracción." },
+        { "label": "B", "text": "No interactúan, porque los alambres son neutros", "isCorrect": false, "explanation": "Incorrecta. Aunque no tengan carga neta, cada corriente crea un campo magnético que ejerce fuerza sobre la corriente del otro alambre." },
+        { "label": "C", "text": "Se atraen debido a sus campos magnéticos", "isCorrect": true, "explanation": "Correcta. El campo magnético de cada corriente ejerce una fuerza sobre la otra: si las corrientes van en el mismo sentido los alambres se atraen, y si van en sentidos opuestos se repelen." }
+      ] },
+    { "slug": "fs-029", "subareaSlug": "optica-ondas-electromagnetismo", "topic": "Campo magnético de un conductor", "difficulty": "medium",
+      "prompt": "La magnitud del campo magnético alrededor de un alambre recto y largo con corriente es $B = \\frac{\\mu_0 I}{2\\pi r}$. Si la distancia al alambre se duplica, ¿qué ocurre con $B$?",
+      "options": [
+        { "label": "A", "text": "Se reduce a la cuarta parte", "isCorrect": false, "explanation": "Incorrecta. Eso ocurriría si $B$ dependiera de $1/r^2$; en un alambre recto depende de $1/r$." },
+        { "label": "B", "text": "Se reduce a la mitad", "isCorrect": true, "explanation": "Correcta. $B$ es inversamente proporcional a $r$: si la distancia se duplica, el campo queda a la mitad." },
+        { "label": "C", "text": "Aumenta al doble", "isCorrect": false, "explanation": "Incorrecta. El campo se debilita al alejarse del alambre; no crece con la distancia." }
+      ] },
+    { "slug": "fs-030", "subareaSlug": "mecanica", "topic": "Fuerza centrípeta", "difficulty": "medium",
+      "prompt": "Un auto de 1 000 kg toma una curva de 50 m de radio a 10 m/s. ¿Qué fuerza centrípeta se necesita para que siga la curva? Usa $F = \\frac{m v^2}{r}$.",
+      "options": [
+        { "label": "A", "text": "$200$ N", "isCorrect": false, "explanation": "Incorrecta. Usa la velocidad sin elevarla al cuadrado ($1\\,000 \\times 10 \\div 50$)." },
+        { "label": "B", "text": "$2\\,000$ N", "isCorrect": true, "explanation": "Correcta. $F = \\frac{1\\,000 \\times 10^2}{50} = \\frac{100\\,000}{50} = 2\\,000$ N." },
+        { "label": "C", "text": "$100\\,000$ N", "isCorrect": false, "explanation": "Incorrecta. Calcula $m v^2$ y olvida dividir entre el radio de la curva." }
+      ] },
+    { "slug": "fs-031", "subareaSlug": "mecanica", "topic": "Fuerza centrípeta", "difficulty": "easy",
+      "prompt": "En un movimiento circular uniforme, ¿hacia dónde apunta la fuerza centrípeta?",
+      "options": [
+        { "label": "A", "text": "Tangente a la trayectoria, en el sentido del movimiento", "isCorrect": false, "explanation": "Incorrecta. En la dirección tangente apunta la velocidad; si la fuerza fuera tangente, cambiaría la rapidez, no la dirección." },
+        { "label": "B", "text": "Hacia afuera de la curva, alejándose del centro", "isCorrect": false, "explanation": "Incorrecta. La sensación de ser empujado hacia afuera se debe a la inercia; la fuerza neta que curva la trayectoria apunta hacia el centro." },
+        { "label": "C", "text": "Hacia el centro de la trayectoria circular", "isCorrect": true, "explanation": "Correcta. La fuerza centrípeta («que busca el centro») apunta siempre hacia el centro y cambia la dirección de la velocidad." }
+      ] },
+    { "slug": "fs-032", "subareaSlug": "mecanica", "topic": "Trabajo mecánico", "difficulty": "easy",
+      "prompt": "Una persona empuja una caja con una fuerza horizontal de 50 N y la desplaza 4 m en la misma dirección. ¿Qué trabajo realiza?",
+      "options": [
+        { "label": "A", "text": "$200$ J", "isCorrect": true, "explanation": "Correcta. Si la fuerza y el desplazamiento tienen la misma dirección, $W = F \\cdot d = 50 \\times 4 = 200$ J." },
+        { "label": "B", "text": "$12.5$ J", "isCorrect": false, "explanation": "Incorrecta. Divide la fuerza entre la distancia; el trabajo es su producto." },
+        { "label": "C", "text": "$54$ J", "isCorrect": false, "explanation": "Incorrecta. Suma la fuerza y la distancia, magnitudes de distinto tipo que no se pueden sumar." }
+      ] },
+    { "slug": "fs-033", "subareaSlug": "mecanica", "topic": "Energía cinética de rotación", "difficulty": "medium",
+      "prompt": "La energía cinética de rotación de un cuerpo es $E = \\frac{1}{2} I \\omega^2$. Si la velocidad angular de un volante se duplica, ¿qué ocurre con su energía de rotación?",
+      "options": [
+        { "label": "A", "text": "Se duplica", "isCorrect": false, "explanation": "Incorrecta. La energía no es proporcional a $\\omega$, sino a $\\omega^2$." },
+        { "label": "B", "text": "Se cuadruplica", "isCorrect": true, "explanation": "Correcta. Como depende de $\\omega^2$, al duplicar $\\omega$ la energía se multiplica por $2^2 = 4$." },
+        { "label": "C", "text": "Queda a la mitad", "isCorrect": false, "explanation": "Incorrecta. Al girar más rápido el volante tiene más energía, no menos." }
+      ] },
+    { "slug": "fs-034", "subareaSlug": "mecanica", "topic": "Momento angular", "difficulty": "medium",
+      "prompt": "Una patinadora gira sobre el hielo con los brazos extendidos y luego los acerca a su cuerpo. ¿Qué ocurre con su rapidez de giro?",
+      "options": [
+        { "label": "A", "text": "Disminuye, porque pierde energía al mover los brazos", "isCorrect": false, "explanation": "Incorrecta. La rapidez de giro aumenta; el cambio se explica por la conservación del momento angular." },
+        { "label": "B", "text": "No cambia, porque sobre ella no actúa ninguna fuerza", "isCorrect": false, "explanation": "Incorrecta. Aunque no haya un momento de torsión externo, al cambiar su momento de inercia cambia su velocidad angular." },
+        { "label": "C", "text": "Aumenta, porque su momento angular se conserva", "isCorrect": true, "explanation": "Correcta. $L = I\\omega$ se conserva: al acercar los brazos disminuye el momento de inercia $I$, así que $\\omega$ aumenta." }
+      ] },
+    { "slug": "fs-035", "subareaSlug": "mecanica", "topic": "Momento angular", "difficulty": "medium",
+      "prompt": "Una partícula de 2 kg se mueve en un círculo de 3 m de radio con rapidez de 4 m/s. ¿Cuál es la magnitud de su momento angular respecto al centro? Usa $L = m v r$.",
+      "options": [
+        { "label": "A", "text": "$8$ kg·m²/s", "isCorrect": false, "explanation": "Incorrecta. Es la cantidad de movimiento $m v$; falta multiplicar por el radio." },
+        { "label": "B", "text": "$24$ kg·m²/s", "isCorrect": true, "explanation": "Correcta. $L = 2 \\times 4 \\times 3 = 24$ kg·m²/s." },
+        { "label": "C", "text": "$6$ kg·m²/s", "isCorrect": false, "explanation": "Incorrecta. Multiplica solo la masa por el radio y omite la rapidez." }
+      ] },
+    { "slug": "fs-036", "subareaSlug": "mecanica", "topic": "Impulso", "difficulty": "hard",
+      "prompt": "Una pelota de 0.5 kg golpea una pared a 10 m/s y rebota a 10 m/s en sentido contrario. ¿Cuál es la magnitud del impulso que recibe de la pared?",
+      "options": [
+        { "label": "A", "text": "$0$ N·s", "isCorrect": false, "explanation": "Incorrecta. La rapidez es la misma, pero la velocidad cambia de sentido; la cantidad de movimiento sí cambia." },
+        { "label": "B", "text": "$5$ N·s", "isCorrect": false, "explanation": "Incorrecta. Es el impulso necesario solo para detener la pelota; falta el que la lanza de regreso." },
+        { "label": "C", "text": "$10$ N·s", "isCorrect": true, "explanation": "Correcta. $J = \\Delta p = m(v_f - v_i) = 0.5 \\times (10 - (-10)) = 10$ N·s." }
+      ] },
+    { "slug": "fs-037", "subareaSlug": "mecanica", "topic": "Impulso", "difficulty": "easy",
+      "prompt": "Una fuerza de 200 N actúa sobre un balón durante 0.05 s. ¿Qué impulso le comunica?",
+      "options": [
+        { "label": "A", "text": "$10$ N·s", "isCorrect": true, "explanation": "Correcta. El impulso es $J = F \\Delta t = 200 \\times 0.05 = 10$ N·s." },
+        { "label": "B", "text": "$4\\,000$ N·s", "isCorrect": false, "explanation": "Incorrecta. Divide la fuerza entre el tiempo; el impulso es su producto." },
+        { "label": "C", "text": "$1$ N·s", "isCorrect": false, "explanation": "Incorrecta. Usa 0.005 s en lugar de 0.05 s: hay un error al recorrer el punto decimal." }
       ] }
   ]
 }

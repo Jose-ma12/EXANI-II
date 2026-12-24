@@ -26,7 +26,7 @@ type Agent = ReturnType<typeof request.agent>
 
 const app = createApp()
 const PASSWORD = 'Password123!'
-const USER_COLLECTIONS = ['users', 'user_emails', 'sessions', 'attempts', 'question_reports', 'counters',
+const USER_COLLECTIONS = ['users', 'user_emails', 'sessions', 'attempts', 'question_reports', 'counters', 'user_stats',
   'classrooms', 'classroomCodes', 'classroomMembers', 'assignments', 'teacherNotes']
 
 beforeAll(async () => {

@@ -90,6 +90,8 @@ async function saveProfile() {
       defaultModuleSlugs: defaultModules.value.length ? defaultModules.value : null,
     })
     auth.setUser(res.user)
+    // The next simulation starts from the modules just chosen
+    if (res.user.defaultModuleSlugs?.length) exam.updateSetupDraft({ moduleIds: [...res.user.defaultModuleSlugs] })
     toast.success('Perfil actualizado.')
   } catch (e: any) {
     toast.error(e?.message || 'No se pudo actualizar el perfil.')

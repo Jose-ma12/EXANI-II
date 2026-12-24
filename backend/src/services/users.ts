@@ -1,4 +1,6 @@
-import { COL, col, nextId, nowIso, type Role, type UserDoc } from '../db/collections.js'
+import type { Transaction } from 'firebase-admin/firestore'
+import { randomInt } from 'node:crypto'
+import { COL, col, nowIso, type Role, type UserDoc } from '../db/collections.js'
 import { db } from '../db/firebase.js'
 import { generateFolio, normalizeEmail } from '../utils/auth.js'
 
@@ -51,6 +53,24 @@ export async function getUserByEmail(emailRaw: string): Promise<UserDoc | undefi
   return getUserById(lock.get('user_id'))
 }
 
+/*
+ * New users get a random 9-digit id instead of the counters/users sequence: it does not reveal how many
+ * accounts exist and registrations no longer contend on a single counter document. Existing ids (1, 2, 3...)
+ * are kept; the 9-digit range starts far above them.
+ */
+const USER_ID_MIN = 100_000_000
+const USER_ID_MAX = 1_000_000_000
+const USER_ID_TRIES = 5
+
+/** Picks an id not used yet, checked inside the transaction (call before any tx write). */
+async function reserveUserId(tx: Transaction) {
+  for (let i = 0; i < USER_ID_TRIES; i++) {
+    const id = randomInt(USER_ID_MIN, USER_ID_MAX)
+    if (!(await tx.get(col(COL.users).doc(String(id)))).exists) return id
+  }
+  throw new Error('No se pudo asignar un identificador de usuario; intenta de nuevo.')
+}
+
 /**
  * Creates a user atomically. `user_emails/{email}` acts as a unique index: two concurrent
  * registrations with the same email cannot both commit.
@@ -69,10 +89,10 @@ export async function createUser(input: {
   return db.runTransaction(async (tx) => {
     const lockRef = col(COL.userEmails).doc(email)
     if ((await tx.get(lockRef)).exists) throw new EmailTakenError(email)
-    const id = await nextId(tx, 'users')
+    const id = await reserveUserId(tx)
     const now = nowIso()
     const user: UserDoc = {
-      id: id.value,
+      id,
       name: input.name,
       email,
       folio: generateFolio(),
@@ -85,9 +105,8 @@ export async function createUser(input: {
       updated_at: now,
       ...(input.privacyVersion ? { privacy_accepted_at: now, privacy_version: input.privacyVersion } : {}),
     }
-    id.commit()
     tx.create(lockRef, { user_id: user.id })
-    tx.set(col(COL.users).doc(String(user.id)), user)
+    tx.create(col(COL.users).doc(String(user.id)), user)
     return user
   })
 }

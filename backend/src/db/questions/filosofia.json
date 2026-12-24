@@ -25,7 +25,7 @@
     { "slug": "fi-004", "subareaSlug": "fundamentos", "topic": "Platón", "difficulty": "medium",
       "prompt": "En la alegoría de la caverna de Platón, las sombras proyectadas en la pared representan:",
       "options": [
-        { "label": "A", "text": "el conocimiento verdadero de las Ideas.", "isCorrect": false, "explanation": "Incorrecta. Las Ideas se representan con el mundo exterior iluminado por el Sol." },
+        { "label": "A", "text": "el conocimiento verdadero de las Ideas eternas e inmutables.", "isCorrect": false, "explanation": "Incorrecta. Las Ideas se representan con el mundo exterior iluminado por el Sol." },
         { "label": "B", "text": "las apariencias sensibles que se confunden con la realidad.", "isCorrect": true, "explanation": "Correcta. Los prisioneros creen que las sombras son lo real; Platón ilustra así la opinión (*doxa*) frente al conocimiento verdadero." },
         { "label": "C", "text": "los dioses del Olimpo.", "isCorrect": false, "explanation": "Incorrecta. La alegoría no se refiere a la mitología." }
       ] },
@@ -34,7 +34,7 @@
       "options": [
         { "label": "A", "text": "la acumulación de riquezas.", "isCorrect": false, "explanation": "Incorrecta. Aristóteles considera la riqueza un medio, no el fin último." },
         { "label": "B", "text": "la práctica de la virtud conforme a la razón.", "isCorrect": true, "explanation": "Correcta. La vida buena consiste en actuar virtuosamente, buscando el término medio entre el exceso y el defecto." },
-        { "label": "C", "text": "la búsqueda constante del placer inmediato.", "isCorrect": false, "explanation": "Incorrecta. Se acerca más a un hedonismo simple, que Aristóteles rechaza como fin último." }
+        { "label": "C", "text": "la búsqueda constante del placer inmediato y fácil.", "isCorrect": false, "explanation": "Incorrecta. Se acerca más a un hedonismo simple, que Aristóteles rechaza como fin último." }
       ] },
     { "slug": "fi-006", "subareaSlug": "fundamentos", "topic": "Disciplinas filosóficas", "difficulty": "easy",
       "prompt": "¿Qué disciplina filosófica estudia el conocimiento, su origen, sus límites y su validez?",
@@ -47,13 +47,13 @@
       "prompt": "La frase «Pienso, luego existo» se asocia con René Descartes. ¿Qué buscaba con ella?",
       "options": [
         { "label": "A", "text": "Una verdad indudable que resistiera la duda metódica.", "isCorrect": true, "explanation": "Correcta. Aunque dudara de todo, Descartes no podía dudar de que dudaba, es decir, de que pensaba; de ahí la certeza de su existencia como ser pensante." },
-        { "label": "B", "text": "Demostrar que los sentidos nunca se equivocan.", "isCorrect": false, "explanation": "Incorrecta. Descartes desconfía precisamente de los sentidos." },
+        { "label": "B", "text": "Demostrar que los sentidos nunca se equivocan al percibir.", "isCorrect": false, "explanation": "Incorrecta. Descartes desconfía precisamente de los sentidos." },
         { "label": "C", "text": "Negar la existencia del pensamiento.", "isCorrect": false, "explanation": "Incorrecta. Afirma el pensamiento como primera certeza." }
       ] },
     { "slug": "fi-008", "subareaSlug": "fundamentos", "topic": "Empirismo", "difficulty": "hard",
       "prompt": "Para los empiristas, como John Locke, la mente al nacer es:",
       "options": [
-        { "label": "A", "text": "un depósito de ideas innatas.", "isCorrect": false, "explanation": "Incorrecta. Las ideas innatas son propias del racionalismo." },
+        { "label": "A", "text": "un depósito de ideas innatas que traemos desde el nacimiento.", "isCorrect": false, "explanation": "Incorrecta. Las ideas innatas son propias del racionalismo." },
         { "label": "B", "text": "una «tabla rasa» que se llena con la experiencia.", "isCorrect": true, "explanation": "Correcta. El empirismo sostiene que todo conocimiento procede de la experiencia sensible y de la reflexión sobre ella." },
         { "label": "C", "text": "incapaz de conocer cualquier cosa.", "isCorrect": false, "explanation": "Incorrecta. Locke sostiene que sí conocemos, pero a partir de la experiencia." }
       ] },
@@ -75,7 +75,7 @@
       "prompt": "«Todos los mamíferos tienen pulmones. Los delfines son mamíferos. Por lo tanto, los delfines tienen pulmones.» Este razonamiento es:",
       "options": [
         { "label": "A", "text": "un argumento deductivo válido", "isCorrect": true, "explanation": "Correcta. Es un silogismo: si las premisas son verdaderas, la conclusión se sigue necesariamente." },
-        { "label": "B", "text": "un argumento inductivo débil", "isCorrect": false, "explanation": "Incorrecta. No generaliza a partir de casos particulares." },
+        { "label": "B", "text": "un argumento inductivo muy débil", "isCorrect": false, "explanation": "Incorrecta. No generaliza a partir de casos particulares." },
         { "label": "C", "text": "una falacia de autoridad", "isCorrect": false, "explanation": "Incorrecta. No apela a ninguna autoridad." }
       ] },
     { "slug": "fi-012", "subareaSlug": "quehacer-filosofico", "topic": "Lógica: inducción", "difficulty": "medium",
@@ -96,7 +96,7 @@
       "prompt": "«Millones de personas usan este remedio, así que debe ser eficaz.» ¿Qué falacia se comete?",
       "options": [
         { "label": "A", "text": "Falacia *ad populum* (apelación a la mayoría)", "isCorrect": true, "explanation": "Correcta. Que muchos crean o hagan algo no prueba que sea verdadero o eficaz." },
-        { "label": "B", "text": "Falacia del hombre de paja", "isCorrect": false, "explanation": "Incorrecta. Consiste en deformar la postura del otro para refutarla." },
+        { "label": "B", "text": "Falacia del hombre de paja (distorsionar la postura ajena)", "isCorrect": false, "explanation": "Incorrecta. Consiste en deformar la postura del otro para refutarla." },
         { "label": "C", "text": "Pendiente resbaladiza", "isCorrect": false, "explanation": "Incorrecta. Supone una cadena de consecuencias extremas sin justificación." }
       ] },
     { "slug": "fi-015", "subareaSlug": "quehacer-filosofico", "topic": "Ética: utilitarismo", "difficulty": "medium",
@@ -116,7 +116,7 @@
     { "slug": "fi-017", "subareaSlug": "quehacer-filosofico", "topic": "Relativismo", "difficulty": "hard",
       "prompt": "El relativismo moral sostiene que:",
       "options": [
-        { "label": "A", "text": "existen normas morales válidas para todas las culturas y épocas.", "isCorrect": false, "explanation": "Incorrecta. Esa es la postura universalista u objetivista." },
+        { "label": "A", "text": "existen normas morales universales, válidas para todas las culturas y épocas.", "isCorrect": false, "explanation": "Incorrecta. Esa es la postura universalista u objetivista." },
         { "label": "B", "text": "lo correcto o incorrecto depende del contexto cultural o individual.", "isCorrect": true, "explanation": "Correcta. Para el relativismo no hay un criterio moral único y universal; esto plantea preguntas difíciles, como cómo criticar prácticas de otras culturas." },
         { "label": "C", "text": "la moral es innecesaria para la convivencia.", "isCorrect": false, "explanation": "Incorrecta. El relativismo no niega la moral, sino su universalidad." }
       ] },
@@ -168,6 +168,104 @@
         { "label": "A", "text": "Argumentos que la justifiquen y respondan a posibles objeciones.", "isCorrect": true, "explanation": "Correcta. Una tesis filosófica se defiende con razones; considerar objeciones la fortalece." },
         { "label": "B", "text": "Repetir la tesis varias veces para convencer.", "isCorrect": false, "explanation": "Incorrecta. La repetición no aporta justificación." },
         { "label": "C", "text": "Evitar cualquier punto de vista contrario.", "isCorrect": false, "explanation": "Incorrecta. Ignorar las objeciones debilita la argumentación." }
+      ] },
+    { "slug": "fi-025", "subareaSlug": "quehacer-filosofico", "topic": "Identidad mexicana", "difficulty": "easy",
+      "prompt": "¿Qué obra de Octavio Paz, publicada en 1950, reflexiona sobre la identidad y el carácter del mexicano?",
+      "options": [
+        { "label": "A", "text": "*Pedro Páramo*", "isCorrect": false, "explanation": "Incorrecta. Es una novela de Juan Rulfo (1955), no un ensayo de Octavio Paz." },
+        { "label": "B", "text": "*El laberinto de la soledad*", "isCorrect": true, "explanation": "Correcta. En este ensayo Paz analiza la soledad, las máscaras y las fiestas como rasgos de la identidad mexicana." },
+        { "label": "C", "text": "*La raza cósmica: misión de la raza iberoamericana*", "isCorrect": false, "explanation": "Incorrecta. Es un ensayo de José Vasconcelos (1925) sobre el mestizaje." }
+      ] },
+    { "slug": "fi-026", "subareaSlug": "quehacer-filosofico", "topic": "Identidad mexicana", "difficulty": "medium",
+      "prompt": "En *La raza cósmica* (1925), José Vasconcelos propuso que:",
+      "options": [
+        { "label": "A", "text": "Los pueblos indígenas debían mantenerse separados del resto", "isCorrect": false, "explanation": "Incorrecta. Vasconcelos defendió lo contrario: la mezcla de los pueblos como base de una nueva cultura." },
+        { "label": "B", "text": "México tenía que imitar el modelo cultural de los Estados Unidos", "isCorrect": false, "explanation": "Incorrecta. Vasconcelos buscaba una identidad propia de América Latina, no copiar un modelo extranjero." },
+        { "label": "C", "text": "El mestizaje latinoamericano daría origen a una raza universal", "isCorrect": true, "explanation": "Correcta. Imaginó una «quinta raza» surgida de la mezcla de todos los pueblos en América Latina." }
+      ] },
+    { "slug": "fi-027", "subareaSlug": "quehacer-filosofico", "topic": "Cosmovisión prehispánica", "difficulty": "medium",
+      "prompt": "Para los nahuas, la expresión *in xóchitl in cuícatl* («flor y canto») designaba:",
+      "options": [
+        { "label": "A", "text": "La poesía como vía para expresar la verdad y lo divino", "isCorrect": true, "explanation": "Correcta. Según los estudios de Miguel León-Portilla, «flor y canto» era la poesía, vista como el medio para acercarse a lo verdadero en un mundo pasajero." },
+        { "label": "B", "text": "El calendario agrícola que fijaba las fechas de siembra", "isCorrect": false, "explanation": "Incorrecta. El calendario solar o xiuhpohualli regía las fiestas y las labores agrícolas; no se llamaba así." },
+        { "label": "C", "text": "Los tributos que pagaban los pueblos sometidos a Tenochtitlan", "isCorrect": false, "explanation": "Incorrecta. Los tributos eran bienes y servicios entregados al poder mexica, no una expresión poética." }
+      ] },
+    { "slug": "fi-028", "subareaSlug": "quehacer-filosofico", "topic": "Cosmovisión prehispánica", "difficulty": "medium",
+      "prompt": "En la cosmovisión mexica, la idea de que el mundo había sido creado y destruido varias veces se expresa en el mito de:",
+      "options": [
+        { "label": "A", "text": "La ciudad perdida de la Atlántida", "isCorrect": false, "explanation": "Incorrecta. La Atlántida es un relato de la tradición griega, presente en los diálogos de Platón." },
+        { "label": "B", "text": "Los Cinco Soles", "isCorrect": true, "explanation": "Correcta. Según el mito, cuatro eras o «soles» terminaron en catástrofes, y la humanidad vivía en el Quinto Sol, que también llegaría a su fin." },
+        { "label": "C", "text": "El diluvio y el arca de Noé", "isCorrect": false, "explanation": "Incorrecta. Es un relato de la tradición judeocristiana, no de la mexica." }
+      ] },
+    { "slug": "fi-029", "subareaSlug": "quehacer-filosofico", "topic": "Multiculturalismo", "difficulty": "easy",
+      "prompt": "¿Qué postura sostiene el multiculturalismo?",
+      "options": [
+        { "label": "A", "text": "Que todas las culturas deben fundirse en una sola cultura que sea la dominante", "isCorrect": false, "explanation": "Incorrecta. Esa postura es el asimilacionismo, que el multiculturalismo critica." },
+        { "label": "B", "text": "Que cada cultura debe vivir aislada, sin contacto con las demás", "isCorrect": false, "explanation": "Incorrecta. Describe una forma de segregación; el multiculturalismo promueve la convivencia." },
+        { "label": "C", "text": "Que la sociedad debe reconocer y respetar a las culturas que la forman", "isCorrect": true, "explanation": "Correcta. El multiculturalismo defiende el reconocimiento y el respeto de la diversidad cultural dentro de una misma sociedad." }
+      ] },
+    { "slug": "fi-030", "subareaSlug": "quehacer-filosofico", "topic": "Multiculturalismo", "difficulty": "medium",
+      "prompt": "Según el artículo 2.º de la Constitución mexicana, la nación:",
+      "options": [
+        { "label": "A", "text": "Tiene una composición pluricultural sustentada en sus pueblos indígenas", "isCorrect": true, "explanation": "Correcta. El artículo 2.º reconoce que la nación, única e indivisible, tiene una composición pluricultural sustentada originalmente en sus pueblos indígenas." },
+        { "label": "B", "text": "Tiene una sola cultura oficial y una única lengua que es la lengua nacional", "isCorrect": false, "explanation": "Incorrecta. México reconoce la diversidad cultural, y las lenguas indígenas son lenguas nacionales junto con el español." },
+        { "label": "C", "text": "No reconoce la existencia de pueblos indígenas en su territorio", "isCorrect": false, "explanation": "Incorrecta. La Constitución reconoce expresamente a los pueblos indígenas y sus derechos." }
+      ] },
+    { "slug": "fi-031", "subareaSlug": "fundamentos", "topic": "Discriminación", "difficulty": "medium",
+      "prompt": "Desde la ética, ¿por qué se considera injusta la discriminación?",
+      "options": [
+        { "label": "A", "text": "Porque trata de forma desigual a las personas por rasgos que no lo justifican", "isCorrect": true, "explanation": "Correcta. Discriminar es dar un trato desfavorable por rasgos como el origen o el sexo, que no son razones válidas para negar derechos." },
+        { "label": "B", "text": "Porque cualquier diferencia en el trato entre personas siempre es injusta", "isCorrect": false, "explanation": "Incorrecta. Hay tratos distintos justificados, como las medidas que compensan una desventaja; lo injusto es la diferencia sin razón válida." },
+        { "label": "C", "text": "Porque solo las leyes de cada país pueden decidir lo que es moralmente correcto", "isCorrect": false, "explanation": "Incorrecta. La crítica ética de la discriminación no depende solo de la ley: se basa en la igual dignidad de las personas." }
+      ] },
+    { "slug": "fi-032", "subareaSlug": "fundamentos", "topic": "Discriminación", "difficulty": "easy",
+      "prompt": "Un restaurante le niega la entrada a una persona por su origen étnico. Según el artículo 1.º de la Constitución mexicana, esa acción:",
+      "options": [
+        { "label": "A", "text": "Es válida, porque los negocios privados eligen a sus clientes", "isCorrect": false, "explanation": "Incorrecta. La prohibición de discriminar también obliga a los particulares que ofrecen servicios al público." },
+        { "label": "B", "text": "Está prohibida, porque se discrimina por el origen étnico", "isCorrect": true, "explanation": "Correcta. El artículo 1.º prohíbe toda discriminación motivada por el origen étnico, entre otros motivos, que atente contra la dignidad humana." },
+        { "label": "C", "text": "Solo es ilegal si la persona afectada es extranjera", "isCorrect": false, "explanation": "Incorrecta. La protección contra la discriminación abarca a todas las personas, nacionales o extranjeras." }
+      ] },
+    { "slug": "fi-033", "subareaSlug": "fundamentos", "topic": "Teorías de la justicia", "difficulty": "medium",
+      "prompt": "John Rawls propuso elegir los principios de justicia bajo un «velo de ignorancia». ¿Qué significa?",
+      "options": [
+        { "label": "A", "text": "Decidir sin conocer las leyes que están vigentes en el país", "isCorrect": false, "explanation": "Incorrecta. Lo que se ignora no son las leyes, sino la posición personal que se tendría en la sociedad." },
+        { "label": "B", "text": "Dejar las decisiones en manos de quienes no saben de política", "isCorrect": false, "explanation": "Incorrecta. Es un experimento mental para cualquier persona racional, no una regla sobre quién debe decidir." },
+        { "label": "C", "text": "Decidir sin saber qué lugar ocuparíamos en esa sociedad", "isCorrect": true, "explanation": "Correcta. Al no saber si seríamos ricos o pobres ni qué talentos tendríamos, elegiríamos reglas justas para todos, también para los menos favorecidos." }
+      ] },
+    { "slug": "fi-034", "subareaSlug": "fundamentos", "topic": "Teorías de la justicia", "difficulty": "easy",
+      "prompt": "Para el utilitarismo, una acción es correcta si:",
+      "options": [
+        { "label": "A", "text": "Produce la mayor felicidad para el mayor número de personas", "isCorrect": true, "explanation": "Correcta. Autores como Bentham y Mill juzgan las acciones por sus consecuencias en el bienestar del mayor número." },
+        { "label": "B", "text": "Cumple con el deber, sin que importen nada sus consecuencias", "isCorrect": false, "explanation": "Incorrecta. Esa es la postura deontológica, asociada a Kant, opuesta al cálculo de consecuencias del utilitarismo." },
+        { "label": "C", "text": "Favorece en primer lugar a quien tiene más poder", "isCorrect": false, "explanation": "Incorrecta. El utilitarismo cuenta por igual el bienestar de cada persona, sin privilegiar a los poderosos." }
+      ] },
+    { "slug": "fi-035", "subareaSlug": "fundamentos", "topic": "Dilemas éticos de la tecnología", "difficulty": "medium",
+      "prompt": "Un algoritmo para seleccionar candidatos a un empleo rechaza más a las mujeres porque se entrenó con datos históricos sesgados. ¿Qué problema ético plantea?",
+      "options": [
+        { "label": "A", "text": "Que los algoritmos no pueden procesar muchos datos al mismo tiempo", "isCorrect": false, "explanation": "Incorrecta. El problema no es la capacidad de cálculo, sino el sesgo que hereda de los datos." },
+        { "label": "B", "text": "Que la tecnología puede reproducir y ampliar discriminaciones previas", "isCorrect": true, "explanation": "Correcta. Si los datos reflejan discriminaciones pasadas, el sistema puede repetirlas a gran escala con apariencia de neutralidad." },
+        { "label": "C", "text": "Que usar computadoras para contratar personas es ilegal en cualquier caso", "isCorrect": false, "explanation": "Incorrecta. El uso de herramientas digitales no es ilegal por sí mismo; lo cuestionable es que discriminen." }
+      ] },
+    { "slug": "fi-036", "subareaSlug": "fundamentos", "topic": "Dilemas éticos de la tecnología", "difficulty": "hard",
+      "prompt": "Ante el poder de la tecnología moderna, Hans Jonas propuso un «principio de responsabilidad». ¿Qué sostiene?",
+      "options": [
+        { "label": "A", "text": "Que toda innovación tecnológica es buena por el solo hecho de ser algo nuevo", "isCorrect": false, "explanation": "Incorrecta. Jonas advierte justo lo contrario: el poder técnico exige prudencia." },
+        { "label": "B", "text": "Que solo las empresas que venden tecnología son responsables de ella", "isCorrect": false, "explanation": "Incorrecta. Para Jonas la responsabilidad es colectiva y alcanza a toda la humanidad actual." },
+        { "label": "C", "text": "Que debemos actuar sin poner en riesgo la vida de las generaciones futuras", "isCorrect": true, "explanation": "Correcta. Jonas reformula el imperativo ético: actuar de modo que los efectos de nuestras acciones sean compatibles con la permanencia de una vida humana auténtica en la Tierra." }
+      ] },
+    { "slug": "fi-037", "subareaSlug": "fundamentos", "topic": "Sentido de la vida", "difficulty": "medium",
+      "prompt": "Para el existencialismo de Jean-Paul Sartre, ¿de dónde proviene el sentido de la vida?",
+      "options": [
+        { "label": "A", "text": "De un destino que fue fijado para cada persona antes de nacer", "isCorrect": false, "explanation": "Incorrecta. Sartre niega una esencia o destino previo: «la existencia precede a la esencia»." },
+        { "label": "B", "text": "De las leyes de la naturaleza que rigen el comportamiento humano", "isCorrect": false, "explanation": "Incorrecta. Para Sartre, el ser humano no está determinado por la naturaleza; es libre y responsable." },
+        { "label": "C", "text": "De las elecciones libres con las que cada persona se construye", "isCorrect": true, "explanation": "Correcta. Como no hay una naturaleza humana dada, cada quien da sentido a su vida con lo que decide y hace." }
+      ] },
+    { "slug": "fi-038", "subareaSlug": "fundamentos", "topic": "Sentido de la vida", "difficulty": "hard",
+      "prompt": "¿A qué llamó Albert Camus «el absurdo»?",
+      "options": [
+        { "label": "A", "text": "Al choque entre el deseo humano de sentido y un mundo que no lo ofrece", "isCorrect": true, "explanation": "Correcta. Para Camus, lo absurdo nace de la confrontación entre nuestra búsqueda de sentido y el silencio del mundo; propone vivir con lucidez y rebeldía." },
+        { "label": "B", "text": "A cualquier razonamiento que contenga alguna falacia de tipo lógico o formal", "isCorrect": false, "explanation": "Incorrecta. El absurdo de Camus no es un error lógico, sino una experiencia existencial." },
+        { "label": "C", "text": "A la vida de quienes no creen en ninguna religión ni en ningún dios", "isCorrect": false, "explanation": "Incorrecta. Camus describe el absurdo como una condición humana general, no como un rasgo de los no creyentes." }
       ] }
   ]
 }

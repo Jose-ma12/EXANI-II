@@ -10,8 +10,8 @@ const kpis = computed(() => {
   const k = props.overview.kpis
   return [
     { label: 'Alumnos activos', value: String(k.activeStudents), hint: 'Inscritos con el código del grupo' },
-    { label: 'Simulacros terminados', value: String(k.completedAttempts), hint: k.avgDurationSeconds ? `Duración promedio: ${fmtDuration(k.avgDurationSeconds)}` : 'Aún sin intentos finalizados' },
-    { label: 'Promedio evaluable', value: fmtPercent(k.avgEvaluablePercent), hint: k.avgIndex ? `Índice orientativo promedio: ${Math.round(k.avgIndex)}` : 'Sin inglés diagnóstico', accent: true },
+    { label: 'Intentos terminados', value: String(k.completedAttempts), hint: k.avgDurationSeconds ? `Duración promedio: ${fmtDuration(k.avgDurationSeconds)}` : 'Aún sin intentos finalizados' },
+    { label: 'Promedio evaluable', value: fmtPercent(k.avgEvaluablePercent), hint: k.avgIndex ? `Índice orientativo promedio: ${Math.round(k.avgIndex)}` : 'Sin índice todavía', accent: true },
     { label: 'Alertas', value: String(k.alertStudents), hint: `${k.inactiveStudents} sin actividad en 7 días · bajo 60 %: ${props.overview.students.filter((s) => s.lowScore).length}`, warn: k.alertStudents > 0 },
   ]
 })

@@ -90,16 +90,16 @@
       "options": [
         { "label": "A", "text": "4 días", "isCorrect": true, "explanation": "Correcta. Es proporcionalidad inversa: el trabajo total es $3 \\times 8 = 24$ jornadas; con 6 pintores, $\\frac{24}{6} = 4$ días." },
         { "label": "B", "text": "16 días", "isCorrect": false, "explanation": "Incorrecta. Se aplicó proporcionalidad directa: más pintores no tardan más." },
-        { "label": "C", "text": "6 días", "isCorrect": false, "explanation": "Incorrecta. No se sigue de ninguna relación proporcional entre los datos." }
+        { "label": "C", "text": "6 días", "isCorrect": false, "explanation": "Incorrecta. Toma el número de pintores como si fuera el número de días; con el doble de pintores el tiempo se reduce a la mitad." }
       ] },
-    { "slug": "pm-014", "subareaSlug": "comprension-matematica", "topic": "Sistemas de ecuaciones", "difficulty": "hard",
+    { "slug": "pm-014", "subareaSlug": "matematizacion", "topic": "Sistemas de ecuaciones", "difficulty": "hard",
       "prompt": "Si $x + y = 10$ y $x - y = 4$, ¿cuál es el valor de $x \\cdot y$?",
       "options": [
         { "label": "A", "text": "$24$", "isCorrect": false, "explanation": "Incorrecta. Corresponde a $x = 6$, $y = 4$, que no cumple $x - y = 4$." },
         { "label": "B", "text": "$40$", "isCorrect": false, "explanation": "Incorrecta. Es el producto de los términos independientes ($10 \\times 4$)." },
         { "label": "C", "text": "$21$", "isCorrect": true, "explanation": "Correcta. Sumando las ecuaciones: $2x = 14$, así que $x = 7$; luego $y = 10 - 7 = 3$. Entonces $x \\cdot y = 21$." }
       ] },
-    { "slug": "pm-015", "subareaSlug": "comprension-matematica", "topic": "Funciones a partir de tablas", "difficulty": "medium",
+    { "slug": "pm-015", "subareaSlug": "matematizacion", "topic": "Funciones a partir de tablas", "difficulty": "medium",
       "prompt": "¿Qué función describe los valores de la tabla? <table><thead><tr><th>$x$</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody><tr><td>$y$</td><td>1</td><td>3</td><td>5</td><td>7</td></tr></tbody></table>",
       "options": [
         { "label": "A", "text": "$y = x + 2$", "isCorrect": false, "explanation": "Incorrecta. Para $x = 0$ daría $y = 2$, pero la tabla indica 1." },
@@ -127,14 +127,14 @@
         { "label": "B", "text": "$x = 3$ y $x = -3$", "isCorrect": true, "explanation": "Correcta. $x^2 = 9 \\Rightarrow x = \\pm\\sqrt{9} = \\pm 3$; también puede verse como $(x-3)(x+3) = 0$." },
         { "label": "C", "text": "Solo $x = 3$", "isCorrect": false, "explanation": "Incorrecta. Omite la raíz negativa: $(-3)^2 = 9$ también cumple." }
       ] },
-    { "slug": "pm-019", "subareaSlug": "matematizacion", "topic": "Descuentos", "difficulty": "easy",
+    { "slug": "pm-019", "subareaSlug": "comprension-matematica", "topic": "Descuentos", "difficulty": "easy",
       "prompt": "Un teléfono cuesta 4 500 pesos y tiene un descuento del 20 %. ¿Cuál es su precio final?",
       "options": [
         { "label": "A", "text": "900 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el monto del descuento, no el precio final." },
         { "label": "B", "text": "4 480 pesos", "isCorrect": false, "explanation": "Incorrecta. Se restaron 20 pesos en lugar del 20 %." },
         { "label": "C", "text": "3 600 pesos", "isCorrect": true, "explanation": "Correcta. Descuento: $0.20 \\times 4500 = 900$. Precio final: $4500 - 900 = 3600$ pesos; equivale a pagar el 80 %: $0.80 \\times 4500$." }
       ] },
-    { "slug": "pm-020", "subareaSlug": "matematizacion", "topic": "Descuentos sucesivos", "difficulty": "medium",
+    { "slug": "pm-020", "subareaSlug": "comprension-matematica", "topic": "Descuentos sucesivos", "difficulty": "medium",
       "prompt": "Una tienda rebaja un artículo de 1 000 pesos un 20 % y, sobre el nuevo precio, aplica otro 10 %. ¿Cuánto se paga?",
       "options": [
         { "label": "A", "text": "700 pesos", "isCorrect": false, "explanation": "Incorrecta. Supone que los descuentos se suman (30 %), pero el segundo se aplica sobre un precio ya rebajado." },
@@ -176,14 +176,14 @@
         { "label": "B", "text": "$4\\,000$", "isCorrect": false, "explanation": "Incorrecta. Considera solo 3 duplicaciones ($500 \\cdot 2^3$)." },
         { "label": "C", "text": "$2\\,000$", "isCorrect": false, "explanation": "Incorrecta. Multiplica 500 por 4, como si el crecimiento fuera lineal." }
       ] },
-    { "slug": "pm-026", "subareaSlug": "matematizacion", "topic": "Probabilidad con frecuencias", "difficulty": "medium",
+    { "slug": "pm-026", "subareaSlug": "comprension-matematica", "topic": "Probabilidad con frecuencias", "difficulty": "medium",
       "prompt": "En un grupo de 40 estudiantes, 18 prefieren futbol, 12 basquetbol y el resto voleibol. Si se elige un estudiante al azar, ¿cuál es la probabilidad de que prefiera voleibol?",
       "options": [
         { "label": "A", "text": "$\\frac{1}{3}$", "isCorrect": false, "explanation": "Incorrecta. Se dividió 10 entre 30 en lugar de entre el total de 40." },
         { "label": "B", "text": "$\\frac{5}{9}$", "isCorrect": false, "explanation": "Incorrecta. Se comparó con quienes prefieren futbol ($\\frac{10}{18}$)." },
         { "label": "C", "text": "$\\frac{1}{4}$", "isCorrect": true, "explanation": "Correcta. Prefieren voleibol $40 - 18 - 12 = 10$ estudiantes. Probabilidad: $\\frac{10}{40} = \\frac{1}{4}$." }
       ] },
-    { "slug": "pm-027", "subareaSlug": "matematizacion", "topic": "Desigualdades", "difficulty": "hard",
+    { "slug": "pm-027", "subareaSlug": "comprension-matematica", "topic": "Desigualdades", "difficulty": "hard",
       "prompt": "El plan A de telefonía cuesta 200 pesos al mes más 2 pesos por minuto; el plan B cuesta 350 pesos fijos. ¿A partir de cuántos minutos al mes conviene el plan B?",
       "options": [
         { "label": "A", "text": "Más de 75 minutos", "isCorrect": true, "explanation": "Correcta. B conviene si $200 + 2m > 350 \\Rightarrow 2m > 150 \\Rightarrow m > 75$. En 75 minutos ambos cuestan 350 pesos." },
@@ -197,7 +197,7 @@
         { "label": "B", "text": "3 km", "isCorrect": true, "explanation": "Correcta. $6 \\times 50\\,000 = 300\\,000$ cm. Como $1\\text{ km} = 100\\,000$ cm, la distancia es 3 km." },
         { "label": "C", "text": "30 km", "isCorrect": false, "explanation": "Incorrecta. Equivaldría a $3\\,000\\,000$ cm, diez veces más." }
       ] },
-    { "slug": "pm-029", "subareaSlug": "matematizacion", "topic": "Razones", "difficulty": "easy",
+    { "slug": "pm-029", "subareaSlug": "comprension-matematica", "topic": "Razones", "difficulty": "easy",
       "prompt": "Una receta usa 3 tazas de harina por cada 2 de leche. Si se usan 9 tazas de harina, ¿cuántas de leche se necesitan?",
       "options": [
         { "label": "A", "text": "6 tazas", "isCorrect": true, "explanation": "Correcta. La harina se triplicó ($9 = 3 \\times 3$), así que la leche también: $2 \\times 3 = 6$ tazas." },
@@ -210,6 +210,188 @@
         { "label": "A", "text": "Aproximadamente 628 L", "isCorrect": false, "explanation": "Incorrecta. Hay un error de conversión: se dividió entre 10 de más." },
         { "label": "B", "text": "Aproximadamente 12 566 L", "isCorrect": false, "explanation": "Incorrecta. Corresponde a intercambiar radio y altura: $\\pi \\times 2^2 \\times 1 \\approx 12.566\\ \\text{m}^3$." },
         { "label": "C", "text": "Aproximadamente 6 283 L", "isCorrect": true, "explanation": "Correcta. $V = \\pi r^2 h = 3.1416 \\times 1^2 \\times 2 \\approx 6.283\\ \\text{m}^3$, que equivale a unos $6\\,283$ L." }
+      ] },
+    { "slug": "pm-031", "subareaSlug": "matematizacion", "topic": "Gráficas de funciones cuadráticas", "difficulty": "medium",
+      "prompt": "La altura, en metros, de un balón pateado hacia arriba está dada por $h(t) = -5t^2 + 20t$, donde $t$ está en segundos. ¿Cuál es la altura máxima que alcanza?",
+      "options": [
+        { "label": "A", "text": "$2$ m", "isCorrect": false, "explanation": "Incorrecta. 2 es el tiempo (en segundos) en que se alcanza el vértice, $t = -\\frac{20}{2(-5)} = 2$, no la altura." },
+        { "label": "B", "text": "$20$ m", "isCorrect": true, "explanation": "Correcta. El vértice de la parábola está en $t = 2$ s y $h(2) = -5(4) + 20(2) = 20$ m." },
+        { "label": "C", "text": "$40$ m", "isCorrect": false, "explanation": "Incorrecta. Solo evalúa el término $20t$ en $t = 2$ y omite el término $-5t^2$, que resta 20 m." }
+      ] },
+    { "slug": "pm-032", "subareaSlug": "matematizacion", "topic": "Gráficas de funciones cuadráticas", "difficulty": "medium",
+      "prompt": "¿Cuál de las siguientes funciones tiene una gráfica que abre hacia abajo y corta el eje $y$ en el punto $(0, 3)$?",
+      "options": [
+        { "label": "A", "text": "$y = -x^2 + 2x + 3$", "isCorrect": true, "explanation": "Correcta. El coeficiente de $x^2$ es negativo, así que la parábola abre hacia abajo, y al evaluar en $x = 0$ se obtiene $y = 3$." },
+        { "label": "B", "text": "$y = 2x^2 - 2x + 3$", "isCorrect": false, "explanation": "Incorrecta. Corta el eje $y$ en 3, pero su coeficiente de $x^2$ es positivo: la parábola abre hacia arriba." },
+        { "label": "C", "text": "$y = -x^2 + 3x$", "isCorrect": false, "explanation": "Incorrecta. Abre hacia abajo, pero al evaluar en $x = 0$ da $y = 0$: corta el eje $y$ en el origen." }
+      ] },
+    { "slug": "pm-033", "subareaSlug": "matematizacion", "topic": "Relaciones trigonométricas", "difficulty": "medium",
+      "prompt": "Una escalera de 5 m se apoya en una pared y forma con el suelo un ángulo de $60^\\circ$. ¿A qué altura toca la pared? Usa $\\sin 60^\\circ \\approx 0.87$ y $\\cos 60^\\circ = 0.5$.",
+      "options": [
+        { "label": "A", "text": "$2.5$ m", "isCorrect": false, "explanation": "Incorrecta. Usa el coseno, que da la distancia del pie de la escalera a la pared ($5 \\times 0.5$), no la altura." },
+        { "label": "B", "text": "$4.35$ m", "isCorrect": true, "explanation": "Correcta. La altura es el cateto opuesto al ángulo: $5 \\times \\sin 60^\\circ \\approx 5 \\times 0.87 = 4.35$ m." },
+        { "label": "C", "text": "$5.75$ m", "isCorrect": false, "explanation": "Incorrecta. Divide entre el seno en lugar de multiplicar; además, ningún cateto puede ser mayor que la escalera, que es la hipotenusa." }
+      ] },
+    { "slug": "pm-034", "subareaSlug": "matematizacion", "topic": "Relaciones trigonométricas", "difficulty": "medium",
+      "prompt": "Desde un punto a 30 m de la base de un edificio se observa su parte más alta con un ángulo de elevación de $45^\\circ$. ¿Qué altura tiene el edificio?",
+      "options": [
+        { "label": "A", "text": "Unos $42.4$ m", "isCorrect": false, "explanation": "Incorrecta. Es la distancia en línea recta desde el punto hasta la parte alta (la hipotenusa, $30 / \\cos 45^\\circ$), no la altura." },
+        { "label": "B", "text": "Unos $21.2$ m", "isCorrect": false, "explanation": "Incorrecta. Multiplica 30 por el seno de $45^\\circ$, pero 30 m es un cateto, no la hipotenusa." },
+        { "label": "C", "text": "Unos $30$ m", "isCorrect": true, "explanation": "Correcta. $\\tan 45^\\circ = \\frac{\\text{altura}}{30} = 1$, así que la altura es igual a la distancia: 30 m." }
+      ] },
+    { "slug": "pm-035", "subareaSlug": "matematizacion", "topic": "Representación gráfica de datos", "difficulty": "easy",
+      "prompt": "Una encuesta a 200 estudiantes muestra qué transporte usan: camión 45 %, metro 30 %, bicicleta 15 % y a pie 10 %. En una gráfica de pastel, ¿cuántos grados le corresponden al sector del metro?",
+      "options": [
+        { "label": "A", "text": "$108^\\circ$", "isCorrect": true, "explanation": "Correcta. El círculo completo mide $360^\\circ$, y el 30 % es $0.30 \\times 360^\\circ = 108^\\circ$." },
+        { "label": "B", "text": "$162^\\circ$", "isCorrect": false, "explanation": "Incorrecta. Es el sector del camión ($0.45 \\times 360^\\circ$); al metro le corresponde el 30 %." },
+        { "label": "C", "text": "$60^\\circ$", "isCorrect": false, "explanation": "Incorrecta. 60 es el número de estudiantes que usan metro ($0.30 \\times 200$), no la medida del ángulo." }
+      ] },
+    { "slug": "pm-036", "subareaSlug": "matematizacion", "topic": "Representación gráfica de datos", "difficulty": "easy",
+      "prompt": "Se quiere mostrar cómo cambió la temperatura promedio de una ciudad mes a mes durante un año. ¿Qué tipo de gráfica es la más adecuada?",
+      "options": [
+        { "label": "A", "text": "Una gráfica de pastel", "isCorrect": false, "explanation": "Incorrecta. La gráfica de pastel muestra partes de un todo; las temperaturas de los meses no son fracciones de un total." },
+        { "label": "B", "text": "Una gráfica de líneas", "isCorrect": true, "explanation": "Correcta. La gráfica de líneas muestra la evolución de una variable a lo largo del tiempo y permite ver subidas y bajadas entre meses." },
+        { "label": "C", "text": "Un diagrama de Venn", "isCorrect": false, "explanation": "Incorrecta. El diagrama de Venn representa relaciones entre conjuntos, no cambios de una cantidad en el tiempo." }
+      ] },
+    { "slug": "pm-037", "subareaSlug": "matematizacion", "topic": "Polinomios", "difficulty": "easy",
+      "prompt": "Un terreno rectangular mide $(x + 4)$ metros de largo y $(x - 1)$ metros de ancho. ¿Qué expresión representa su área?",
+      "options": [
+        { "label": "A", "text": "$x^2 - 4$", "isCorrect": false, "explanation": "Incorrecta. Solo multiplica los primeros términos y los últimos; faltan los productos cruzados $-x$ y $4x$." },
+        { "label": "B", "text": "$x^2 + 3x - 4$", "isCorrect": true, "explanation": "Correcta. $(x + 4)(x - 1) = x^2 - x + 4x - 4 = x^2 + 3x - 4$." },
+        { "label": "C", "text": "$x^2 + 5x - 4$", "isCorrect": false, "explanation": "Incorrecta. Suma los productos cruzados como si ambos fueran positivos ($4x + x$); en realidad son $4x - x = 3x$." }
+      ] },
+    { "slug": "pm-038", "subareaSlug": "matematizacion", "topic": "Polinomios", "difficulty": "medium",
+      "prompt": "Una empresa tiene ingresos $I(x) = 3x^2 + 5x$ y costos $C(x) = x^2 + 2x + 10$, donde $x$ es la cantidad producida. ¿Qué polinomio representa la ganancia $I(x) - C(x)$?",
+      "options": [
+        { "label": "A", "text": "$2x^2 + 3x + 10$", "isCorrect": false, "explanation": "Incorrecta. No cambia el signo del término independiente al restar: $-(+10) = -10$." },
+        { "label": "B", "text": "$4x^2 + 7x + 10$", "isCorrect": false, "explanation": "Incorrecta. Suma ingresos y costos en lugar de restarlos." },
+        { "label": "C", "text": "$2x^2 + 3x - 10$", "isCorrect": true, "explanation": "Correcta. $(3x^2 + 5x) - (x^2 + 2x + 10) = 2x^2 + 3x - 10$." }
+      ] },
+    { "slug": "pm-039", "subareaSlug": "matematizacion", "topic": "Sistemas de tres incógnitas", "difficulty": "hard",
+      "prompt": "En una papelería, un cuaderno, una pluma y un lápiz cuestan juntos 45 pesos; dos cuadernos y un lápiz cuestan 65 pesos, y un cuaderno y dos plumas cuestan 50 pesos. ¿Cuánto cuesta el cuaderno?",
+      "options": [
+        { "label": "A", "text": "30 pesos", "isCorrect": true, "explanation": "Correcta. De $2c + l = 65$ se obtiene $l = 65 - 2c$; sustituyendo en $c + p + l = 45$ queda $p = c - 20$, y en $c + 2p = 50$: $3c - 40 = 50$, así que $c = 30$ (la pluma cuesta 10 y el lápiz 5)." },
+        { "label": "B", "text": "25 pesos", "isCorrect": false, "explanation": "Incorrecta. Supone que el cuaderno y la pluma cuestan lo mismo en $c + 2p = 50$; con ese valor no se cumplen las otras dos ecuaciones." },
+        { "label": "C", "text": "32.50 pesos", "isCorrect": false, "explanation": "Incorrecta. Divide 65 entre 2 como si el lápiz no costara nada en la segunda compra." }
+      ] },
+    { "slug": "pm-040", "subareaSlug": "matematizacion", "topic": "Sistemas de tres incógnitas", "difficulty": "medium",
+      "prompt": "Tres números $x$, $y$, $z$ suman 12; el primero es el doble del segundo, y el tercero es 3 unidades mayor que el segundo. ¿Qué sistema representa la situación?",
+      "options": [
+        { "label": "A", "text": "$x + y + z = 12$, $y = 2x$, $z = y + 3$", "isCorrect": false, "explanation": "Incorrecta. $y = 2x$ dice que el segundo es el doble del primero, al revés de lo planteado." },
+        { "label": "B", "text": "$x + y + z = 12$, $x = 2y$, $z = y + 3$", "isCorrect": true, "explanation": "Correcta. La suma da la primera ecuación; «el primero es el doble del segundo» es $x = 2y$, y «el tercero es 3 mayor que el segundo» es $z = y + 3$ (la solución es $x = 4.5$, $y = 2.25$, $z = 5.25$)." },
+        { "label": "C", "text": "$x + y + z = 12$, $x = 2y$, $y = z + 3$", "isCorrect": false, "explanation": "Incorrecta. $y = z + 3$ haría al segundo número 3 unidades mayor que el tercero, no al revés." }
+      ] },
+    { "slug": "pm-041", "subareaSlug": "matematizacion", "topic": "Deciles y percentiles", "difficulty": "easy",
+      "prompt": "En un examen de admisión, Ana quedó en el percentil 85. ¿Qué significa este resultado?",
+      "options": [
+        { "label": "A", "text": "Que obtuvo el 85 % del total de aciertos posibles", "isCorrect": false, "explanation": "Incorrecta. El percentil no es el porcentaje de aciertos; indica la posición de un resultado respecto a los demás." },
+        { "label": "B", "text": "Que quedó en el lugar número 85 de la lista del grupo", "isCorrect": false, "explanation": "Incorrecta. El percentil no es un número de lugar en una lista; se expresa en porcentaje del total de personas." },
+        { "label": "C", "text": "Que igualó o superó al 85 % de quienes presentaron", "isCorrect": true, "explanation": "Correcta. El percentil 85 es el valor que deja por debajo, o igual, al 85 % de los resultados del grupo." }
+      ] },
+    { "slug": "pm-042", "subareaSlug": "matematizacion", "topic": "Deciles y percentiles", "difficulty": "medium",
+      "prompt": "Los ingresos mensuales de 10 familias, en miles de pesos y ordenados, son: 8, 9, 11, 12, 14, 15, 18, 20, 25, 40. ¿Cuál es el quinto decil, que coincide con la mediana?",
+      "options": [
+        { "label": "A", "text": "14.5 mil pesos", "isCorrect": true, "explanation": "Correcta. Con 10 datos, la mediana es el promedio de los valores quinto y sexto: $(14 + 15) \\div 2 = 14.5$, y el quinto decil es el mismo valor." },
+        { "label": "B", "text": "17.2 mil pesos", "isCorrect": false, "explanation": "Incorrecta. Es la media aritmética ($172 \\div 10$), que el dato extremo de 40 mil eleva; el quinto decil es una medida de posición." },
+        { "label": "C", "text": "14.0 mil pesos", "isCorrect": false, "explanation": "Incorrecta. Toma solo el quinto dato; con un número par de datos la mediana es el promedio de los dos centrales." }
+      ] },
+    { "slug": "pm-043", "subareaSlug": "matematizacion", "topic": "Variación lineal en tablas", "difficulty": "medium",
+      "prompt": "La tabla muestra el costo de un taxi según los kilómetros recorridos. Si la relación es lineal, ¿cuánto cuesta un viaje de 10 km? <table><thead><tr><th>Kilómetros</th><th>2</th><th>4</th><th>6</th></tr></thead><tbody><tr><td>Costo (pesos)</td><td>46</td><td>62</td><td>78</td></tr></tbody></table>",
+      "options": [
+        { "label": "A", "text": "230 pesos", "isCorrect": false, "explanation": "Incorrecta. Supone que el costo es proporcional ($46 \\times 5$), pero hay un cargo fijo: el costo no se duplica al duplicar los kilómetros." },
+        { "label": "B", "text": "94 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el costo de 8 km: agrega un solo aumento de 16 pesos a partir de los 6 km." },
+        { "label": "C", "text": "110 pesos", "isCorrect": true, "explanation": "Correcta. Cada 2 km el costo sube 16 pesos, es decir, 8 pesos por kilómetro, con un cargo fijo de $46 - 16 = 30$ pesos: $30 + 8 \\times 10 = 110$ pesos." }
+      ] },
+    { "slug": "pm-044", "subareaSlug": "matematizacion", "topic": "Variación lineal en tablas", "difficulty": "hard",
+      "prompt": "Un tinaco se vacía a ritmo constante: a las 8:00 tiene 1 100 litros, a las 9:00 tiene 950 y a las 10:00 tiene 800. ¿A qué hora quedará vacío?",
+      "options": [
+        { "label": "A", "text": "A las 15:20 horas", "isCorrect": true, "explanation": "Correcta. Pierde 150 litros por hora; los 1 100 litros de las 8:00 se acaban en $1\\,100 \\div 150 \\approx 7.33$ horas, es decir, 7 horas con 20 minutos: a las 15:20." },
+        { "label": "B", "text": "A las 15:00 horas", "isCorrect": false, "explanation": "Incorrecta. Redondea 7.33 horas a 7 horas exactas; la fracción de 0.33 horas equivale a 20 minutos." },
+        { "label": "C", "text": "A las 17:20 horas", "isCorrect": false, "explanation": "Incorrecta. Cuenta las 7 horas con 20 minutos a partir de las 10:00, cuando el tinaco ya tenía solo 800 litros." }
+      ] },
+    { "slug": "pm-045", "subareaSlug": "comprension-matematica", "topic": "Razones trigonométricas", "difficulty": "easy",
+      "prompt": "En un triángulo rectángulo, el cateto opuesto al ángulo $\\alpha$ mide 3 cm y la hipotenusa mide 5 cm. ¿Cuánto vale $\\cos \\alpha$?",
+      "options": [
+        { "label": "A", "text": "$\\frac{3}{5}$", "isCorrect": false, "explanation": "Incorrecta. Es $\\sin \\alpha$: cateto opuesto entre hipotenusa." },
+        { "label": "B", "text": "$\\frac{3}{4}$", "isCorrect": false, "explanation": "Incorrecta. Es $\\tan \\alpha$: cateto opuesto entre cateto adyacente." },
+        { "label": "C", "text": "$\\frac{4}{5}$", "isCorrect": true, "explanation": "Correcta. Por el teorema de Pitágoras, el cateto adyacente mide $\\sqrt{5^2 - 3^2} = 4$ cm, y $\\cos \\alpha = \\frac{\\text{adyacente}}{\\text{hipotenusa}} = \\frac{4}{5}$." }
+      ] },
+    { "slug": "pm-046", "subareaSlug": "comprension-matematica", "topic": "Razones trigonométricas", "difficulty": "medium",
+      "prompt": "Si $\\theta$ es un ángulo agudo y $\\cos \\theta = \\frac{5}{13}$, ¿cuánto vale $\\tan \\theta$?",
+      "options": [
+        { "label": "A", "text": "$\\frac{12}{5}$", "isCorrect": true, "explanation": "Correcta. Con hipotenusa 13 y cateto adyacente 5, el opuesto mide $\\sqrt{13^2 - 5^2} = 12$; entonces $\\tan \\theta = \\frac{12}{5}$." },
+        { "label": "B", "text": "$\\frac{5}{12}$", "isCorrect": false, "explanation": "Incorrecta. Es la cotangente: invierte la razón entre cateto opuesto y adyacente." },
+        { "label": "C", "text": "$\\frac{12}{13}$", "isCorrect": false, "explanation": "Incorrecta. Es $\\sin \\theta$: cateto opuesto entre hipotenusa." }
+      ] },
+    { "slug": "pm-047", "subareaSlug": "comprension-matematica", "topic": "Desviación estándar", "difficulty": "easy",
+      "prompt": "¿Cuál es la desviación estándar del conjunto de datos 4, 4, 4, 4, 4?",
+      "options": [
+        { "label": "A", "text": "$1$", "isCorrect": false, "explanation": "Incorrecta. La desviación estándar mide cuánto se alejan los datos de la media; si ninguno se aleja, no puede valer 1." },
+        { "label": "B", "text": "$0$", "isCorrect": true, "explanation": "Correcta. Todos los datos son iguales a la media (4), así que las desviaciones son cero y la desviación estándar también." },
+        { "label": "C", "text": "$4$", "isCorrect": false, "explanation": "Incorrecta. 4 es la media de los datos, no su dispersión." }
+      ] },
+    { "slug": "pm-048", "subareaSlug": "comprension-matematica", "topic": "Desviación estándar", "difficulty": "medium",
+      "prompt": "Dos grupos tienen el mismo promedio de calificaciones, 8.0. La desviación estándar del grupo A es 0.5 y la del grupo B es 2.1. ¿Qué se puede afirmar?",
+      "options": [
+        { "label": "A", "text": "El grupo B obtuvo, en general, mejores calificaciones", "isCorrect": false, "explanation": "Incorrecta. Ambos grupos tienen el mismo promedio; la desviación estándar no indica cuál tiene mejores calificaciones." },
+        { "label": "B", "text": "El grupo A tiene más estudiantes que el grupo B", "isCorrect": false, "explanation": "Incorrecta. La desviación estándar no depende del número de datos, sino de su dispersión." },
+        { "label": "C", "text": "Las calificaciones del grupo B están más dispersas", "isCorrect": true, "explanation": "Correcta. Una desviación estándar mayor indica que las calificaciones del grupo B se alejan más del promedio que las del A." }
+      ] },
+    { "slug": "pm-049", "subareaSlug": "comprension-matematica", "topic": "Ejes de simetría", "difficulty": "easy",
+      "prompt": "¿Cuántos ejes de simetría tiene un cuadrado?",
+      "options": [
+        { "label": "A", "text": "2", "isCorrect": false, "explanation": "Incorrecta. Considera solo las dos medianas (vertical y horizontal) y olvida las dos diagonales." },
+        { "label": "B", "text": "4", "isCorrect": true, "explanation": "Correcta. Tiene dos ejes que unen los puntos medios de lados opuestos y dos que son sus diagonales." },
+        { "label": "C", "text": "8", "isCorrect": false, "explanation": "Incorrecta. Cuenta dos veces cada eje (uno por cada extremo); los ejes de simetría son cuatro rectas." }
+      ] },
+    { "slug": "pm-050", "subareaSlug": "comprension-matematica", "topic": "Ejes de simetría", "difficulty": "medium",
+      "prompt": "¿Cuál de las siguientes figuras tiene exactamente un eje de simetría?",
+      "options": [
+        { "label": "A", "text": "Un triángulo isósceles que no es equilátero", "isCorrect": true, "explanation": "Correcta. Su único eje es la recta que va del vértice entre los lados iguales al punto medio de la base." },
+        { "label": "B", "text": "Un rectángulo cuyos lados no son iguales", "isCorrect": false, "explanation": "Incorrecta. Un rectángulo que no es cuadrado tiene dos ejes: los que unen los puntos medios de lados opuestos." },
+        { "label": "C", "text": "Un círculo de cualquier tamaño o de cualquier radio", "isCorrect": false, "explanation": "Incorrecta. Un círculo tiene una infinidad de ejes de simetría: cualquier recta que pase por su centro." }
+      ] },
+    { "slug": "pm-051", "subareaSlug": "comprension-matematica", "topic": "Desigualdades", "difficulty": "medium",
+      "prompt": "¿Qué valores de $x$ cumplen la desigualdad $-2x + 6 > 0$?",
+      "options": [
+        { "label": "A", "text": "$x > 3$", "isCorrect": false, "explanation": "Incorrecta. Al dividir entre $-2$ no se invirtió el sentido de la desigualdad; por ejemplo, $x = 4$ da $-2 > 0$, que es falso." },
+        { "label": "B", "text": "$x < 3$", "isCorrect": true, "explanation": "Correcta. $-2x > -6$; al dividir entre $-2$ se invierte el sentido: $x < 3$." },
+        { "label": "C", "text": "$x > -3$", "isCorrect": false, "explanation": "Incorrecta. Hay un error de signo al despejar; por ejemplo, $x = 5$ cumple $x > -3$ pero no la desigualdad original." }
+      ] },
+    { "slug": "pm-052", "subareaSlug": "comprension-matematica", "topic": "Desigualdades", "difficulty": "medium",
+      "prompt": "Un taxi cobra 30 pesos de banderazo más 8 pesos por kilómetro. Si tienes 150 pesos, ¿cuál es la mayor cantidad entera de kilómetros que puedes recorrer?",
+      "options": [
+        { "label": "A", "text": "15 km", "isCorrect": true, "explanation": "Correcta. $30 + 8x \\le 150$ da $8x \\le 120$, es decir, $x \\le 15$." },
+        { "label": "B", "text": "18 km", "isCorrect": false, "explanation": "Incorrecta. Divide 150 entre 8 sin descontar el banderazo; 18 km costarían $30 + 144 = 174$ pesos." },
+        { "label": "C", "text": "16 km", "isCorrect": false, "explanation": "Incorrecta. 16 km cuestan $30 + 128 = 158$ pesos, más de lo que tienes." }
+      ] },
+    { "slug": "pm-053", "subareaSlug": "comprension-matematica", "topic": "Estimación con unidades", "difficulty": "easy",
+      "prompt": "La cancha de un estadio de futbol mide aproximadamente 105 m de largo por 68 m de ancho. ¿Cuál es la mejor estimación de su área?",
+      "options": [
+        { "label": "A", "text": "Unos 700 m²", "isCorrect": false, "explanation": "Incorrecta. Es diez veces menor que el área real; $100 \\times 70$ ya da 7 000 m²." },
+        { "label": "B", "text": "Unos 70 000 m²", "isCorrect": false, "explanation": "Incorrecta. Es diez veces mayor que el área; probablemente se agregó un cero al estimar." },
+        { "label": "C", "text": "Unos 7 000 m²", "isCorrect": true, "explanation": "Correcta. $105 \\times 68 = 7\\,140$ m², que se redondea a unos 7 000 m²." }
+      ] },
+    { "slug": "pm-054", "subareaSlug": "comprension-matematica", "topic": "Estimación con unidades", "difficulty": "medium",
+      "prompt": "Un garrafón contiene 20 litros de agua. Si cada persona bebe unos 2 litros al día, ¿aproximadamente cuántos garrafones necesita una familia de 4 personas en un mes de 30 días?",
+      "options": [
+        { "label": "A", "text": "12 garrafones", "isCorrect": true, "explanation": "Correcta. La familia bebe $4 \\times 2 \\times 30 = 240$ litros, y $240 \\div 20 = 12$ garrafones." },
+        { "label": "B", "text": "3 garrafones", "isCorrect": false, "explanation": "Incorrecta. Es lo que necesita una sola persona ($2 \\times 30 \\div 20$); faltó multiplicar por las 4 personas." },
+        { "label": "C", "text": "24 garrafones", "isCorrect": false, "explanation": "Incorrecta. Divide los 240 litros entre 10 en lugar de entre los 20 litros de cada garrafón." }
+      ] },
+    { "slug": "pm-055", "subareaSlug": "comprension-matematica", "topic": "Espacio muestral", "difficulty": "easy",
+      "prompt": "Se lanzan dos monedas, una después de la otra. Si «Á» es águila y «S» es sol, ¿cuál es el espacio muestral?",
+      "options": [
+        { "label": "A", "text": "$\\{ÁÁ, ÁS, SS\\}$", "isCorrect": false, "explanation": "Incorrecta. Junta «ÁS» y «SÁ» como si fueran un solo resultado; son distintos porque las monedas se distinguen por el orden." },
+        { "label": "B", "text": "$\\{ÁÁ, ÁS, SÁ, SS\\}$", "isCorrect": true, "explanation": "Correcta. Cada moneda tiene dos resultados posibles, así que hay $2 \\times 2 = 4$ resultados ordenados." },
+        { "label": "C", "text": "$\\{Á, S\\}$", "isCorrect": false, "explanation": "Incorrecta. Es el espacio muestral de una sola moneda." }
+      ] },
+    { "slug": "pm-056", "subareaSlug": "comprension-matematica", "topic": "Espacio muestral", "difficulty": "medium",
+      "prompt": "Se lanzan un dado de seis caras y una moneda. ¿Cuántos elementos tiene el espacio muestral?",
+      "options": [
+        { "label": "A", "text": "8", "isCorrect": false, "explanation": "Incorrecta. Suma los resultados ($6 + 2$) en lugar de multiplicarlos." },
+        { "label": "B", "text": "36", "isCorrect": false, "explanation": "Incorrecta. Es el número de resultados al lanzar dos dados, no un dado y una moneda." },
+        { "label": "C", "text": "12", "isCorrect": true, "explanation": "Correcta. Cada uno de los 6 resultados del dado puede combinarse con 2 de la moneda: $6 \\times 2 = 12$." }
       ] }
   ]
 }

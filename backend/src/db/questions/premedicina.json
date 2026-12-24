@@ -260,7 +260,7 @@
         { "label": "B", "text": "Quitina", "isCorrect": true, "explanation": "Correcta. La pared celular fúngica está formada principalmente por quitina, el mismo polisacárido del exoesqueleto de los artrópodos." },
         { "label": "C", "text": "Peptidoglucano", "isCorrect": false, "explanation": "Incorrecta. Es propio de la pared bacteriana." }
       ] },
-    { "slug": "pr-038", "subareaSlug": "biologia-celular-microbiologia", "topic": "Ósmosis", "difficulty": "hard",
+    { "slug": "pr-038", "subareaSlug": "bioquimica-biologia-molecular", "topic": "Ósmosis", "difficulty": "hard",
       "prompt": "¿Qué le ocurre a un eritrocito colocado en una solución hipotónica?",
       "options": [
         { "label": "A", "text": "Se arruga (crenación) porque pierde agua.", "isCorrect": false, "explanation": "Incorrecta. Eso ocurre en una solución hipertónica." },
@@ -336,6 +336,132 @@
         { "label": "A", "text": "Porque el calor puede alterar su estructura tridimensional (desnaturalización) y su sitio activo.", "isCorrect": true, "explanation": "Correcta. Las enzimas son proteínas; el calor excesivo rompe interacciones débiles que mantienen su forma, y sin la forma adecuada el sitio activo deja de reconocer al sustrato." },
         { "label": "B", "text": "Porque el calor convierte las enzimas en carbohidratos.", "isCorrect": false, "explanation": "Incorrecta. El calor no transforma una proteína en otro tipo de biomolécula." },
         { "label": "C", "text": "Porque las enzimas solo funcionan por debajo de 0 °C.", "isCorrect": false, "explanation": "Incorrecta. Las enzimas humanas funcionan óptimamente cerca de 37 °C." }
+      ] },
+    { "slug": "pr-049", "subareaSlug": "biologia-celular-microbiologia", "topic": "Esterilización y desinfección", "difficulty": "medium",
+      "prompt": "En un laboratorio clínico se necesita eliminar todas las formas de vida microbiana de un instrumental metálico, incluidas las esporas bacterianas. ¿Qué procedimiento lo logra?",
+      "options": [
+        { "label": "A", "text": "Hervir el instrumental en agua durante cinco minutos.", "isCorrect": false, "explanation": "Incorrecta. El agua hirviendo (100 °C) elimina la mayoría de las formas vegetativas, pero no destruye de manera confiable las esporas bacterianas, que resisten temperaturas mayores." },
+        { "label": "B", "text": "Frotar su superficie con alcohol etílico al 70 %.", "isCorrect": false, "explanation": "Incorrecta. El alcohol al 70 % es un desinfectante y antiséptico útil contra bacterias vegetativas y muchos virus, pero no es esporicida." },
+        { "label": "C", "text": "Someterlo a vapor a presión en autoclave a 121 °C.", "isCorrect": true, "explanation": "Correcta. El vapor saturado a presión en la autoclave (alrededor de 121 °C durante unos 15 minutos) esteriliza: destruye todas las formas de vida microbiana, también las esporas." }
+      ] },
+    { "slug": "pr-050", "subareaSlug": "biologia-celular-microbiologia", "topic": "Transporte activo", "difficulty": "medium",
+      "prompt": "La bomba de sodio y potasio de la membrana plasmática mantiene concentraciones distintas de estos iones dentro y fuera de la célula. ¿Qué característica tiene este transporte?",
+      "options": [
+        { "label": "A", "text": "Gasta ATP para mover los iones contra su gradiente.", "isCorrect": true, "explanation": "Correcta. Es transporte activo primario: por cada molécula de ATP que hidroliza, saca tres iones de sodio y mete dos de potasio, en contra de sus gradientes de concentración." },
+        { "label": "B", "text": "Ocurre por difusión simple, a favor de su gradiente.", "isCorrect": false, "explanation": "Incorrecta. La difusión simple no gasta energía y solo iguala concentraciones; no podría mantener la diferencia de iones. Además, los iones no cruzan la bicapa lipídica por difusión simple." },
+        { "label": "C", "text": "Usa canales siempre abiertos sin gasto de energía.", "isCorrect": false, "explanation": "Incorrecta. Eso describe la difusión facilitada por canales, que es transporte pasivo a favor del gradiente; la bomba requiere energía." }
+      ] },
+    { "slug": "pr-051", "subareaSlug": "bioquimica-biologia-molecular", "topic": "Farmacología: farmacocinética", "difficulty": "medium",
+      "prompt": "¿Qué estudia la farmacocinética?",
+      "options": [
+        { "label": "A", "text": "La absorción, distribución, metabolismo y excreción del fármaco", "isCorrect": true, "explanation": "Correcta. La farmacocinética estudia lo que el organismo hace con el fármaco a lo largo del tiempo." },
+        { "label": "B", "text": "El mecanismo con que el fármaco actúa sobre sus receptores", "isCorrect": false, "explanation": "Incorrecta. Eso corresponde a la farmacodinamia: lo que el fármaco le hace al organismo." },
+        { "label": "C", "text": "La fabricación industrial y el precio de venta de los fármacos nuevos", "isCorrect": false, "explanation": "Incorrecta. Son temas de la industria farmacéutica, no de la farmacología." }
+      ] },
+    { "slug": "pr-052", "subareaSlug": "bioquimica-biologia-molecular", "topic": "Farmacología: metabolismo de fármacos", "difficulty": "easy",
+      "prompt": "¿En qué órgano se metaboliza la mayoría de los fármacos?",
+      "options": [
+        { "label": "A", "text": "En el riñón", "isCorrect": false, "explanation": "Incorrecta. El riñón es la principal vía de excreción de muchos fármacos y sus metabolitos, no el principal órgano que los metaboliza." },
+        { "label": "B", "text": "En el hígado", "isCorrect": true, "explanation": "Correcta. Las enzimas hepáticas, como las del citocromo P450, transforman la mayoría de los fármacos para facilitar su eliminación." },
+        { "label": "C", "text": "En el estómago", "isCorrect": false, "explanation": "Incorrecta. En el estómago algunos fármacos se absorben o se degradan, pero no es el sitio principal de su metabolismo." }
+      ] },
+    { "slug": "pr-053", "subareaSlug": "bioquimica-biologia-molecular", "topic": "Farmacología: agonistas y antagonistas", "difficulty": "medium",
+      "prompt": "Un fármaco antagonista se caracteriza porque:",
+      "options": [
+        { "label": "A", "text": "Se une al receptor y lo activa, como la sustancia natural", "isCorrect": false, "explanation": "Incorrecta. Eso describe a un agonista, que reproduce el efecto de la molécula natural." },
+        { "label": "B", "text": "Aumenta la producción del neurotransmisor del organismo", "isCorrect": false, "explanation": "Incorrecta. Aumentar la producción de una sustancia no es lo que define a un antagonista." },
+        { "label": "C", "text": "Se une al receptor y bloquea el efecto del agonista", "isCorrect": true, "explanation": "Correcta. El antagonista ocupa el receptor sin activarlo e impide que el agonista ejerza su efecto." }
+      ] },
+    { "slug": "pr-054", "subareaSlug": "bioquimica-biologia-molecular", "topic": "Farmacología: vida media", "difficulty": "medium",
+      "prompt": "¿Qué significa que un fármaco tenga una vida media de 6 horas?",
+      "options": [
+        { "label": "A", "text": "Que su efecto desaparece por completo a las 6 horas", "isCorrect": false, "explanation": "Incorrecta. A las 6 horas queda la mitad del fármaco; su eliminación casi completa requiere varias vidas medias." },
+        { "label": "B", "text": "Que en 6 horas su concentración en sangre baja a la mitad", "isCorrect": true, "explanation": "Correcta. La vida media es el tiempo en que la concentración del fármaco en el plasma se reduce al 50 %." },
+        { "label": "C", "text": "Que tarda 6 horas en empezar a hacer efecto en todo el cuerpo", "isCorrect": false, "explanation": "Incorrecta. El tiempo que tarda en actuar es el inicio de acción, un concepto distinto." }
+      ] },
+    { "slug": "pr-055", "subareaSlug": "anatomia-fisiologia", "topic": "Aparato reproductor", "difficulty": "medium",
+      "prompt": "¿Qué hormona, producida por el cuerpo lúteo, prepara el endometrio para la implantación del embrión?",
+      "options": [
+        { "label": "A", "text": "La prolactina", "isCorrect": false, "explanation": "Incorrecta. La prolactina, producida por la hipófisis, estimula la producción de leche." },
+        { "label": "B", "text": "La testosterona", "isCorrect": false, "explanation": "Incorrecta. Es el principal andrógeno; no prepara el endometrio." },
+        { "label": "C", "text": "La progesterona", "isCorrect": true, "explanation": "Correcta. Tras la ovulación, el cuerpo lúteo secreta progesterona, que engrosa y mantiene el endometrio para recibir al embrión." }
+      ] },
+    { "slug": "pr-056", "subareaSlug": "anatomia-fisiologia", "topic": "Aparato reproductor", "difficulty": "medium",
+      "prompt": "¿En qué estructura maduran y se almacenan los espermatozoides antes de la eyaculación?",
+      "options": [
+        { "label": "A", "text": "En el epidídimo", "isCorrect": true, "explanation": "Correcta. El epidídimo, un conducto enrollado sobre cada testículo, es donde los espermatozoides adquieren movilidad y se almacenan." },
+        { "label": "B", "text": "En la vesícula seminal", "isCorrect": false, "explanation": "Incorrecta. Las vesículas seminales producen gran parte del líquido seminal, pero no almacenan espermatozoides." },
+        { "label": "C", "text": "En la uretra", "isCorrect": false, "explanation": "Incorrecta. La uretra es el conducto de salida de la orina y del semen; no almacena espermatozoides." }
+      ] },
+    { "slug": "pr-057", "subareaSlug": "anatomia-fisiologia", "topic": "Sistema tegumentario", "difficulty": "medium",
+      "prompt": "¿Qué capa de la piel contiene los vasos sanguíneos, las glándulas sudoríparas y los folículos pilosos?",
+      "options": [
+        { "label": "A", "text": "La epidermis", "isCorrect": false, "explanation": "Incorrecta. La epidermis es la capa externa y no tiene vasos sanguíneos; se nutre por difusión desde la dermis." },
+        { "label": "B", "text": "La dermis", "isCorrect": true, "explanation": "Correcta. La dermis, debajo de la epidermis, contiene vasos, nervios, glándulas sudoríparas y sebáceas y los folículos del pelo." },
+        { "label": "C", "text": "La hipodermis", "isCorrect": false, "explanation": "Incorrecta. La hipodermis o tejido subcutáneo está formada sobre todo por tejido adiposo." }
+      ] },
+    { "slug": "pr-058", "subareaSlug": "anatomia-fisiologia", "topic": "Sistema tegumentario", "difficulty": "easy",
+      "prompt": "¿Qué función cumple la melanina en la piel?",
+      "options": [
+        { "label": "A", "text": "Producir el sudor que regula la temperatura", "isCorrect": false, "explanation": "Incorrecta. El sudor lo producen las glándulas sudoríparas; la melanina es un pigmento." },
+        { "label": "B", "text": "Almacenar grasa como reserva de energía", "isCorrect": false, "explanation": "Incorrecta. La grasa se almacena en los adipocitos de la hipodermis." },
+        { "label": "C", "text": "Proteger de la radiación ultravioleta", "isCorrect": true, "explanation": "Correcta. La melanina, producida por los melanocitos, absorbe parte de la radiación ultravioleta y protege el ADN de las células." }
+      ] },
+    { "slug": "pr-059", "subareaSlug": "anatomia-fisiologia", "topic": "Sistema linfático", "difficulty": "medium",
+      "prompt": "Además de participar en la defensa del organismo, ¿qué hacen los vasos linfáticos con el líquido que sale de los capilares hacia los tejidos?",
+      "options": [
+        { "label": "A", "text": "Lo recogen y lo devuelven a la circulación sanguínea", "isCorrect": true, "explanation": "Correcta. Los vasos linfáticos recogen el líquido intersticial, que pasa a llamarse linfa, lo filtran en los ganglios y lo regresan a la sangre por las venas cercanas al corazón." },
+        { "label": "B", "text": "Lo llevan a los riñones para eliminarlo con la orina", "isCorrect": false, "explanation": "Incorrecta. La linfa no se elimina por los riñones; regresa a la circulación sanguínea, y es la sangre la que los riñones filtran." },
+        { "label": "C", "text": "Lo expulsan del cuerpo a través de las glándulas del sudor", "isCorrect": false, "explanation": "Incorrecta. Las glándulas sudoríparas producen sudor a partir de la sangre; no reciben la linfa." }
+      ] },
+    { "slug": "pr-060", "subareaSlug": "anatomia-fisiologia", "topic": "Sistema linfático", "difficulty": "easy",
+      "prompt": "¿Qué estructuras del sistema linfático filtran la linfa y suelen inflamarse durante una infección?",
+      "options": [
+        { "label": "A", "text": "Los alvéolos pulmonares", "isCorrect": false, "explanation": "Incorrecta. Los alvéolos pertenecen al aparato respiratorio y realizan el intercambio de gases." },
+        { "label": "B", "text": "Los ganglios linfáticos", "isCorrect": true, "explanation": "Correcta. Los ganglios filtran la linfa y concentran linfocitos; al combatir una infección pueden crecer y doler." },
+        { "label": "C", "text": "Las válvulas del corazón", "isCorrect": false, "explanation": "Incorrecta. Las válvulas cardiacas regulan el paso de la sangre entre las cavidades del corazón." }
+      ] },
+    { "slug": "pr-061", "subareaSlug": "anatomia-fisiologia", "topic": "Sistema inmunológico", "difficulty": "easy",
+      "prompt": "¿Qué células producen los anticuerpos?",
+      "options": [
+        { "label": "A", "text": "Los eritrocitos", "isCorrect": false, "explanation": "Incorrecta. Los eritrocitos o glóbulos rojos transportan oxígeno." },
+        { "label": "B", "text": "Las plaquetas de la sangre", "isCorrect": false, "explanation": "Incorrecta. Las plaquetas participan en la coagulación de la sangre." },
+        { "label": "C", "text": "Los linfocitos B", "isCorrect": true, "explanation": "Correcta. Los linfocitos B, al activarse, se diferencian en células plasmáticas que secretan anticuerpos." }
+      ] },
+    { "slug": "pr-062", "subareaSlug": "anatomia-fisiologia", "topic": "Sistema inmunológico", "difficulty": "medium",
+      "prompt": "Una vacuna protege contra una enfermedad infecciosa porque:",
+      "options": [
+        { "label": "A", "text": "Estimula al sistema inmunitario a crear memoria contra el agente", "isCorrect": true, "explanation": "Correcta. Al presentar antígenos del agente sin causar la enfermedad, la vacuna genera linfocitos de memoria que responden rápido ante una infección real." },
+        { "label": "B", "text": "Destruye directamente al microorganismo que circula en la sangre", "isCorrect": false, "explanation": "Incorrecta. La vacuna no ataca al microorganismo por sí misma; prepara al sistema inmunitario." },
+        { "label": "C", "text": "Aporta anticuerpos ya formados que duran en el cuerpo toda la vida", "isCorrect": false, "explanation": "Incorrecta. Aportar anticuerpos ya formados es inmunidad pasiva, como la de un suero, y su efecto es temporal." }
+      ] },
+    { "slug": "pr-063", "subareaSlug": "salud-publica", "topic": "Signos y síntomas", "difficulty": "easy",
+      "prompt": "¿Cuál es la diferencia entre un signo y un síntoma?",
+      "options": [
+        { "label": "A", "text": "El síntoma es objetivo y se mide; el signo lo refiere el paciente", "isCorrect": false, "explanation": "Incorrecta. Invierte los conceptos: el signo es el objetivo y el síntoma, el subjetivo." },
+        { "label": "B", "text": "El signo es objetivo y se mide; el síntoma lo refiere el paciente", "isCorrect": true, "explanation": "Correcta. Un signo lo puede observar o medir quien explora (fiebre, presión arterial); un síntoma lo siente y describe el paciente (dolor, náusea)." },
+        { "label": "C", "text": "Los dos términos significan lo mismo en la práctica clínica", "isCorrect": false, "explanation": "Incorrecta. En medicina se distinguen con cuidado porque se obtienen de manera distinta." }
+      ] },
+    { "slug": "pr-064", "subareaSlug": "salud-publica", "topic": "Signos y síntomas", "difficulty": "easy",
+      "prompt": "¿Cuál de los siguientes es un signo y no un síntoma?",
+      "options": [
+        { "label": "A", "text": "El dolor de cabeza que describe la paciente", "isCorrect": false, "explanation": "Incorrecta. El dolor es una sensación que solo la paciente puede percibir y referir: es un síntoma." },
+        { "label": "B", "text": "La sensación de cansancio que refiere la persona", "isCorrect": false, "explanation": "Incorrecta. El cansancio que se refiere es una experiencia subjetiva: es un síntoma." },
+        { "label": "C", "text": "Una temperatura de 39 °C medida con termómetro", "isCorrect": true, "explanation": "Correcta. La fiebre medida con un instrumento es un dato objetivo que puede comprobar otra persona: es un signo." }
+      ] },
+    { "slug": "pr-065", "subareaSlug": "salud-publica", "topic": "Historia natural de la enfermedad", "difficulty": "medium",
+      "prompt": "Según el modelo de la historia natural de la enfermedad de Leavell y Clark, ¿en qué periodo se aplican medidas de prevención primaria, como la vacunación?",
+      "options": [
+        { "label": "A", "text": "En el periodo prepatogénico, antes del inicio de la enfermedad", "isCorrect": true, "explanation": "Correcta. La prevención primaria actúa antes de que la enfermedad empiece: promoción de la salud y protección específica, como las vacunas." },
+        { "label": "B", "text": "En el periodo patogénico, cuando ya hay signos y síntomas", "isCorrect": false, "explanation": "Incorrecta. En el periodo patogénico se aplica la prevención secundaria (diagnóstico y tratamiento oportunos)." },
+        { "label": "C", "text": "En la etapa de rehabilitación, una vez que ya pasó la enfermedad", "isCorrect": false, "explanation": "Incorrecta. La rehabilitación corresponde a la prevención terciaria, que busca limitar secuelas." }
+      ] },
+    { "slug": "pr-066", "subareaSlug": "salud-publica", "topic": "Historia natural de la enfermedad", "difficulty": "medium",
+      "prompt": "En la historia natural de la enfermedad, ¿qué es el horizonte clínico?",
+      "options": [
+        { "label": "A", "text": "El momento en que el agente entra en el organismo", "isCorrect": false, "explanation": "Incorrecta. La entrada del agente inicia el periodo patogénico, pero puede pasar tiempo sin manifestaciones." },
+        { "label": "B", "text": "El momento en que aparecen los primeros signos y síntomas", "isCorrect": true, "explanation": "Correcta. El horizonte clínico separa la etapa subclínica, sin manifestaciones, de la etapa clínica, en la que la enfermedad se hace evidente." },
+        { "label": "C", "text": "El momento en que el paciente se recupera totalmente de la enfermedad", "isCorrect": false, "explanation": "Incorrecta. La recuperación es uno de los desenlaces posibles, al final del periodo patogénico." }
       ] }
   ]
 }

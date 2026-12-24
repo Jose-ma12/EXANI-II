@@ -11,10 +11,16 @@
     "test": "vitest run",
     "db:seed": "tsx src/db/seed.ts",
     "import:questions": "tsx src/scripts/importQuestions.ts",
-    "seed:questions": "tsx src/scripts/seedQuestions.ts"
+    "seed:questions": "tsx src/scripts/seedQuestions.ts",
+    "db:backup": "tsx src/scripts/backupFirestore.ts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:emulator": "firebase emulators:exec --only firestore --project demo-exani \"vitest run -c vitest.emulator.config.ts\""
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
@@ -27,15 +33,28 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/compression": "^1.8.1",
     "@types/cookie-parser": "^1.4.10",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/multer": "^2.3.0",
     "@types/node": "^25.9.2",
     "@types/supertest": "^7.2.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
     "supertest": "^7.2.2",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
     "vitest": "^4.1.7"
+  },
+  "overrides": {
+    "exceljs": {
+      "unzipper": "0.12.5",
+      "uuid": "11.1.1"
+    }
   }
 }

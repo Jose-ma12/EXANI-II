@@ -137,6 +137,8 @@ export function studentRow(member: ClassroomMemberDoc, user: UserBasic | undefin
   const scores = closed.map((a) => attemptPercent(a.summary)).filter((p): p is number => p !== null)
   const lastActivity = Math.max(Date.parse(member.joinedAt), ...attempts.map((a) => a.submittedAt ?? a.startedAt))
   const last = attempts[0]
+  // Latest score: the most recent finished attempt (the newest one may still be open)
+  const lastFinished = [...closed].sort((a, b) => (b.submittedAt ?? b.startedAt) - (a.submittedAt ?? a.startedAt))[0]
   const avgPercent = mean(scores)
   const inactive = now - lastActivity > INACTIVE_AFTER_MS
   const lowScore = avgPercent !== null && avgPercent < ALERT_PERCENT
@@ -152,9 +154,11 @@ export function studentRow(member: ClassroomMemberDoc, user: UserBasic | undefin
     inProgressAttempts: attempts.length - closed.length,
     avgPercent,
     bestPercent: scores.length ? Math.max(...scores) : null,
-    lastScore: last?.summary?.evaluable.correct ?? null,
-    lastEvaluableTotal: last?.summary?.evaluable.total ?? null,
-    bestScore: closed.reduce((best, a) => Math.max(best, a.summary?.evaluable.correct ?? 0), 0) || null,
+    lastScore: lastFinished?.summary?.evaluable.correct ?? null,
+    lastEvaluableTotal: lastFinished?.summary?.evaluable.total ?? null,
+    lastFinishedPercent: lastFinished ? attemptPercent(lastFinished.summary) : null,
+    // null only without finished attempts: a real 0 is shown
+    bestScore: closed.length ? closed.reduce((best, a) => Math.max(best, a.summary?.evaluable.correct ?? 0), 0) : null,
     lastAttempt: last ? { id: last.id, mode: last.mode, status: last.status, startedAt: last.startedAt, percent: attemptPercent(last.summary) } : null,
     lastActivity: new Date(lastActivity).toISOString(),
     inactive,

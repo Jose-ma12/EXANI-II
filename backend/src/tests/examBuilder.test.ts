@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 process.env.FIRESTORE_IN_MEMORY = 'true'
 process.env.NODE_ENV = 'test'
 
-const { buildAttemptQuestions, selectFullAreaQuestions } = await import('../services/examBuilder.js')
+const { buildAttemptQuestions, rankBySeen, selectFullAreaQuestions } = await import('../services/examBuilder.js')
 const { seedCatalog } = await import('../db/seed.js')
 const { loadQuestionBank } = await import('../db/questionBank.js')
 const { uploadQuestionBank } = await import('../services/bankSeeder.js')
@@ -114,5 +114,33 @@ describe('selectFullAreaQuestions', () => {
     expect(new Set(picked.map((p) => p.passage_id)).size).toBe(1)
     expect(warnings).toHaveLength(1)
     expect(warnings[0]).toContain('Social')
+  })
+})
+
+describe('unseen questions first (Fase 2)', () => {
+  it('two simulacros in a row do not repeat a question while unseen ones remain', () => {
+    for (let seed = 1; seed <= 30; seed++) {
+      const first = selectFullAreaQuestions(area, shuffledInput, mulberry32(seed)).picked
+      const seen = new Map(first.map((x) => [x.id, 10]))
+      const second = selectFullAreaQuestions(area, shuffledInput, mulberry32(seed + 1000), rankBySeen(seen)).picked
+      for (const sub of area.subareas) {
+        const firstIds = new Set(first.filter((x) => x.subarea_slug === sub.slug).map((x) => x.id))
+        const unseen = bank.filter((x) => x.subarea_slug === sub.slug && !firstIds.has(x.id))
+        const secondIds = new Set(second.filter((x) => x.subarea_slug === sub.slug).map((x) => x.id))
+        // Every subarea keeps its quota, and the unseen questions are all used before repeating any
+        expect(secondIds.size, `${sub.slug} seed ${seed}`).toBe(sub.question_quota)
+        const expectedUnseen = Math.min(unseen.length, sub.question_quota)
+        expect(unseen.filter((x) => secondIds.has(x.id)).length, `${sub.slug} seed ${seed}`).toBe(expectedUnseen)
+      }
+    }
+  })
+
+  it('prefers the questions seen longest ago when it has to repeat', () => {
+    const rows = ['a', 'b', 'c'].flatMap((p) => reading('social', p, 3))
+    const social = { ...area, subareas: [area.subareas[2]!] }
+    const recency = new Map<string, number>()
+    rows.forEach((x) => recency.set(x.id, x.passage_id === 'a' ? 1 : x.passage_id === 'b' ? 5 : 9))
+    const picked = selectFullAreaQuestions(social, rows, mulberry32(7), rankBySeen(recency)).picked
+    expect(new Set(picked.map((x) => x.passage_id))).toEqual(new Set(['a', 'b']))
   })
 })
