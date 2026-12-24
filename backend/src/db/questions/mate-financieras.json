@@ -259,6 +259,48 @@
         { "label": "A", "text": "400 000 pesos", "isCorrect": true, "explanation": "Correcta. En 36 años se duplica $36 \\div 9 = 4$ veces: $25\\,000 \\times 2^4 = 400\\,000$ pesos." },
         { "label": "B", "text": "100 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Multiplica por 4 como si el crecimiento fuera lineal; cada periodo duplica el valor ya acumulado." },
         { "label": "C", "text": "200 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Cuenta solo tres duplicaciones ($2^3$); en 36 años hay cuatro periodos de 9 años." }
+      ] },
+    { "slug": "mf-038", "subareaSlug": "interes-simple", "topic": "Saldo insoluto", "difficulty": "easy",
+      "prompt": "Un crédito de 30 000 pesos se paga con abonos mensuales de 2 500 pesos a capital, más los intereses del mes. Después del sexto abono, ¿cuál es el saldo insoluto?",
+      "options": [
+        { "label": "A", "text": "27 500 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el saldo después del primer abono; faltan cinco abonos más." },
+        { "label": "B", "text": "15 000 pesos", "isCorrect": true, "explanation": "Correcta. El saldo insoluto es lo que aún se debe del capital: $30\\,000 - 6 \\times 2\\,500 = 15\\,000$ pesos." },
+        { "label": "C", "text": "12 500 pesos", "isCorrect": false, "explanation": "Incorrecta. Corresponde a siete abonos, no a seis." }
+      ] },
+    { "slug": "mf-039", "subareaSlug": "interes-simple", "topic": "Saldo insoluto", "difficulty": "easy",
+      "prompt": "El saldo insoluto de una tarjeta de crédito es de 10 000 pesos y la tasa de interés es del 3 % mensual sobre ese saldo. ¿Cuánto interés se genera en un mes?",
+      "options": [
+        { "label": "A", "text": "300 pesos", "isCorrect": true, "explanation": "Correcta. $10\\,000 \\times 0.03 = 300$ pesos de interés en el mes." },
+        { "label": "B", "text": "3 000 pesos", "isCorrect": false, "explanation": "Incorrecta. Equivale al 30 % del saldo; se recorrió el punto decimal al convertir el porcentaje." },
+        { "label": "C", "text": "30 pesos", "isCorrect": false, "explanation": "Incorrecta. Equivale al 0.3 % del saldo, diez veces menos que el interés real." }
+      ] },
+    { "slug": "mf-040", "subareaSlug": "interes-simple", "topic": "Tasa y periodo de interés", "difficulty": "medium",
+      "prompt": "Una tasa de interés simple del 18 % anual, ¿a qué tasa trimestral equivale?",
+      "options": [
+        { "label": "A", "text": "6 % trimestral", "isCorrect": false, "explanation": "Incorrecta. Divide entre 3, pero un año tiene cuatro trimestres." },
+        { "label": "B", "text": "1.5 % trimestral", "isCorrect": false, "explanation": "Incorrecta. Es la tasa mensual ($18 \\% \\div 12$), no la trimestral." },
+        { "label": "C", "text": "4.5 % trimestral", "isCorrect": true, "explanation": "Correcta. En interés simple las tasas son proporcionales: $18 \\% \\div 4 = 4.5 \\%$ por trimestre." }
+      ] },
+    { "slug": "mf-041", "subareaSlug": "interes-simple", "topic": "Tasa y periodo de interés", "difficulty": "medium",
+      "prompt": "¿En cuánto tiempo un capital de 5 000 pesos, al 10 % de interés simple anual, genera 2 000 pesos de interés?",
+      "options": [
+        { "label": "A", "text": "En 2.5 años", "isCorrect": false, "explanation": "Incorrecta. Divide el capital entre el interés ($5\\,000 \\div 2\\,000$), una operación sin sentido en esta fórmula." },
+        { "label": "B", "text": "En 4 años", "isCorrect": true, "explanation": "Correcta. $t = \\frac{I}{C \\times i} = \\frac{2\\,000}{5\\,000 \\times 0.10} = 4$ años." },
+        { "label": "C", "text": "En 0.4 años", "isCorrect": false, "explanation": "Incorrecta. Equivale a unos cinco meses; en ese tiempo el interés sería de solo 200 pesos." }
+      ] },
+    { "slug": "mf-042", "subareaSlug": "elementos-financieros-basicos", "topic": "Inversión", "difficulty": "medium",
+      "prompt": "Se invierten 20 000 pesos a interés simple del 8 % anual durante 18 meses. ¿Cuál es el monto al final del plazo?",
+      "options": [
+        { "label": "A", "text": "22 400 pesos", "isCorrect": true, "explanation": "Correcta. 18 meses son 1.5 años: $I = 20\\,000 \\times 0.08 \\times 1.5 = 2\\,400$, y el monto es $20\\,000 + 2\\,400 = 22\\,400$ pesos." },
+        { "label": "B", "text": "2 400 pesos", "isCorrect": false, "explanation": "Incorrecta. Es solo el interés; el monto incluye también el capital invertido." },
+        { "label": "C", "text": "48 800 pesos", "isCorrect": false, "explanation": "Incorrecta. Usa 18 como si fueran años; el tiempo debe expresarse en la misma unidad que la tasa anual." }
+      ] },
+    { "slug": "mf-043", "subareaSlug": "elementos-financieros-basicos", "topic": "Inversión", "difficulty": "hard",
+      "prompt": "Para invertir 10 000 pesos durante un año a interés simple, ¿cuál de estas opciones da mayor rendimiento?",
+      "options": [
+        { "label": "A", "text": "2.6 % trimestral", "isCorrect": false, "explanation": "Incorrecta. Equivale a $2.6 \\% \\times 4 = 10.4 \\%$ anual, menos que la opción mensual." },
+        { "label": "B", "text": "10 % anual", "isCorrect": false, "explanation": "Incorrecta. Es la tasa anual más baja de las tres opciones al compararlas en el mismo periodo." },
+        { "label": "C", "text": "0.9 % mensual", "isCorrect": true, "explanation": "Correcta. Al llevar todo a tasa anual: $0.9 \\% \\times 12 = 10.8 \\%$, mayor que 10 % y que $2.6 \\% \\times 4 = 10.4 \\%$." }
       ] }
   ]
 }

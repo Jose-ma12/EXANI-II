@@ -308,6 +308,90 @@
         { "label": "A", "text": "A las 15:20 horas", "isCorrect": true, "explanation": "Correcta. Pierde 150 litros por hora; los 1 100 litros de las 8:00 se acaban en $1\\,100 \\div 150 \\approx 7.33$ horas, es decir, 7 horas con 20 minutos: a las 15:20." },
         { "label": "B", "text": "A las 15:00 horas", "isCorrect": false, "explanation": "Incorrecta. Redondea 7.33 horas a 7 horas exactas; la fracción de 0.33 horas equivale a 20 minutos." },
         { "label": "C", "text": "A las 17:20 horas", "isCorrect": false, "explanation": "Incorrecta. Cuenta las 7 horas con 20 minutos a partir de las 10:00, cuando el tinaco ya tenía solo 800 litros." }
+      ] },
+    { "slug": "pm-045", "subareaSlug": "comprension-matematica", "topic": "Razones trigonométricas", "difficulty": "easy",
+      "prompt": "En un triángulo rectángulo, el cateto opuesto al ángulo $\\alpha$ mide 3 cm y la hipotenusa mide 5 cm. ¿Cuánto vale $\\cos \\alpha$?",
+      "options": [
+        { "label": "A", "text": "$\\frac{3}{5}$", "isCorrect": false, "explanation": "Incorrecta. Es $\\sin \\alpha$: cateto opuesto entre hipotenusa." },
+        { "label": "B", "text": "$\\frac{3}{4}$", "isCorrect": false, "explanation": "Incorrecta. Es $\\tan \\alpha$: cateto opuesto entre cateto adyacente." },
+        { "label": "C", "text": "$\\frac{4}{5}$", "isCorrect": true, "explanation": "Correcta. Por el teorema de Pitágoras, el cateto adyacente mide $\\sqrt{5^2 - 3^2} = 4$ cm, y $\\cos \\alpha = \\frac{\\text{adyacente}}{\\text{hipotenusa}} = \\frac{4}{5}$." }
+      ] },
+    { "slug": "pm-046", "subareaSlug": "comprension-matematica", "topic": "Razones trigonométricas", "difficulty": "medium",
+      "prompt": "Si $\\theta$ es un ángulo agudo y $\\cos \\theta = \\frac{5}{13}$, ¿cuánto vale $\\tan \\theta$?",
+      "options": [
+        { "label": "A", "text": "$\\frac{12}{5}$", "isCorrect": true, "explanation": "Correcta. Con hipotenusa 13 y cateto adyacente 5, el opuesto mide $\\sqrt{13^2 - 5^2} = 12$; entonces $\\tan \\theta = \\frac{12}{5}$." },
+        { "label": "B", "text": "$\\frac{5}{12}$", "isCorrect": false, "explanation": "Incorrecta. Es la cotangente: invierte la razón entre cateto opuesto y adyacente." },
+        { "label": "C", "text": "$\\frac{12}{13}$", "isCorrect": false, "explanation": "Incorrecta. Es $\\sin \\theta$: cateto opuesto entre hipotenusa." }
+      ] },
+    { "slug": "pm-047", "subareaSlug": "comprension-matematica", "topic": "Desviación estándar", "difficulty": "easy",
+      "prompt": "¿Cuál es la desviación estándar del conjunto de datos 4, 4, 4, 4, 4?",
+      "options": [
+        { "label": "A", "text": "$1$", "isCorrect": false, "explanation": "Incorrecta. La desviación estándar mide cuánto se alejan los datos de la media; si ninguno se aleja, no puede valer 1." },
+        { "label": "B", "text": "$0$", "isCorrect": true, "explanation": "Correcta. Todos los datos son iguales a la media (4), así que las desviaciones son cero y la desviación estándar también." },
+        { "label": "C", "text": "$4$", "isCorrect": false, "explanation": "Incorrecta. 4 es la media de los datos, no su dispersión." }
+      ] },
+    { "slug": "pm-048", "subareaSlug": "comprension-matematica", "topic": "Desviación estándar", "difficulty": "medium",
+      "prompt": "Dos grupos tienen el mismo promedio de calificaciones, 8.0. La desviación estándar del grupo A es 0.5 y la del grupo B es 2.1. ¿Qué se puede afirmar?",
+      "options": [
+        { "label": "A", "text": "El grupo B obtuvo, en general, mejores calificaciones", "isCorrect": false, "explanation": "Incorrecta. Ambos grupos tienen el mismo promedio; la desviación estándar no indica cuál tiene mejores calificaciones." },
+        { "label": "B", "text": "El grupo A tiene más estudiantes que el grupo B", "isCorrect": false, "explanation": "Incorrecta. La desviación estándar no depende del número de datos, sino de su dispersión." },
+        { "label": "C", "text": "Las calificaciones del grupo B están más dispersas", "isCorrect": true, "explanation": "Correcta. Una desviación estándar mayor indica que las calificaciones del grupo B se alejan más del promedio que las del A." }
+      ] },
+    { "slug": "pm-049", "subareaSlug": "comprension-matematica", "topic": "Ejes de simetría", "difficulty": "easy",
+      "prompt": "¿Cuántos ejes de simetría tiene un cuadrado?",
+      "options": [
+        { "label": "A", "text": "2", "isCorrect": false, "explanation": "Incorrecta. Considera solo las dos medianas (vertical y horizontal) y olvida las dos diagonales." },
+        { "label": "B", "text": "4", "isCorrect": true, "explanation": "Correcta. Tiene dos ejes que unen los puntos medios de lados opuestos y dos que son sus diagonales." },
+        { "label": "C", "text": "8", "isCorrect": false, "explanation": "Incorrecta. Cuenta dos veces cada eje (uno por cada extremo); los ejes de simetría son cuatro rectas." }
+      ] },
+    { "slug": "pm-050", "subareaSlug": "comprension-matematica", "topic": "Ejes de simetría", "difficulty": "medium",
+      "prompt": "¿Cuál de las siguientes figuras tiene exactamente un eje de simetría?",
+      "options": [
+        { "label": "A", "text": "Un triángulo isósceles que no es equilátero", "isCorrect": true, "explanation": "Correcta. Su único eje es la recta que va del vértice entre los lados iguales al punto medio de la base." },
+        { "label": "B", "text": "Un rectángulo cuyos lados no son iguales", "isCorrect": false, "explanation": "Incorrecta. Un rectángulo que no es cuadrado tiene dos ejes: los que unen los puntos medios de lados opuestos." },
+        { "label": "C", "text": "Un círculo de cualquier tamaño o de cualquier radio", "isCorrect": false, "explanation": "Incorrecta. Un círculo tiene una infinidad de ejes de simetría: cualquier recta que pase por su centro." }
+      ] },
+    { "slug": "pm-051", "subareaSlug": "comprension-matematica", "topic": "Desigualdades", "difficulty": "medium",
+      "prompt": "¿Qué valores de $x$ cumplen la desigualdad $-2x + 6 > 0$?",
+      "options": [
+        { "label": "A", "text": "$x > 3$", "isCorrect": false, "explanation": "Incorrecta. Al dividir entre $-2$ no se invirtió el sentido de la desigualdad; por ejemplo, $x = 4$ da $-2 > 0$, que es falso." },
+        { "label": "B", "text": "$x < 3$", "isCorrect": true, "explanation": "Correcta. $-2x > -6$; al dividir entre $-2$ se invierte el sentido: $x < 3$." },
+        { "label": "C", "text": "$x > -3$", "isCorrect": false, "explanation": "Incorrecta. Hay un error de signo al despejar; por ejemplo, $x = 5$ cumple $x > -3$ pero no la desigualdad original." }
+      ] },
+    { "slug": "pm-052", "subareaSlug": "comprension-matematica", "topic": "Desigualdades", "difficulty": "medium",
+      "prompt": "Un taxi cobra 30 pesos de banderazo más 8 pesos por kilómetro. Si tienes 150 pesos, ¿cuál es la mayor cantidad entera de kilómetros que puedes recorrer?",
+      "options": [
+        { "label": "A", "text": "15 km", "isCorrect": true, "explanation": "Correcta. $30 + 8x \\le 150$ da $8x \\le 120$, es decir, $x \\le 15$." },
+        { "label": "B", "text": "18 km", "isCorrect": false, "explanation": "Incorrecta. Divide 150 entre 8 sin descontar el banderazo; 18 km costarían $30 + 144 = 174$ pesos." },
+        { "label": "C", "text": "16 km", "isCorrect": false, "explanation": "Incorrecta. 16 km cuestan $30 + 128 = 158$ pesos, más de lo que tienes." }
+      ] },
+    { "slug": "pm-053", "subareaSlug": "comprension-matematica", "topic": "Estimación con unidades", "difficulty": "easy",
+      "prompt": "La cancha de un estadio de futbol mide aproximadamente 105 m de largo por 68 m de ancho. ¿Cuál es la mejor estimación de su área?",
+      "options": [
+        { "label": "A", "text": "Unos 700 m²", "isCorrect": false, "explanation": "Incorrecta. Es diez veces menor que el área real; $100 \\times 70$ ya da 7 000 m²." },
+        { "label": "B", "text": "Unos 70 000 m²", "isCorrect": false, "explanation": "Incorrecta. Es diez veces mayor que el área; probablemente se agregó un cero al estimar." },
+        { "label": "C", "text": "Unos 7 000 m²", "isCorrect": true, "explanation": "Correcta. $105 \\times 68 = 7\\,140$ m², que se redondea a unos 7 000 m²." }
+      ] },
+    { "slug": "pm-054", "subareaSlug": "comprension-matematica", "topic": "Estimación con unidades", "difficulty": "medium",
+      "prompt": "Un garrafón contiene 20 litros de agua. Si cada persona bebe unos 2 litros al día, ¿aproximadamente cuántos garrafones necesita una familia de 4 personas en un mes de 30 días?",
+      "options": [
+        { "label": "A", "text": "12 garrafones", "isCorrect": true, "explanation": "Correcta. La familia bebe $4 \\times 2 \\times 30 = 240$ litros, y $240 \\div 20 = 12$ garrafones." },
+        { "label": "B", "text": "3 garrafones", "isCorrect": false, "explanation": "Incorrecta. Es lo que necesita una sola persona ($2 \\times 30 \\div 20$); faltó multiplicar por las 4 personas." },
+        { "label": "C", "text": "24 garrafones", "isCorrect": false, "explanation": "Incorrecta. Divide los 240 litros entre 10 en lugar de entre los 20 litros de cada garrafón." }
+      ] },
+    { "slug": "pm-055", "subareaSlug": "comprension-matematica", "topic": "Espacio muestral", "difficulty": "easy",
+      "prompt": "Se lanzan dos monedas, una después de la otra. Si «Á» es águila y «S» es sol, ¿cuál es el espacio muestral?",
+      "options": [
+        { "label": "A", "text": "$\\{ÁÁ, ÁS, SS\\}$", "isCorrect": false, "explanation": "Incorrecta. Junta «ÁS» y «SÁ» como si fueran un solo resultado; son distintos porque las monedas se distinguen por el orden." },
+        { "label": "B", "text": "$\\{ÁÁ, ÁS, SÁ, SS\\}$", "isCorrect": true, "explanation": "Correcta. Cada moneda tiene dos resultados posibles, así que hay $2 \\times 2 = 4$ resultados ordenados." },
+        { "label": "C", "text": "$\\{Á, S\\}$", "isCorrect": false, "explanation": "Incorrecta. Es el espacio muestral de una sola moneda." }
+      ] },
+    { "slug": "pm-056", "subareaSlug": "comprension-matematica", "topic": "Espacio muestral", "difficulty": "medium",
+      "prompt": "Se lanzan un dado de seis caras y una moneda. ¿Cuántos elementos tiene el espacio muestral?",
+      "options": [
+        { "label": "A", "text": "8", "isCorrect": false, "explanation": "Incorrecta. Suma los resultados ($6 + 2$) en lugar de multiplicarlos." },
+        { "label": "B", "text": "36", "isCorrect": false, "explanation": "Incorrecta. Es el número de resultados al lanzar dos dados, no un dado y una moneda." },
+        { "label": "C", "text": "12", "isCorrect": true, "explanation": "Correcta. Cada uno de los 6 resultados del dado puede combinarse con 2 de la moneda: $6 \\times 2 = 12$." }
       ] }
   ]
 }
