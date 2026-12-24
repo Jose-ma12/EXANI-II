@@ -23,8 +23,8 @@ adminPassageRoutes.get('/admin/passages', async (_req, res) => {
 adminPassageRoutes.post('/admin/passages', async (req, res) => {
   const input = passageInputSchema.parse(req.body)
   const bank = await getBank()
-  if (!bank.areaBySlug.has(input.areaSlug)) return res.status(400).json({ error: 'Área no encontrada.' })
-  if (bank.passageBySlug.has(input.slug)) return res.status(409).json({ error: 'Ya existe una lectura con ese slug.' })
+  if (!bank.areaBySlug.has(input.areaSlug)) return res.status(400).json({ error: 'Área no encontrada.', issues: [{ path: 'areaSlug', message: 'Área no encontrada.' }] })
+  if (bank.passageBySlug.has(input.slug)) return res.status(409).json({ error: 'Ya existe una lectura con ese slug.', issues: [{ path: 'slug', message: 'Ya existe una lectura con ese slug.' }] })
   const plan = new WritePlan(bank)
   const passage = plan.upsertPassage(input)
   await commitPlan(plan)
@@ -36,9 +36,9 @@ adminPassageRoutes.put('/admin/passages/:slug', async (req, res) => {
   const bank = await getBank()
   const existing = bank.passageBySlug.get(req.params.slug)
   if (!existing) return res.status(404).json({ error: 'Lectura no encontrada.' })
-  if (!bank.areaBySlug.has(input.areaSlug)) return res.status(400).json({ error: 'Área no encontrada.' })
+  if (!bank.areaBySlug.has(input.areaSlug)) return res.status(400).json({ error: 'Área no encontrada.', issues: [{ path: 'areaSlug', message: 'Área no encontrada.' }] })
   const clash = input.slug !== req.params.slug ? bank.passageBySlug.get(input.slug) : null
-  if (clash) return res.status(409).json({ error: 'Ya existe una lectura con ese slug.' })
+  if (clash) return res.status(409).json({ error: 'Ya existe una lectura con ese slug.', issues: [{ path: 'slug', message: 'Ya existe una lectura con ese slug.' }] })
   const plan = new WritePlan(bank)
   plan.upsertPassage(input, existing.id)
   await commitPlan(plan)

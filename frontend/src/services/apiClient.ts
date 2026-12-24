@@ -1,4 +1,4 @@
-export type ApiError = Error & { status?: number; details?: unknown; timeout?: boolean }
+export type ApiError = Error & { status?: number; details?: unknown; issues?: { path: string; message: string }[]; timeout?: boolean }
 
 /*
  * Every request gives up after this long, with a clear message instead of a spinner that never ends.
@@ -58,6 +58,8 @@ export async function apiFetch<T>(path: string, options: ApiFetchInit = {}): Pro
     const err: ApiError = new Error((data as any)?.error || (data as any)?.message || `Error HTTP ${res.status}`)
     err.status = res.status
     err.details = (data as any)?.details
+    // Field-by-field validation problems (path + message in Spanish), when the server sends them
+    if (Array.isArray((data as any)?.issues)) err.issues = (data as any).issues
     if (res.status === 401 && onUnauthorized && !AUTH_PROBE_PATHS.some((p) => path.startsWith(p))) onUnauthorized(path)
     throw err
   }

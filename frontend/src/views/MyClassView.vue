@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isPastDue } from '../utils/dueDate'
 import { askConfirm } from '../utils/dialog'
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
@@ -100,7 +101,9 @@ async function start(a: MyAssignment) {
                 {{ a.status === 'completada' ? `Completada · ${fmtPercent(a.bestPercent)}` : 'Pendiente' }}
               </span>
             </div>
-            <p class="mt-0.5 text-xs text-slate-500 dark:text-text-secondary">{{ a.classroomName }} · {{ MODE_LABELS[a.config.mode] }}<template v-if="a.dueDate"> · entrega {{ fmtDate(a.dueDate) }}</template></p>
+            <p class="mt-0.5 text-xs text-slate-500 dark:text-text-secondary">{{ a.classroomName }} · {{ MODE_LABELS[a.config.mode] }}<template v-if="a.dueDate"> · entrega {{ fmtDate(a.dueDate) }}</template>
+              <!-- Still open: an overdue practice can be completed, the label only tells it is late -->
+              <span v-if="a.status !== 'completada' && (a.isOverdue ?? isPastDue(a.dueDate))" class="ml-1 rounded bg-rose-50 px-1.5 py-0.5 text-[11px] font-semibold text-rose-800 dark:bg-rose-950/40 dark:text-rose-300">Vencida</span></p>
             <p v-if="a.description" class="mt-2 text-sm text-slate-600 dark:text-slate-300">{{ a.description }}</p>
             <div class="mt-auto pt-3">
               <button type="button" class="rounded-lg px-3 py-1.5 text-sm font-semibold disabled:opacity-60"

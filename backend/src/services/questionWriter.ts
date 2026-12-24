@@ -3,8 +3,9 @@ import { COL, col, docIdFromSlug, nowIso, type OptionDoc, type PassageDoc, type 
 import type { Bank } from './bank.js'
 
 /** Wrong data in the editor or the import: the error handler answers 400 with this message. */
-function badInput(message: string) {
-  return Object.assign(new Error(message), { status: 400 })
+// `field` lets the admin form show the message next to the input that caused it
+function badInput(message: string, field?: string) {
+  return Object.assign(new Error(message), { status: 400, issues: field ? [{ path: field, message }] : undefined })
 }
 
 export interface QuestionInput {
@@ -62,7 +63,7 @@ export class WritePlan {
   }
 
   upsertPassage(p: PassageInput, targetId?: string): PassageDoc {
-    if (!this.bank.areaBySlug.has(p.areaSlug)) throw badInput(`Área no encontrada: ${p.areaSlug}`)
+    if (!this.bank.areaBySlug.has(p.areaSlug)) throw badInput(`Área no encontrada: ${p.areaSlug}`, 'areaSlug')
     const existing = targetId ? [...this.passageBySlug.values()].find((x) => x.id === targetId) : this.passageBySlug.get(p.slug)
     const id = existing?.id ?? this.freshId(p.slug, this.takenPassageIds)
     const doc: PassageDoc = { id, slug: p.slug, title: p.title ?? null, text: p.text, area_slug: p.areaSlug }
@@ -77,8 +78,8 @@ export class WritePlan {
   /** Returns 'inserted' or 'updated'. With `targetId` the document keeps its id even if the slug changes. */
   upsertQuestion(q: QuestionInput, targetId?: string): { id: string; status: 'inserted' | 'updated' } {
     const area = this.bank.areaBySlug.get(q.areaSlug)
-    if (!area) throw badInput(`Área no encontrada: ${q.areaSlug}`)
-    if (!area.subareas.some((s) => s.slug === q.subareaSlug)) throw badInput(`Subárea no encontrada: ${q.subareaSlug} (área ${q.areaSlug})`)
+    if (!area) throw badInput(`Área no encontrada: ${q.areaSlug}`, 'areaSlug')
+    if (!area.subareas.some((s) => s.slug === q.subareaSlug)) throw badInput(`Subárea no encontrada: ${q.subareaSlug} (área ${q.areaSlug})`, 'subareaSlug')
 
     let passageId: string | null = null
     if (q.passageSlug) {
@@ -89,7 +90,7 @@ export class WritePlan {
       } else if (q.passageText) {
         passageId = this.upsertPassage({ slug: q.passageSlug, title: q.passageTitle ?? null, text: q.passageText, areaSlug: q.areaSlug }).id
       } else {
-        throw badInput(`Lectura no encontrada: ${q.passageSlug}`)
+        throw badInput(`Lectura no encontrada: ${q.passageSlug}`, 'passageSlug')
       }
     }
 

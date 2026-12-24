@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isPastDue, mexicoToday } from '../../utils/dueDate'
 import { askConfirm } from '../../utils/dialog'
 import { computed, onMounted, ref, watch } from 'vue'
 import { teacherService, type AreaOption, type AssignmentWithProgress } from '../../services/teacherService'
@@ -46,6 +47,10 @@ async function create() {
     toast.error('Escribe un título y elige al menos un área o módulo.')
     return
   }
+  if (form.value.dueDate && isPastDue(form.value.dueDate)) {
+    toast.error('La fecha límite no puede ser anterior a hoy.')
+    return
+  }
   saving.value = true
   try {
     await teacherService.createAssignment(props.classroomId, {
@@ -84,7 +89,7 @@ async function remove(a: AssignmentWithProgress) {
     <form v-if="formOpen" class="card space-y-4 p-5" @submit.prevent="create">
       <div class="grid gap-3 sm:grid-cols-2">
         <label class="block text-sm"><span class="mb-1 block font-medium">Título</span><input v-model="form.title" maxlength="160" class="field" placeholder="Ej. Repaso de cálculo diferencial" /></label>
-        <label class="block text-sm"><span class="mb-1 block font-medium">Fecha límite (opcional)</span><input v-model="form.dueDate" type="date" class="field" /></label>
+        <label class="block text-sm"><span class="mb-1 block font-medium">Fecha límite (opcional)</span><input v-model="form.dueDate" type="date" :min="mexicoToday()" class="field" /></label>
       </div>
       <label class="block text-sm"><span class="mb-1 block font-medium">Indicaciones (opcional)</span><textarea v-model="form.description" rows="2" maxlength="1000" class="field"></textarea></label>
       <div class="flex flex-wrap items-center gap-4 text-sm">
@@ -115,6 +120,7 @@ async function remove(a: AssignmentWithProgress) {
           <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
             {{ MODE_LABELS[a.config.mode] }} · {{ a.config.selectedModuleSlugs.map(nameOf).join(', ') }}<template v-if="a.config.includeEnglish"> · con inglés</template>
             <template v-if="a.dueDate"> · fecha límite {{ fmtDate(a.dueDate) }}</template>
+            <span v-if="a.isOverdue ?? isPastDue(a.dueDate)" class="ml-1 rounded bg-rose-50 px-1.5 py-0.5 text-[11px] font-semibold text-rose-800 dark:bg-rose-950/40 dark:text-rose-300">Vencida</span>
           </p>
           <p v-if="a.description" class="mt-1 text-sm text-slate-600 dark:text-slate-300">{{ a.description }}</p>
         </div>

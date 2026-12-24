@@ -6,6 +6,8 @@ import { adminService } from '../services/adminService'
 import { useAuthStore } from '../stores/authStore'
 import { useToastStore } from '../stores/toastStore'
 import MathText from '../components/common/MathText.vue'
+import { fieldErrorsFrom } from '../utils/fieldErrors'
+import { reportReasonLabel } from '../utils/reportReasons'
 
 const auth = useAuthStore()
 const toast = useToastStore()
@@ -37,6 +39,14 @@ const uploadBusy = ref(false)
 
 const passageEditor = ref<any>(null)
 const passageOpen = ref(false)
+
+// Field path -> reason, shown next to the field after a failed save ('' collects problems without a field)
+const qErrors = ref<Record<string, string>>({})
+const pErrors = ref<Record<string, string>>({})
+const QUESTION_FIELDS = ['slug', 'areaSlug', 'subareaSlug', 'topic', 'passageSlug', 'status', 'prompt', 'imageUrl', 'options']
+const otherErrors = (errors: Record<string, string>, known: string[]) =>
+  Object.entries(errors).filter(([path]) => !known.includes(path) && !/^options\.\d+\.(text|explanation)$/.test(path)).map(([, msg]) => msg)
+const INVALID_FIELDS = 'Revisa los campos marcados en el formulario.'
 
 const importText = ref('{"questions": []}')
 const importResult = ref<any>(null)
@@ -80,15 +90,22 @@ onMounted(async () => {
 
 function emptyQuestion() {
   return { slug:'', areaSlug:'matematica', subareaSlug:'comprension-matematica', topic:'', passageSlug:'', prompt:'', imageUrl:'', difficulty:'medium', status:'draft',
-    options:[{label:'A',text:'',isCorrect:true,explanation:''},{label:'B',text:'',isCorrect:false,explanation:''},{label:'C',text:'',isCorrect:false,explanation:''}] }
+    // No option is marked: the author must choose the correct one before saving
+    options:[{label:'A',text:'',isCorrect:false,explanation:''},{label:'B',text:'',isCorrect:false,explanation:''},{label:'C',text:'',isCorrect:false,explanation:''}] }
 }
-function openNewQuestion() { editor.value = emptyQuestion(); editorOpen.value = true }
+function openNewQuestion() { editor.value = emptyQuestion(); qErrors.value = {}; editorOpen.value = true }
 async function editQuestion(slug: string) {
-  try { const res = await adminService.getQuestion(slug); editor.value = { ...res.question, originalSlug: res.question.slug, passageSlug: res.question.passageSlug || '', imageUrl: res.question.imageUrl || '' }; editorOpen.value = true }
+  try { const res = await adminService.getQuestion(slug); editor.value = { ...res.question, originalSlug: res.question.slug, passageSlug: res.question.passageSlug || '', imageUrl: res.question.imageUrl || '' }; qErrors.value = {}; editorOpen.value = true }
   catch(e:any){ toast.error(e?.message || 'No se pudo cargar la pregunta.') }
 }
 async function saveQuestion() {
   if (!editor.value) return
+  qErrors.value = {}
+  if (!editor.value.options.some((o: any) => o.isCorrect)) {
+    qErrors.value = { options: 'Elige cuál de las tres opciones es la correcta.' }
+    toast.error(INVALID_FIELDS)
+    return
+  }
   saving.value = true
   try {
     const { id, originalSlug, areaName, subareaName, passageId, ...rest } = editor.value
@@ -99,7 +116,10 @@ async function saveQuestion() {
     toast.success('Pregunta guardada.')
     editorOpen.value = false
     await loadQuestions(); await loadStats()
-  } catch (e:any) { toast.error(e?.message || 'No se pudo guardar.') }
+  } catch (e:any) {
+    qErrors.value = fieldErrorsFrom(e)
+    toast.error(Object.keys(qErrors.value).length ? INVALID_FIELDS : (e?.message || 'No se pudo guardar.'))
+  }
   finally { saving.value = false }
 }
 async function archiveQuestion(slug: string) {
@@ -116,16 +136,20 @@ async function onUpload(ev: Event) {
   finally { uploadBusy.value = false; input.value = '' }
 }
 
-function openNewPassage() { passageEditor.value = { slug:'', title:'', text:'', areaSlug:'lectora' }; passageOpen.value = true }
-function editPassage(p:any) { passageEditor.value = { ...p }; passageOpen.value = true }
+function openNewPassage() { passageEditor.value = { slug:'', title:'', text:'', areaSlug:'lectora' }; pErrors.value = {}; passageOpen.value = true }
+function editPassage(p:any) { passageEditor.value = { ...p }; pErrors.value = {}; passageOpen.value = true }
 async function savePassage() {
   if (!passageEditor.value) return
+  pErrors.value = {}
   try {
     const p = passageEditor.value
     if (p.id) await adminService.updatePassage(p.originalSlug || p.slug, { slug:p.slug, title:p.title||null, text:p.text, areaSlug:p.areaSlug })
     else await adminService.createPassage({ slug:p.slug, title:p.title||null, text:p.text, areaSlug:p.areaSlug })
     toast.success('Lectura guardada.'); passageOpen.value=false; await loadPassages()
-  } catch(e:any){ toast.error(e?.message||'No se pudo guardar.') }
+  } catch(e:any){
+    pErrors.value = fieldErrorsFrom(e)
+    toast.error(Object.keys(pErrors.value).length ? INVALID_FIELDS : (e?.message||'No se pudo guardar.'))
+  }
 }
 async function deletePassage(slug:string){ if(!(await askConfirm(`¿Eliminar lectura ${slug}?`))) return; try{ await adminService.deletePassage(slug); toast.success('Lectura eliminada.'); await loadPassages() } catch(e:any){ toast.error(e?.message||'No se pudo eliminar.') } }
 
@@ -135,7 +159,11 @@ async function runImport() {
     importResult.value = await adminService.importQuestions(payload)
     toast.success('Importación procesada.')
     await loadStats()
-  } catch (e:any) { toast.error(e?.message || 'JSON inválido o error al importar.') }
+  } catch (e:any) {
+    // Rejected payloads list each problem with its path (questions.0.options.2.text) in Spanish
+    importResult.value = e?.issues?.length ? { error: e.message, problemas: e.issues.map((i: any) => `${i.path}: ${i.message}`) } : null
+    toast.error(e?.message || 'JSON inválido o error al importar.')
+  }
 }
 
 async function setReportStatus(r:any, status:string) {
@@ -164,6 +192,8 @@ async function copyTempPassword() {
 }
 const fmtExpiry = (ts: number) => new Date(ts).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' })
 async function changeRole(u:any, role:string) {
+  // The server also refuses it; the select is disabled on your own row
+  if (u.id === auth.user?.id) return
   try { await adminService.patchUserRole(u.id, role); toast.success('Rol actualizado.'); await loadUsers() }
   catch(e:any){ toast.error(e?.message||'No se pudo actualizar.'); await loadUsers() }
 }
@@ -197,7 +227,7 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
         </div>
         <div class="mt-6 space-y-4">
           <div v-for="a in (stats?.areas || [])" :key="a.areaSlug" class="rounded-xl border border-border-subtle p-4 dark:border-border-subtle">
-            <div class="flex items-center justify-between gap-4"><p class="font-semibold">{{ a.areaName }}</p><p class="text-sm text-slate-500">{{ a.available }} disponibles / faltan {{ a.missing }}</p></div>
+            <div class="flex items-center justify-between gap-4"><p class="font-semibold text-text-primary dark:text-slate-100">{{ a.areaName }}</p><p class="text-sm text-slate-500 dark:text-text-secondary">{{ a.available }} disponibles / faltan {{ a.missing }}</p></div>
             <div class="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               <div v-for="s in a.subareas" :key="s.subareaSlug" class="text-xs text-slate-600 dark:text-slate-300">
                 <span>{{ s.subareaName }}:</span> <span class="font-medium">{{ s.available }}/{{ s.quota }}</span>
@@ -234,24 +264,25 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
         <div v-if="editorOpen && editor" class="mt-6 rounded-xl border border-brand-200 bg-brand-50/30 p-4 dark:border-brand-900/60 dark:bg-brand-950/10">
           <h3 class="font-semibold">Editor de reactivo</h3>
           <div class="mt-3 grid gap-3 sm:grid-cols-2">
-            <label class="block text-sm"><span class="mb-1 block">Slug</span><input v-model="editor.slug" class="field" /></label>
-            <label class="block text-sm"><span class="mb-1 block">Área (slug)</span><input v-model="editor.areaSlug" class="field" /></label>
-            <label class="block text-sm"><span class="mb-1 block">Subárea (slug)</span><input v-model="editor.subareaSlug" class="field" /></label>
-            <label class="block text-sm"><span class="mb-1 block">Tema</span><input v-model="editor.topic" class="field" /></label>
-            <label class="block text-sm"><span class="mb-1 block">Lectura compartida (slug, opcional)</span><input v-model="editor.passageSlug" class="field" /></label>
-            <label class="block text-sm"><span class="mb-1 block">Estado</span><select v-model="editor.status" class="field"><option value="draft">Borrador</option><option value="active">Activo</option><option value="pilot">Piloto</option><option value="archived">Archivado</option></select></label>
+            <label class="block text-sm"><span class="mb-1 block">Slug</span><input v-model="editor.slug" class="field" :aria-invalid="!!qErrors['slug']" /><p v-if="qErrors['slug']" class="field-error" role="alert">{{ qErrors['slug'] }}</p></label>
+            <label class="block text-sm"><span class="mb-1 block">Área (slug)</span><input v-model="editor.areaSlug" class="field" :aria-invalid="!!qErrors['areaSlug']" /><p v-if="qErrors['areaSlug']" class="field-error" role="alert">{{ qErrors['areaSlug'] }}</p></label>
+            <label class="block text-sm"><span class="mb-1 block">Subárea (slug)</span><input v-model="editor.subareaSlug" class="field" :aria-invalid="!!qErrors['subareaSlug']" /><p v-if="qErrors['subareaSlug']" class="field-error" role="alert">{{ qErrors['subareaSlug'] }}</p></label>
+            <label class="block text-sm"><span class="mb-1 block">Tema</span><input v-model="editor.topic" class="field" :aria-invalid="!!qErrors['topic']" /><p v-if="qErrors['topic']" class="field-error" role="alert">{{ qErrors['topic'] }}</p></label>
+            <label class="block text-sm"><span class="mb-1 block">Lectura compartida (slug, opcional)</span><input v-model="editor.passageSlug" class="field" :aria-invalid="!!qErrors['passageSlug']" /><p v-if="qErrors['passageSlug']" class="field-error" role="alert">{{ qErrors['passageSlug'] }}</p></label>
+            <label class="block text-sm"><span class="mb-1 block">Estado</span><select v-model="editor.status" class="field"><option value="draft">Borrador</option><option value="active">Activo</option><option value="pilot">Piloto</option><option value="archived">Archivado</option></select><p v-if="qErrors['status']" class="field-error" role="alert">{{ qErrors['status'] }}</p></label>
           </div>
-          <label class="mt-3 block text-sm"><span class="mb-1 block">Enunciado (admite $LaTeX$ y **negritas**)</span><textarea v-model="editor.prompt" rows="4" class="field"></textarea></label>
+          <label class="mt-3 block text-sm"><span class="mb-1 block">Enunciado (admite $LaTeX$ y **negritas**)</span><textarea v-model="editor.prompt" rows="4" class="field" :aria-invalid="!!qErrors['prompt']"></textarea><p v-if="qErrors['prompt']" class="field-error" role="alert">{{ qErrors['prompt'] }}</p></label>
           <div class="mt-3 grid gap-3 sm:grid-cols-[1fr_auto] items-end">
-            <label class="block text-sm"><span class="mb-1 block">URL de imagen (opcional)</span><input v-model="editor.imageUrl" class="field" /></label>
+            <label class="block text-sm"><span class="mb-1 block">URL de imagen (opcional)</span><input v-model="editor.imageUrl" class="field" :aria-invalid="!!qErrors['imageUrl']" /><p v-if="qErrors['imageUrl']" class="field-error" role="alert">{{ qErrors['imageUrl'] }}</p></label>
             <label class="block text-sm"><span class="mb-1 block">Subir imagen</span><input type="file" accept="image/png,image/jpeg,image/webp" class="block text-sm" @change="onUpload" /></label>
           </div>
           <p v-if="uploadNotice" class="mt-1 text-xs text-amber-700 dark:text-amber-300">{{ uploadNotice }}</p>
           <div class="mt-4 space-y-3">
-            <div v-for="opt in editor.options" :key="opt.label" class="rounded-lg border border-border-subtle p-3 dark:border-border-subtle">
+            <p v-if="qErrors['options']" class="field-error" role="alert">{{ qErrors['options'] }}</p>
+            <div v-for="(opt, i) in editor.options" :key="opt.label" class="rounded-lg border border-border-subtle p-3 dark:border-border-subtle">
               <div class="flex items-center gap-3 text-sm"><span class="font-semibold">{{ opt.label }}</span><label class="inline-flex items-center gap-1"><input type="radio" name="correct" :checked="opt.isCorrect" @change="editor.options.forEach((o:any)=>o.isCorrect=false); opt.isCorrect=true" /> Correcta</label></div>
-              <label class="mt-2 block text-sm"><span class="mb-1 block">Texto</span><textarea v-model="opt.text" rows="2" class="field"></textarea></label>
-              <label class="mt-2 block text-sm"><span class="mb-1 block">Explicación</span><textarea v-model="opt.explanation" rows="2" class="field"></textarea></label>
+              <label class="mt-2 block text-sm"><span class="mb-1 block">Texto</span><textarea v-model="opt.text" rows="2" class="field" :aria-invalid="!!qErrors[`options.${i}.text`]"></textarea><p v-if="qErrors[`options.${i}.text`]" class="field-error" role="alert">{{ qErrors[`options.${i}.text`] }}</p></label>
+              <label class="mt-2 block text-sm"><span class="mb-1 block">Explicación</span><textarea v-model="opt.explanation" rows="2" class="field" :aria-invalid="!!qErrors[`options.${i}.explanation`]"></textarea><p v-if="qErrors[`options.${i}.explanation`]" class="field-error" role="alert">{{ qErrors[`options.${i}.explanation`] }}</p></label>
             </div>
           </div>
           <div class="mt-4 rounded-lg border border-border-subtle bg-white p-3 dark:border-border-subtle dark:bg-surface">
@@ -264,6 +295,7 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
               </li>
             </ul>
           </div>
+          <p v-for="msg in otherErrors(qErrors, QUESTION_FIELDS)" :key="msg" class="field-error mt-3" role="alert">{{ msg }}</p>
           <div class="mt-4 flex gap-2"><button class="rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-on-primary hover:bg-brand-800" :disabled="saving || uploadBusy" @click="saveQuestion">{{ saving ? 'Guardando...' : 'Guardar' }}</button><button class="rounded-lg border border-slate-300 px-4 py-2 text-sm dark:border-border-subtle" @click="editorOpen=false">Cancelar</button></div>
         </div>
       </div>
@@ -279,11 +311,12 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
         <div v-if="passageOpen && passageEditor" class="mt-5 rounded-xl border border-border-subtle p-4 dark:border-border-subtle">
           <h3 class="font-semibold">Editor de lectura</h3>
           <div class="mt-3 grid gap-3 sm:grid-cols-2">
-            <label class="block text-sm"><span class="mb-1 block">Slug</span><input v-model="passageEditor.slug" class="field" /></label>
-            <label class="block text-sm"><span class="mb-1 block">Área (slug)</span><input v-model="passageEditor.areaSlug" class="field" /></label>
+            <label class="block text-sm"><span class="mb-1 block">Slug</span><input v-model="passageEditor.slug" class="field" :aria-invalid="!!pErrors['slug']" /><p v-if="pErrors['slug']" class="field-error" role="alert">{{ pErrors['slug'] }}</p></label>
+            <label class="block text-sm"><span class="mb-1 block">Área (slug)</span><input v-model="passageEditor.areaSlug" class="field" :aria-invalid="!!pErrors['areaSlug']" /><p v-if="pErrors['areaSlug']" class="field-error" role="alert">{{ pErrors['areaSlug'] }}</p></label>
           </div>
-          <label class="mt-3 block text-sm"><span class="mb-1 block">Título</span><input v-model="passageEditor.title" class="field" /></label>
-          <label class="mt-3 block text-sm"><span class="mb-1 block">Texto</span><textarea v-model="passageEditor.text" rows="8" class="field"></textarea></label>
+          <label class="mt-3 block text-sm"><span class="mb-1 block">Título</span><input v-model="passageEditor.title" class="field" :aria-invalid="!!pErrors['title']" /><p v-if="pErrors['title']" class="field-error" role="alert">{{ pErrors['title'] }}</p></label>
+          <label class="mt-3 block text-sm"><span class="mb-1 block">Texto</span><textarea v-model="passageEditor.text" rows="8" class="field" :aria-invalid="!!pErrors['text']"></textarea><p v-if="pErrors['text']" class="field-error" role="alert">{{ pErrors['text'] }}</p></label>
+          <p v-for="msg in otherErrors(pErrors, ['slug', 'areaSlug', 'title', 'text'])" :key="msg" class="field-error mt-3" role="alert">{{ msg }}</p>
           <div class="mt-4 flex gap-2"><button class="rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-on-primary" @click="savePassage">Guardar</button><button class="rounded-lg border border-slate-300 px-4 py-2 text-sm dark:border-border-subtle" @click="passageOpen=false">Cancelar</button></div>
         </div>
       </div>
@@ -305,13 +338,15 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p class="font-medium">{{ r.questionSlug }} <span class="ml-2 rounded bg-slate-100 px-2 py-0.5 text-xs dark:bg-slate-800">{{ STATUS_LABELS[r.status] ?? r.status }}</span></p>
-                <p class="text-xs text-slate-500">{{ r.reason }} · {{ r.reporterEmail || 'anónimo' }} · {{ new Date(r.createdAt.includes('T') ? r.createdAt : r.createdAt.replace(' ', 'T') + 'Z').toLocaleString('es-MX') }}</p>
+                <p class="text-xs text-slate-500 dark:text-text-secondary">{{ reportReasonLabel(r.reason) }} · {{ r.reporterEmail || 'anónimo' }} · {{ new Date(r.createdAt.includes('T') ? r.createdAt : r.createdAt.replace(' ', 'T') + 'Z').toLocaleString('es-MX') }}</p>
                 <p v-if="r.notes" class="mt-2 text-sm text-slate-700 dark:text-slate-300">{{ r.notes }}</p>
               </div>
               <div class="flex gap-2">
-                <button class="rounded border px-2 py-1 text-xs dark:border-border-subtle" @click="setReportStatus(r,'resolved')">Resolver</button>
-                <button class="rounded border px-2 py-1 text-xs dark:border-border-subtle" @click="setReportStatus(r,'dismissed')">Descartar</button>
-                <button class="rounded border px-2 py-1 text-xs dark:border-border-subtle" @click="setReportStatus(r,'open')">Reabrir</button>
+                <template v-if="r.status === 'open'">
+                  <button class="rounded border px-2 py-1 text-xs dark:border-border-subtle" @click="setReportStatus(r,'resolved')">Resolver</button>
+                  <button class="rounded border px-2 py-1 text-xs dark:border-border-subtle" @click="setReportStatus(r,'dismissed')">Descartar</button>
+                </template>
+                <button v-else class="rounded border px-2 py-1 text-xs dark:border-border-subtle" @click="setReportStatus(r,'open')">Reabrir</button>
               </div>
             </div>
           </div>
@@ -342,14 +377,14 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
               <tr v-for="u in users" :key="u.id" class="border-b border-slate-100 dark:border-border-subtle">
                 <td class="py-2 pr-3">{{ u.name }}</td><td class="py-2 pr-3">{{ u.email }}</td>
                 <td class="py-2 pr-3">
-                  <select :value="u.role" class="rounded border border-slate-300 bg-white px-2 py-1 text-xs dark:border-border-subtle dark:bg-surface" @change="changeRole(u, ($event.target as HTMLSelectElement).value)">
+                  <select :value="u.role" class="rounded border border-slate-300 bg-white px-2 py-1 text-xs disabled:opacity-60 dark:border-border-subtle dark:bg-surface" :disabled="u.id === auth.user?.id" :title="u.id === auth.user?.id ? 'No puedes cambiar tu propio rol.' : undefined" :aria-label="`Rol de ${u.name}`" @change="changeRole(u, ($event.target as HTMLSelectElement).value)">
                     <option value="student">Estudiante</option><option value="teacher">Docente</option><option value="editor">Editor</option><option value="admin">Administrador</option>
                   </select>
                 </td>
                 <td class="py-2 pr-3">{{ u.isActive ? 'Sí' : 'No' }}<span v-if="u.credentialChangeRequired" class="ml-2 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">Debe cambiar contraseña</span></td>
                 <td class="py-2">
                   <div class="flex flex-wrap gap-3">
-                    <button class="text-brand-700 dark:text-brand-400 hover:underline" @click="toggleUser(u)">{{ u.isActive ? 'Desactivar' : 'Activar' }}</button>
+                    <button v-if="u.id !== auth.user?.id" class="text-brand-700 dark:text-brand-400 hover:underline" @click="toggleUser(u)">{{ u.isActive ? 'Desactivar' : 'Activar' }}</button>
                     <button v-if="u.id !== auth.user?.id" class="text-brand-700 hover:underline disabled:opacity-50 dark:text-brand-400" :disabled="resettingId === u.id" @click="resetPassword(u)">{{ resettingId === u.id ? 'Restableciendo…' : 'Restablecer contraseña' }}</button>
                   </div>
                 </td>
@@ -365,5 +400,6 @@ const areaOptions = computed(() => stats.value?.areas?.map((a:any)=>({slug:a.are
 
 <style scoped>
 @reference "../style.css";
-.field { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-text-primary outline-none focus:border-brand-500 dark:border-border-subtle dark:bg-slate-950 dark:text-slate-100; }
+.field-error { @apply mt-1 text-xs font-medium text-rose-700 dark:text-rose-300; }
+.field { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-text-primary outline-none focus:border-brand-500 aria-[invalid=true]:border-rose-600 dark:border-border-subtle dark:bg-slate-950 dark:text-slate-100 dark:aria-[invalid=true]:border-rose-400; }
 </style>

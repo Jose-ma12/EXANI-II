@@ -139,3 +139,48 @@ describe('timer with the device clock out of sync (A6)', () => {
     })
   }
 })
+
+describe('unsent answers notice (Fase 4)', () => {
+  const notices = (el: HTMLElement) => [el.querySelector('[data-testid="unsynced-notice"]'), el.querySelector('[data-testid="unsynced-notice-mobile"]')]
+
+  it('appears when a save fails, without moving the question, and goes away after syncing', async () => {
+    const { examService } = await import('../services/examService')
+    const { el, store } = await mountExam()
+    const mobileLine = el.querySelector('[data-testid="unsynced-notice-mobile"]')!
+    expect(mobileLine.textContent?.trim()).toBe('')
+    expect(el.textContent).toContain('Si detectas un error en el reactivo, repórtalo.')
+
+    vi.mocked(examService.saveAnswersBatch).mockResolvedValueOnce('failed')
+    store.selectAnswer('q1', 'A')
+    await store.flushAnswers()
+    await nextTick()
+    const [desktop, mobile] = notices(el)
+    expect(desktop?.textContent).toContain('error del servidor')
+    expect(mobile?.textContent?.trim()).toBe('Error del servidor · respuestas guardadas aquí')
+    expect(mobile?.getAttribute('title')).toContain('error del servidor')
+    // Same element and fixed height on small screens; on wider screens it replaces the hint on the same line
+    expect(mobile).toBe(mobileLine)
+    expect(mobile?.className).toContain('h-4')
+    expect(el.textContent).not.toContain('Si detectas un error en el reactivo, repórtalo.')
+
+    await store.flushAnswers()
+    await nextTick()
+    expect(notices(el)[0]).toBeNull()
+    expect(mobileLine.textContent?.trim()).toBe('')
+  })
+
+  it('says it is offline and sends the answers when the connection returns', async () => {
+    const { examService } = await import('../services/examService')
+    const batch = vi.mocked(examService.saveAnswersBatch)
+    const { el, store } = await mountExam()
+    store.selectAnswer('q1', 'B')
+    window.dispatchEvent(new Event('offline'))
+    await nextTick()
+    expect(notices(el)[0]?.textContent).toContain('Sin conexión')
+    batch.mockClear()
+    window.dispatchEvent(new Event('online'))
+    await vi.advanceTimersByTimeAsync(0)
+    expect(batch).toHaveBeenCalledWith('att-1', [{ questionId: 'q1', selectedOption: 'B' }], {})
+    expect(notices(el)[0]).toBeNull()
+  })
+})

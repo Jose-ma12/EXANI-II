@@ -4,6 +4,7 @@ import { COL, col, commitInBatches, nowIso, type AssignmentConfig, type Assignme
 import { db } from '../db/firebase.js'
 import type { AuthUser } from '../middleware/auth.js'
 import { attemptPercent, getAttemptsForUsers, isClosedAttempt, percent, type AttemptLite } from './attemptStats.js'
+import { isPastDue } from '../utils/mexicoDate.js'
 import { getUsersBasic, type UserBasic } from './users.js'
 
 // Easy to dictate: no O/0 or I/1 (nor L, which is confused with 1 in handwriting)
@@ -264,6 +265,6 @@ export function shapeClassroom(c: ClassroomDoc, teacherName?: string) {
 export function shapeAssignment(a: AssignmentDoc) {
   return {
     id: a.id, classroomId: a.classroomId, title: a.title, description: a.description, config: a.config,
-    dueDate: a.dueDate, isActive: a.isActive, createdAt: a.createdAt, updatedAt: a.updatedAt,
+    dueDate: a.dueDate, isOverdue: isPastDue(a.dueDate), isActive: a.isActive, createdAt: a.createdAt, updatedAt: a.updatedAt,
   }
 }

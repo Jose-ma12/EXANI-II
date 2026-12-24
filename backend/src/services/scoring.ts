@@ -1,9 +1,12 @@
 import type { AttemptDoc, AttemptItem, OptionLabel, QuestionDoc } from '../db/collections.js'
 import type { Bank } from './bank.js'
+import { contentResolver, type AttemptSnapshotDoc } from './attemptSnapshot.js'
 
 export interface ScoredArea {
   areaId: string
   areaName: string
+  /** Catalog sort_order of the area (the order of the exam). */
+  areaOrder: number
   kind: 'transversal' | 'modulo' | 'diagnostico'
   correct: number
   total: number
@@ -58,37 +61,38 @@ export function freezeItemResults(attempt: AttemptDoc, bank: Bank) {
   }
 }
 
-/** Pure function over the attempt and the in-memory bank (no Firestore reads). */
-export function scoreAttempt(attempt: AttemptDoc, bank: Bank) {
+/**
+ * Pure function over the attempt and the in-memory bank (no Firestore reads). With the attempt's snapshot,
+ * questions, options, explanations and readings are the ones the student saw, whatever the bank says now.
+ */
+export function scoreAttempt(attempt: AttemptDoc, bank: Bank, snapshot: AttemptSnapshotDoc | null = null) {
   const scored: ScoredQuestion[] = []
-  // Official subarea of each scored question, used for the per-area breakdown
-  const subareaOf = new Map<ScoredQuestion, string>()
+  // Official subarea and catalog order of each scored question, used for the per-area breakdown
+  const meta = new Map<ScoredQuestion, { subareaSlug: string; subareaName: string; subareaOrder: number; areaOrder: number }>()
+  const contentOf = contentResolver(bank, snapshot)
 
   for (const item of [...attempt.items].sort((a, b) => a.position - b.position)) {
-    const q = bank.questions.get(item.question_id)
-    const area = q ? bank.areaBySlug.get(q.area_slug) : undefined
-    if (!q || !area) continue
-    const sub = area.subareas.find((s) => s.slug === q.subarea_slug)
-    const passage = q.passage_id ? bank.passages.get(q.passage_id) : undefined
-    const opts = [...q.options].sort((a, b) => a.label.localeCompare(b.label))
+    const c = contentOf(item)
+    if (!c) continue
     const selected = (item.selected_option ?? null) as OptionLabel | null
-    const { correctOption, isCorrect } = scoreAttemptItem(item, q)
+    const correctOption = item.correct_option ?? c.correctOption
+    const isCorrect = item.correct_option && item.is_correct !== undefined ? item.is_correct : selected !== null && selected === correctOption
     const explanations = { A: '', B: '', C: '' } as Record<OptionLabel, string>
-    for (const o of opts) explanations[o.label] = o.explanation || ''
+    for (const o of c.options) explanations[o.label] = o.explanation
     const entry: ScoredQuestion = {
       question: {
-        id: q.slug,
-        areaId: area.slug,
-        areaName: area.name,
-        areaKind: area.kind,
-        subject: area.name,
-        topic: q.topic || sub?.name || '',
-        passageId: passage?.slug ?? undefined,
-        passageText: passage?.text ?? undefined,
-        passageTitle: passage?.title ?? undefined,
-        prompt: q.prompt,
-        options: opts.map((o) => ({ id: o.label, text: o.text })),
-        imageUrl: q.image_url ?? undefined,
+        id: c.slug,
+        areaId: c.areaSlug,
+        areaName: c.areaName,
+        areaKind: c.areaKind,
+        subject: c.areaName,
+        topic: c.topic,
+        passageId: c.passage?.slug ?? undefined,
+        passageText: c.passage?.text ?? undefined,
+        passageTitle: c.passage?.title ?? undefined,
+        prompt: c.prompt,
+        options: c.options.map((o) => ({ id: o.label, text: o.text })),
+        imageUrl: c.imageUrl,
       },
       selected,
       correctOption,
@@ -96,7 +100,7 @@ export function scoreAttempt(attempt: AttemptDoc, bank: Bank) {
       explanations,
     }
     scored.push(entry)
-    subareaOf.set(entry, q.subarea_slug)
+    meta.set(entry, { subareaSlug: c.subareaSlug, subareaName: c.subareaName, subareaOrder: c.subareaOrder, areaOrder: c.areaOrder })
   }
 
   const evaluable = scored.filter((s) => s.question.areaKind !== 'diagnostico')
@@ -117,14 +121,12 @@ export function scoreAttempt(attempt: AttemptDoc, bank: Bank) {
   for (const [areaId, items] of areaMap.entries()) {
     const first = items[0]!
     // Official subareas in catalog order, labelled like the teacher summary (summarizeAttempt.bySubarea)
-    const area = bank.areaBySlug.get(areaId)
     const bySub = new Map<string, { label: string; order: number; arr: ScoredQuestion[] }>()
     for (const it of items) {
-      const slug = subareaOf.get(it) ?? ''
-      const idx = area?.subareas.findIndex((s) => s.slug === slug) ?? -1
-      const group = bySub.get(slug) ?? { label: area?.subareas[idx]?.name ?? slug, order: idx < 0 ? Number.MAX_SAFE_INTEGER : idx, arr: [] }
+      const m = meta.get(it)!
+      const group = bySub.get(m.subareaSlug) ?? { label: m.subareaName, order: m.subareaOrder, arr: [] }
       group.arr.push(it)
-      bySub.set(slug, group)
+      bySub.set(m.subareaSlug, group)
     }
     const breakdown = [...bySub.entries()]
       .sort((a, b) => a[1].order - b[1].order || a[0].localeCompare(b[0]))
@@ -137,6 +139,7 @@ export function scoreAttempt(attempt: AttemptDoc, bank: Bank) {
     const total = items.length
     const score: ScoredArea = {
       areaId,
+      areaOrder: meta.get(first)!.areaOrder,
       areaName: first.question.areaName,
       kind: first.question.areaKind,
       correct,
@@ -147,10 +150,8 @@ export function scoreAttempt(attempt: AttemptDoc, bank: Bank) {
     if (score.kind === 'diagnostico') englishDiagnostic = score
     else areaScores.push(score)
   }
-  areaScores.sort((a, b) => {
-    const order = { transversal: 0, modulo: 1, diagnostico: 2 } as const
-    return (order[a.kind] - order[b.kind]) || a.areaName.localeCompare(b.areaName, 'es')
-  })
+  // Same order as in the exam: catalog sort_order (transversal areas first, then the modules)
+  areaScores.sort((a, b) => a.areaOrder - b.areaOrder || a.areaName.localeCompare(b.areaName, 'es'))
 
   const englishLevel: 'Satisfactorio' | 'Aún no satisfactorio' | null = englishDiagnostic
     ? (englishDiagnostic.percent >= 60 ? 'Satisfactorio' : 'Aún no satisfactorio')

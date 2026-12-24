@@ -3,6 +3,7 @@ import { db } from '../db/firebase.js'
 import type { AnswerBatchEntry } from '../schemas/examSchemas.js'
 import { getBank, type Bank } from './bank.js'
 import { freezeItemResults, scoreAttempt } from './scoring.js'
+import { buildAttemptSnapshot, writeAttemptSnapshot } from './attemptSnapshot.js'
 import { invalidateUserAttempts, summarizeAttempt } from './attemptStats.js'
 import { readStatsForFinalize } from './userStats.js'
 
@@ -59,7 +60,9 @@ export async function finalizeAttempt(attemptId: string, status: 'completed' | '
     if (pending?.length && !isPastDeadline(attempt, SUBMIT_GRACE_MS)) applyEntries(attempt, pending, bank)
     // Correct option and result are stored per item, so later bank edits never change this attempt
     freezeItemResults(attempt, bank)
-    const result = scoreAttempt(attempt, bank)
+    // What the student saw (prompts, options, explanations, readings), so the review never follows bank edits
+    const snapshot = buildAttemptSnapshot(attempt, bank)
+    const result = scoreAttempt(attempt, bank, snapshot)
     const patch = {
       status,
       submitted_at: nowMs(),
@@ -73,6 +76,7 @@ export async function finalizeAttempt(attemptId: string, status: 'completed' | '
     // Light summary for teacher dashboards, so they never need to re-score attempts
     const summary = summarizeAttempt({ ...attempt, ...patch } as AttemptDoc, bank)
     tx.update(ref, { ...patch, items: attempt.items, summary })
+    writeAttemptSnapshot(tx, snapshot)
     const closed = { ...attempt, ...patch, summary } as AttemptDoc
     addToStats?.(closed)
     return closed

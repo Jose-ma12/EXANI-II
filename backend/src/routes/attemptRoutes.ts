@@ -6,6 +6,7 @@ import { createAttemptSchema, saveAnswersBatchSchema, submitAttemptSchema } from
 import { buildAttemptQuestions, buildRetryQuestions, validateModuleSelection, type BuiltQuestion } from '../services/examBuilder.js'
 import { getBank } from '../services/bank.js'
 import { scoreAttempt } from '../services/scoring.js'
+import { contentResolver, getAttemptSnapshot, snapshotRef } from '../services/attemptSnapshot.js'
 import { requireAuth } from '../middleware/auth.js'
 import { attemptLimiter } from '../middleware/rateLimit.js'
 import { invalidateUserAttempts } from '../services/attemptStats.js'
@@ -44,37 +45,37 @@ async function maybeExpireAttempt(attempt: AttemptDoc | undefined) {
 
 async function buildAttemptResponse(attempt: AttemptDoc, options: { includeReport?: boolean }) {
   const bank = await getBank()
-  const items = [...attempt.items].sort((a, b) => a.position - b.position).filter((i) => bank.questions.has(i.question_id))
+  // A closed attempt shows what the student saw (its snapshot); an open one never reads or sends it
+  const snapshot = isClosed(attempt) ? await getAttemptSnapshot(attempt.id) : null
+  const contentOf = contentResolver(bank, snapshot)
+  const items = [...attempt.items].sort((a, b) => a.position - b.position)
+    .map((item) => ({ item, c: contentOf(item) }))
+    .filter((x): x is { item: AttemptDoc['items'][number]; c: NonNullable<typeof x.c> } => !!x.c)
 
-  const questions = items.map((item) => {
-    const q = bank.questions.get(item.question_id)!
-    const area = bank.areaBySlug.get(q.area_slug)!
-    const sub = area.subareas.find((s) => s.slug === q.subarea_slug)
-    const passage = q.passage_id ? bank.passages.get(q.passage_id) : undefined
+  const questions = items.map(({ item, c }) => {
     // Only id and text: correctness and explanations never leave the server while the attempt is open
-    const ordered = item.option_order.map((label) => ({ id: label, text: q.options.find((o) => o.label === label)?.text ?? '' }))
+    const ordered = item.option_order.map((label) => ({ id: label, text: c.options.find((o) => o.label === label)?.text ?? '' }))
     return {
-      id: q.slug,
-      areaId: area.slug,
-      areaName: area.name,
-      areaKind: area.kind,
-      subject: area.name,
-      topic: q.topic || sub?.name || '',
-      passageId: passage?.slug ?? undefined,
-      passageText: passage?.text ?? undefined,
-      passageTitle: passage?.title ?? undefined,
-      prompt: q.prompt,
+      id: c.slug,
+      areaId: c.areaSlug,
+      areaName: c.areaName,
+      areaKind: c.areaKind,
+      subject: c.areaName,
+      topic: c.topic,
+      passageId: c.passage?.slug ?? undefined,
+      passageText: c.passage?.text ?? undefined,
+      passageTitle: c.passage?.title ?? undefined,
+      prompt: c.prompt,
       options: ordered,
-      imageUrl: q.image_url ?? undefined,
+      imageUrl: c.imageUrl,
     }
   })
 
   const answers: Record<string, OptionLabel | null> = {}
   const flagged: Record<string, boolean> = {}
-  for (const item of items) {
-    const slug = bank.questions.get(item.question_id)!.slug
-    answers[slug] = item.selected_option ?? null
-    flagged[slug] = !!item.is_flagged
+  for (const { item, c } of items) {
+    answers[c.slug] = item.selected_option ?? null
+    flagged[c.slug] = !!item.is_flagged
   }
 
   const response: any = {
@@ -105,7 +106,7 @@ async function buildAttemptResponse(attempt: AttemptDoc, options: { includeRepor
   }
 
   if (options.includeReport && isClosed(attempt)) {
-    response.report = scoreAttempt(attempt, bank)
+    response.report = scoreAttempt(attempt, bank, snapshot)
   }
   return response
 }
@@ -330,7 +331,11 @@ attemptRoutes.delete('/attempts/:id', async (req, res) => {
   if (!ensureOwner(attempt, userId)) return res.status(404).json({ error: 'Intento no encontrado' })
   const checked = (await maybeExpireAttempt(attempt))!
   if (isClosed(checked)) return res.status(409).json({ error: 'Solo se pueden descartar intentos en curso o en pausa.' })
-  await col(COL.attempts).doc(checked.id).delete()
+  // An open attempt has no snapshot; deleting it anyway leaves nothing behind if one was ever written
+  const batch = db.batch()
+  batch.delete(col(COL.attempts).doc(checked.id))
+  batch.delete(snapshotRef(checked.id))
+  await batch.commit()
   invalidateUserAttempts(userId)
   res.json({ ok: true, id: checked.id })
 })

@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs'
+import { weakPasswordReason } from '../utils/passwordPolicy.js'
 import { env } from '../config/env.js'
 import { applyAreas } from '../services/bank.js'
 import { createUser, EmailTakenError, getUserByEmail } from '../services/users.js'
@@ -35,6 +36,11 @@ async function ensureSeedUser(email: string, password: string | undefined, name:
   if (await getUserByEmail(email)) return 'existente'
   if (!password) {
     console.warn(`Seed: se omite ${email} (define su contraseña en backend/.env).`)
+    return 'omitido'
+  }
+  const weak = weakPasswordReason(password, email)
+  if (weak) {
+    console.warn(`Seed: se omite ${email}: ${weak} Cambia su contraseña en backend/.env.`)
     return 'omitido'
   }
   try {

@@ -64,6 +64,8 @@ export interface Assignment {
   description: string
   config: AssignmentConfig
   dueDate: string | null
+  /** The due day is over (Mexico City); students can still complete it. */
+  isOverdue?: boolean
   isActive: boolean
   createdAt: string
   updatedAt: string

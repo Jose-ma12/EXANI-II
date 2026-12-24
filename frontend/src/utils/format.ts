@@ -35,3 +35,10 @@ export function scoreTone(p: number | null | undefined) {
   if (p >= 60) return 'bg-brand-600'
   return 'bg-amber-500'
 }
+
+/** "1 acierto", "2 aciertos", "0 aciertos": singular only for exactly one. */
+export function plural(n: number, one: string, many: string) {
+  return n === 1 ? one : many
+}
+
+export const countOf = (n: number, one: string, many: string) => `${n} ${plural(n, one, many)}`

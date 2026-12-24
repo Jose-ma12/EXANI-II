@@ -3,7 +3,8 @@ import { z } from 'zod'
 import { COL, col, commitInBatches, nowIso, type UserDoc } from '../db/collections.js'
 import { env } from '../config/env.js'
 import { PRIVACY_NOTICE_VERSION } from '../config/privacy.js'
-import { createSessionToken, hashPassword, normalizeEmail, sha256, verifyPassword } from '../utils/auth.js'
+import { createSessionToken, hashPassword, normalizeEmail, sha256, verifyAgainstDummy, verifyPassword } from '../utils/auth.js'
+import { MIN_PASSWORD_LENGTH, weakPasswordReason } from '../utils/passwordPolicy.js'
 import { attachUser, clearSessionCookieOptions, forgetSession, invalidateSessionCache, requireAuth, sessionCookieOptions } from '../middleware/auth.js'
 import { accountLimiter, authLimiter, credentialLimiter, registerLimiter } from '../middleware/rateLimit.js'
 import { createUser, EmailTakenError, getUserByEmail, getUserById, invalidateUserBasic } from '../services/users.js'
@@ -94,12 +95,17 @@ export async function deleteExpiredSessions(userId: number, now = Date.now()) {
 authRoutes.use('/auth', authLimiter)
 
 const PRIVACY_REQUIRED = 'Debes aceptar el aviso de privacidad para crear la cuenta.'
+// A too-short new password is reported with its reason instead of the generic validation error
+const tooShort = (pw: unknown) => (typeof pw === 'string' && pw.length < MIN_PASSWORD_LENGTH ? weakPasswordReason(pw) : null)
 
 authRoutes.post('/auth/register', registerLimiter, credentialLimiter, async (req, res) => {
   // Checked first so the client gets a clear message instead of the generic validation error
   if (req.body?.acceptedPrivacy !== true) return res.status(400).json({ error: PRIVACY_REQUIRED, code: 'PRIVACY_NOT_ACCEPTED' })
+  if (tooShort(req.body?.password)) return res.status(400).json({ error: tooShort(req.body.password), code: 'WEAK_PASSWORD' })
   const input = registerSchema.parse(req.body)
   const email = normalizeEmail(input.email)
+  const weak = weakPasswordReason(input.password, email)
+  if (weak) return res.status(400).json({ error: weak, code: 'WEAK_PASSWORD' })
   try {
     const user = await createUser({
       name: input.name.trim(),
@@ -121,7 +127,8 @@ authRoutes.post('/auth/register', registerLimiter, credentialLimiter, async (req
 authRoutes.post('/auth/login', credentialLimiter, accountLimiter, async (req, res) => {
   const input = loginSchema.parse(req.body)
   const user = await getUserByEmail(input.email)
-  const ok = user ? await verifyPassword(input.password, user.password_hash) : false
+  // An unknown email still runs a bcrypt comparison, so the response time does not reveal which emails exist
+  const ok = user ? await verifyPassword(input.password, user.password_hash) : await verifyAgainstDummy(input.password)
   if (!user || !ok || !user.is_active) {
     return res.status(401).json({ error: 'Credenciales inválidas.' })
   }
@@ -170,6 +177,7 @@ authRoutes.patch('/auth/profile', attachUser, requireAuth, async (req, res) => {
 })
 
 authRoutes.patch('/auth/password', attachUser, requireAuth, credentialLimiter, async (req, res) => {
+  if (tooShort(req.body?.newPassword)) return res.status(400).json({ error: tooShort(req.body.newPassword), code: 'WEAK_PASSWORD' })
   const input = passwordSchema.parse(req.body)
   const user = await getUserById(req.user!.id)
   if (!user) return res.status(401).json({ error: 'No autenticado.' })
@@ -179,6 +187,8 @@ authRoutes.patch('/auth/password', attachUser, requireAuth, credentialLimiter, a
     if (tempPasswordExpired(user)) return res.status(400).json({ error: TEMP_PASSWORD_EXPIRED, code: 'TEMP_PASSWORD_EXPIRED' })
     if (input.newPassword === input.currentPassword) return res.status(400).json({ error: 'La nueva contraseña debe ser distinta de la temporal.' })
   }
+  const weak = weakPasswordReason(input.newPassword, user.email)
+  if (weak) return res.status(400).json({ error: weak, code: 'WEAK_PASSWORD' })
   // Changing the password also clears a pending admin reset
   const updated: UserDoc = { ...user, password_hash: await hashPassword(input.newPassword), must_change_password: false, temp_password_expires_at: null, updated_at: nowIso() }
   await col(COL.users).doc(String(user.id)).update({

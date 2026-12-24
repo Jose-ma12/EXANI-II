@@ -155,8 +155,8 @@ describe('review folded by area and practice score (Fase 4)', () => {
     twoAreas('simulacro')
     const { el } = await mountRoutes(pinia, { '/resultados/:id?': ResultsView }, '/resultados')
     expect(headers(el)).toEqual([
-      { text: 'calculo1 incorrectas · 0 sin responder', open: 'false' },
-      { text: 'fisica1 incorrectas · 1 sin responder', open: 'false' },
+      { text: 'calculo1 incorrecta · 0 sin responder', open: 'false' },
+      { text: 'fisica1 incorrecta · 1 sin responder', open: 'false' },
     ])
     expect(el.querySelectorAll('article')).toHaveLength(0)
   })
@@ -175,7 +175,7 @@ describe('review folded by area and practice score (Fase 4)', () => {
     const { el } = await mountRoutes(pinia, { '/resultados/:id?': ResultsView }, '/resultados')
     expect(el.textContent).toContain('Resultado de la práctica')
     expect(el.textContent).toContain('25%')
-    expect(el.textContent).toContain('1 de 4 aciertos')
+    expect(el.textContent).toContain('1 acierto de 4')
     expect(el.textContent).not.toContain('1111')
     expect(el.textContent).not.toContain('700–1,300')
   })
@@ -184,5 +184,26 @@ describe('review folded by area and practice score (Fase 4)', () => {
     twoAreas('simulacro')
     const { el } = await mountRoutes(pinia, { '/resultados/:id?': ResultsView }, '/resultados')
     expect(el.textContent).toContain('1111')
+  })
+})
+
+describe('singular and plural in the counters', () => {
+  it('says "1 acierto" and "2 incorrectas" and pluralizes the tiles', async () => {
+    const a = [question('a1', 'calculo'), question('a2', 'calculo')]
+    const b = [question('b1', 'fisica'), question('b2', 'fisica')]
+    const store = useExamStore(pinia)
+    store.attempt = attempt({ status: 'finished', questions: [...a, ...b] })
+    store.lastResult = { ...report('att-1', [scored(a[0]!, 'B'), scored(a[1]!, 'A'), scored(b[0]!, null), scored(b[1]!, 'C')]), mode: 'simulacro', estimatedScore: 850, globalPercent: 25, totalCorrect: 1, totalEvaluable: 4 }
+    const { el } = await mountRoutes(pinia, { '/resultados/:id?': ResultsView }, '/resultados')
+    const text = el.textContent!.replace(/\s+/g, ' ')
+    expect(text).toContain('1 acierto de 4 reactivos evaluables')
+    expect(text).not.toMatch(/\b1 aciertos\b|\b1 incorrectas\b/)
+    const tiles = [...el.querySelectorAll('.grid-cols-3 > div')].map((d) => [...d.querySelectorAll('p')].map((p) => p.textContent).join(' '))
+    expect(tiles).toEqual(['1 Acierto', '2 Incorrectas', '1 Sin responder'])
+  })
+
+  it('countOf uses the singular only for exactly one', async () => {
+    const { countOf } = await import('../utils/format')
+    expect([0, 1, 2].map((n) => countOf(n, 'acierto', 'aciertos'))).toEqual(['0 aciertos', '1 acierto', '2 aciertos'])
   })
 })

@@ -52,3 +52,17 @@ describe('question navigator by area (Fase 4)', () => {
     expect(numbers(el)).toEqual(['13', '14', '15'])
   })
 })
+
+describe('page buttons on narrow screens (Fase 4)', () => {
+  it('keeps next and last outside the scrolling strip of numbers', () => {
+    const { el } = mount(0)
+    const strip = el.querySelector('[data-testid="question-strip"]')!
+    expect(strip.className).toContain('overflow-x-auto')
+    for (const label of ['Primera página del área', 'Página anterior', 'Página siguiente', 'Última página del área']) {
+      const btn = el.querySelector(`[aria-label="${label}"]`)!
+      expect(strip.contains(btn)).toBe(false)
+      expect(btn.className).toContain('nav-btn')
+    }
+    expect(strip.querySelectorAll('button[aria-label^="Ir a pregunta"]')).toHaveLength(10)
+  })
+})
