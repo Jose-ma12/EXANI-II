@@ -168,6 +168,48 @@
         { "label": "A", "text": "un superávit de 30 mil millones.", "isCorrect": false, "explanation": "Incorrecta. Hay superávit cuando las exportaciones superan a las importaciones." },
         { "label": "B", "text": "un déficit de 30 mil millones.", "isCorrect": true, "explanation": "Correcta. Balanza comercial = exportaciones − importaciones = $450 - 480 = -30$ mil millones." },
         { "label": "C", "text": "un equilibrio perfecto.", "isCorrect": false, "explanation": "Incorrecta. Exportaciones e importaciones no son iguales." }
+      ] },
+    { "slug": "ec-025", "subareaSlug": "principios-economia", "topic": "Escuelas del pensamiento económico", "difficulty": "easy",
+      "prompt": "¿Qué escuela del pensamiento económico, representada por Adam Smith, sostiene que el libre mercado tiende a asignar los recursos de manera eficiente?",
+      "options": [
+        { "label": "A", "text": "La escuela keynesiana", "isCorrect": false, "explanation": "Incorrecta. La escuela keynesiana, del siglo XX, defiende la intervención del Estado para estabilizar la economía." },
+        { "label": "B", "text": "La escuela clásica", "isCorrect": true, "explanation": "Correcta. Smith y los clásicos sostenían que la competencia y el interés individual, guiados por la «mano invisible», asignan bien los recursos." },
+        { "label": "C", "text": "El mercantilismo", "isCorrect": false, "explanation": "Incorrecta. El mercantilismo, anterior a Smith, buscaba acumular metales preciosos con un comercio exterior favorable y un Estado proteccionista." }
+      ] },
+    { "slug": "ec-026", "subareaSlug": "principios-economia", "topic": "Escuelas del pensamiento económico", "difficulty": "medium",
+      "prompt": "Ante una recesión con alto desempleo, ¿qué recomienda principalmente la escuela keynesiana?",
+      "options": [
+        { "label": "A", "text": "Reducir el gasto público para equilibrar el presupuesto", "isCorrect": false, "explanation": "Incorrecta. Recortar el gasto en plena recesión reduciría aún más la demanda, según los keynesianos." },
+        { "label": "B", "text": "Dejar que el mercado se ajuste solo, sin intervenir", "isCorrect": false, "explanation": "Incorrecta. Es la postura del laissez-faire; Keynes argumentó que el ajuste espontáneo puede tardar demasiado." },
+        { "label": "C", "text": "Aumentar el gasto público para estimular la demanda", "isCorrect": true, "explanation": "Correcta. Para Keynes, el Estado debe impulsar la demanda agregada con gasto público e inversión cuando la privada es insuficiente." }
+      ] },
+    { "slug": "ec-027", "subareaSlug": "micro-macro", "topic": "Ciclo económico", "difficulty": "easy",
+      "prompt": "¿Cómo se llama la fase del ciclo económico en la que la producción y el empleo disminuyen durante un periodo prolongado?",
+      "options": [
+        { "label": "A", "text": "Recesión o contracción", "isCorrect": true, "explanation": "Correcta. En la recesión cae la actividad económica: baja la producción, aumenta el desempleo y se reduce la inversión." },
+        { "label": "B", "text": "Expansión o recuperación", "isCorrect": false, "explanation": "Incorrecta. En la expansión la producción y el empleo crecen." },
+        { "label": "C", "text": "Auge o cima del ciclo", "isCorrect": false, "explanation": "Incorrecta. El auge es el punto más alto de la actividad, antes de que empiece la contracción." }
+      ] },
+    { "slug": "ec-028", "subareaSlug": "micro-macro", "topic": "Ciclo económico", "difficulty": "easy",
+      "prompt": "En la fase de expansión del ciclo económico, normalmente:",
+      "options": [
+        { "label": "A", "text": "Disminuyen la inversión y la demanda de crédito", "isCorrect": false, "explanation": "Incorrecta. En la expansión las empresas invierten más y piden más crédito." },
+        { "label": "B", "text": "Aumentan la producción, el empleo y el consumo", "isCorrect": true, "explanation": "Correcta. La expansión es la fase de crecimiento de la actividad económica." },
+        { "label": "C", "text": "Bajan los precios y crece el desempleo", "isCorrect": false, "explanation": "Incorrecta. Describe una contracción con deflación; en la expansión el desempleo tiende a bajar." }
+      ] },
+    { "slug": "ec-029", "subareaSlug": "micro-macro", "topic": "Globalización y bloques comerciales", "difficulty": "easy",
+      "prompt": "¿Qué tratado entró en vigor en 1994 y creó una zona de libre comercio entre México, Estados Unidos y Canadá?",
+      "options": [
+        { "label": "A", "text": "El Mercosur", "isCorrect": false, "explanation": "Incorrecta. El Mercosur agrupa a países de América del Sur, como Brasil, Argentina, Paraguay y Uruguay." },
+        { "label": "B", "text": "La Unión Europea", "isCorrect": false, "explanation": "Incorrecta. La Unión Europea integra a países europeos y no incluye a los de América del Norte." },
+        { "label": "C", "text": "El TLCAN", "isCorrect": true, "explanation": "Correcta. El Tratado de Libre Comercio de América del Norte entró en vigor el 1 de enero de 1994; en 2020 lo sustituyó el T-MEC." }
+      ] },
+    { "slug": "ec-030", "subareaSlug": "micro-macro", "topic": "Globalización y bloques comerciales", "difficulty": "medium",
+      "prompt": "¿Qué distingue a una unión aduanera de una zona de libre comercio?",
+      "options": [
+        { "label": "A", "text": "Además de quitar aranceles internos, fija un arancel externo común", "isCorrect": true, "explanation": "Correcta. En una unión aduanera los miembros eliminan aranceles entre sí y aplican el mismo arancel a los productos de fuera." },
+        { "label": "B", "text": "Solo elimina los aranceles entre los países que pertenecen a ella", "isCorrect": false, "explanation": "Incorrecta. Eso describe a la zona de libre comercio, en la que cada país mantiene su propio arancel hacia el exterior." },
+        { "label": "C", "text": "Adopta una moneda única para todos los países que forman parte de ella", "isCorrect": false, "explanation": "Incorrecta. La moneda común es propia de una unión monetaria, un grado de integración mayor." }
       ] }
   ]
 }

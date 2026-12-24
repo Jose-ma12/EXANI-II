@@ -182,6 +182,62 @@
         { "label": "A", "text": "Una neurona sensorial o aferente", "isCorrect": false, "explanation": "Incorrecta. La neurona sensorial lleva la información desde los receptores de la piel hacia la médula espinal, en sentido contrario." },
         { "label": "B", "text": "Una interneurona de la médula", "isCorrect": false, "explanation": "Incorrecta. La interneurona conecta la neurona sensorial con la motora dentro de la médula, pero no llega hasta el músculo." },
         { "label": "C", "text": "Una neurona motora o eferente", "isCorrect": true, "explanation": "Correcta. La neurona motora sale de la médula espinal y lleva la orden al músculo, que se contrae y retira la mano." }
+      ] },
+    { "slug": "ps-027", "subareaSlug": "bases-biopsicosociales", "topic": "Temperamentos", "difficulty": "easy",
+      "prompt": "En la teoría clásica de los temperamentos, atribuida a Hipócrates y Galeno, ¿qué temperamento se asocia con una persona irritable, enérgica y de reacciones intensas?",
+      "options": [
+        { "label": "A", "text": "Flemático", "isCorrect": false, "explanation": "Incorrecta. El flemático se describía como tranquilo, lento y poco expresivo." },
+        { "label": "B", "text": "Colérico", "isCorrect": true, "explanation": "Correcta. El colérico, asociado a la bilis amarilla, se describía como impulsivo, enérgico y de enojo fácil." },
+        { "label": "C", "text": "Melancólico", "isCorrect": false, "explanation": "Incorrecta. El melancólico se describía como reflexivo, sensible y con tendencia a la tristeza." }
+      ] },
+    { "slug": "ps-028", "subareaSlug": "bases-biopsicosociales", "topic": "Temperamentos", "difficulty": "medium",
+      "prompt": "En la psicología actual, el temperamento se entiende como:",
+      "options": [
+        { "label": "A", "text": "La base biológica, en buena parte heredada, del modo de reaccionar", "isCorrect": true, "explanation": "Correcta. El temperamento son las tendencias de reacción y autorregulación con base biológica que se observan desde la infancia; junto con la experiencia forma la personalidad." },
+        { "label": "B", "text": "El conjunto de valores morales que una persona aprende en la escuela", "isCorrect": false, "explanation": "Incorrecta. Los valores se adquieren por aprendizaje social; el temperamento tiene una base principalmente biológica." },
+        { "label": "C", "text": "Un trastorno mental que suele aparecer al llegar a la vida adulta", "isCorrect": false, "explanation": "Incorrecta. El temperamento no es un trastorno; todas las personas tienen uno." }
+      ] },
+    { "slug": "ps-029", "subareaSlug": "bases-biopsicosociales", "topic": "Atención", "difficulty": "easy",
+      "prompt": "Un estudiante logra concentrarse en la voz del profesor y dejar de escuchar el ruido del pasillo. ¿Qué tipo de atención está usando?",
+      "options": [
+        { "label": "A", "text": "La atención dividida", "isCorrect": false, "explanation": "Incorrecta. La atención dividida reparte los recursos entre dos tareas al mismo tiempo." },
+        { "label": "B", "text": "La atención involuntaria", "isCorrect": false, "explanation": "Incorrecta. La involuntaria es la que capta un estímulo repentino, como un portazo, sin que la persona lo decida." },
+        { "label": "C", "text": "La atención selectiva", "isCorrect": true, "explanation": "Correcta. La atención selectiva permite enfocarse en un estímulo relevante e ignorar los demás." }
+      ] },
+    { "slug": "ps-030", "subareaSlug": "bases-biopsicosociales", "topic": "Atención", "difficulty": "easy",
+      "prompt": "Conducir un auto mientras se conversa con el copiloto es un ejemplo de:",
+      "options": [
+        { "label": "A", "text": "Atención dividida", "isCorrect": true, "explanation": "Correcta. Se atienden dos tareas a la vez, lo que reparte los recursos de atención y puede reducir el desempeño en ambas." },
+        { "label": "B", "text": "Atención selectiva", "isCorrect": false, "explanation": "Incorrecta. La atención selectiva se centra en un solo estímulo e ignora los demás." },
+        { "label": "C", "text": "Atención sostenida", "isCorrect": false, "explanation": "Incorrecta. La sostenida es mantener la concentración en una tarea durante mucho tiempo." }
+      ] },
+    { "slug": "ps-031", "subareaSlug": "aportaciones-psicologia", "topic": "Áreas de la psicología", "difficulty": "easy",
+      "prompt": "¿Qué área de la psicología se dedica a evaluar, diagnosticar y tratar trastornos mentales y emocionales?",
+      "options": [
+        { "label": "A", "text": "La psicología organizacional", "isCorrect": false, "explanation": "Incorrecta. La organizacional estudia el comportamiento de las personas en el trabajo." },
+        { "label": "B", "text": "La psicología clínica", "isCorrect": true, "explanation": "Correcta. La psicología clínica evalúa y atiende problemas de salud mental mediante diagnóstico y psicoterapia." },
+        { "label": "C", "text": "La psicología educativa", "isCorrect": false, "explanation": "Incorrecta. La educativa estudia los procesos de enseñanza y aprendizaje." }
+      ] },
+    { "slug": "ps-032", "subareaSlug": "aportaciones-psicologia", "topic": "Áreas de la psicología", "difficulty": "easy",
+      "prompt": "Una psicóloga diseña procesos de selección de personal y programas para mejorar el clima laboral de una empresa. ¿En qué área trabaja?",
+      "options": [
+        { "label": "A", "text": "En la psicología forense", "isCorrect": false, "explanation": "Incorrecta. La psicología forense aplica la psicología en el ámbito judicial, por ejemplo, en peritajes." },
+        { "label": "B", "text": "En la psicología clínica", "isCorrect": false, "explanation": "Incorrecta. La clínica atiende trastornos de salud mental, no la gestión de personal." },
+        { "label": "C", "text": "En la organizacional", "isCorrect": true, "explanation": "Correcta. La psicología organizacional o laboral se ocupa de la selección, la capacitación y el bienestar de las personas en el trabajo." }
+      ] },
+    { "slug": "ps-033", "subareaSlug": "aportaciones-psicologia", "topic": "Etapa precientífica de la psicología", "difficulty": "easy",
+      "prompt": "Antes de que la psicología se constituyera como ciencia, ¿en qué disciplina se estudiaban principalmente el alma y la mente?",
+      "options": [
+        { "label": "A", "text": "En la astronomía", "isCorrect": false, "explanation": "Incorrecta. La astronomía estudia los cuerpos celestes, no los procesos mentales." },
+        { "label": "B", "text": "En la filosofía", "isCorrect": true, "explanation": "Correcta. Filósofos como Platón, Aristóteles y Descartes reflexionaron sobre el alma, la mente y el conocimiento mucho antes de la psicología experimental." },
+        { "label": "C", "text": "En la química", "isCorrect": false, "explanation": "Incorrecta. La química estudia la materia y sus transformaciones." }
+      ] },
+    { "slug": "ps-034", "subareaSlug": "aportaciones-psicologia", "topic": "Etapa precientífica de la psicología", "difficulty": "medium",
+      "prompt": "¿Qué acontecimiento suele marcar el paso de la etapa precientífica a la psicología científica?",
+      "options": [
+        { "label": "A", "text": "El laboratorio que fundó Wilhelm Wundt en Leipzig en 1879", "isCorrect": true, "explanation": "Correcta. Wundt creó el primer laboratorio de psicología experimental, que estudiaba los procesos mentales con métodos controlados." },
+        { "label": "B", "text": "La publicación de *La República*, de Platón, en la Antigüedad", "isCorrect": false, "explanation": "Incorrecta. Es una obra filosófica de la etapa precientífica; no aplica métodos experimentales." },
+        { "label": "C", "text": "La invención de la imprenta de tipos móviles por Gutenberg", "isCorrect": false, "explanation": "Incorrecta. La imprenta transformó la difusión del conocimiento, pero no originó la psicología científica." }
       ] }
   ]
 }
