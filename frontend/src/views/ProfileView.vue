@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { askConfirm } from '../utils/dialog'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { Award, CheckCircle2, Languages, LoaderCircle, TrendingUp } from '@lucide/vue'
@@ -126,7 +127,7 @@ function cancelDelete() { deleteOpen.value = false; deletePassword.value = ''; d
 async function deleteAccount() {
   deleteError.value = ''
   if (!deletePassword.value) { deleteError.value = 'Escribe tu contraseña para confirmar.'; return }
-  if (!confirm('Última confirmación: se borrarán tu cuenta, tus intentos y tu pertenencia a grupos. Esta acción no se puede deshacer. ¿Eliminar tu cuenta?')) return
+  if (!(await askConfirm('Última confirmación: se borrarán tu cuenta, tus intentos y tu pertenencia a grupos. Esta acción no se puede deshacer. ¿Eliminar tu cuenta?'))) return
   deleting.value = true
   try {
     await authService.deleteAccount(deletePassword.value)

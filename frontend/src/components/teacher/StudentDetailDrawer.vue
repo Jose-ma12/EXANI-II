@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { askConfirm } from '../../utils/dialog'
 import { computed, onMounted, ref } from 'vue'
 import { Download, X } from '@lucide/vue'
 import { teacherService, type StudentRecord, type TeacherNote } from '../../services/teacherService'
@@ -76,7 +77,7 @@ async function toggleNote(note: TeacherNote) {
 }
 
 async function removeNote(note: TeacherNote) {
-  if (!confirm('¿Eliminar esta nota?')) return
+  if (!(await askConfirm('¿Eliminar esta nota?'))) return
   try {
     await teacherService.deleteNote(note.id)
     if (record.value) record.value.notes = record.value.notes.filter((n) => n.id !== note.id)

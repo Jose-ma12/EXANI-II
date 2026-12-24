@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { askConfirm } from '../../utils/dialog'
 import { computed, onMounted, ref, watch } from 'vue'
 import { teacherService, type AreaOption, type AssignmentWithProgress } from '../../services/teacherService'
 import { useToastStore } from '../../stores/toastStore'
@@ -67,7 +68,7 @@ async function toggleActive(a: AssignmentWithProgress) {
 }
 
 async function remove(a: AssignmentWithProgress) {
-  if (!confirm(`¿Eliminar la práctica «${a.title}»? Los intentos de los alumnos se conservan.`)) return
+  if (!(await askConfirm(`¿Eliminar la práctica «${a.title}»? Los intentos de los alumnos se conservan.`))) return
   try { await teacherService.deleteAssignment(props.classroomId, a.id); await load() }
   catch (e: any) { toast.error(e?.message || 'No se pudo eliminar.') }
 }

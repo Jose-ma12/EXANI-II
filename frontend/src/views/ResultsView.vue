@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import { useAuthStore } from '../stores/authStore'
+const auth = useAuthStore()
+import { optionLetter, withoutVerdict } from '../utils/optionLetter'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { BarChart3, CheckCircle2, ChevronDown, FileText, Home, RefreshCcw, RotateCcw, XCircle } from '@lucide/vue'
 import { useExamStore } from '../stores/examStore'
 import { useToastStore } from '../stores/toastStore'
-import { confirmReplaceActive } from '../utils/confirmReplace'
+import { askReplaceActive } from '../utils/confirmReplace'
 import MathText from '../components/common/MathText.vue'
 import ReportQuestionModal from '../components/common/ReportQuestionModal.vue'
 
@@ -107,7 +110,7 @@ const retrying = ref(false)
 
 async function retryFailed() {
   if (retrying.value || retryableCount.value === 0) return
-  if (!confirmReplaceActive(store.hasActiveAttempt)) return
+  if (!(await askReplaceActive(store.hasActiveAttempt))) return
   retrying.value = true
   try {
     // The source is the attempt shown here (a reviewed one or the one just finished)
@@ -150,7 +153,7 @@ function newSimulation() {
             <h2 class="text-lg font-semibold text-text-primary dark:text-text-primary">Datos del intento</h2>
             <dl class="mt-3 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
               <div><dt class="text-slate-500 dark:text-text-secondary">Folio</dt><dd class="font-mono font-medium text-text-primary dark:text-text-primary">{{ attempt.access.folio }}</dd></div>
-              <div><dt class="text-slate-500 dark:text-text-secondary">Nombre</dt><dd class="font-medium text-text-primary dark:text-text-primary">{{ attempt.access.nombre || 'Sustentante' }}</dd></div>
+              <div><dt class="text-slate-500 dark:text-text-secondary">Nombre</dt><dd class="font-medium text-text-primary dark:text-text-primary">{{ attempt.access.nombre || auth.user?.name || 'Sustentante' }}</dd></div>
               <div><dt class="text-slate-500 dark:text-text-secondary">Fecha</dt><dd class="text-text-primary dark:text-text-primary">{{ formatDate(result.finishedAt) }}</dd></div>
               <div><dt class="text-slate-500 dark:text-text-secondary">Modo</dt><dd class="text-text-primary dark:text-text-primary">{{ result.mode === 'simulacro' ? 'Simulacro completo' : 'Práctica por área/módulo' }}</dd></div>
             </dl>
@@ -261,7 +264,7 @@ function newSimulation() {
       <!-- Actions -->
       <section class="flex flex-wrap items-center gap-3">
         <button type="button" class="inline-flex items-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-sm font-semibold text-on-primary hover:bg-brand-800" @click="newSimulation">
-          <RefreshCcw class="h-4 w-4" /> Nuevo simulacro
+          <RefreshCcw class="h-4 w-4" /> {{ attempt.config.mode === 'practica' ? 'Nueva práctica' : 'Nuevo simulacro' }}
         </button>
         <button
           type="button"
@@ -332,27 +335,27 @@ function newSimulation() {
               <div class="rounded-lg bg-app px-3 py-3 text-sm dark:bg-slate-800/60">
                 <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-text-secondary">Tu respuesta</p>
                 <p class="mt-1 font-medium" :class="item.isCorrect ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'">
-                  {{ item.selected ?? 'Sin responder' }}
+                  {{ item.selected ? optionLetter(item.question, item.selected) : 'Sin responder' }}
                 </p>
               </div>
               <div class="rounded-lg bg-emerald-50 px-3 py-3 text-sm dark:bg-emerald-950/20">
                 <p class="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">Respuesta correcta</p>
-                <p class="mt-1 font-medium text-emerald-800 dark:text-emerald-300">{{ item.correctOption }}</p>
+                <p class="mt-1 font-medium text-emerald-800 dark:text-emerald-300">{{ optionLetter(item.question, item.correctOption) }}</p>
               </div>
             </div>
 
             <div class="mt-4 space-y-2">
               <div v-for="opt in item.question.options" :key="opt.id" class="rounded-lg border px-3 py-3 text-sm" :class="opt.id === item.correctOption ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-900/60 dark:bg-emerald-950/10' : (opt.id === item.selected ? 'border-rose-200 bg-rose-50/70 dark:border-rose-900/60 dark:bg-rose-950/10' : 'border-border-subtle dark:border-border-subtle')">
                 <div class="flex items-start gap-2">
-                  <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">{{ opt.id }}</span>
+                  <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">{{ optionLetter(item.question, opt.id) }}</span>
                   <div class="min-w-0 flex-1">
                     <MathText :text="opt.text" class="text-slate-800 dark:text-text-primary" />
-                    <p class="mt-2 text-xs text-slate-600 dark:text-text-secondary">
+                    <div class="mt-2 text-xs text-slate-600 dark:text-text-secondary">
                       <span class="font-semibold" :class="opt.id === item.correctOption ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-600 dark:text-text-secondary'">
                         {{ opt.id === item.correctOption ? 'Correcta:' : 'Por qué no:' }}
                       </span>
-                      <span class="ml-1">{{ item.explanations[opt.id] }}</span>
-                    </p>
+                      <MathText :text="withoutVerdict(item.explanations[opt.id])" />
+                    </div>
                   </div>
                   <CheckCircle2 v-if="opt.id === item.correctOption" class="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                   <XCircle v-else-if="opt.id === item.selected" class="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
