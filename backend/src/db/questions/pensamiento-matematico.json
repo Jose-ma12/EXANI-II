@@ -581,6 +581,55 @@
         { "label": "A", "text": "314 m", "isCorrect": false, "explanation": "Incorrecta. $\\pi r^2 = 314$ es el área del jardín, en metros cuadrados; la malla rodea el contorno." },
         { "label": "B", "text": "31.4 m", "isCorrect": false, "explanation": "Incorrecta. Es $\\pi r$, la mitad del perímetro; falta multiplicar por 2." },
         { "label": "C", "text": "62.8 m", "isCorrect": true, "explanation": "Correcta. El contorno es el perímetro: $P = 2\\pi r = 2(3.14)(10) = 62.8$ m." }
+      ] },
+    { "slug": "pm-084", "subareaSlug": "matematizacion", "topic": "Encuentro de dos móviles", "difficulty": "medium",
+      "prompt": "Dos autos salen al mismo tiempo de dos ciudades separadas por 300 km y viajan uno hacia el otro, a 70 km/h y 80 km/h. ¿Después de cuánto tiempo se encuentran?",
+      "options": [
+        { "label": "A", "text": "3.75 horas", "isCorrect": false, "explanation": "Incorrecta. Es el tiempo que tardaría solo el auto más rápido en recorrer los 300 km; los dos se acercan a la vez." },
+        { "label": "B", "text": "2 horas", "isCorrect": true, "explanation": "Correcta. Se acercan a $70 + 80 = 150$ km/h, así que cubren los 300 km en $\\frac{300}{150} = 2$ horas." },
+        { "label": "C", "text": "4 horas", "isCorrect": false, "explanation": "Incorrecta. Se usó la velocidad promedio (75 km/h) como si un solo auto recorriera toda la distancia." }
+      ] },
+    { "slug": "pm-085", "subareaSlug": "matematizacion", "topic": "Cubrir una superficie con losetas", "difficulty": "medium",
+      "prompt": "Un piso rectangular de 6 m por 4 m se cubrirá con losetas cuadradas de 40 cm de lado, sin cortarlas. ¿Cuántas losetas se necesitan?",
+      "options": [
+        { "label": "A", "text": "60", "isCorrect": false, "explanation": "Incorrecta. Se dividió el área (24 m²) entre el lado de la loseta (0.4 m), no entre su área." },
+        { "label": "B", "text": "25", "isCorrect": false, "explanation": "Incorrecta. Se sumaron las losetas de un lado (15) y del otro (10) en lugar de multiplicarlas." },
+        { "label": "C", "text": "150", "isCorrect": true, "explanation": "Correcta. Caben $\\frac{6}{0.4} = 15$ losetas a lo largo y $\\frac{4}{0.4} = 10$ a lo ancho: $15 \\times 10 = 150$." }
+      ] },
+    { "slug": "pm-086", "subareaSlug": "matematizacion", "topic": "Punto de equilibrio", "difficulty": "hard",
+      "prompt": "Un taller tiene gastos fijos de 4 000 pesos al mes. Cada pieza le cuesta 30 pesos de material y la vende en 50 pesos. ¿Cuántas piezas debe vender al mes para no perder ni ganar?",
+      "options": [
+        { "label": "A", "text": "200 piezas", "isCorrect": true, "explanation": "Correcta. Cada pieza deja $50 - 30 = 20$ pesos para cubrir los gastos fijos: $\\frac{4\\,000}{20} = 200$ piezas." },
+        { "label": "B", "text": "80 piezas", "isCorrect": false, "explanation": "Incorrecta. Divide los gastos fijos entre el precio de venta y olvida que cada pieza también cuesta 30 pesos." },
+        { "label": "C", "text": "134 piezas", "isCorrect": false, "explanation": "Incorrecta. Divide los gastos fijos entre el costo del material, que no es lo que cada venta aporta." }
+      ] },
+    { "slug": "pm-087", "subareaSlug": "matematizacion", "topic": "Promedio ponderado", "difficulty": "medium",
+      "prompt": "En una materia, el examen vale 60 % de la calificación y las tareas 40 %. Si una alumna obtuvo 7 en el examen y 10 en tareas, ¿cuál es su calificación final?",
+      "options": [
+        { "label": "A", "text": "8.5", "isCorrect": false, "explanation": "Incorrecta. Es el promedio simple; no toma en cuenta que el examen pesa más." },
+        { "label": "B", "text": "8.8", "isCorrect": false, "explanation": "Incorrecta. Se intercambiaron los pesos: $0.4(7) + 0.6(10)$." },
+        { "label": "C", "text": "8.2", "isCorrect": true, "explanation": "Correcta. $0.6(7) + 0.4(10) = 4.2 + 4 = 8.2$." }
+      ] },
+    { "slug": "pm-088", "subareaSlug": "matematizacion", "topic": "Sucesión aritmética en un problema de ahorro", "difficulty": "medium",
+      "prompt": "Mariana ahorra 50 pesos la primera semana y cada semana ahorra 20 pesos más que la anterior. ¿Cuánto ahorra en la semana 10?",
+      "options": [
+        { "label": "A", "text": "250 pesos", "isCorrect": false, "explanation": "Incorrecta. Se sumaron 10 aumentos, pero de la semana 1 a la 10 solo hay 9." },
+        { "label": "B", "text": "230 pesos", "isCorrect": true, "explanation": "Correcta. Es una sucesión aritmética: $a_{10} = 50 + (10 - 1) \\cdot 20 = 50 + 180 = 230$ pesos." },
+        { "label": "C", "text": "1 400 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el total acumulado en las 10 semanas, no lo ahorrado en la décima." }
+      ] },
+    { "slug": "pm-089", "subareaSlug": "matematizacion", "topic": "Teorema de Pitágoras en un problema", "difficulty": "hard",
+      "prompt": "Una rampa debe subir 1.2 m de altura a lo largo de una distancia horizontal de 5 m. ¿Cuánto mide aproximadamente la rampa?",
+      "options": [
+        { "label": "A", "text": "5.14 m", "isCorrect": true, "explanation": "Correcta. La rampa es la hipotenusa: $\\sqrt{1.2^2 + 5^2} = \\sqrt{26.44} \\approx 5.14$ m." },
+        { "label": "B", "text": "4.85 m", "isCorrect": false, "explanation": "Incorrecta. Se restaron los cuadrados: $\\sqrt{25 - 1.44}$. La hipotenusa siempre es mayor que cada cateto." },
+        { "label": "C", "text": "6.20 m", "isCorrect": false, "explanation": "Incorrecta. Se sumaron los catetos; en un triángulo, la hipotenusa es menor que esa suma." }
+      ] },
+    { "slug": "pm-090", "subareaSlug": "matematizacion", "topic": "Proporcionalidad compuesta", "difficulty": "hard",
+      "prompt": "Cuatro máquinas iguales producen 600 piezas en 5 horas. ¿Cuántas piezas producirán seis de esas máquinas en 8 horas?",
+      "options": [
+        { "label": "A", "text": "900 piezas", "isCorrect": false, "explanation": "Incorrecta. Solo ajusta el número de máquinas y deja el tiempo en 5 horas." },
+        { "label": "B", "text": "960 piezas", "isCorrect": false, "explanation": "Incorrecta. Solo ajusta las horas y deja el número de máquinas en 4." },
+        { "label": "C", "text": "1 440 piezas", "isCorrect": true, "explanation": "Correcta. Cada máquina produce $\\frac{600}{4 \\cdot 5} = 30$ piezas por hora; $6 \\cdot 8 \\cdot 30 = 1\\,440$ piezas." }
       ] }
   ]
 }

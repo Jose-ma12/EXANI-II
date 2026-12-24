@@ -73,5 +73,6 @@ Meta: activas ≥ 3 × cupo de cada subárea (1 728). Lotes de 30 como máximo.
 | 1 | Comprensión lectora: 6 lecturas de estudio y 4 literarias (cl-p18 a cl-p27, cl-058 a cl-087) | abc3ca4 |
 | 2 | Lectora: participación social (cl-p28, cl-088 a cl-090). Redacción indirecta: 5 textos de estudio y 4 de participación social (ri-p11 a ri-p19, ri-061 a ri-087) | fcc26e8 |
 | 3 | Redacción indirecta: 5 textos de estudio y 5 de participación social (ri-p20 a ri-p29, ri-088 a ri-117) | bbd3f51 |
-| 4 | Redacción: acta (ri-p30, ri-118 a ri-120). Pensamiento matemático: 21 de comprensión matemática y 6 de matematización (pm-057 a pm-083) | este commit |
+| 4 | Redacción: acta (ri-p30, ri-118 a ri-120). Pensamiento matemático: 21 de comprensión matemática y 6 de matematización (pm-057 a pm-083) | 81ac723 |
+| 5 | Matematización (pm-084 a pm-090) e inglés, redacción indirecta (in-043 a in-060) | este commit |
 
