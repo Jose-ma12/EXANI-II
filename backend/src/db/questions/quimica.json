@@ -168,6 +168,118 @@
         { "label": "A", "text": "Es una cadena lineal de seis carbonos con enlaces sencillos.", "isCorrect": false, "explanation": "Incorrecta. Eso describiría al hexano ($\\text{C}_6\\text{H}_{14}$)." },
         { "label": "B", "text": "Es un anillo de seis carbonos con electrones deslocalizados, lo que le da gran estabilidad.", "isCorrect": true, "explanation": "Correcta. Es el compuesto aromático por excelencia; sus enlaces son equivalentes debido a la resonancia." },
         { "label": "C", "text": "Es un alcohol muy soluble en agua.", "isCorrect": false, "explanation": "Incorrecta. No tiene grupo hidroxilo y es poco soluble en agua." }
+      ] },
+    { "slug": "qu-025", "subareaSlug": "quimica-organica", "topic": "Hibridación", "difficulty": "easy",
+      "prompt": "¿Qué hibridación presenta el átomo de carbono en la molécula de metano ($\\mathrm{CH_4}$)?",
+      "options": [
+        { "label": "A", "text": "$sp$", "isCorrect": false, "explanation": "Incorrecta. La hibridación $sp$ aparece en carbonos con triple enlace o dos dobles, con geometría lineal." },
+        { "label": "B", "text": "$sp^2$", "isCorrect": false, "explanation": "Incorrecta. La hibridación $sp^2$ corresponde a carbonos con un doble enlace, con geometría trigonal plana." },
+        { "label": "C", "text": "$sp^3$", "isCorrect": true, "explanation": "Correcta. El carbono forma cuatro enlaces sencillos; sus cuatro orbitales híbridos $sp^3$ se orientan en forma tetraédrica (unos 109.5°)." }
+      ] },
+    { "slug": "qu-026", "subareaSlug": "quimica-organica", "topic": "Hibridación", "difficulty": "medium",
+      "prompt": "En el eteno ($\\mathrm{CH_2{=}CH_2}$), ¿qué hibridación y qué geometría tiene cada átomo de carbono?",
+      "options": [
+        { "label": "A", "text": "$sp^2$, con geometría trigonal plana", "isCorrect": true, "explanation": "Correcta. Cada carbono tiene un doble enlace: tres orbitales híbridos $sp^2$ a unos 120° y un orbital $p$ que forma el enlace pi." },
+        { "label": "B", "text": "$sp^3$, con una geometría tetraédrica", "isCorrect": false, "explanation": "Incorrecta. Corresponde a carbonos con cuatro enlaces sencillos, como en el etano." },
+        { "label": "C", "text": "$sp$, con una geometría lineal", "isCorrect": false, "explanation": "Incorrecta. Corresponde a carbonos con triple enlace, como en el etino." }
+      ] },
+    { "slug": "qu-027", "subareaSlug": "quimica-organica", "topic": "Nomenclatura IUPAC", "difficulty": "easy",
+      "prompt": "¿Cuál es el nombre IUPAC del compuesto $\\mathrm{CH_3{-}CH_2{-}CH_2{-}OH}$?",
+      "options": [
+        { "label": "A", "text": "Propanal", "isCorrect": false, "explanation": "Incorrecta. El sufijo «-al» indica un aldehído ($\\mathrm{-CHO}$); el compuesto tiene un grupo hidroxilo ($\\mathrm{-OH}$)." },
+        { "label": "B", "text": "Propan-1-ol", "isCorrect": true, "explanation": "Correcta. Cadena de tres carbonos («prop-»), solo enlaces sencillos («-an-») y un grupo $\\mathrm{-OH}$ en el carbono 1 («-1-ol»)." },
+        { "label": "C", "text": "Ácido propanoico", "isCorrect": false, "explanation": "Incorrecta. Un ácido carboxílico tiene el grupo $\\mathrm{-COOH}$, que este compuesto no tiene." }
+      ] },
+    { "slug": "qu-028", "subareaSlug": "quimica-organica", "topic": "Nomenclatura IUPAC", "difficulty": "medium",
+      "prompt": "¿Cuál es el nombre IUPAC de $\\mathrm{CH_3{-}CH(CH_3){-}CH_3}$?",
+      "options": [
+        { "label": "A", "text": "1-metilpropano", "isCorrect": false, "explanation": "Incorrecta. Un metilo en el carbono 1 alargaría la cadena principal a cuatro carbonos: sería el butano." },
+        { "label": "B", "text": "Butano", "isCorrect": false, "explanation": "Incorrecta. Tiene cuatro carbonos, pero ramificados; el butano es la cadena lineal de cuatro carbonos." },
+        { "label": "C", "text": "2-metilpropano", "isCorrect": true, "explanation": "Correcta. La cadena más larga tiene tres carbonos (propano) y hay un metilo en el carbono 2." }
+      ] },
+    { "slug": "qu-029", "subareaSlug": "quimica-organica", "topic": "Carbohidratos", "difficulty": "easy",
+      "prompt": "¿Cuál de los siguientes carbohidratos es un monosacárido?",
+      "options": [
+        { "label": "A", "text": "La glucosa", "isCorrect": true, "explanation": "Correcta. La glucosa ($\\mathrm{C_6H_{12}O_6}$) es un azúcar simple que no puede descomponerse en carbohidratos más sencillos." },
+        { "label": "B", "text": "La sacarosa", "isCorrect": false, "explanation": "Incorrecta. La sacarosa es un disacárido formado por glucosa y fructosa." },
+        { "label": "C", "text": "El almidón", "isCorrect": false, "explanation": "Incorrecta. El almidón es un polisacárido formado por muchas unidades de glucosa." }
+      ] },
+    { "slug": "qu-030", "subareaSlug": "quimica-organica", "topic": "Carbohidratos", "difficulty": "easy",
+      "prompt": "¿Qué función principal cumple el almidón en las plantas?",
+      "options": [
+        { "label": "A", "text": "Formar la pared de sus células", "isCorrect": false, "explanation": "Incorrecta. La pared celular vegetal está formada principalmente por celulosa, otro polisacárido de glucosa." },
+        { "label": "B", "text": "Almacenar reservas de energía", "isCorrect": true, "explanation": "Correcta. Las plantas guardan la glucosa que producen en forma de almidón, en semillas, raíces y tubérculos." },
+        { "label": "C", "text": "Transportar oxígeno a las hojas", "isCorrect": false, "explanation": "Incorrecta. El almidón no transporta gases; el oxígeno se intercambia por difusión a través de los estomas." }
+      ] },
+    { "slug": "qu-031", "subareaSlug": "quimica-organica", "topic": "Aminoácidos", "difficulty": "easy",
+      "prompt": "¿Qué grupos funcionales tienen todos los aminoácidos?",
+      "options": [
+        { "label": "A", "text": "Un grupo hidroxilo y un grupo carbonilo", "isCorrect": false, "explanation": "Incorrecta. Esos grupos caracterizan a otros compuestos, como los azúcares; no definen a un aminoácido." },
+        { "label": "B", "text": "Un grupo amino y un grupo carboxilo", "isCorrect": true, "explanation": "Correcta. Todo aminoácido tiene un grupo amino ($\\mathrm{-NH_2}$) y un grupo carboxilo ($\\mathrm{-COOH}$) unidos al mismo carbono, además de una cadena lateral." },
+        { "label": "C", "text": "Un grupo amino y un grupo fosfato", "isCorrect": false, "explanation": "Incorrecta. El grupo fosfato forma parte de los nucleótidos, no de los aminoácidos." }
+      ] },
+    { "slug": "qu-032", "subareaSlug": "quimica-organica", "topic": "Aminoácidos", "difficulty": "medium",
+      "prompt": "¿Cuántos aminoácidos distintos codifica el código genético para formar las proteínas humanas?",
+      "options": [
+        { "label": "A", "text": "4", "isCorrect": false, "explanation": "Incorrecta. 4 es el número de bases nitrogenadas del ADN o del ARN, no de aminoácidos." },
+        { "label": "B", "text": "64", "isCorrect": false, "explanation": "Incorrecta. 64 es el número de codones posibles; varios codones codifican el mismo aminoácido." },
+        { "label": "C", "text": "20", "isCorrect": true, "explanation": "Correcta. El código genético estándar codifica 20 aminoácidos, que se combinan para formar todas las proteínas." }
+      ] },
+    { "slug": "qu-033", "subareaSlug": "quimica-organica", "topic": "Enlace glucosídico", "difficulty": "easy",
+      "prompt": "¿Qué tipo de enlace une a la glucosa y a la fructosa para formar la sacarosa?",
+      "options": [
+        { "label": "A", "text": "Un enlace glucosídico", "isCorrect": true, "explanation": "Correcta. El enlace glucosídico une monosacáridos entre sí para formar disacáridos y polisacáridos." },
+        { "label": "B", "text": "Un enlace peptídico", "isCorrect": false, "explanation": "Incorrecta. El enlace peptídico une aminoácidos para formar proteínas." },
+        { "label": "C", "text": "Un enlace fosfodiéster", "isCorrect": false, "explanation": "Incorrecta. El enlace fosfodiéster une nucleótidos en los ácidos nucleicos." }
+      ] },
+    { "slug": "qu-034", "subareaSlug": "quimica-organica", "topic": "Enlace glucosídico", "difficulty": "medium",
+      "prompt": "Al formarse un enlace glucosídico entre dos monosacáridos, ¿qué molécula se libera?",
+      "options": [
+        { "label": "A", "text": "Una molécula de dióxido de carbono", "isCorrect": false, "explanation": "Incorrecta. El dióxido de carbono se libera en reacciones como la respiración celular, no al unir azúcares." },
+        { "label": "B", "text": "Una molécula de oxígeno", "isCorrect": false, "explanation": "Incorrecta. No se libera oxígeno molecular; en la unión se pierden un $\\mathrm{-OH}$ y un $\\mathrm{-H}$." },
+        { "label": "C", "text": "Una molécula de agua", "isCorrect": true, "explanation": "Correcta. Es una reacción de condensación (deshidratación): de los dos monosacáridos sale una molécula de agua." }
+      ] },
+    { "slug": "qu-035", "subareaSlug": "quimica-organica", "topic": "Enlace peptídico", "difficulty": "medium",
+      "prompt": "¿Entre qué grupos se forma el enlace peptídico?",
+      "options": [
+        { "label": "A", "text": "Entre el carboxilo de un aminoácido y el amino del siguiente", "isCorrect": true, "explanation": "Correcta. El carboxilo de un aminoácido reacciona con el amino del siguiente, se libera agua y se forma el enlace amida o peptídico." },
+        { "label": "B", "text": "Entre los dos grupos amino de dos aminoácidos diferentes", "isCorrect": false, "explanation": "Incorrecta. Dos grupos amino no forman enlace peptídico; se requiere un carboxilo y un amino." },
+        { "label": "C", "text": "Entre el fosfato y el azúcar de dos nucleótidos consecutivos", "isCorrect": false, "explanation": "Incorrecta. Esa unión es el enlace fosfodiéster de los ácidos nucleicos." }
+      ] },
+    { "slug": "qu-036", "subareaSlug": "quimica-organica", "topic": "Enlace peptídico", "difficulty": "easy",
+      "prompt": "¿Cuántos enlaces peptídicos tiene un tripéptido lineal, es decir, una cadena de tres aminoácidos?",
+      "options": [
+        { "label": "A", "text": "3", "isCorrect": false, "explanation": "Incorrecta. Cuenta un enlace por aminoácido; en una cadena lineal los enlaces están entre aminoácidos vecinos." },
+        { "label": "B", "text": "2", "isCorrect": true, "explanation": "Correcta. Tres aminoácidos en fila se unen con dos enlaces: uno entre el primero y el segundo y otro entre el segundo y el tercero." },
+        { "label": "C", "text": "1", "isCorrect": false, "explanation": "Incorrecta. Un solo enlace une únicamente dos aminoácidos, es decir, un dipéptido." }
+      ] },
+    { "slug": "qu-037", "subareaSlug": "fundamentos-generales", "topic": "Partes por millón", "difficulty": "medium",
+      "prompt": "Una muestra de 2 kg de agua contiene 0.8 mg de plomo. ¿Cuál es su concentración en partes por millón (mg/kg)?",
+      "options": [
+        { "label": "A", "text": "0.4 ppm", "isCorrect": true, "explanation": "Correcta. En disoluciones acuosas diluidas, 1 ppm equivale a 1 mg por kg: $0.8 \\text{ mg} \\div 2 \\text{ kg} = 0.4$ ppm." },
+        { "label": "B", "text": "1.6 ppm", "isCorrect": false, "explanation": "Incorrecta. Multiplica la masa de plomo por la del agua en lugar de dividirlas." },
+        { "label": "C", "text": "400 ppm", "isCorrect": false, "explanation": "Incorrecta. Convierte mal las unidades: trata los miligramos como si fueran gramos." }
+      ] },
+    { "slug": "qu-038", "subareaSlug": "fundamentos-generales", "topic": "Porcentaje en masa", "difficulty": "easy",
+      "prompt": "Se disuelven 15 g de sal en 135 g de agua. ¿Cuál es el porcentaje en masa de sal en la disolución?",
+      "options": [
+        { "label": "A", "text": "11.1 %", "isCorrect": false, "explanation": "Incorrecta. Divide entre la masa del agua; el porcentaje se calcula sobre la masa total de la disolución." },
+        { "label": "B", "text": "10 %", "isCorrect": true, "explanation": "Correcta. La disolución pesa $15 + 135 = 150$ g, y $15 \\div 150 \\times 100 = 10 \\%$." },
+        { "label": "C", "text": "15 %", "isCorrect": false, "explanation": "Incorrecta. Toma los gramos de sal como si ya fueran el porcentaje." }
+      ] },
+    { "slug": "qu-039", "subareaSlug": "fundamentos-generales", "topic": "Constante de equilibrio", "difficulty": "medium",
+      "prompt": "Para la reacción $\\mathrm{N_2(g) + 3H_2(g) \\rightleftharpoons 2NH_3(g)}$, ¿cuál es la expresión de la constante de equilibrio $K_c$?",
+      "options": [
+        { "label": "A", "text": "$K_c = \\frac{[\\mathrm{N_2}][\\mathrm{H_2}]^3}{[\\mathrm{NH_3}]^2}$", "isCorrect": false, "explanation": "Incorrecta. Invierte la expresión: los productos van en el numerador y los reactivos en el denominador." },
+        { "label": "B", "text": "$K_c = \\frac{[\\mathrm{NH_3}]}{[\\mathrm{N_2}][\\mathrm{H_2}]}$", "isCorrect": false, "explanation": "Incorrecta. Omite los coeficientes estequiométricos, que aparecen como exponentes de cada concentración." },
+        { "label": "C", "text": "$K_c = \\frac{[\\mathrm{NH_3}]^2}{[\\mathrm{N_2}][\\mathrm{H_2}]^3}$", "isCorrect": true, "explanation": "Correcta. Concentración de productos entre la de reactivos, cada una elevada a su coeficiente estequiométrico." }
+      ] },
+    { "slug": "qu-040", "subareaSlug": "fundamentos-generales", "topic": "Constante de equilibrio", "difficulty": "medium",
+      "prompt": "La constante de equilibrio de una reacción a cierta temperatura es muy grande, $K = 10^{8}$. ¿Qué indica este valor?",
+      "options": [
+        { "label": "A", "text": "Que en el equilibrio predominan los reactivos", "isCorrect": false, "explanation": "Incorrecta. Eso ocurre cuando $K$ es muy pequeña; con $K$ muy grande el numerador (productos) domina." },
+        { "label": "B", "text": "Que en el equilibrio predominan los productos", "isCorrect": true, "explanation": "Correcta. Un valor de $K$ mucho mayor que 1 indica que, al alcanzar el equilibrio, hay muchos más productos que reactivos." },
+        { "label": "C", "text": "Que la reacción llega muy rápido al equilibrio", "isCorrect": false, "explanation": "Incorrecta. La constante de equilibrio no informa sobre la velocidad de la reacción; eso lo estudia la cinética." }
       ] }
   ]
 }

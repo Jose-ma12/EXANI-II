@@ -77,7 +77,8 @@ describe('subareas, question limit and unseen first (Fase 2)', () => {
     expect(calculo.length).toBeGreaterThan(0)
     expect(new Set(calculo.map((q: Q) => subOf(q.id)))).toEqual(new Set(['calculo-diferencial']))
     // An area without listed subareas keeps all of them
-    expect(res.body.questions.filter((q: Q) => q.areaId === 'fisica')).toHaveLength(24)
+    const fisica = [...bank.questions.values()].filter((q) => q.area_slug === 'fisica' && q.status === 'active').length
+    expect(res.body.questions.filter((q: Q) => q.areaId === 'fisica')).toHaveLength(fisica)
   })
 
   it('a limit never splits a reading', async () => {

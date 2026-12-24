@@ -168,6 +168,48 @@
         { "label": "A", "text": "El crecimiento de las plantas", "isCorrect": false, "explanation": "Incorrecta. Es la variable dependiente: lo que se mide." },
         { "label": "B", "text": "La cantidad de agua", "isCorrect": false, "explanation": "Incorrecta. Es una variable controlada, que se mantiene igual." },
         { "label": "C", "text": "La presencia o ausencia de luz", "isCorrect": true, "explanation": "Correcta. Es la variable que el investigador manipula para observar su efecto en el crecimiento." }
+      ] },
+    { "slug": "ce-025", "subareaSlug": "quimica", "topic": "Configuración electrónica", "difficulty": "easy",
+      "prompt": "¿Cuál es la configuración electrónica del sodio ($Z = 11$) en su estado basal?",
+      "options": [
+        { "label": "A", "text": "$1s^2\\,2s^2\\,2p^6\\,3s^1$", "isCorrect": true, "explanation": "Correcta. Se llenan los subniveles en orden de energía: 2 + 2 + 6 = 10 electrones, y el undécimo ocupa el 3s." },
+        { "label": "B", "text": "$1s^2\\,2s^2\\,2p^6\\,3p^1$", "isCorrect": false, "explanation": "Incorrecta. El subnivel 3s tiene menor energía que el 3p y se llena primero." },
+        { "label": "C", "text": "$1s^2\\,2s^2\\,2p^7$", "isCorrect": false, "explanation": "Incorrecta. Un subnivel $p$ admite como máximo 6 electrones." }
+      ] },
+    { "slug": "ce-026", "subareaSlug": "quimica", "topic": "Configuración electrónica", "difficulty": "easy",
+      "prompt": "El oxígeno ($Z = 8$) tiene la configuración $1s^2\\,2s^2\\,2p^4$. ¿Cuántos electrones de valencia tiene?",
+      "options": [
+        { "label": "A", "text": "4", "isCorrect": false, "explanation": "Incorrecta. Cuenta solo los electrones del 2p; los del 2s también están en el último nivel." },
+        { "label": "B", "text": "8", "isCorrect": false, "explanation": "Incorrecta. Es el número total de electrones, no los del último nivel." },
+        { "label": "C", "text": "6", "isCorrect": true, "explanation": "Correcta. El nivel más externo es el 2, con $2 + 4 = 6$ electrones de valencia." }
+      ] },
+    { "slug": "ce-027", "subareaSlug": "quimica", "topic": "Reactivo limitante", "difficulty": "medium",
+      "prompt": "En la reacción $\\mathrm{2H_2 + O_2 \\rightarrow 2H_2O}$ se mezclan 4 mol de $\\mathrm{H_2}$ con 3 mol de $\\mathrm{O_2}$. ¿Cuál es el reactivo limitante?",
+      "options": [
+        { "label": "A", "text": "El oxígeno", "isCorrect": false, "explanation": "Incorrecta. Para 4 mol de hidrógeno bastan 2 mol de oxígeno; sobra 1 mol de oxígeno." },
+        { "label": "B", "text": "El hidrógeno", "isCorrect": true, "explanation": "Correcta. La proporción es 2 : 1; los 4 mol de $\\mathrm{H_2}$ consumen solo 2 mol de $\\mathrm{O_2}$, así que el hidrógeno se agota primero." },
+        { "label": "C", "text": "Ninguno de los dos", "isCorrect": false, "explanation": "Incorrecta. No están en proporción estequiométrica: para 3 mol de $\\mathrm{O_2}$ harían falta 6 mol de $\\mathrm{H_2}$." }
+      ] },
+    { "slug": "ce-028", "subareaSlug": "quimica", "topic": "Reactivo limitante", "difficulty": "medium",
+      "prompt": "Con 4 mol de $\\mathrm{H_2}$ y 3 mol de $\\mathrm{O_2}$, según $\\mathrm{2H_2 + O_2 \\rightarrow 2H_2O}$, ¿cuántos moles de agua se forman como máximo?",
+      "options": [
+        { "label": "A", "text": "6 mol", "isCorrect": false, "explanation": "Incorrecta. Calcula con el oxígeno, que está en exceso; la cantidad de producto la fija el reactivo limitante." },
+        { "label": "B", "text": "7 mol", "isCorrect": false, "explanation": "Incorrecta. Suma los moles de los reactivos, pero la masa se conserva, no el número de moles." },
+        { "label": "C", "text": "4 mol", "isCorrect": true, "explanation": "Correcta. El limitante es el hidrógeno: 2 mol de $\\mathrm{H_2}$ forman 2 mol de agua, así que 4 mol de $\\mathrm{H_2}$ forman 4 mol." }
+      ] },
+    { "slug": "ce-029", "subareaSlug": "fisica", "topic": "Movimiento uniformemente acelerado", "difficulty": "easy",
+      "prompt": "Un auto parte del reposo y acelera a razón de 3 m/s² durante 4 s. ¿Qué velocidad alcanza?",
+      "options": [
+        { "label": "A", "text": "12 m/s", "isCorrect": true, "explanation": "Correcta. $v = v_0 + a t = 0 + 3 \\times 4 = 12$ m/s." },
+        { "label": "B", "text": "24 m/s", "isCorrect": false, "explanation": "Incorrecta. 24 es la distancia recorrida en metros ($\\frac{1}{2} a t^2$), no la velocidad final." },
+        { "label": "C", "text": "7 m/s", "isCorrect": false, "explanation": "Incorrecta. Suma la aceleración y el tiempo, que no se suman; la velocidad aumenta $a$ por cada segundo." }
+      ] },
+    { "slug": "ce-030", "subareaSlug": "fisica", "topic": "Movimiento uniformemente acelerado", "difficulty": "medium",
+      "prompt": "Un auto parte del reposo y acelera a razón de 3 m/s² durante 4 s. ¿Qué distancia recorre en ese tiempo?",
+      "options": [
+        { "label": "A", "text": "12 m", "isCorrect": false, "explanation": "Incorrecta. 12 es la velocidad final en m/s, no la distancia." },
+        { "label": "B", "text": "48 m", "isCorrect": false, "explanation": "Incorrecta. Calcula $a t^2$ y olvida el factor $\\frac{1}{2}$ de la fórmula." },
+        { "label": "C", "text": "24 m", "isCorrect": true, "explanation": "Correcta. $d = v_0 t + \\frac{1}{2} a t^2 = 0 + \\frac{1}{2} \\times 3 \\times 4^2 = 24$ m." }
       ] }
   ]
 }

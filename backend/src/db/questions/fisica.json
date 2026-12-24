@@ -203,6 +203,62 @@
         { "label": "A", "text": "Se reduce a la cuarta parte", "isCorrect": false, "explanation": "Incorrecta. Eso ocurriría si $B$ dependiera de $1/r^2$; en un alambre recto depende de $1/r$." },
         { "label": "B", "text": "Se reduce a la mitad", "isCorrect": true, "explanation": "Correcta. $B$ es inversamente proporcional a $r$: si la distancia se duplica, el campo queda a la mitad." },
         { "label": "C", "text": "Aumenta al doble", "isCorrect": false, "explanation": "Incorrecta. El campo se debilita al alejarse del alambre; no crece con la distancia." }
+      ] },
+    { "slug": "fs-030", "subareaSlug": "mecanica", "topic": "Fuerza centrípeta", "difficulty": "medium",
+      "prompt": "Un auto de 1 000 kg toma una curva de 50 m de radio a 10 m/s. ¿Qué fuerza centrípeta se necesita para que siga la curva? Usa $F = \\frac{m v^2}{r}$.",
+      "options": [
+        { "label": "A", "text": "$200$ N", "isCorrect": false, "explanation": "Incorrecta. Usa la velocidad sin elevarla al cuadrado ($1\\,000 \\times 10 \\div 50$)." },
+        { "label": "B", "text": "$2\\,000$ N", "isCorrect": true, "explanation": "Correcta. $F = \\frac{1\\,000 \\times 10^2}{50} = \\frac{100\\,000}{50} = 2\\,000$ N." },
+        { "label": "C", "text": "$100\\,000$ N", "isCorrect": false, "explanation": "Incorrecta. Calcula $m v^2$ y olvida dividir entre el radio de la curva." }
+      ] },
+    { "slug": "fs-031", "subareaSlug": "mecanica", "topic": "Fuerza centrípeta", "difficulty": "easy",
+      "prompt": "En un movimiento circular uniforme, ¿hacia dónde apunta la fuerza centrípeta?",
+      "options": [
+        { "label": "A", "text": "Tangente a la trayectoria, en el sentido del movimiento", "isCorrect": false, "explanation": "Incorrecta. En la dirección tangente apunta la velocidad; si la fuerza fuera tangente, cambiaría la rapidez, no la dirección." },
+        { "label": "B", "text": "Hacia afuera de la curva, alejándose del centro", "isCorrect": false, "explanation": "Incorrecta. La sensación de ser empujado hacia afuera se debe a la inercia; la fuerza neta que curva la trayectoria apunta hacia el centro." },
+        { "label": "C", "text": "Hacia el centro de la trayectoria circular", "isCorrect": true, "explanation": "Correcta. La fuerza centrípeta («que busca el centro») apunta siempre hacia el centro y cambia la dirección de la velocidad." }
+      ] },
+    { "slug": "fs-032", "subareaSlug": "mecanica", "topic": "Trabajo mecánico", "difficulty": "easy",
+      "prompt": "Una persona empuja una caja con una fuerza horizontal de 50 N y la desplaza 4 m en la misma dirección. ¿Qué trabajo realiza?",
+      "options": [
+        { "label": "A", "text": "$200$ J", "isCorrect": true, "explanation": "Correcta. Si la fuerza y el desplazamiento tienen la misma dirección, $W = F \\cdot d = 50 \\times 4 = 200$ J." },
+        { "label": "B", "text": "$12.5$ J", "isCorrect": false, "explanation": "Incorrecta. Divide la fuerza entre la distancia; el trabajo es su producto." },
+        { "label": "C", "text": "$54$ J", "isCorrect": false, "explanation": "Incorrecta. Suma la fuerza y la distancia, magnitudes de distinto tipo que no se pueden sumar." }
+      ] },
+    { "slug": "fs-033", "subareaSlug": "mecanica", "topic": "Energía cinética de rotación", "difficulty": "medium",
+      "prompt": "La energía cinética de rotación de un cuerpo es $E = \\frac{1}{2} I \\omega^2$. Si la velocidad angular de un volante se duplica, ¿qué ocurre con su energía de rotación?",
+      "options": [
+        { "label": "A", "text": "Se duplica", "isCorrect": false, "explanation": "Incorrecta. La energía no es proporcional a $\\omega$, sino a $\\omega^2$." },
+        { "label": "B", "text": "Se cuadruplica", "isCorrect": true, "explanation": "Correcta. Como depende de $\\omega^2$, al duplicar $\\omega$ la energía se multiplica por $2^2 = 4$." },
+        { "label": "C", "text": "Queda a la mitad", "isCorrect": false, "explanation": "Incorrecta. Al girar más rápido el volante tiene más energía, no menos." }
+      ] },
+    { "slug": "fs-034", "subareaSlug": "mecanica", "topic": "Momento angular", "difficulty": "medium",
+      "prompt": "Una patinadora gira sobre el hielo con los brazos extendidos y luego los acerca a su cuerpo. ¿Qué ocurre con su rapidez de giro?",
+      "options": [
+        { "label": "A", "text": "Disminuye, porque pierde energía al mover los brazos", "isCorrect": false, "explanation": "Incorrecta. La rapidez de giro aumenta; el cambio se explica por la conservación del momento angular." },
+        { "label": "B", "text": "No cambia, porque sobre ella no actúa ninguna fuerza", "isCorrect": false, "explanation": "Incorrecta. Aunque no haya un momento de torsión externo, al cambiar su momento de inercia cambia su velocidad angular." },
+        { "label": "C", "text": "Aumenta, porque su momento angular se conserva", "isCorrect": true, "explanation": "Correcta. $L = I\\omega$ se conserva: al acercar los brazos disminuye el momento de inercia $I$, así que $\\omega$ aumenta." }
+      ] },
+    { "slug": "fs-035", "subareaSlug": "mecanica", "topic": "Momento angular", "difficulty": "medium",
+      "prompt": "Una partícula de 2 kg se mueve en un círculo de 3 m de radio con rapidez de 4 m/s. ¿Cuál es la magnitud de su momento angular respecto al centro? Usa $L = m v r$.",
+      "options": [
+        { "label": "A", "text": "$8$ kg·m²/s", "isCorrect": false, "explanation": "Incorrecta. Es la cantidad de movimiento $m v$; falta multiplicar por el radio." },
+        { "label": "B", "text": "$24$ kg·m²/s", "isCorrect": true, "explanation": "Correcta. $L = 2 \\times 4 \\times 3 = 24$ kg·m²/s." },
+        { "label": "C", "text": "$6$ kg·m²/s", "isCorrect": false, "explanation": "Incorrecta. Multiplica solo la masa por el radio y omite la rapidez." }
+      ] },
+    { "slug": "fs-036", "subareaSlug": "mecanica", "topic": "Impulso", "difficulty": "hard",
+      "prompt": "Una pelota de 0.5 kg golpea una pared a 10 m/s y rebota a 10 m/s en sentido contrario. ¿Cuál es la magnitud del impulso que recibe de la pared?",
+      "options": [
+        { "label": "A", "text": "$0$ N·s", "isCorrect": false, "explanation": "Incorrecta. La rapidez es la misma, pero la velocidad cambia de sentido; la cantidad de movimiento sí cambia." },
+        { "label": "B", "text": "$5$ N·s", "isCorrect": false, "explanation": "Incorrecta. Es el impulso necesario solo para detener la pelota; falta el que la lanza de regreso." },
+        { "label": "C", "text": "$10$ N·s", "isCorrect": true, "explanation": "Correcta. $J = \\Delta p = m(v_f - v_i) = 0.5 \\times (10 - (-10)) = 10$ N·s." }
+      ] },
+    { "slug": "fs-037", "subareaSlug": "mecanica", "topic": "Impulso", "difficulty": "easy",
+      "prompt": "Una fuerza de 200 N actúa sobre un balón durante 0.05 s. ¿Qué impulso le comunica?",
+      "options": [
+        { "label": "A", "text": "$10$ N·s", "isCorrect": true, "explanation": "Correcta. El impulso es $J = F \\Delta t = 200 \\times 0.05 = 10$ N·s." },
+        { "label": "B", "text": "$4\\,000$ N·s", "isCorrect": false, "explanation": "Incorrecta. Divide la fuerza entre el tiempo; el impulso es su producto." },
+        { "label": "C", "text": "$1$ N·s", "isCorrect": false, "explanation": "Incorrecta. Usa 0.005 s en lugar de 0.05 s: hay un error al recorrer el punto decimal." }
       ] }
   ]
 }
