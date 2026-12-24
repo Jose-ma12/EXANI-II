@@ -50,8 +50,29 @@ Se actualiza en cada commit. Si la sesión se corta, comparar con `git log --one
 | 9 Adivinar por longitud | hecha (máximo 39.4 % por área, total 28.4 %) | ee6d03a |
 | 10.1 Explicaciones y prueba del banco | hecha | 6f0a45a |
 | Verificación final (pruebas, lint, build, dry-run, recorrido en escritorio y móvil, REVISION-CONTENIDO.md) | hecha | este commit |
-| 10.2 Ampliación del banco | después de la Parte C, en `feature/banco-ampliado` | — |
+| 10.2 Ampliación del banco | en curso en `feature/banco-ampliado` (ver abajo) | — |
 
 ## Parte C — Subida a GitHub
 
-Sin empezar.
+| Paso | Estado |
+| --- | --- |
+| Ramas: todas las locales ya estaban dentro de la rama; `origin/main` sin commits nuevos | hecho |
+| Revisión de seguridad de `origin/main..HEAD` | limpia |
+| Verificación (lint, test, build, dry-run) | verde; `npm ci` local bloqueado por el servidor de desarrollo del usuario, se usó `npm install` y el CI hizo `npm ci` limpio |
+| Push y PR #6 | hecho |
+| CI del PR | verde (tras corregir una prueba que dependía de la zona horaria, b088229) |
+| Merge con `[skip render]` | hecho, 8822fb2 |
+| CI en `main` | verde |
+
+## Fase 10.2 — Ampliación del banco (rama `feature/banco-ampliado`, PR sin merge)
+
+Meta: activas ≥ 3 × cupo de cada subárea (1 728). Lotes de 30 como máximo.
+
+| Lote | Contenido | Commit |
+| --- | --- | --- |
+| 1 | Comprensión lectora: 6 lecturas de estudio y 4 literarias (cl-p18 a cl-p27, cl-058 a cl-087) | abc3ca4 |
+| 2 | Lectora: participación social (cl-p28, cl-088 a cl-090). Redacción indirecta: 5 textos de estudio y 4 de participación social (ri-p11 a ri-p19, ri-061 a ri-087) | fcc26e8 |
+| 3 | Redacción indirecta: 5 textos de estudio y 5 de participación social (ri-p20 a ri-p29, ri-088 a ri-117) | bbd3f51 |
+| 4 | Redacción: acta (ri-p30, ri-118 a ri-120). Pensamiento matemático: 21 de comprensión matemática y 6 de matematización (pm-057 a pm-083) | 81ac723 |
+| 5 | Matematización (pm-084 a pm-090) e inglés, redacción indirecta (in-043 a in-060) | este commit |
+

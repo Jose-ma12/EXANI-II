@@ -392,6 +392,244 @@
         { "label": "A", "text": "8", "isCorrect": false, "explanation": "Incorrecta. Suma los resultados ($6 + 2$) en lugar de multiplicarlos." },
         { "label": "B", "text": "36", "isCorrect": false, "explanation": "Incorrecta. Es el número de resultados al lanzar dos dados, no un dado y una moneda." },
         { "label": "C", "text": "12", "isCorrect": true, "explanation": "Correcta. Cada uno de los 6 resultados del dado puede combinarse con 2 de la moneda: $6 \\times 2 = 12$." }
+      ] },
+    { "slug": "pm-057", "subareaSlug": "comprension-matematica", "topic": "Resta de fracciones con distinto denominador", "difficulty": "easy",
+      "prompt": "¿Cuál es el resultado de $\\frac{5}{6} - \\frac{1}{4}$?",
+      "options": [
+        { "label": "A", "text": "$2$", "isCorrect": false, "explanation": "Incorrecta. Resulta de restar numeradores ($5 - 1 = 4$) y denominadores ($6 - 4 = 2$) por separado, lo cual no es válido." },
+        { "label": "B", "text": "$\\frac{1}{6}$", "isCorrect": false, "explanation": "Incorrecta. Se restaron los numeradores y se multiplicaron los denominadores: $\\frac{4}{24} = \\frac{1}{6}$, sin convertir antes las fracciones." },
+        { "label": "C", "text": "$\\frac{7}{12}$", "isCorrect": true, "explanation": "Correcta. Con denominador común 12: $\\frac{10}{12} - \\frac{3}{12} = \\frac{7}{12}$." }
+      ] },
+    { "slug": "pm-058", "subareaSlug": "comprension-matematica", "topic": "División de fracciones", "difficulty": "easy",
+      "prompt": "¿Cuál es el resultado de $\\frac{2}{3} \\div \\frac{4}{9}$?",
+      "options": [
+        { "label": "A", "text": "$\\frac{3}{2}$", "isCorrect": true, "explanation": "Correcta. Dividir es multiplicar por el recíproco: $\\frac{2}{3} \\cdot \\frac{9}{4} = \\frac{18}{12} = \\frac{3}{2}$." },
+        { "label": "B", "text": "$\\frac{8}{27}$", "isCorrect": false, "explanation": "Incorrecta. Es el producto $\\frac{2}{3} \\cdot \\frac{4}{9}$; no se invirtió el divisor." },
+        { "label": "C", "text": "$\\frac{27}{8}$", "isCorrect": false, "explanation": "Incorrecta. Se invirtieron ambas fracciones: $\\frac{3}{2} \\cdot \\frac{9}{4} = \\frac{27}{8}$. Solo se invierte el divisor." }
+      ] },
+    { "slug": "pm-059", "subareaSlug": "comprension-matematica", "topic": "Porcentaje inverso: precio antes del impuesto", "difficulty": "medium",
+      "prompt": "Un producto cuesta 1 160 pesos con un impuesto del 16 % ya incluido. ¿Cuál era su precio antes del impuesto?",
+      "options": [
+        { "label": "A", "text": "974.40 pesos", "isCorrect": false, "explanation": "Incorrecta. Se restó el 16 % de 1 160 ($1\\,160 \\times 0.84$), pero el 16 % se calculó sobre el precio original, no sobre el final." },
+        { "label": "B", "text": "1 000 pesos", "isCorrect": true, "explanation": "Correcta. Si $p$ es el precio original, $1.16p = 1\\,160$, así que $p = \\frac{1\\,160}{1.16} = 1\\,000$ pesos." },
+        { "label": "C", "text": "1 144 pesos", "isCorrect": false, "explanation": "Incorrecta. Se restaron 16 pesos en lugar del 16 %." }
+      ] },
+    { "slug": "pm-060", "subareaSlug": "comprension-matematica", "topic": "Porcentaje de aumento", "difficulty": "medium",
+      "prompt": "El precio de un boleto subió de 80 a 100 pesos. ¿De qué porcentaje fue el aumento?",
+      "options": [
+        { "label": "A", "text": "20 %", "isCorrect": false, "explanation": "Incorrecta. Se comparó el aumento con el precio nuevo ($\\frac{20}{100}$); el porcentaje de aumento se calcula sobre el precio original." },
+        { "label": "B", "text": "80 %", "isCorrect": false, "explanation": "Incorrecta. 80 es el precio original, no el porcentaje de aumento." },
+        { "label": "C", "text": "25 %", "isCorrect": true, "explanation": "Correcta. El aumento es de 20 pesos sobre 80: $\\frac{20}{80} = 0.25$, es decir, 25 %." }
+      ] },
+    { "slug": "pm-061", "subareaSlug": "comprension-matematica", "topic": "Producto en notación científica", "difficulty": "medium",
+      "prompt": "¿Cuál es el resultado de $(3 \\times 10^{4})(2 \\times 10^{-6})$?",
+      "options": [
+        { "label": "A", "text": "$6 \\times 10^{-2}$", "isCorrect": true, "explanation": "Correcta. Se multiplican los coeficientes ($3 \\times 2 = 6$) y se suman los exponentes ($4 + (-6) = -2$)." },
+        { "label": "B", "text": "$6 \\times 10^{-24}$", "isCorrect": false, "explanation": "Incorrecta. Se multiplicaron los exponentes; al multiplicar potencias de la misma base, los exponentes se suman." },
+        { "label": "C", "text": "$5 \\times 10^{-2}$", "isCorrect": false, "explanation": "Incorrecta. Se sumaron los coeficientes en lugar de multiplicarlos." }
+      ] },
+    { "slug": "pm-062", "subareaSlug": "comprension-matematica", "topic": "Simplificación de radicales", "difficulty": "medium",
+      "prompt": "¿Cuál es la forma simplificada de $\\sqrt{50}$?",
+      "options": [
+        { "label": "A", "text": "$25\\sqrt{2}$", "isCorrect": false, "explanation": "Incorrecta. El factor 25 debe salir de la raíz como su raíz cuadrada, 5, no como 25." },
+        { "label": "B", "text": "$5\\sqrt{2}$", "isCorrect": true, "explanation": "Correcta. $\\sqrt{50} = \\sqrt{25 \\cdot 2} = \\sqrt{25}\\,\\sqrt{2} = 5\\sqrt{2}$." },
+        { "label": "C", "text": "$2\\sqrt{5}$", "isCorrect": false, "explanation": "Incorrecta. $2\\sqrt{5} = \\sqrt{20}$, no $\\sqrt{50}$." }
+      ] },
+    { "slug": "pm-063", "subareaSlug": "comprension-matematica", "topic": "Ecuación lineal con fracción", "difficulty": "easy",
+      "prompt": "Resuelve $\\frac{x}{3} + 2 = 5$.",
+      "options": [
+        { "label": "A", "text": "$x = 1$", "isCorrect": false, "explanation": "Incorrecta. Se dividió $5 - 2$ entre 3 en lugar de multiplicar por 3." },
+        { "label": "B", "text": "$x = 21$", "isCorrect": false, "explanation": "Incorrecta. Se sumó 2 en lugar de restarlo: $(5 + 2) \\times 3$." },
+        { "label": "C", "text": "$x = 9$", "isCorrect": true, "explanation": "Correcta. Se resta 2: $\\frac{x}{3} = 3$; se multiplica por 3: $x = 9$. Comprobación: $\\frac{9}{3} + 2 = 5$." }
+      ] },
+    { "slug": "pm-064", "subareaSlug": "comprension-matematica", "topic": "Solución de un sistema de ecuaciones lineales", "difficulty": "medium",
+      "prompt": "¿Qué par $(x, y)$ es solución del sistema $2x + y = 7$ y $x - y = 2$?",
+      "options": [
+        { "label": "A", "text": "$(2, 3)$", "isCorrect": false, "explanation": "Incorrecta. Cumple la primera ecuación ($4 + 3 = 7$), pero no la segunda ($2 - 3 = -1$)." },
+        { "label": "B", "text": "$(3, 1)$", "isCorrect": true, "explanation": "Correcta. Sumando las ecuaciones: $3x = 9$, $x = 3$; entonces $y = 1$. Cumple ambas: $6 + 1 = 7$ y $3 - 1 = 2$." },
+        { "label": "C", "text": "$(4, 2)$", "isCorrect": false, "explanation": "Incorrecta. Cumple la segunda ecuación ($4 - 2 = 2$), pero no la primera ($8 + 2 = 10$)." }
+      ] },
+    { "slug": "pm-065", "subareaSlug": "comprension-matematica", "topic": "Evaluación de expresiones con números negativos", "difficulty": "medium",
+      "prompt": "¿Cuál es el valor de $x^2 - 2x + 1$ cuando $x = -3$?",
+      "options": [
+        { "label": "A", "text": "$16$", "isCorrect": true, "explanation": "Correcta. $(-3)^2 - 2(-3) + 1 = 9 + 6 + 1 = 16$." },
+        { "label": "B", "text": "$-2$", "isCorrect": false, "explanation": "Incorrecta. Se tomó $(-3)^2$ como $-9$; el cuadrado de un número negativo es positivo." },
+        { "label": "C", "text": "$4$", "isCorrect": false, "explanation": "Incorrecta. Se tomó $-2(-3)$ como $-6$; el producto de dos negativos es positivo." }
+      ] },
+    { "slug": "pm-066", "subareaSlug": "comprension-matematica", "topic": "Binomio al cuadrado", "difficulty": "easy",
+      "prompt": "¿A qué es igual $(x + 5)^2$?",
+      "options": [
+        { "label": "A", "text": "$x^2 + 25$", "isCorrect": false, "explanation": "Incorrecta. Falta el doble producto $2 \\cdot x \\cdot 5 = 10x$; el cuadrado de una suma no es la suma de los cuadrados." },
+        { "label": "B", "text": "$x^2 + 5x + 25$", "isCorrect": false, "explanation": "Incorrecta. El término central debe ser el doble producto, $10x$, no $5x$." },
+        { "label": "C", "text": "$x^2 + 10x + 25$", "isCorrect": true, "explanation": "Correcta. $(a + b)^2 = a^2 + 2ab + b^2$: $x^2 + 2(5)x + 25 = x^2 + 10x + 25$." }
+      ] },
+    { "slug": "pm-067", "subareaSlug": "comprension-matematica", "topic": "Factorización por factor común", "difficulty": "easy",
+      "prompt": "¿Cuál es la factorización completa de $6x^2 - 9x$?",
+      "options": [
+        { "label": "A", "text": "$3x(2x + 3)$", "isCorrect": false, "explanation": "Incorrecta. Al desarrollar se obtiene $6x^2 + 9x$; el signo del segundo término no coincide." },
+        { "label": "B", "text": "$3x(2x - 3)$", "isCorrect": true, "explanation": "Correcta. El máximo factor común es $3x$: $6x^2 \\div 3x = 2x$ y $-9x \\div 3x = -3$." },
+        { "label": "C", "text": "$3x(3x - 2)$", "isCorrect": false, "explanation": "Incorrecta. Al desarrollar se obtiene $9x^2 - 6x$, que es otra expresión." }
+      ] },
+    { "slug": "pm-068", "subareaSlug": "comprension-matematica", "topic": "Ordenada al origen de una recta", "difficulty": "easy",
+      "prompt": "¿En qué punto corta al eje $y$ la recta $y = -2x + 5$?",
+      "options": [
+        { "label": "A", "text": "$(0, 5)$", "isCorrect": true, "explanation": "Correcta. En el eje $y$ se cumple $x = 0$; entonces $y = 5$." },
+        { "label": "B", "text": "$(5, 0)$", "isCorrect": false, "explanation": "Incorrecta. Ese punto está sobre el eje $x$, y además no pertenece a la recta: $-2(5) + 5 = -5$." },
+        { "label": "C", "text": "$(0, -2)$", "isCorrect": false, "explanation": "Incorrecta. $-2$ es la pendiente, no la ordenada al origen." }
+      ] },
+    { "slug": "pm-069", "subareaSlug": "comprension-matematica", "topic": "Rectas paralelas", "difficulty": "medium",
+      "prompt": "¿Cuál de las siguientes rectas es paralela a $y = 3x - 1$?",
+      "options": [
+        { "label": "A", "text": "$y = -3x - 1$", "isCorrect": false, "explanation": "Incorrecta. Su pendiente es $-3$; las rectas paralelas tienen la misma pendiente." },
+        { "label": "B", "text": "$y = -\\frac{1}{3}x + 2$", "isCorrect": false, "explanation": "Incorrecta. Su pendiente es el recíproco negativo de 3: es perpendicular, no paralela." },
+        { "label": "C", "text": "$y = 3x + 4$", "isCorrect": true, "explanation": "Correcta. Tiene la misma pendiente, 3, y distinta ordenada al origen, así que nunca se cruzan." }
+      ] },
+    { "slug": "pm-070", "subareaSlug": "comprension-matematica", "topic": "Ecuación cuadrática por factorización", "difficulty": "medium",
+      "prompt": "¿Cuáles son las soluciones de $x^2 + x - 12 = 0$?",
+      "options": [
+        { "label": "A", "text": "$x = -3$ y $x = 4$", "isCorrect": false, "explanation": "Incorrecta. Su producto es $-12$, pero su suma es $1$ en vez de $-1$; corresponden a $x^2 - x - 12 = 0$." },
+        { "label": "B", "text": "$x = 3$ y $x = -4$", "isCorrect": true, "explanation": "Correcta. $x^2 + x - 12 = (x + 4)(x - 3)$, que se anula en $x = -4$ y $x = 3$." },
+        { "label": "C", "text": "$x = 2$ y $x = -6$", "isCorrect": false, "explanation": "Incorrecta. Su producto es $-12$, pero al sustituir $x = 2$ se obtiene $-6$, no $0$." }
+      ] },
+    { "slug": "pm-071", "subareaSlug": "comprension-matematica", "topic": "Suma de ángulos interiores de un polígono", "difficulty": "medium",
+      "prompt": "¿Cuánto suman los ángulos interiores de un hexágono?",
+      "options": [
+        { "label": "A", "text": "$720^\\circ$", "isCorrect": true, "explanation": "Correcta. La suma es $(n - 2) \\cdot 180^\\circ$; con $n = 6$: $4 \\cdot 180^\\circ = 720^\\circ$." },
+        { "label": "B", "text": "$540^\\circ$", "isCorrect": false, "explanation": "Incorrecta. Es la suma de un pentágono ($n = 5$)." },
+        { "label": "C", "text": "$360^\\circ$", "isCorrect": false, "explanation": "Incorrecta. Es la suma de los ángulos de un cuadrilátero, o la de los ángulos exteriores de cualquier polígono convexo." }
+      ] },
+    { "slug": "pm-072", "subareaSlug": "comprension-matematica", "topic": "Área de un triángulo", "difficulty": "easy",
+      "prompt": "Un triángulo tiene 10 cm de base y 6 cm de altura. ¿Cuál es su área?",
+      "options": [
+        { "label": "A", "text": "$60\\ \\text{cm}^2$", "isCorrect": false, "explanation": "Incorrecta. Es base por altura sin dividir entre 2; ese sería el área de un rectángulo." },
+        { "label": "B", "text": "$16\\ \\text{cm}^2$", "isCorrect": false, "explanation": "Incorrecta. Se sumaron las medidas en lugar de multiplicarlas." },
+        { "label": "C", "text": "$30\\ \\text{cm}^2$", "isCorrect": true, "explanation": "Correcta. $A = \\frac{b \\cdot h}{2} = \\frac{10 \\cdot 6}{2} = 30\\ \\text{cm}^2$." }
+      ] },
+    { "slug": "pm-073", "subareaSlug": "comprension-matematica", "topic": "Volumen de un cubo", "difficulty": "easy",
+      "prompt": "¿Cuál es el volumen de un cubo cuya arista mide 4 cm?",
+      "options": [
+        { "label": "A", "text": "$96\\ \\text{cm}^3$", "isCorrect": false, "explanation": "Incorrecta. 96 es el área total de sus seis caras, en $\\text{cm}^2$." },
+        { "label": "B", "text": "$64\\ \\text{cm}^3$", "isCorrect": true, "explanation": "Correcta. $V = a^3 = 4^3 = 64\\ \\text{cm}^3$." },
+        { "label": "C", "text": "$16\\ \\text{cm}^3$", "isCorrect": false, "explanation": "Incorrecta. 16 es el área de una sola cara ($4^2$)." }
+      ] },
+    { "slug": "pm-074", "subareaSlug": "comprension-matematica", "topic": "Mediana de un número par de datos", "difficulty": "medium",
+      "prompt": "¿Cuál es la mediana de los datos 2, 9, 4, 15, 6 y 10?",
+      "options": [
+        { "label": "A", "text": "$9.5$", "isCorrect": false, "explanation": "Incorrecta. Se promediaron los dos valores centrales sin ordenar antes los datos (4 y 15)." },
+        { "label": "B", "text": "$7.5$", "isCorrect": true, "explanation": "Correcta. Ordenados: 2, 4, 6, 9, 10, 15. Con seis datos, la mediana es el promedio de los dos centrales: $\\frac{6 + 9}{2} = 7.5$." },
+        { "label": "C", "text": "$7.7$", "isCorrect": false, "explanation": "Incorrecta. Es aproximadamente la media ($\\frac{46}{6} \\approx 7.67$), no la mediana." }
+      ] },
+    { "slug": "pm-075", "subareaSlug": "comprension-matematica", "topic": "Moda de un conjunto de datos", "difficulty": "easy",
+      "prompt": "¿Cuál es la moda de los datos 3, 5, 5, 6, 8, 8, 8 y 9?",
+      "options": [
+        { "label": "A", "text": "$5$", "isCorrect": false, "explanation": "Incorrecta. El 5 aparece dos veces, pero el 8 aparece tres." },
+        { "label": "B", "text": "$6.5$", "isCorrect": false, "explanation": "Incorrecta. 6.5 es la media ($\\frac{52}{8}$), no la moda." },
+        { "label": "C", "text": "$8$", "isCorrect": true, "explanation": "Correcta. La moda es el valor que más se repite: el 8 aparece tres veces." }
+      ] },
+    { "slug": "pm-076", "subareaSlug": "comprension-matematica", "topic": "Probabilidad de extracciones sin reemplazo", "difficulty": "hard",
+      "prompt": "Una bolsa tiene 4 canicas rojas y 6 azules. Se sacan dos canicas al azar, una tras otra, sin devolver la primera. ¿Cuál es la probabilidad de que ambas sean rojas?",
+      "options": [
+        { "label": "A", "text": "$\\frac{2}{15}$", "isCorrect": true, "explanation": "Correcta. $P = \\frac{4}{10} \\cdot \\frac{3}{9} = \\frac{12}{90} = \\frac{2}{15}$: tras sacar una roja quedan 3 rojas de 9 canicas." },
+        { "label": "B", "text": "$\\frac{4}{25}$", "isCorrect": false, "explanation": "Incorrecta. Es $\\frac{4}{10} \\cdot \\frac{4}{10}$, que corresponde a extracciones con reemplazo." },
+        { "label": "C", "text": "$\\frac{2}{5}$", "isCorrect": false, "explanation": "Incorrecta. Es la probabilidad de que solo la primera sea roja." }
+      ] },
+    { "slug": "pm-077", "subareaSlug": "comprension-matematica", "topic": "Principio multiplicativo de conteo", "difficulty": "easy",
+      "prompt": "Un menú ofrece 3 entradas, 4 platos fuertes y 2 postres. Si se elige uno de cada tipo, ¿cuántas comidas distintas pueden formarse?",
+      "options": [
+        { "label": "A", "text": "$9$", "isCorrect": false, "explanation": "Incorrecta. Se sumaron las opciones; cuando se elige una de cada tipo, se multiplican." },
+        { "label": "B", "text": "$24$", "isCorrect": true, "explanation": "Correcta. Por el principio multiplicativo: $3 \\times 4 \\times 2 = 24$." },
+        { "label": "C", "text": "$12$", "isCorrect": false, "explanation": "Incorrecta. Solo combina entradas y platos fuertes ($3 \\times 4$) y olvida los postres." }
+      ] },
+    { "slug": "pm-078", "subareaSlug": "matematizacion", "topic": "Problemas de edades con ecuaciones", "difficulty": "medium",
+      "prompt": "Luis tiene el triple de la edad de su hermana. Dentro de 5 años, sus edades sumarán 34. ¿Cuántos años tiene Luis ahora?",
+      "options": [
+        { "label": "A", "text": "6 años", "isCorrect": false, "explanation": "Incorrecta. Es la edad actual de la hermana." },
+        { "label": "B", "text": "24 años", "isCorrect": false, "explanation": "Incorrecta. Resulta de olvidar que los dos cumplen 5 años: no se restaron los 10 años de la suma." },
+        { "label": "C", "text": "18 años", "isCorrect": true, "explanation": "Correcta. Si la hermana tiene $h$ años, Luis tiene $3h$: $(3h + 5) + (h + 5) = 34$, $4h = 24$, $h = 6$. Luis tiene $3 \\cdot 6 = 18$ años." }
+      ] },
+    { "slug": "pm-079", "subareaSlug": "matematizacion", "topic": "Concentración de una mezcla", "difficulty": "hard",
+      "prompt": "Se mezclan 2 litros de una bebida con 30 % de jugo natural y 3 litros de otra con 10 % de jugo natural. ¿Qué porcentaje de jugo natural tiene la mezcla?",
+      "options": [
+        { "label": "A", "text": "18 %", "isCorrect": true, "explanation": "Correcta. Jugo total: $2(0.30) + 3(0.10) = 0.9$ litros en 5 litros; $\\frac{0.9}{5} = 0.18$, es decir, 18 %." },
+        { "label": "B", "text": "20 %", "isCorrect": false, "explanation": "Incorrecta. Es el promedio simple de 30 % y 10 %, que ignora que hay más litros de la bebida al 10 %." },
+        { "label": "C", "text": "40 %", "isCorrect": false, "explanation": "Incorrecta. Se sumaron los porcentajes, lo cual no tiene sentido para una mezcla." }
+      ] },
+    { "slug": "pm-080", "subareaSlug": "matematizacion", "topic": "Plantear un modelo lineal a partir de un enunciado", "difficulty": "easy",
+      "prompt": "Un gimnasio cobra 500 pesos de inscripción y 300 pesos por mes. ¿Qué expresión da el costo total $C$ después de $m$ meses?",
+      "options": [
+        { "label": "A", "text": "$C = 800m$", "isCorrect": false, "explanation": "Incorrecta. Cobraría la inscripción cada mes; esta se paga una sola vez." },
+        { "label": "B", "text": "$C = 300 + 500m$", "isCorrect": false, "explanation": "Incorrecta. Intercambia los papeles: el pago fijo es la inscripción (500) y lo que se multiplica por los meses es la mensualidad (300)." },
+        { "label": "C", "text": "$C = 500 + 300m$", "isCorrect": true, "explanation": "Correcta. La inscripción es un pago fijo de 500 y cada mes suma 300: $C = 500 + 300m$." }
+      ] },
+    { "slug": "pm-081", "subareaSlug": "matematizacion", "topic": "Crecimiento porcentual compuesto", "difficulty": "hard",
+      "prompt": "Un municipio tiene 20 000 habitantes y su población crece 5 % cada año respecto al año anterior. ¿Cuántos habitantes tendrá al cabo de 2 años?",
+      "options": [
+        { "label": "A", "text": "22 000", "isCorrect": false, "explanation": "Incorrecta. Calcula el 5 % siempre sobre los 20 000 iniciales (crecimiento simple); el segundo año el 5 % se aplica sobre 21 000." },
+        { "label": "B", "text": "22 050", "isCorrect": true, "explanation": "Correcta. $20\\,000 \\times 1.05 = 21\\,000$ el primer año y $21\\,000 \\times 1.05 = 22\\,050$ el segundo; es decir, $20\\,000 \\times 1.05^2$." },
+        { "label": "C", "text": "21 000", "isCorrect": false, "explanation": "Incorrecta. Es la población después de un solo año." }
+      ] },
+    { "slug": "pm-082", "subareaSlug": "matematizacion", "topic": "Trabajo combinado", "difficulty": "hard",
+      "prompt": "Una llave llena un tanque en 6 horas y otra lo llena en 3 horas. Si se abren las dos al mismo tiempo, ¿en cuánto tiempo se llena el tanque?",
+      "options": [
+        { "label": "A", "text": "2 horas", "isCorrect": true, "explanation": "Correcta. En una hora llenan $\\frac{1}{6} + \\frac{1}{3} = \\frac{1}{2}$ del tanque; por lo tanto, tardan 2 horas." },
+        { "label": "B", "text": "4.5 horas", "isCorrect": false, "explanation": "Incorrecta. Es el promedio de los dos tiempos; trabajando juntas tardan menos que la más rápida." },
+        { "label": "C", "text": "9 horas", "isCorrect": false, "explanation": "Incorrecta. Se sumaron los tiempos, como si una llave empezara cuando la otra termina." }
+      ] },
+    { "slug": "pm-083", "subareaSlug": "matematizacion", "topic": "Perímetro de una circunferencia en un problema", "difficulty": "medium",
+      "prompt": "Se quiere rodear con malla un jardín circular de 10 m de radio. ¿Cuántos metros de malla se necesitan? (Usa $\\pi \\approx 3.14$.)",
+      "options": [
+        { "label": "A", "text": "314 m", "isCorrect": false, "explanation": "Incorrecta. $\\pi r^2 = 314$ es el área del jardín, en metros cuadrados; la malla rodea el contorno." },
+        { "label": "B", "text": "31.4 m", "isCorrect": false, "explanation": "Incorrecta. Es $\\pi r$, la mitad del perímetro; falta multiplicar por 2." },
+        { "label": "C", "text": "62.8 m", "isCorrect": true, "explanation": "Correcta. El contorno es el perímetro: $P = 2\\pi r = 2(3.14)(10) = 62.8$ m." }
+      ] },
+    { "slug": "pm-084", "subareaSlug": "matematizacion", "topic": "Encuentro de dos móviles", "difficulty": "medium",
+      "prompt": "Dos autos salen al mismo tiempo de dos ciudades separadas por 300 km y viajan uno hacia el otro, a 70 km/h y 80 km/h. ¿Después de cuánto tiempo se encuentran?",
+      "options": [
+        { "label": "A", "text": "3.75 horas", "isCorrect": false, "explanation": "Incorrecta. Es el tiempo que tardaría solo el auto más rápido en recorrer los 300 km; los dos se acercan a la vez." },
+        { "label": "B", "text": "2 horas", "isCorrect": true, "explanation": "Correcta. Se acercan a $70 + 80 = 150$ km/h, así que cubren los 300 km en $\\frac{300}{150} = 2$ horas." },
+        { "label": "C", "text": "4 horas", "isCorrect": false, "explanation": "Incorrecta. Se usó la velocidad promedio (75 km/h) como si un solo auto recorriera toda la distancia." }
+      ] },
+    { "slug": "pm-085", "subareaSlug": "matematizacion", "topic": "Cubrir una superficie con losetas", "difficulty": "medium",
+      "prompt": "Un piso rectangular de 6 m por 4 m se cubrirá con losetas cuadradas de 40 cm de lado, sin cortarlas. ¿Cuántas losetas se necesitan?",
+      "options": [
+        { "label": "A", "text": "60", "isCorrect": false, "explanation": "Incorrecta. Se dividió el área (24 m²) entre el lado de la loseta (0.4 m), no entre su área." },
+        { "label": "B", "text": "25", "isCorrect": false, "explanation": "Incorrecta. Se sumaron las losetas de un lado (15) y del otro (10) en lugar de multiplicarlas." },
+        { "label": "C", "text": "150", "isCorrect": true, "explanation": "Correcta. Caben $\\frac{6}{0.4} = 15$ losetas a lo largo y $\\frac{4}{0.4} = 10$ a lo ancho: $15 \\times 10 = 150$." }
+      ] },
+    { "slug": "pm-086", "subareaSlug": "matematizacion", "topic": "Punto de equilibrio", "difficulty": "hard",
+      "prompt": "Un taller tiene gastos fijos de 4 000 pesos al mes. Cada pieza le cuesta 30 pesos de material y la vende en 50 pesos. ¿Cuántas piezas debe vender al mes para no perder ni ganar?",
+      "options": [
+        { "label": "A", "text": "200 piezas", "isCorrect": true, "explanation": "Correcta. Cada pieza deja $50 - 30 = 20$ pesos para cubrir los gastos fijos: $\\frac{4\\,000}{20} = 200$ piezas." },
+        { "label": "B", "text": "80 piezas", "isCorrect": false, "explanation": "Incorrecta. Divide los gastos fijos entre el precio de venta y olvida que cada pieza también cuesta 30 pesos." },
+        { "label": "C", "text": "134 piezas", "isCorrect": false, "explanation": "Incorrecta. Divide los gastos fijos entre el costo del material, que no es lo que cada venta aporta." }
+      ] },
+    { "slug": "pm-087", "subareaSlug": "matematizacion", "topic": "Promedio ponderado", "difficulty": "medium",
+      "prompt": "En una materia, el examen vale 60 % de la calificación y las tareas 40 %. Si una alumna obtuvo 7 en el examen y 10 en tareas, ¿cuál es su calificación final?",
+      "options": [
+        { "label": "A", "text": "8.5", "isCorrect": false, "explanation": "Incorrecta. Es el promedio simple; no toma en cuenta que el examen pesa más." },
+        { "label": "B", "text": "8.8", "isCorrect": false, "explanation": "Incorrecta. Se intercambiaron los pesos: $0.4(7) + 0.6(10)$." },
+        { "label": "C", "text": "8.2", "isCorrect": true, "explanation": "Correcta. $0.6(7) + 0.4(10) = 4.2 + 4 = 8.2$." }
+      ] },
+    { "slug": "pm-088", "subareaSlug": "matematizacion", "topic": "Sucesión aritmética en un problema de ahorro", "difficulty": "medium",
+      "prompt": "Mariana ahorra 50 pesos la primera semana y cada semana ahorra 20 pesos más que la anterior. ¿Cuánto ahorra en la semana 10?",
+      "options": [
+        { "label": "A", "text": "250 pesos", "isCorrect": false, "explanation": "Incorrecta. Se sumaron 10 aumentos, pero de la semana 1 a la 10 solo hay 9." },
+        { "label": "B", "text": "230 pesos", "isCorrect": true, "explanation": "Correcta. Es una sucesión aritmética: $a_{10} = 50 + (10 - 1) \\cdot 20 = 50 + 180 = 230$ pesos." },
+        { "label": "C", "text": "1 400 pesos", "isCorrect": false, "explanation": "Incorrecta. Es el total acumulado en las 10 semanas, no lo ahorrado en la décima." }
+      ] },
+    { "slug": "pm-089", "subareaSlug": "matematizacion", "topic": "Teorema de Pitágoras en un problema", "difficulty": "hard",
+      "prompt": "Una rampa debe subir 1.2 m de altura a lo largo de una distancia horizontal de 5 m. ¿Cuánto mide aproximadamente la rampa?",
+      "options": [
+        { "label": "A", "text": "5.14 m", "isCorrect": true, "explanation": "Correcta. La rampa es la hipotenusa: $\\sqrt{1.2^2 + 5^2} = \\sqrt{26.44} \\approx 5.14$ m." },
+        { "label": "B", "text": "4.85 m", "isCorrect": false, "explanation": "Incorrecta. Se restaron los cuadrados: $\\sqrt{25 - 1.44}$. La hipotenusa siempre es mayor que cada cateto." },
+        { "label": "C", "text": "6.20 m", "isCorrect": false, "explanation": "Incorrecta. Se sumaron los catetos; en un triángulo, la hipotenusa es menor que esa suma." }
+      ] },
+    { "slug": "pm-090", "subareaSlug": "matematizacion", "topic": "Proporcionalidad compuesta", "difficulty": "hard",
+      "prompt": "Cuatro máquinas iguales producen 600 piezas en 5 horas. ¿Cuántas piezas producirán seis de esas máquinas en 8 horas?",
+      "options": [
+        { "label": "A", "text": "900 piezas", "isCorrect": false, "explanation": "Incorrecta. Solo ajusta el número de máquinas y deja el tiempo en 5 horas." },
+        { "label": "B", "text": "960 piezas", "isCorrect": false, "explanation": "Incorrecta. Solo ajusta las horas y deja el número de máquinas en 4." },
+        { "label": "C", "text": "1 440 piezas", "isCorrect": true, "explanation": "Correcta. Cada máquina produce $\\frac{600}{4 \\cdot 5} = 30$ piezas por hora; $6 \\cdot 8 \\cdot 30 = 1\\,440$ piezas." }
       ] }
   ]
 }

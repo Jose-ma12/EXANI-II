@@ -336,6 +336,132 @@
         { "label": "A", "text": "A contrast between work that is done and work still missing", "isCorrect": true, "explanation": "Correct. \"But\" contrasts the finished research with the part of the project that Daniel still needs to write." },
         { "label": "B", "text": "The reason why Daniel was sick during the previous week", "isCorrect": false, "explanation": "Incorrect. The reason for his absence is in sentence (3); \"but\" does not express a cause." },
         { "label": "C", "text": "The result of finishing all of the research for the project", "isCorrect": false, "explanation": "Incorrect. To show a result, the writer would use \"so\" or \"therefore\", not \"but\"." }
+      ] },
+    { "slug": "in-043", "subareaSlug": "redaccion-indirecta", "topic": "Superlatives", "difficulty": "easy",
+      "prompt": "Choose the correct option: \"Mount Everest is ________ mountain in the world.\"",
+      "options": [
+        { "label": "A", "text": "the highest", "isCorrect": true, "explanation": "Correct. Short adjectives form the superlative with \"the\" + adjective + \"-est\"." },
+        { "label": "B", "text": "the most high", "isCorrect": false, "explanation": "Incorrect. \"High\" is a short adjective, so it takes \"-est\", not \"most\"." },
+        { "label": "C", "text": "higher", "isCorrect": false, "explanation": "Incorrect. \"Higher\" is the comparative; \"in the world\" calls for the superlative." }
+      ] },
+    { "slug": "in-044", "subareaSlug": "redaccion-indirecta", "topic": "Second conditional", "difficulty": "medium",
+      "prompt": "Choose the correct option: \"If I ________ more free time, I would learn to play the guitar.\"",
+      "options": [
+        { "label": "A", "text": "will have", "isCorrect": false, "explanation": "Incorrect. \"Will\" is not used in the \"if\" clause of a conditional sentence." },
+        { "label": "B", "text": "had", "isCorrect": true, "explanation": "Correct. The second conditional describes an imaginary situation: \"if\" + past simple, \"would\" + base form." },
+        { "label": "C", "text": "have", "isCorrect": false, "explanation": "Incorrect. The present simple belongs to the first conditional, which would need \"will\", not \"would\"." }
+      ] },
+    { "slug": "in-045", "subareaSlug": "redaccion-indirecta", "topic": "Used to for past habits", "difficulty": "medium",
+      "prompt": "Choose the correct option: \"When I was a child, I ________ play in the park every afternoon.\"",
+      "options": [
+        { "label": "A", "text": "use to", "isCorrect": false, "explanation": "Incorrect. In affirmative sentences the form is \"used to\", with \"-d\"." },
+        { "label": "B", "text": "was used to", "isCorrect": false, "explanation": "Incorrect. \"Be used to\" means \"be accustomed to\" and is followed by a noun or \"-ing\" form." },
+        { "label": "C", "text": "used to", "isCorrect": true, "explanation": "Correct. \"Used to\" + base form describes a repeated action in the past that no longer happens." }
+      ] },
+    { "slug": "in-046", "subareaSlug": "redaccion-indirecta", "topic": "Articles a and an", "difficulty": "easy",
+      "prompt": "Choose the correct option: \"She is ________ engineer and her brother is ________ teacher.\"",
+      "options": [
+        { "label": "A", "text": "an … a", "isCorrect": true, "explanation": "Correct. \"An\" goes before a vowel sound (engineer) and \"a\" before a consonant sound (teacher)." },
+        { "label": "B", "text": "a … an", "isCorrect": false, "explanation": "Incorrect. The articles are reversed: \"engineer\" begins with a vowel sound." },
+        { "label": "C", "text": "the … an", "isCorrect": false, "explanation": "Incorrect. Professions take the indefinite article, and \"teacher\" needs \"a\"." }
+      ] },
+    { "slug": "in-047", "subareaSlug": "redaccion-indirecta", "topic": "Much and many", "difficulty": "easy",
+      "prompt": "Choose the correct option: \"How ________ students are there in your class?\"",
+      "options": [
+        { "label": "A", "text": "much", "isCorrect": false, "explanation": "Incorrect. \"Much\" is used with uncountable nouns, such as \"water\" or \"time\"." },
+        { "label": "B", "text": "many", "isCorrect": true, "explanation": "Correct. \"Students\" is a countable plural noun, so it takes \"many\"." },
+        { "label": "C", "text": "lot", "isCorrect": false, "explanation": "Incorrect. \"Lot\" does not form questions with \"how\"; the expression is \"a lot of\" in affirmative sentences." }
+      ] },
+    { "slug": "in-048", "subareaSlug": "redaccion-indirecta", "topic": "Prepositions of place", "difficulty": "easy",
+      "prompt": "Choose the correct option: \"The keys are ________ the table, next to my phone.\"",
+      "options": [
+        { "label": "A", "text": "at", "isCorrect": false, "explanation": "Incorrect. \"At\" refers to a point or place (at the door, at school), not to a surface." },
+        { "label": "B", "text": "in", "isCorrect": false, "explanation": "Incorrect. \"In\" means inside something (in the drawer), not on its surface." },
+        { "label": "C", "text": "on", "isCorrect": true, "explanation": "Correct. \"On\" is used for objects resting on a surface." }
+      ] },
+    { "slug": "in-049", "subareaSlug": "redaccion-indirecta", "topic": "Phrasal verbs", "difficulty": "medium",
+      "prompt": "Choose the correct option: \"Can you ________ my dog while I am on vacation?\" (meaning: take care of)",
+      "options": [
+        { "label": "A", "text": "look after", "isCorrect": true, "explanation": "Correct. \"Look after\" means \"take care of\"." },
+        { "label": "B", "text": "look for", "isCorrect": false, "explanation": "Incorrect. \"Look for\" means \"search for\"." },
+        { "label": "C", "text": "look up", "isCorrect": false, "explanation": "Incorrect. \"Look up\" means to search for information, for example in a dictionary." }
+      ] },
+    { "slug": "in-050", "subareaSlug": "redaccion-indirecta", "topic": "Present simple third person", "difficulty": "easy",
+      "prompt": "Which sentence uses the present simple correctly to talk about a job?",
+      "options": [
+        { "label": "A", "text": "My father work in a hospital near our house.", "isCorrect": false, "explanation": "Incorrect. With he, she or it, the present simple adds \"-s\": \"works\"." },
+        { "label": "B", "text": "My father works in a hospital near our house.", "isCorrect": true, "explanation": "Correct. \"My father\" is third person singular, so the verb takes \"-s\"." },
+        { "label": "C", "text": "My father is work in a hospital near our house.", "isCorrect": false, "explanation": "Incorrect. The present simple does not use \"is\" before the base verb." }
+      ] },
+    { "slug": "in-051", "subareaSlug": "redaccion-indirecta", "topic": "Question tags", "difficulty": "medium",
+      "prompt": "Choose the correct question tag: \"You're coming to the party, ________?\"",
+      "options": [
+        { "label": "A", "text": "isn't it", "isCorrect": false, "explanation": "Incorrect. The tag must repeat the subject \"you\", not \"it\"." },
+        { "label": "B", "text": "don't you", "isCorrect": false, "explanation": "Incorrect. The auxiliary of the sentence is \"are\", not \"do\"." },
+        { "label": "C", "text": "aren't you", "isCorrect": true, "explanation": "Correct. An affirmative sentence takes a negative tag with the same auxiliary and subject: \"are\" → \"aren't you\"." }
+      ] },
+    { "slug": "in-052", "subareaSlug": "redaccion-indirecta", "topic": "Too and enough", "difficulty": "medium",
+      "prompt": "Choose the correct option: \"I can't drink this coffee. It's ________.\"",
+      "options": [
+        { "label": "A", "text": "too hot", "isCorrect": true, "explanation": "Correct. \"Too\" + adjective means \"more than is acceptable\", which explains why the person can't drink it." },
+        { "label": "B", "text": "hot enough", "isCorrect": false, "explanation": "Incorrect. \"Hot enough\" means it has the right temperature, which contradicts \"I can't drink it\"." },
+        { "label": "C", "text": "enough hot", "isCorrect": false, "explanation": "Incorrect. \"Enough\" goes after the adjective, and the meaning would not fit either." }
+      ] },
+    { "slug": "in-053", "subareaSlug": "redaccion-indirecta", "topic": "Its and it's", "difficulty": "medium",
+      "prompt": "Choose the correct option: \"The company changed ________ logo last year.\"",
+      "options": [
+        { "label": "A", "text": "it's", "isCorrect": false, "explanation": "Incorrect. \"It's\" is the contraction of \"it is\" or \"it has\"." },
+        { "label": "B", "text": "its", "isCorrect": true, "explanation": "Correct. \"Its\" is the possessive of \"it\" and has no apostrophe." },
+        { "label": "C", "text": "its'", "isCorrect": false, "explanation": "Incorrect. This form does not exist in English." }
+      ] },
+    { "slug": "in-054", "subareaSlug": "redaccion-indirecta", "topic": "Position of adverbs of frequency", "difficulty": "medium",
+      "prompt": "Which sentence puts the adverb of frequency in the correct position?",
+      "options": [
+        { "label": "A", "text": "She always is late for her morning classes.", "isCorrect": false, "explanation": "Incorrect. With the verb \"be\", the adverb of frequency goes after it." },
+        { "label": "B", "text": "Always she is late for her morning classes.", "isCorrect": false, "explanation": "Incorrect. \"Always\" does not normally begin the sentence." },
+        { "label": "C", "text": "She is always late for her morning classes.", "isCorrect": true, "explanation": "Correct. Adverbs of frequency go after \"be\" and before other main verbs (\"She always arrives late\")." }
+      ] },
+    { "slug": "in-055", "subareaSlug": "redaccion-indirecta", "topic": "Should for advice", "difficulty": "easy",
+      "prompt": "Your friend has a bad cough. Which sentence gives advice correctly?",
+      "options": [
+        { "label": "A", "text": "You should see a doctor.", "isCorrect": true, "explanation": "Correct. \"Should\" + base form is used to give advice." },
+        { "label": "B", "text": "You should to see a doctor.", "isCorrect": false, "explanation": "Incorrect. Modal verbs are not followed by \"to\"." },
+        { "label": "C", "text": "You should seeing a doctor.", "isCorrect": false, "explanation": "Incorrect. Modal verbs take the base form, not the \"-ing\" form." }
+      ] },
+    { "slug": "in-056", "subareaSlug": "redaccion-indirecta", "topic": "Mustn't and don't have to", "difficulty": "hard",
+      "prompt": "Choose the correct option: \"Tomorrow is a holiday, so you ________ wear your uniform. It's optional.\"",
+      "options": [
+        { "label": "A", "text": "mustn't", "isCorrect": false, "explanation": "Incorrect. \"Mustn't\" expresses a prohibition; the sentence says the uniform is optional." },
+        { "label": "B", "text": "don't have to", "isCorrect": true, "explanation": "Correct. \"Don't have to\" means there is no obligation: you can wear it or not." },
+        { "label": "C", "text": "have to", "isCorrect": false, "explanation": "Incorrect. \"Have to\" expresses obligation, which contradicts \"It's optional\"." }
+      ] },
+    { "slug": "in-057", "subareaSlug": "redaccion-indirecta", "topic": "Irregular past participles", "difficulty": "medium",
+      "prompt": "Choose the correct option: \"Have you ever ________ a horse?\"",
+      "options": [
+        { "label": "A", "text": "rode", "isCorrect": false, "explanation": "Incorrect. \"Rode\" is the past simple; the present perfect needs the past participle." },
+        { "label": "B", "text": "rided", "isCorrect": false, "explanation": "Incorrect. \"Ride\" is an irregular verb and has no \"-ed\" form." },
+        { "label": "C", "text": "ridden", "isCorrect": true, "explanation": "Correct. The forms are ride – rode – ridden; \"have\" + past participle forms the present perfect." }
+      ] },
+    { "slug": "in-058", "subareaSlug": "redaccion-indirecta", "topic": "So and such", "difficulty": "medium",
+      "prompt": "Choose the correct option: \"It was ________ a good movie that we watched it twice.\"",
+      "options": [
+        { "label": "A", "text": "such", "isCorrect": true, "explanation": "Correct. \"Such\" is used before a noun phrase (a good movie); \"so\" goes before an adjective alone (so good)." },
+        { "label": "B", "text": "so", "isCorrect": false, "explanation": "Incorrect. \"So\" is used before an adjective without a noun: \"It was so good that…\"." },
+        { "label": "C", "text": "very", "isCorrect": false, "explanation": "Incorrect. \"Very\" cannot introduce the result clause \"that we watched it twice\"." }
+      ] },
+    { "slug": "in-059", "subareaSlug": "redaccion-indirecta", "topic": "Although and despite", "difficulty": "hard",
+      "prompt": "Choose the correct option: \"________ the heavy rain, the match started on time.\"",
+      "options": [
+        { "label": "A", "text": "Although", "isCorrect": false, "explanation": "Incorrect. \"Although\" must be followed by a clause with a verb (\"Although it was raining heavily…\")." },
+        { "label": "B", "text": "Despite", "isCorrect": true, "explanation": "Correct. \"Despite\" is followed by a noun or noun phrase, such as \"the heavy rain\"." },
+        { "label": "C", "text": "Despite of", "isCorrect": false, "explanation": "Incorrect. \"Despite\" is never followed by \"of\"; the expression with \"of\" is \"in spite of\"." }
+      ] },
+    { "slug": "in-060", "subareaSlug": "redaccion-indirecta", "topic": "Spelling of plural nouns ending in -y", "difficulty": "easy",
+      "prompt": "Choose the sentence with the correct plural form.",
+      "options": [
+        { "label": "A", "text": "We visited three citys during our trip.", "isCorrect": false, "explanation": "Incorrect. When a noun ends in consonant + \"y\", the \"y\" changes to \"ies\"." },
+        { "label": "B", "text": "We visited three cityes during our trip.", "isCorrect": false, "explanation": "Incorrect. The \"y\" must change to \"i\" before adding \"-es\"." },
+        { "label": "C", "text": "We visited three cities during our trip.", "isCorrect": true, "explanation": "Correct. City → cities: consonant + \"y\" becomes \"-ies\" in the plural." }
       ] }
   ]
 }
