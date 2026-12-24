@@ -4,12 +4,16 @@ import { useRouter } from 'vue-router'
 import { examService } from '../services/examService'
 import { useExamStore } from '../stores/examStore'
 import { useToastStore } from '../stores/toastStore'
+import { useCatalogStore } from '../stores/catalogStore'
 import type { HistoryAttempt, HistoryMetrics } from '../types/api'
 import { confirmReplaceActive } from '../utils/confirmReplace'
 
 const router = useRouter()
 const exam = useExamStore()
 const toast = useToastStore()
+const catalog = useCatalogStore()
+// Names of the areas and modules of each attempt
+void catalog.load()
 
 const loading = ref(true)
 const busyId = ref<string | null>(null)
@@ -102,6 +106,70 @@ function retryWrong(id: string) {
   })
 }
 
+function areasLabel(a: HistoryAttempt) {
+  return a.selectedModuleSlugs.length ? a.selectedModuleSlugs.map((slug) => catalog.areaName(slug) ?? slug).join(', ') : '—'
+}
+// A practice has no 700–1,300 index: it shows its percent of hits
+const isPractice = (a: HistoryAttempt) => a.mode !== 'full'
+function percentOf(a: HistoryAttempt) {
+  return isClosed(a) && a.maxEvaluableScore ? Math.round(((a.rawScore ?? 0) / a.maxEvaluableScore) * 100) : null
+}
+function indexLabel(a: HistoryAttempt) {
+  if (!isPractice(a)) return a.estimatedIndex ?? '—'
+  const p = percentOf(a)
+  return p === null ? '—' : `${p} %`
+}
+
+/** Discards an attempt in progress or paused, here and on this device if it is the local one. */
+async function discard(a: HistoryAttempt) {
+  if (!confirm('¿Descartar este intento? Se borrará y no podrás retomarlo.')) return
+  await withBusy(a.id, async () => {
+    await examService.discardAttempt(a.id)
+    attempts.value = attempts.value.filter((x) => x.id !== a.id)
+    if (exam.attempt?.id === a.id) exam.abandonAttempt()
+    toast.success('Intento descartado.')
+  })
+}
+
+// The 3 subareas with the lowest accuracy among those with at least 5 answered questions
+const recommended = computed(() => (metrics.value?.accuracyBySubarea ?? [])
+  .filter((r) => r.subareaSlug && (r.answered ?? r.total) >= 5)
+  .sort((x, y) => x.percent - y.percent)
+  .slice(0, 3))
+const startingKey = ref('')
+async function practiceSubarea(row: { areaSlug: string; subareaSlug?: string }) {
+  if (!row.subareaSlug || startingKey.value) return
+  if (!confirmReplaceActive(exam.hasActiveAttempt)) return
+  startingKey.value = `${row.areaSlug}/${row.subareaSlug}`
+  try {
+    exam.updateSetupDraft({ mode: 'practica', moduleIds: [row.areaSlug], subareaSlugs: [startingKey.value], questionLimit: null })
+    await exam.startNewAttempt()
+    await router.push('/examen')
+  } catch (e: unknown) {
+    toast.error(e instanceof Error && e.message ? e.message : 'No se pudo iniciar la práctica.')
+  } finally {
+    startingKey.value = ''
+  }
+}
+
+// Progress chart: percent of hits of each finished attempt loaded, oldest first
+const chart = computed(() => {
+  const points = attempts.value.filter((a) => percentOf(a) !== null)
+    .sort((x, y) => (x.submittedAt ?? x.startedAt) - (y.submittedAt ?? y.startedAt))
+    .map((a) => ({ id: a.id, percent: percentOf(a)!, date: fmtDate(a.submittedAt ?? a.startedAt), mode: modeLabel(a.mode) }))
+  const W = 600
+  const H = 160
+  const PAD = 24
+  const x = (i: number) => (points.length === 1 ? W / 2 : PAD + (i * (W - 2 * PAD)) / (points.length - 1))
+  const y = (p: number) => H - PAD - (p / 100) * (H - 2 * PAD)
+  const placed = points.map((p, i) => ({ ...p, cx: x(i), cy: y(p.percent) }))
+  const plural = points.length === 1 ? '' : 's'
+  const summary = points.length
+    ? `Porcentaje de aciertos en ${points.length} intento${plural} terminado${plural}: del ${points[0]!.percent} % al ${points.at(-1)!.percent} %.`
+    : ''
+  return { W, H, PAD, y, points: placed, line: placed.map((p) => `${p.cx},${p.cy}`).join(' '), summary }
+})
+
 function barColor(p: number) {
   if (p >= 70) return 'bg-emerald-600'
   if (p >= 50) return 'bg-brand-600'
@@ -135,8 +203,43 @@ function barColor(p: number) {
 
     <div class="mb-6 grid gap-4 sm:grid-cols-3">
       <div class="card p-4"><p class="text-xs text-slate-500 dark:text-text-secondary">Intentos finalizados</p><p class="mt-1 text-2xl font-bold">{{ metrics?.totalCompleted ?? 0 }}</p></div>
-      <div class="card p-4"><p class="text-xs text-slate-500 dark:text-text-secondary">Índice promedio</p><p class="mt-1 text-2xl font-bold text-brand-700 dark:text-brand-400">{{ metrics?.averageIndex ?? '—' }}</p></div>
-      <div class="card p-4"><p class="text-xs text-slate-500 dark:text-text-secondary">Mejor índice</p><p class="mt-1 text-2xl font-bold">{{ metrics?.bestIndex ?? '—' }}</p></div>
+      <div class="card p-4"><p class="text-xs text-slate-500 dark:text-text-secondary">Índice promedio (simulacros)</p><p class="mt-1 text-2xl font-bold text-brand-700 dark:text-brand-400">{{ metrics?.averageIndex ?? '—' }}</p></div>
+      <div class="card p-4"><p class="text-xs text-slate-500 dark:text-text-secondary">Mejor índice (simulacros)</p><p class="mt-1 text-2xl font-bold">{{ metrics?.bestIndex ?? '—' }}</p></div>
+    </div>
+
+    <div v-if="!loading && (recommended.length || chart.points.length)" class="mb-6 grid gap-4 lg:grid-cols-2">
+      <section v-if="recommended.length" class="card p-5" aria-labelledby="recomendado">
+        <h2 id="recomendado" class="text-sm font-semibold text-text-primary dark:text-text-primary">Recomendado para ti</h2>
+        <p class="mt-1 text-xs text-slate-500 dark:text-text-secondary">Las subáreas con menor precisión (al menos 5 preguntas contestadas).</p>
+        <ul class="mt-3 space-y-2">
+          <li v-for="row in recommended" :key="row.areaSlug + row.subareaSlug" class="flex items-center justify-between gap-3 rounded-lg border border-border-subtle px-3 py-2 dark:border-border-subtle">
+            <div class="min-w-0 text-sm">
+              <p class="truncate font-medium text-text-primary dark:text-text-primary">{{ row.subareaName }}</p>
+              <p class="truncate text-xs text-slate-500 dark:text-text-secondary">{{ row.areaName }} · {{ row.correct }}/{{ row.total }} ({{ row.percent.toFixed(0) }} %)</p>
+            </div>
+            <button type="button" class="shrink-0 rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-semibold text-on-primary hover:bg-brand-800 disabled:opacity-60" :disabled="!!startingKey" @click="practiceSubarea(row)">
+              {{ startingKey === `${row.areaSlug}/${row.subareaSlug}` ? 'Preparando…' : 'Practicar' }}
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section v-if="chart.points.length" class="card p-5" aria-labelledby="avance">
+        <h2 id="avance" class="text-sm font-semibold text-text-primary dark:text-text-primary">Avance</h2>
+        <p class="mt-1 text-xs text-slate-500 dark:text-text-secondary">Porcentaje de aciertos por intento terminado (de los cargados).</p>
+        <svg :viewBox="`0 0 ${chart.W} ${chart.H}`" class="mt-3 h-auto w-full" role="img" :aria-label="chart.summary">
+          <title>{{ chart.summary }}</title>
+          <g class="text-slate-300 dark:text-slate-700" stroke="currentColor" stroke-width="1">
+            <line v-for="p in [0, 50, 100]" :key="p" :x1="chart.PAD" :x2="chart.W - chart.PAD" :y1="chart.y(p)" :y2="chart.y(p)" stroke-dasharray="4 4" />
+          </g>
+          <g class="fill-slate-500 text-[11px] dark:fill-slate-400">
+            <text v-for="p in [0, 50, 100]" :key="p" x="0" :y="chart.y(p) + 4">{{ p }}</text>
+          </g>
+          <polyline v-if="chart.points.length > 1" :points="chart.line" fill="none" class="stroke-brand-600 dark:stroke-brand-400" stroke-width="2.5" stroke-linejoin="round" />
+          <circle v-for="p in chart.points" :key="p.id" :cx="p.cx" :cy="p.cy" r="4" class="fill-brand-700 dark:fill-brand-400">
+            <title>{{ p.date }} · {{ p.mode }}: {{ p.percent }} %</title>
+          </circle>
+        </svg>
+      </section>
     </div>
 
     <section class="card p-5">
@@ -150,18 +253,20 @@ function barColor(p: number) {
         <div class="hidden overflow-x-auto md:block">
           <table class="min-w-full text-left text-sm">
             <thead class="border-b border-border-subtle text-slate-500 dark:border-border-subtle dark:text-text-secondary">
-              <tr><th class="py-2 pr-4">Fecha</th><th class="py-2 pr-4">Modo</th><th class="py-2 pr-4">Estado</th><th class="py-2 pr-4">Aciertos</th><th class="py-2 pr-4">Índice</th><th class="py-2">Acciones</th></tr>
+              <tr><th class="py-2 pr-4">Fecha</th><th class="py-2 pr-4">Modo</th><th class="py-2 pr-4">Áreas/Módulos</th><th class="py-2 pr-4">Estado</th><th class="py-2 pr-4">Aciertos</th><th class="py-2 pr-4">Índice / %</th><th class="py-2">Acciones</th></tr>
             </thead>
             <tbody>
               <tr v-for="a in filtered" :key="a.id" class="border-b border-slate-100 dark:border-border-subtle">
                 <td class="whitespace-nowrap py-3 pr-4">{{ fmtDate(a.startedAt) }}</td>
                 <td class="py-3 pr-4">{{ modeLabel(a.mode) }}</td>
+                <td class="max-w-56 py-3 pr-4 text-slate-600 dark:text-slate-300">{{ areasLabel(a) }}</td>
                 <td class="py-3 pr-4"><span class="rounded-full px-2 py-0.5 text-xs font-medium" :class="statusClass(a.status)">{{ statusLabel(a.status) }}</span></td>
                 <td class="py-3 pr-4">{{ scoreLabel(a) }}</td>
-                <td class="py-3 pr-4 font-semibold">{{ a.estimatedIndex ?? '—' }}</td>
+                <td class="py-3 pr-4 font-semibold">{{ indexLabel(a) }}</td>
                 <td class="py-3">
                   <div class="flex flex-wrap gap-3">
                     <button v-if="isOpen(a)" class="action" :disabled="busyId === a.id" @click="resumeAttempt(a.id)">Reanudar</button>
+                    <button v-if="isOpen(a)" class="action-danger" :disabled="busyId === a.id" @click="discard(a)">Descartar</button>
                     <button v-if="isClosed(a)" class="action" :disabled="busyId === a.id" @click="viewResult(a.id)">Ver resultados</button>
                     <button v-if="isClosed(a)" class="action-muted" :disabled="busyId === a.id" @click="retryWrong(a.id)">Reintentar incorrectas</button>
                   </div>
@@ -181,9 +286,11 @@ function barColor(p: number) {
               </div>
               <span class="rounded-full px-2 py-0.5 text-xs font-medium" :class="statusClass(a.status)">{{ statusLabel(a.status) }}</span>
             </div>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Aciertos: {{ scoreLabel(a) }} · Índice: <strong>{{ a.estimatedIndex ?? '—' }}</strong></p>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">{{ areasLabel(a) }}</p>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Aciertos: {{ scoreLabel(a) }} · {{ isPractice(a) ? 'Porcentaje' : 'Índice' }}: <strong>{{ indexLabel(a) }}</strong></p>
             <div class="mt-3 flex flex-wrap gap-3 text-sm">
               <button v-if="isOpen(a)" class="action" :disabled="busyId === a.id" @click="resumeAttempt(a.id)">Reanudar</button>
+              <button v-if="isOpen(a)" class="action-danger" :disabled="busyId === a.id" @click="discard(a)">Descartar</button>
               <button v-if="isClosed(a)" class="action" :disabled="busyId === a.id" @click="viewResult(a.id)">Ver resultados</button>
               <button v-if="isClosed(a)" class="action-muted" :disabled="busyId === a.id" @click="retryWrong(a.id)">Reintentar incorrectas</button>
             </div>
@@ -225,5 +332,6 @@ function barColor(p: number) {
 .card { @apply rounded-2xl border border-border-subtle bg-white shadow-sm dark:border-border-subtle dark:bg-surface; }
 .filter { @apply flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-text-primary sm:flex-none dark:border-border-subtle dark:bg-surface dark:text-text-primary; }
 .action { @apply font-medium text-brand-700 hover:underline disabled:opacity-50 dark:text-brand-400; }
+.action-danger { @apply font-medium text-rose-700 hover:underline disabled:opacity-50 dark:text-rose-300; }
 .action-muted { @apply font-medium text-slate-700 hover:underline disabled:opacity-50 dark:text-slate-300; }
 </style>

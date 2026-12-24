@@ -143,7 +143,8 @@ export interface AttemptSummary {
   english: ScoreTally | null
   durationSeconds: number | null
   byArea: ({ areaSlug: string; areaName: string; kind: AreaDoc['kind'] } & ScoreTally)[]
-  bySubarea: ({ areaSlug: string; areaName: string; subareaSlug: string; subareaName: string } & ScoreTally)[]
+  // answered: questions with an option chosen (absent in summaries saved before it existed)
+  bySubarea: ({ areaSlug: string; areaName: string; subareaSlug: string; subareaName: string; answered?: number } & ScoreTally)[]
 }
 
 /** Running totals behind the history metrics; per-subarea tallies keep the names stored in the summaries. */
@@ -156,8 +157,10 @@ export interface UserStatsDoc {
   last_english_level: AttemptDoc['english_level']
   /** submitted_at (or started_at) of the attempt that set last_english_level. */
   last_english_at: number | null
-  subareas: ({ areaSlug: string; areaName: string; subareaSlug: string; subareaName: string } & ScoreTally)[]
+  subareas: ({ areaSlug: string; areaName: string; subareaSlug: string; subareaName: string; answered?: number } & ScoreTally)[]
   updated_at: string
+  /** How the document was computed (absent: 1, when practices still counted in the index). */
+  version?: number
 }
 
 export interface ClassroomDoc {

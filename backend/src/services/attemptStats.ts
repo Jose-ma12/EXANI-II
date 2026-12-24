@@ -30,8 +30,8 @@ export function summarizeAttempt(attempt: AttemptDoc, bank: Bank): AttemptSummar
     a.correct += ok; a.total += 1; byArea.set(area.slug, a)
     const sub = area.subareas.find((s) => s.slug === q.subarea_slug)
     const key = `${area.slug}|${q.subarea_slug}`
-    const s = bySub.get(key) ?? { areaSlug: area.slug, areaName: area.name, subareaSlug: q.subarea_slug, subareaName: sub?.name ?? q.subarea_slug, correct: 0, total: 0 }
-    s.correct += ok; s.total += 1; bySub.set(key, s)
+    const s = bySub.get(key) ?? { areaSlug: area.slug, areaName: area.name, subareaSlug: q.subarea_slug, subareaName: sub?.name ?? q.subarea_slug, correct: 0, total: 0, answered: 0 }
+    s.correct += ok; s.total += 1; s.answered = (s.answered ?? 0) + (item.selected_option ? 1 : 0); bySub.set(key, s)
   }
 
   const durationSeconds = attempt.submitted_at && attempt.started_at

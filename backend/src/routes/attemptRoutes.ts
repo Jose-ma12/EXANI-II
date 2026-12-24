@@ -319,3 +319,18 @@ attemptRoutes.post('/attempts/:id/submit', async (req, res) => {
   const response = await buildAttemptResponse(closed, { includeReport: true })
   res.json({ ok: true, ...response })
 })
+
+/*
+ * Discards an attempt still in progress or paused (only its owner). A finished or expired one is part of the
+ * history and the stats, so it is never deleted; one whose time and grace period ran out is closed instead.
+ */
+attemptRoutes.delete('/attempts/:id', async (req, res) => {
+  const userId = req.user!.id
+  const attempt = await getAttemptRow(req.params.id)
+  if (!ensureOwner(attempt, userId)) return res.status(404).json({ error: 'Intento no encontrado' })
+  const checked = (await maybeExpireAttempt(attempt))!
+  if (isClosed(checked)) return res.status(409).json({ error: 'Solo se pueden descartar intentos en curso o en pausa.' })
+  await col(COL.attempts).doc(checked.id).delete()
+  invalidateUserAttempts(userId)
+  res.json({ ok: true, id: checked.id })
+})

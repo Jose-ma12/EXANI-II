@@ -122,3 +122,68 @@ describe('subareas, question limit and unseen first (Fase 2)', () => {
     expect(assigned.body.error).toContain('asignada')
   })
 })
+
+describe('DELETE /api/attempts/:id (Fase 4)', () => {
+  it('the owner discards an attempt in progress', async () => {
+    const { agent } = await register()
+    const created = await agent.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: ['calculo'] })
+    const res = await agent.delete(`/api/attempts/${created.body.attempt.id}`)
+    expect(res.status).toBe(200)
+    expect((await agent.get(`/api/attempts/${created.body.attempt.id}`)).status).toBe(404)
+    expect((await agent.get('/api/attempts')).body.attempts.map((a: { id: string }) => a.id)).not.toContain(created.body.attempt.id)
+  })
+
+  it('another user gets 404 and the attempt stays', async () => {
+    const owner = await register()
+    const other = await register()
+    const created = await owner.agent.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: ['calculo'] })
+    expect((await other.agent.delete(`/api/attempts/${created.body.attempt.id}`)).status).toBe(404)
+    expect((await owner.agent.get(`/api/attempts/${created.body.attempt.id}`)).status).toBe(200)
+  })
+
+  it('a finished attempt cannot be discarded', async () => {
+    const { agent } = await register()
+    const created = await agent.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: ['calculo'] })
+    await agent.post(`/api/attempts/${created.body.attempt.id}/submit`).send({})
+    const res = await agent.delete(`/api/attempts/${created.body.attempt.id}`)
+    expect(res.status).toBe(409)
+    expect((await agent.get(`/api/attempts/${created.body.attempt.id}`)).status).toBe(200)
+  })
+})
+
+describe('history metrics without practices in the index (Fase 4)', () => {
+  it('average and best index only count simulacros; an old stats document is rebuilt once', async () => {
+    const { agent, userId } = await register()
+    const practice = await agent.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: ['calculo'] })
+    await agent.post(`/api/attempts/${practice.body.attempt.id}/submit`).send({})
+    let metrics = (await agent.get('/api/attempts')).body.metrics
+    expect(metrics.totalCompleted).toBe(1)
+    expect(metrics.averageIndex).toBeNull()
+    expect(metrics.bestIndex).toBeNull()
+
+    const full = await agent.post('/api/attempts').send({ mode: 'full', selectedModuleSlugs: ['calculo', 'fisica'] })
+    const submitted = await agent.post(`/api/attempts/${full.body.attempt.id}/submit`).send({})
+    metrics = (await agent.get('/api/attempts')).body.metrics
+    expect(metrics.totalCompleted).toBe(2)
+    expect(metrics.averageIndex).toBe(submitted.body.attempt.estimatedIndex)
+
+    // A version-1 document (practices counted in the index) is rebuilt with the same totals
+    const ref = db.collection('user_stats').doc(String(userId))
+    await ref.update({ version: 1, index_sum: 99999, index_count: 2, best_index: 1300 })
+    metrics = (await agent.get('/api/attempts')).body.metrics
+    expect(metrics.totalCompleted).toBe(2)
+    expect(metrics.bestIndex).toBe(submitted.body.attempt.estimatedIndex)
+    expect((await ref.get()).get('version')).toBe(2)
+  })
+
+  it('subareas carry their slug and how many questions were answered', async () => {
+    const { agent } = await register()
+    const created = await agent.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: ['calculo'] })
+    const [q1] = created.body.questions as { id: string }[]
+    await agent.post(`/api/attempts/${created.body.attempt.id}/submit`).send({ answers: [{ questionId: q1!.id, selectedOption: 'A' }] })
+    const rows = (await agent.get('/api/attempts')).body.metrics.accuracyBySubarea as { subareaSlug: string; answered: number; total: number }[]
+    expect(rows.every((r) => typeof r.subareaSlug === 'string')).toBe(true)
+    expect(rows.reduce((n, r) => n + r.answered, 0)).toBe(1)
+    expect(rows.reduce((n, r) => n + r.total, 0)).toBe(24)
+  })
+})

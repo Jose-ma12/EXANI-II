@@ -569,8 +569,10 @@ describe('scoring (extra)', () => {
     await agent.post(`/api/attempts/${create.body.attempt.id}/submit`).send()
     const { metrics } = (await agent.get('/api/attempts')).body
     expect(metrics.totalCompleted).toBe(1)
-    expect(metrics.bestIndex).toBe(1300)
-    expect(metrics.averageIndex).toBe(1300)
+    // A practice has no 700–1,300 index, so it is not part of the average or the best (Fase 4);
+    // practiceAreas.test.ts checks both with a simulacro
+    expect(metrics.bestIndex).toBeNull()
+    expect(metrics.averageIndex).toBeNull()
     expect(metrics.accuracyByArea[0].areaSlug).toBe('calculo')
     expect(metrics.accuracyBySubarea.length).toBeGreaterThan(0)
   })

@@ -194,6 +194,11 @@ export const examService = {
     return { attempt, warnings: data.warnings || [], coverage: data.coverage || [] }
   },
 
+  /** Deletes an attempt still in progress or paused (the server refuses a finished one). */
+  async discardAttempt(attemptId: string) {
+    return apiFetch<{ ok: true; id: string }>(`/api/attempts/${encodeURIComponent(attemptId)}`, { method: 'DELETE' })
+  },
+
   async reportQuestion(payload: { questionId: string; attemptId?: string; reason: string; notes?: string }) {
     return apiFetch<ApiReportCreated>('/api/reports', { method: 'POST', body: JSON.stringify(payload) })
   },

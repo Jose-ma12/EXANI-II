@@ -14,14 +14,22 @@ import { getBank, type Bank } from './bank.js'
 export const statsRef = (userId: number) => col(COL.userStats).doc(String(userId))
 
 // Fields read to rebuild the stats: never the per-question items, except for attempts without a summary
-const METRIC_FIELDS = ['status', 'estimated_index', 'english_level', 'started_at', 'submitted_at', 'summary'] as const
+const METRIC_FIELDS = ['status', 'mode', 'estimated_index', 'english_level', 'started_at', 'submitted_at', 'summary'] as const
 type MetricRow = Pick<AttemptDoc, (typeof METRIC_FIELDS)[number]> & { id: string }
 
 /** Summaries saved back while rebuilding; the rest of a larger backlog is still counted, just not saved. */
 const MAX_SUMMARY_WRITES = 400
 
+/*
+ * 2: the average and best index only count simulacros (a practice has no 700–1,300 index). A document of an
+ * older version is rebuilt once from the attempts, so nothing is counted twice.
+ */
+export const STATS_VERSION = 2
+const isCurrent = (stats: UserStatsDoc) => (stats.version ?? 1) >= STATS_VERSION
+
 function emptyStats(userId: number): UserStatsDoc {
   return {
+    version: STATS_VERSION,
     user_id: userId, completed: 0, index_sum: 0, index_count: 0, best_index: null,
     last_english_level: null, last_english_at: null, subareas: [], updated_at: nowIso(),
   }
@@ -30,7 +38,7 @@ function emptyStats(userId: number): UserStatsDoc {
 /** Adds one closed attempt (with its summary) to the stats. */
 export function addAttemptToStats(stats: UserStatsDoc, attempt: MetricRow, summary: AttemptSummary | null | undefined) {
   stats.completed += 1
-  if (typeof attempt.estimated_index === 'number') {
+  if (attempt.mode === 'full' && typeof attempt.estimated_index === 'number') {
     stats.index_sum += attempt.estimated_index
     stats.index_count += 1
     stats.best_index = stats.best_index === null ? attempt.estimated_index : Math.max(stats.best_index, attempt.estimated_index)
@@ -44,8 +52,10 @@ export function addAttemptToStats(stats: UserStatsDoc, attempt: MetricRow, summa
   }
   for (const s of summary?.bySubarea ?? []) {
     const row = stats.subareas.find((r) => r.areaSlug === s.areaSlug && r.subareaSlug === s.subareaSlug)
-    if (row) { row.correct += s.correct; row.total += s.total; continue }
-    stats.subareas.push({ areaSlug: s.areaSlug, areaName: s.areaName, subareaSlug: s.subareaSlug, subareaName: s.subareaName, correct: s.correct, total: s.total })
+    // A summary saved before "answered" existed counts its total as answered
+    const answered = s.answered ?? s.total
+    if (row) { row.correct += s.correct; row.total += s.total; row.answered = (row.answered ?? row.total - s.total) + answered; continue }
+    stats.subareas.push({ areaSlug: s.areaSlug, areaName: s.areaName, subareaSlug: s.subareaSlug, subareaName: s.subareaName, correct: s.correct, total: s.total, answered })
   }
   stats.updated_at = nowIso()
   return stats
@@ -60,6 +70,8 @@ export async function readStatsForFinalize(tx: Transaction, userId: number) {
   const snap = await tx.get(ref)
   if (!snap.exists) return null
   const stats = snap.data() as UserStatsDoc
+  // An outdated document is rebuilt from every attempt on its next read, this one included
+  if (!isCurrent(stats)) return null
   return (attempt: AttemptDoc) => tx.set(ref, addAttemptToStats(stats, attempt, attempt.summary))
 }
 
@@ -72,7 +84,7 @@ async function rebuildStats(userId: number, bank: Bank) {
   return db.runTransaction(async (tx) => {
     const ref = statsRef(userId)
     const existing = await tx.get(ref)
-    if (existing.exists) return existing.data() as UserStatsDoc
+    if (existing.exists && isCurrent(existing.data() as UserStatsDoc)) return existing.data() as UserStatsDoc
 
     const snap = await tx.get(col(COL.attempts).where('user_id', '==', userId).select(...METRIC_FIELDS))
     const closed = snap.docs.map((d) => ({ ...(d.data() as Omit<MetricRow, 'id'>), id: d.id })).filter(isClosedAttempt)
@@ -97,7 +109,7 @@ async function rebuildStats(userId: number, bank: Bank) {
 
 export async function getUserStats(userId: number, bank: Bank) {
   const snap = await statsRef(userId).get()
-  return snap.exists ? (snap.data() as UserStatsDoc) : rebuildStats(userId, bank)
+  return snap.exists && isCurrent(snap.data() as UserStatsDoc) ? (snap.data() as UserStatsDoc) : rebuildStats(userId, bank)
 }
 
 interface AccuracyRow { areaSlug: string; areaName: string; correct: number; total: number; percent: number }
@@ -116,23 +128,24 @@ export function renderMetrics(stats: UserStatsDoc, bank: Bank) {
     return aa - ba || as - bs || a.areaSlug.localeCompare(b.areaSlug) || a.subareaSlug.localeCompare(b.subareaSlug)
   })
 
-  const groups = new Map<string, AccuracyRow & { kind: string; subareaName: string }>()
+  const groups = new Map<string, AccuracyRow & { kind: string; subareaName: string; subareaSlug: string; answered: number }>()
   for (const s of rows) {
     const area = bank.areaBySlug.get(s.areaSlug)
     if (area?.is_diagnostic) continue
     const subareaName = area?.subareas.find((x) => x.slug === s.subareaSlug)?.name ?? s.subareaName
     const key = `${s.areaSlug}|${subareaName}`
-    const g = groups.get(key) ?? { areaSlug: s.areaSlug, areaName: area?.name ?? s.areaName, kind: area?.kind ?? 'modulo', subareaName, correct: 0, total: 0, percent: 0 }
+    const g = groups.get(key) ?? { areaSlug: s.areaSlug, areaName: area?.name ?? s.areaName, kind: area?.kind ?? 'modulo', subareaName, subareaSlug: s.subareaSlug, correct: 0, total: 0, answered: 0, percent: 0 }
     g.correct += s.correct
     g.total += s.total
+    g.answered += s.answered ?? s.total
     groups.set(key, g)
   }
 
   const byAreaMap = new Map<string, AccuracyRow & { kind: string }>()
-  const accuracyBySubarea: (AccuracyRow & { subareaName: string })[] = []
+  const accuracyBySubarea: (AccuracyRow & { subareaName: string; subareaSlug: string; answered: number })[] = []
   for (const r of groups.values()) {
     const percent = r.total ? (r.correct / r.total) * 100 : 0
-    accuracyBySubarea.push({ areaSlug: r.areaSlug, areaName: r.areaName, subareaName: r.subareaName, correct: r.correct, total: r.total, percent })
+    accuracyBySubarea.push({ areaSlug: r.areaSlug, areaName: r.areaName, subareaName: r.subareaName, subareaSlug: r.subareaSlug, correct: r.correct, total: r.total, answered: r.answered, percent })
     const prev = byAreaMap.get(r.areaSlug) ?? { areaSlug: r.areaSlug, areaName: r.areaName, kind: r.kind, correct: 0, total: 0, percent: 0 }
     prev.correct += r.correct; prev.total += r.total; byAreaMap.set(r.areaSlug, prev)
   }

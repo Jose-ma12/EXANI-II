@@ -98,7 +98,7 @@ describe('past results during an exam (B4)', () => {
 
   function past(id: string, score: number) {
     const q = question(`${id}-q`)
-    return { attempt: attempt({ id, status: 'finished', questions: [q] }), report: { ...report(id, [scored(q, 'B')]), estimatedScore: score } }
+    return { attempt: attempt({ id, status: 'finished', questions: [q] }), report: { ...report(id, [scored(q, 'B')]), mode: 'simulacro' as const, estimatedScore: score } }
   }
 
   it('shows the past result, never the exam in progress, and leaves the exam untouched', async () => {
@@ -138,5 +138,51 @@ describe('past results during an exam (B4)', () => {
     button(el, 'Repetir solo falladas').click()
     await flush()
     expect(retry.mock.calls[0][0].id).toBe('old-1')
+  })
+})
+
+describe('review folded by area and practice score (Fase 4)', () => {
+  function twoAreas(mode: 'practica' | 'simulacro') {
+    const a = [question('a1', 'calculo'), question('a2', 'calculo')]
+    const b = [question('b1', 'fisica'), question('b2', 'fisica')]
+    const store = useExamStore(pinia)
+    store.attempt = attempt({ status: 'finished', questions: [...a, ...b] })
+    store.lastResult = { ...report('att-1', [scored(a[0]!, 'B'), scored(a[1]!, 'A'), scored(b[0]!, null), scored(b[1]!, 'C')]), mode, estimatedScore: 1111, globalPercent: 25, totalCorrect: 1, totalEvaluable: 4 }
+  }
+  const headers = (el: HTMLElement) => [...el.querySelectorAll('section h3 button')].map((b) => ({ text: b.textContent?.replace(/\s+/g, ' ').trim(), open: b.getAttribute('aria-expanded') }))
+
+  it('starts closed, with the incorrect and unanswered count of each area', async () => {
+    twoAreas('simulacro')
+    const { el } = await mountRoutes(pinia, { '/resultados/:id?': ResultsView }, '/resultados')
+    expect(headers(el)).toEqual([
+      { text: 'calculo1 incorrectas · 0 sin responder', open: 'false' },
+      { text: 'fisica1 incorrectas · 1 sin responder', open: 'false' },
+    ])
+    expect(el.querySelectorAll('article')).toHaveLength(0)
+  })
+
+  it('a filter opens only the areas with matches and keeps the numbers', async () => {
+    twoAreas('simulacro')
+    const { el } = await mountRoutes(pinia, { '/resultados/:id?': ResultsView }, '/resultados')
+    button(el, 'Sin responder').click()
+    await flush()
+    expect(headers(el).map((h) => h.open)).toEqual(['true'])
+    expect([...el.querySelectorAll('article')].map((a) => a.textContent?.match(/Reactivo (\d+)/)?.[1])).toEqual(['3'])
+  })
+
+  it('a practice shows hits and percent instead of the 700–1,300 index', async () => {
+    twoAreas('practica')
+    const { el } = await mountRoutes(pinia, { '/resultados/:id?': ResultsView }, '/resultados')
+    expect(el.textContent).toContain('Resultado de la práctica')
+    expect(el.textContent).toContain('25%')
+    expect(el.textContent).toContain('1 de 4 aciertos')
+    expect(el.textContent).not.toContain('1111')
+    expect(el.textContent).not.toContain('700–1,300')
+  })
+
+  it('a simulacro keeps the index', async () => {
+    twoAreas('simulacro')
+    const { el } = await mountRoutes(pinia, { '/resultados/:id?': ResultsView }, '/resultados')
+    expect(el.textContent).toContain('1111')
   })
 })

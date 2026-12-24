@@ -82,6 +82,9 @@ describe('reading and image in the reviews (B1)', () => {
     store.attempt = attempt({ status: 'finished', questions: [READING] })
     store.lastResult = report([scored(READING)])
     const { el } = await mountRoutes(pinia, { '/resultados/:id?': ResultsView }, '/resultados')
+    // The review is folded by area (Fase 4): open it first
+    ;(el.querySelector('section h3 button[aria-expanded]') as HTMLButtonElement).click()
+    await nextTick()
     const details = el.querySelector('details')!
     expect(details.querySelector('summary')?.textContent).toContain('El faro')
     expect(details.textContent).toContain('Había una vez un faro')
