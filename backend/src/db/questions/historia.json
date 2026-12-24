@@ -99,42 +99,42 @@
         { "label": "B", "text": "La expropiación petrolera y la fundación de Pemex.", "isCorrect": false, "explanation": "Incorrecta. Ocurrieron en 1938." },
         { "label": "C", "text": "La promulgación de la Constitución y el fin de la Revolución.", "isCorrect": false, "explanation": "Incorrecta. La Constitución es de 1917." }
       ] },
-    { "slug": "hi-015", "subareaSlug": "historia-universal", "topic": "Caída de Roma", "difficulty": "medium",
+    { "slug": "hi-015", "subareaSlug": "historia-universal", "topic": "Caída de Roma", "difficulty": "medium", "status": "draft",
       "prompt": "La caída del Imperio romano de Occidente, en el año 476, suele marcar el inicio de:",
       "options": [
         { "label": "A", "text": "la Edad Media", "isCorrect": true, "explanation": "Correcta. Convencionalmente, la deposición del último emperador de Occidente marca el paso de la Antigüedad a la Edad Media." },
         { "label": "B", "text": "la Edad Moderna", "isCorrect": false, "explanation": "Incorrecta. Se asocia con el siglo XV (1453 o 1492)." },
         { "label": "C", "text": "la Revolución Industrial", "isCorrect": false, "explanation": "Incorrecta. Ocurrió en los siglos XVIII y XIX." }
       ] },
-    { "slug": "hi-016", "subareaSlug": "historia-universal", "topic": "Renacimiento", "difficulty": "medium",
+    { "slug": "hi-016", "subareaSlug": "historia-universal", "topic": "Renacimiento", "difficulty": "medium", "status": "draft",
       "prompt": "¿Qué corriente de pensamiento colocó al ser humano en el centro del interés durante el Renacimiento?",
       "options": [
         { "label": "A", "text": "La escolástica", "isCorrect": false, "explanation": "Incorrecta. Fue la filosofía medieval que conciliaba fe y razón." },
         { "label": "B", "text": "El humanismo", "isCorrect": true, "explanation": "Correcta. Recuperó los clásicos grecolatinos y valoró las capacidades humanas, el arte y el conocimiento." },
         { "label": "C", "text": "El positivismo", "isCorrect": false, "explanation": "Incorrecta. Surgió en el siglo XIX." }
       ] },
-    { "slug": "hi-017", "subareaSlug": "historia-universal", "topic": "Reforma protestante", "difficulty": "medium",
+    { "slug": "hi-017", "subareaSlug": "historia-universal", "topic": "Reforma protestante", "difficulty": "medium", "status": "draft",
       "prompt": "En 1517, Martín Lutero difundió sus 95 tesis para criticar principalmente:",
       "options": [
         { "label": "A", "text": "la venta de indulgencias por parte de la Iglesia católica.", "isCorrect": true, "explanation": "Correcta. Esa crítica dio origen a la Reforma protestante y a la división del cristianismo occidental." },
         { "label": "B", "text": "la monarquía absoluta francesa.", "isCorrect": false, "explanation": "Incorrecta. Lutero cuestionaba prácticas religiosas, no la monarquía francesa." },
         { "label": "C", "text": "la conquista de América.", "isCorrect": false, "explanation": "Incorrecta. No era el tema de sus tesis." }
       ] },
-    { "slug": "hi-018", "subareaSlug": "historia-universal", "topic": "Ilustración", "difficulty": "hard",
+    { "slug": "hi-018", "subareaSlug": "historia-universal", "topic": "Ilustración", "difficulty": "hard", "status": "draft",
       "prompt": "¿Qué pensador ilustrado propuso en *El espíritu de las leyes* la división de poderes para evitar el despotismo?",
       "options": [
         { "label": "A", "text": "Voltaire", "isCorrect": false, "explanation": "Incorrecta. Voltaire destacó por su defensa de la tolerancia y su crítica a la intolerancia religiosa." },
         { "label": "B", "text": "Rousseau", "isCorrect": false, "explanation": "Incorrecta. Rousseau es conocido por *El contrato social* y la idea de soberanía popular." },
         { "label": "C", "text": "Montesquieu", "isCorrect": true, "explanation": "Correcta. Montesquieu planteó separar los poderes legislativo, ejecutivo y judicial para que se limiten mutuamente." }
       ] },
-    { "slug": "hi-019", "subareaSlug": "historia-universal", "topic": "Revolución francesa", "difficulty": "easy",
+    { "slug": "hi-019", "subareaSlug": "historia-universal", "topic": "Revolución francesa", "difficulty": "easy", "status": "draft",
       "prompt": "¿Qué documento aprobado en 1789 durante la Revolución francesa proclamó derechos como la libertad y la igualdad ante la ley?",
       "options": [
         { "label": "A", "text": "La Carta Magna", "isCorrect": false, "explanation": "Incorrecta. Es un documento inglés de 1215." },
         { "label": "B", "text": "La Declaración de los Derechos del Hombre y del Ciudadano", "isCorrect": true, "explanation": "Correcta. Recogió principios ilustrados y fue un referente para constituciones posteriores." },
         { "label": "C", "text": "El Tratado de Versalles", "isCorrect": false, "explanation": "Incorrecta. Puso fin a la Primera Guerra Mundial en 1919." }
       ] },
-    { "slug": "hi-020", "subareaSlug": "historia-universal", "topic": "Revolución Industrial", "difficulty": "easy",
+    { "slug": "hi-020", "subareaSlug": "historia-universal", "topic": "Revolución Industrial", "difficulty": "easy", "status": "draft",
       "prompt": "¿En qué país comenzó la Revolución Industrial a finales del siglo XVIII?",
       "options": [
         { "label": "A", "text": "En Gran Bretaña", "isCorrect": true, "explanation": "Correcta. Factores como el carbón, el capital comercial y las innovaciones técnicas (máquina de vapor, textiles mecanizados) impulsaron la industrialización británica." },
@@ -168,6 +168,48 @@
         { "label": "A", "text": "La caída del Muro de Berlín", "isCorrect": true, "explanation": "Correcta. El muro dividía Berlín desde 1961; su caída abrió paso a la reunificación alemana en 1990." },
         { "label": "B", "text": "La Revolución rusa", "isCorrect": false, "explanation": "Incorrecta. Ocurrió en 1917." },
         { "label": "C", "text": "La fundación de la OTAN", "isCorrect": false, "explanation": "Incorrecta. La OTAN se fundó en 1949, al inicio de la Guerra Fría." }
+      ] },
+    { "slug": "hi-025", "subareaSlug": "historia-universal", "topic": "Imperialismo", "difficulty": "medium",
+      "prompt": "En la Conferencia de Berlín (1884-1885), las potencias europeas acordaron principalmente:",
+      "options": [
+        { "label": "A", "text": "Las reglas para repartirse y ocupar el territorio africano", "isCorrect": true, "explanation": "Correcta. La conferencia fijó las condiciones para reclamar y ocupar territorios en África, lo que aceleró el reparto colonial del continente sin participación de los pueblos africanos." },
+        { "label": "B", "text": "El reconocimiento de la independencia de la India británica", "isCorrect": false, "explanation": "Incorrecta. La India se independizó del Reino Unido hasta 1947, y no fue tema de esa conferencia." },
+        { "label": "C", "text": "La unificación de Alemania bajo el mando del reino de Prusia", "isCorrect": false, "explanation": "Incorrecta. La unificación alemana se proclamó en 1871, antes de la conferencia, tras la guerra franco-prusiana." }
+      ] },
+    { "slug": "hi-026", "subareaSlug": "historia-universal", "topic": "Guerras mundiales", "difficulty": "easy",
+      "prompt": "¿Qué tratado de 1919 impuso a Alemania la pérdida de territorios, fuertes reparaciones de guerra y la limitación de su ejército?",
+      "options": [
+        { "label": "A", "text": "El Tratado de Tordesillas", "isCorrect": false, "explanation": "Incorrecta. Se firmó en 1494 entre Castilla y Portugal para repartirse las tierras por descubrir." },
+        { "label": "B", "text": "El Tratado de Versalles", "isCorrect": true, "explanation": "Correcta. Puso fin formal a la Primera Guerra Mundial con Alemania; sus duras condiciones alimentaron el resentimiento que aprovechó después el nazismo." },
+        { "label": "C", "text": "El Tratado de Maastricht", "isCorrect": false, "explanation": "Incorrecta. Se firmó en 1992 y creó la Unión Europea." }
+      ] },
+    { "slug": "hi-027", "subareaSlug": "historia-universal", "topic": "Descolonización", "difficulty": "easy",
+      "prompt": "¿Qué líder encabezó el movimiento de resistencia no violenta que contribuyó a la independencia de la India en 1947?",
+      "options": [
+        { "label": "A", "text": "Nelson Mandela", "isCorrect": false, "explanation": "Incorrecta. Mandela luchó contra el apartheid en Sudáfrica y fue presidente de ese país a partir de 1994." },
+        { "label": "B", "text": "Ho Chi Minh", "isCorrect": false, "explanation": "Incorrecta. Dirigió la lucha por la independencia de Vietnam frente a Francia, en buena parte por la vía armada." },
+        { "label": "C", "text": "Mahatma Gandhi", "isCorrect": true, "explanation": "Correcta. Gandhi impulsó la desobediencia civil no violenta contra el dominio británico, un proceso clave de la descolonización de Asia." }
+      ] },
+    { "slug": "hi-028", "subareaSlug": "historia-universal", "topic": "Guerra Fría", "difficulty": "medium",
+      "prompt": "En 1962, la instalación de misiles soviéticos en Cuba provocó la llamada Crisis de los Misiles. ¿Cómo se resolvió?",
+      "options": [
+        { "label": "A", "text": "La URSS retiró los misiles y EUA prometió no invadir Cuba", "isCorrect": true, "explanation": "Correcta. Tras días de tensión nuclear, la Unión Soviética retiró los misiles a cambio de que Estados Unidos no invadiera Cuba y, en secreto, retirara sus misiles de Turquía." },
+        { "label": "B", "text": "EUA invadió Cuba y derrocó al gobierno de Fidel Castro", "isCorrect": false, "explanation": "Incorrecta. No hubo invasión en 1962; el intento previo de Bahía de Cochinos (1961) fracasó y Castro siguió en el poder." },
+        { "label": "C", "text": "La ONU dividió la isla en dos zonas de ocupación extranjera", "isCorrect": false, "explanation": "Incorrecta. Cuba nunca fue dividida; esa solución se aplicó, por ejemplo, a Alemania y Corea después de la Segunda Guerra Mundial." }
+      ] },
+    { "slug": "hi-029", "subareaSlug": "historia-universal", "topic": "Globalización", "difficulty": "easy",
+      "prompt": "¿Qué rasgo caracteriza a la globalización que se aceleró en las últimas décadas del siglo XX?",
+      "options": [
+        { "label": "A", "text": "El regreso de los países al autoabasto y al cierre de fronteras", "isCorrect": false, "explanation": "Incorrecta. Describe el proteccionismo, lo contrario de la apertura de mercados que caracteriza a la globalización." },
+        { "label": "B", "text": "La creciente integración mundial de mercados y comunicaciones", "isCorrect": true, "explanation": "Correcta. La globalización intensificó el comercio, la inversión, la producción y las comunicaciones entre países, impulsada por tecnologías como internet." },
+        { "label": "C", "text": "La división del mundo en dos bloques sin intercambio comercial", "isCorrect": false, "explanation": "Incorrecta. Se parece a la lógica de la Guerra Fría, que terminó a principios de los noventa; la globalización integró economías antes separadas." }
+      ] },
+    { "slug": "hi-030", "subareaSlug": "historia-universal", "topic": "Neoliberalismo", "difficulty": "medium",
+      "prompt": "¿Qué medidas, asociadas al neoliberalismo, impulsaron en la década de 1980 gobiernos como los de Margaret Thatcher y Ronald Reagan?",
+      "options": [
+        { "label": "A", "text": "Nacionalizar bancos e industrias para ampliar el Estado", "isCorrect": false, "explanation": "Incorrecta. La nacionalización amplía la propiedad estatal, lo opuesto a la reducción del Estado que proponía el neoliberalismo." },
+        { "label": "B", "text": "Fijar por decreto los precios de los productos básicos", "isCorrect": false, "explanation": "Incorrecta. El control de precios es una intervención estatal en el mercado que el neoliberalismo rechazaba." },
+        { "label": "C", "text": "Privatizar empresas públicas y reducir la regulación", "isCorrect": true, "explanation": "Correcta. El neoliberalismo promovió la privatización, la desregulación, la apertura comercial y la reducción del gasto público." }
       ] }
   ]
 }

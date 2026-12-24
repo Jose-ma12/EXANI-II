@@ -141,7 +141,7 @@
         { "label": "B", "text": "mercantil", "isCorrect": false, "explanation": "Incorrecta. Regula los actos de comercio." },
         { "label": "C", "text": "internacional privado", "isCorrect": false, "explanation": "Incorrecta. Resuelve conflictos de leyes con elementos extranjeros." }
       ] },
-    { "slug": "de-021", "subareaSlug": "ramas-derecho", "topic": "Derecho fiscal", "difficulty": "hard",
+    { "slug": "de-021", "subareaSlug": "ramas-derecho", "topic": "Derecho fiscal", "difficulty": "hard", "status": "draft",
       "prompt": "Según el artículo 31, fracción IV, de la Constitución, las contribuciones deben ser:",
       "options": [
         { "label": "A", "text": "voluntarias y secretas.", "isCorrect": false, "explanation": "Incorrecta. Las contribuciones son obligatorias y deben establecerse en ley." },
@@ -155,19 +155,40 @@
         { "label": "B", "text": "patria potestad", "isCorrect": false, "explanation": "Incorrecta. Es el conjunto de derechos y deberes de los padres sobre los hijos menores, más amplio que los alimentos." },
         { "label": "C", "text": "tutela dativa", "isCorrect": false, "explanation": "Incorrecta. Es la tutela designada por un juez cuando no hay tutor testamentario ni legítimo." }
       ] },
-    { "slug": "de-023", "subareaSlug": "ramas-derecho", "topic": "Derecho internacional público", "difficulty": "medium",
+    { "slug": "de-023", "subareaSlug": "ramas-derecho", "topic": "Derecho internacional público", "difficulty": "medium", "status": "draft",
       "prompt": "¿Qué regula principalmente el derecho internacional público?",
       "options": [
         { "label": "A", "text": "Los contratos de compraventa entre vecinos.", "isCorrect": false, "explanation": "Incorrecta. Es materia del derecho civil." },
         { "label": "B", "text": "Las relaciones entre Estados y organismos internacionales.", "isCorrect": true, "explanation": "Correcta. Sus fuentes principales son los tratados, la costumbre internacional y los principios generales del derecho." },
         { "label": "C", "text": "Las faltas administrativas municipales.", "isCorrect": false, "explanation": "Incorrecta. Son materia del derecho administrativo local." }
       ] },
-    { "slug": "de-024", "subareaSlug": "ramas-derecho", "topic": "Derecho agrario", "difficulty": "hard",
+    { "slug": "de-024", "subareaSlug": "ramas-derecho", "topic": "Derecho agrario", "difficulty": "hard", "status": "draft",
       "prompt": "¿Qué artículo constitucional regula la propiedad de tierras y aguas y es base del derecho agrario mexicano?",
       "options": [
         { "label": "A", "text": "Artículo 27", "isCorrect": true, "explanation": "Correcta. El artículo 27 establece que la propiedad originaria de tierras y aguas corresponde a la Nación y regula ejidos y comunidades." },
         { "label": "B", "text": "Artículo 130", "isCorrect": false, "explanation": "Incorrecta. Regula la relación entre el Estado y las iglesias." },
         { "label": "C", "text": "Artículo 41", "isCorrect": false, "explanation": "Incorrecta. Se refiere a la soberanía y a los procesos electorales." }
+      ] },
+    { "slug": "de-025", "subareaSlug": "ramas-derecho", "topic": "Derecho laboral: aguinaldo", "difficulty": "easy",
+      "prompt": "Según la Ley Federal del Trabajo, el aguinaldo anual que debe recibir una persona trabajadora equivale, como mínimo, a:",
+      "options": [
+        { "label": "A", "text": "15 días de salario, pagados antes del 20 de diciembre", "isCorrect": true, "explanation": "Correcta. El artículo 87 de la Ley Federal del Trabajo establece un aguinaldo de al menos 15 días de salario, que debe pagarse antes del 20 de diciembre (proporcional si no se trabajó el año completo)." },
+        { "label": "B", "text": "30 días de salario, pagados a finales del mes de enero", "isCorrect": false, "explanation": "Incorrecta. La ley fija un mínimo de 15 días, no de 30, y el plazo vence antes del 20 de diciembre." },
+        { "label": "C", "text": "7 días de salario, pagados al cumplir un año de trabajo", "isCorrect": false, "explanation": "Incorrecta. Confunde el aguinaldo con otras prestaciones; el aguinaldo es anual, de al menos 15 días, y no depende del aniversario laboral." }
+      ] },
+    { "slug": "de-026", "subareaSlug": "ramas-derecho", "topic": "Derecho mercantil: sociedad anónima", "difficulty": "medium",
+      "prompt": "En una sociedad anónima, la responsabilidad de los socios por las deudas de la sociedad:",
+      "options": [
+        { "label": "A", "text": "Es ilimitada y alcanza todo su patrimonio personal", "isCorrect": false, "explanation": "Incorrecta. La responsabilidad ilimitada caracteriza, por ejemplo, a los socios de una sociedad en nombre colectivo, no a los accionistas de una sociedad anónima." },
+        { "label": "B", "text": "Se limita al pago de las acciones que suscribieron", "isCorrect": true, "explanation": "Correcta. Según la Ley General de Sociedades Mercantiles, en la sociedad anónima la obligación de los socios se limita al pago de sus acciones." },
+        { "label": "C", "text": "Recae solo en el socio que administra la empresa", "isCorrect": false, "explanation": "Incorrecta. Las deudas son de la sociedad, que tiene personalidad jurídica propia; el administrador responde por su gestión, no por todas las deudas." }
+      ] },
+    { "slug": "de-027", "subareaSlug": "ramas-derecho", "topic": "Derecho civil: mayoría de edad", "difficulty": "easy",
+      "prompt": "En el derecho civil mexicano, ¿a qué edad se alcanza la mayoría de edad y, con ella, la capacidad para disponer libremente de la propia persona y de los bienes?",
+      "options": [
+        { "label": "A", "text": "A los 16 años cumplidos", "isCorrect": false, "explanation": "Incorrecta. A los 16 años la persona sigue siendo menor de edad, aunque puede trabajar con ciertas restricciones." },
+        { "label": "B", "text": "A los 21 años cumplidos", "isCorrect": false, "explanation": "Incorrecta. En México la mayoría de edad no se alcanza a los 21 años, como ocurre en otros países para ciertos actos." },
+        { "label": "C", "text": "A los 18 años cumplidos", "isCorrect": true, "explanation": "Correcta. El Código Civil Federal establece que la mayor edad comienza a los 18 años cumplidos; desde entonces la persona puede disponer libremente de sí misma y de sus bienes." }
       ] }
   ]
 }
