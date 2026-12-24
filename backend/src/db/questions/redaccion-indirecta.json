@@ -145,6 +145,11 @@
       "slug": "ri-p29",
       "title": "Borrador de un mensaje sobre una encuesta del comedor",
       "text": "(1) La sociedad de alumnos quiere conocer tu opinión sobre el servicio del comedor escolar. (2) La encuesta es anonima y te tomará menos de cinco minutos. (3) Esta es la razón por qué te pedimos que la contestes con sinceridad: con tus respuestas propondremos mejoras a la dirección. (4) Esperamos que todos participan antes del viernes."
+    },
+    {
+      "slug": "ri-p30",
+      "title": "Borrador del acta de una reunión del comité de padres",
+      "text": "(1) El 5 de septiembre se reunieron los integrantes del comité de padres de familia afín de organizar las actividades del semestre. (2) La kermés se realizará el próximo mes y los fondos se destinaran a la compra de un botiquín para la escuela. (3) La propuesta se aprobó por unanimidad de todos los presentes. (4) La siguiente reunión será el 3 de octubre a las 18:00 horas."
     }
   ],
   "questions": [
@@ -966,6 +971,27 @@
         { "label": "A", "text": "Esperamos que todos participarán antes del viernes.", "isCorrect": false, "explanation": "Incorrecta. Cambia al futuro de indicativo, que tampoco corresponde después de «esperar que» con sentido de deseo." },
         { "label": "B", "text": "Esperamos que todos participen antes del viernes.", "isCorrect": true, "explanation": "Correcta. «Esperar que», cuando expresa deseo, exige el verbo en subjuntivo: «participen»." },
         { "label": "C", "text": "Esperamos que todos participan antes del viernes.", "isCorrect": false, "explanation": "Incorrecta. Usa el presente de indicativo; tras un verbo de deseo se requiere el subjuntivo." }
+      ] },
+    { "slug": "ri-118", "subareaSlug": "participacion-social", "topic": "Locución a fin de", "passageSlug": "ri-p30", "difficulty": "easy",
+      "prompt": "En la oración (1) del acta, ¿cómo debe escribirse «se reunieron… afín de organizar las actividades»?",
+      "options": [
+        { "label": "A", "text": "se reunieron… a fin de organizar las actividades", "isCorrect": true, "explanation": "Correcta. La locución que expresa finalidad es «a fin de» (con el fin de), en tres palabras." },
+        { "label": "B", "text": "se reunieron… afín de organizar las actividades", "isCorrect": false, "explanation": "Incorrecta. «Afín» es un adjetivo que significa «parecido» o «cercano»; no expresa finalidad." },
+        { "label": "C", "text": "se reunieron… a fín de organizar las actividades", "isCorrect": false, "explanation": "Incorrecta. Separa las palabras, pero «fin» es monosílabo y no lleva tilde." }
+      ] },
+    { "slug": "ri-119", "subareaSlug": "participacion-social", "topic": "Tilde en el futuro de indicativo", "passageSlug": "ri-p30", "difficulty": "easy",
+      "prompt": "¿Cómo debe escribirse el verbo de la oración (2) del acta, «los fondos se destinaran a la compra de un botiquín»?",
+      "options": [
+        { "label": "A", "text": "los fondos se destínaran a la compra", "isCorrect": false, "explanation": "Incorrecta. La tilde está en una sílaba que no es la tónica." },
+        { "label": "B", "text": "los fondos se destinarán a la compra", "isCorrect": true, "explanation": "Correcta. El acta habla de algo futuro («se realizará»): «destinarán» es aguda terminada en «n» y lleva tilde. Sin ella, «destinaran» es una forma del subjuntivo." },
+        { "label": "C", "text": "los fondos se destinaran a la compra", "isCorrect": false, "explanation": "Incorrecta. «Destinaran» es pretérito de subjuntivo y no concuerda con el sentido futuro del acta." }
+      ] },
+    { "slug": "ri-120", "subareaSlug": "participacion-social", "topic": "Pleonasmo con unanimidad", "passageSlug": "ri-p30", "difficulty": "medium",
+      "prompt": "¿Cuál es la versión más adecuada de la oración (3) del acta?",
+      "options": [
+        { "label": "A", "text": "La propuesta se aprobó por mayoría de todos los presentes.", "isCorrect": false, "explanation": "Incorrecta. Cambia el sentido: «mayoría» no significa que todos votaran a favor." },
+        { "label": "B", "text": "La propuesta se aprobó por unanimidad de todos los presentes.", "isCorrect": false, "explanation": "Incorrecta. Mantiene el pleonasmo: «unanimidad» ya significa que todos estuvieron de acuerdo." },
+        { "label": "C", "text": "La propuesta se aprobó por unanimidad.", "isCorrect": true, "explanation": "Correcta. «Unanimidad» ya expresa que todos los presentes votaron a favor; añadir «de todos los presentes» es redundante." }
       ] }
   ]
 }
