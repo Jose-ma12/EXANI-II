@@ -90,7 +90,7 @@
       "options": [
         { "label": "A", "text": "4 días", "isCorrect": true, "explanation": "Correcta. Es proporcionalidad inversa: el trabajo total es $3 \\times 8 = 24$ jornadas; con 6 pintores, $\\frac{24}{6} = 4$ días." },
         { "label": "B", "text": "16 días", "isCorrect": false, "explanation": "Incorrecta. Se aplicó proporcionalidad directa: más pintores no tardan más." },
-        { "label": "C", "text": "6 días", "isCorrect": false, "explanation": "Incorrecta. No se sigue de ninguna relación proporcional entre los datos." }
+        { "label": "C", "text": "6 días", "isCorrect": false, "explanation": "Incorrecta. Toma el número de pintores como si fuera el número de días; con el doble de pintores el tiempo se reduce a la mitad." }
       ] },
     { "slug": "pm-014", "subareaSlug": "matematizacion", "topic": "Sistemas de ecuaciones", "difficulty": "hard",
       "prompt": "Si $x + y = 10$ y $x - y = 4$, ¿cuál es el valor de $x \\cdot y$?",

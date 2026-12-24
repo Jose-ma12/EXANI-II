@@ -124,7 +124,7 @@
       "prompt": "Si 5 cuadernos cuestan 140 pesos, ¿cuánto cuestan 8 cuadernos?",
       "options": [
         { "label": "A", "text": "224 pesos", "isCorrect": true, "explanation": "Correcta. Cada cuaderno cuesta $\\frac{140}{5} = 28$ pesos; 8 cuadernos cuestan $8 \\times 28 = 224$ pesos." },
-        { "label": "B", "text": "175 pesos", "isCorrect": false, "explanation": "Incorrecta. No corresponde a la proporción entre cuadernos y precio." },
+        { "label": "B", "text": "175 pesos", "isCorrect": false, "explanation": "Incorrecta. Equivale a multiplicar 140 por 1.25; en realidad 8 cuadernos son 1.6 veces 5, así que el precio debe multiplicarse por 1.6." },
         { "label": "C", "text": "143 pesos", "isCorrect": false, "explanation": "Incorrecta. Se sumó la diferencia de cuadernos (3) al precio." }
       ] },
     { "slug": "ar-019", "subareaSlug": "problemas-numeros-racionales", "topic": "Operaciones con decimales", "difficulty": "easy",
