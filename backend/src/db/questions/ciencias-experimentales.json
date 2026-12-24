@@ -210,6 +210,76 @@
         { "label": "A", "text": "12 m", "isCorrect": false, "explanation": "Incorrecta. 12 es la velocidad final en m/s, no la distancia." },
         { "label": "B", "text": "48 m", "isCorrect": false, "explanation": "Incorrecta. Calcula $a t^2$ y olvida el factor $\\frac{1}{2}$ de la fórmula." },
         { "label": "C", "text": "24 m", "isCorrect": true, "explanation": "Correcta. $d = v_0 t + \\frac{1}{2} a t^2 = 0 + \\frac{1}{2} \\times 3 \\times 4^2 = 24$ m." }
+      ] },
+    { "slug": "ce-031", "subareaSlug": "fisica", "topic": "Calor específico", "difficulty": "medium",
+      "prompt": "¿Cuánta energía se necesita para calentar 2 kg de agua de 20 °C a 50 °C? Considera $c = 4\\,186$ J/(kg·°C) y $Q = m c \\Delta T$.",
+      "options": [
+        { "label": "A", "text": "Unos 125.6 kJ", "isCorrect": false, "explanation": "Incorrecta. Es la energía para 1 kg; faltó multiplicar por la masa de 2 kg." },
+        { "label": "B", "text": "Unos 418.6 kJ", "isCorrect": false, "explanation": "Incorrecta. Usa 50 °C como cambio de temperatura; el aumento es de $50 - 20 = 30$ °C." },
+        { "label": "C", "text": "Unos 251.2 kJ", "isCorrect": true, "explanation": "Correcta. $Q = 2 \\times 4\\,186 \\times 30 = 251\\,160$ J, unos 251.2 kJ." }
+      ] },
+    { "slug": "ce-032", "subareaSlug": "fisica", "topic": "Calor específico", "difficulty": "easy",
+      "prompt": "Al recibir la misma cantidad de calor, 1 kg de arena se calienta mucho más que 1 kg de agua. ¿Por qué?",
+      "options": [
+        { "label": "A", "text": "Porque la arena tiene un menor calor específico", "isCorrect": true, "explanation": "Correcta. El calor específico indica cuánta energía se necesita para elevar 1 °C un kilogramo; el de la arena es mucho menor que el del agua." },
+        { "label": "B", "text": "Porque la arena tiene más masa que el agua", "isCorrect": false, "explanation": "Incorrecta. Las dos masas son iguales (1 kg); la diferencia está en el material." },
+        { "label": "C", "text": "Porque el agua conduce mejor la corriente eléctrica", "isCorrect": false, "explanation": "Incorrecta. La conductividad eléctrica no determina cuánto se eleva la temperatura al recibir calor." }
+      ] },
+    { "slug": "ce-033", "subareaSlug": "fisica", "topic": "Ley de Ohm", "difficulty": "easy",
+      "prompt": "Una plancha con una resistencia de 20 Ω se conecta a 120 V. ¿Qué corriente circula por ella?",
+      "options": [
+        { "label": "A", "text": "6 A", "isCorrect": true, "explanation": "Correcta. Por la ley de Ohm, $I = \\frac{V}{R} = \\frac{120}{20} = 6$ A." },
+        { "label": "B", "text": "2 400 A", "isCorrect": false, "explanation": "Incorrecta. Multiplica el voltaje por la resistencia en lugar de dividirlos." },
+        { "label": "C", "text": "0.17 A", "isCorrect": false, "explanation": "Incorrecta. Divide la resistencia entre el voltaje; la fórmula es $I = V/R$." }
+      ] },
+    { "slug": "ce-034", "subareaSlug": "fisica", "topic": "Ley de Ohm", "difficulty": "easy",
+      "prompt": "En un circuito, el voltaje se duplica y la resistencia se mantiene igual. ¿Qué ocurre con la corriente?",
+      "options": [
+        { "label": "A", "text": "Se reduce a la mitad", "isCorrect": false, "explanation": "Incorrecta. Eso pasaría si se duplicara la resistencia; la corriente es inversamente proporcional a ella, no al voltaje." },
+        { "label": "B", "text": "No cambia en absoluto", "isCorrect": false, "explanation": "Incorrecta. Con la resistencia fija, la corriente cambia en la misma proporción que el voltaje." },
+        { "label": "C", "text": "Se duplica también", "isCorrect": true, "explanation": "Correcta. Con $I = V/R$ y $R$ constante, la corriente es directamente proporcional al voltaje." }
+      ] },
+    { "slug": "ce-035", "subareaSlug": "biologia", "topic": "Sistema nervioso", "difficulty": "easy",
+      "prompt": "¿Qué parte del encéfalo coordina el equilibrio y la precisión de los movimientos?",
+      "options": [
+        { "label": "A", "text": "El bulbo raquídeo", "isCorrect": false, "explanation": "Incorrecta. El bulbo raquídeo regula funciones vitales como la respiración y la frecuencia cardiaca." },
+        { "label": "B", "text": "El cerebelo", "isCorrect": true, "explanation": "Correcta. El cerebelo ajusta la postura, el equilibrio y la coordinación fina de los movimientos." },
+        { "label": "C", "text": "El hipotálamo", "isCorrect": false, "explanation": "Incorrecta. El hipotálamo regula la temperatura, el hambre, la sed y parte del sistema endocrino." }
+      ] },
+    { "slug": "ce-036", "subareaSlug": "biologia", "topic": "Sistema nervioso", "difficulty": "medium",
+      "prompt": "¿Qué división del sistema nervioso autónomo prepara al cuerpo para la respuesta de «lucha o huida», aumentando la frecuencia cardiaca y dilatando las pupilas?",
+      "options": [
+        { "label": "A", "text": "El sistema nervioso parasimpático", "isCorrect": false, "explanation": "Incorrecta. El parasimpático hace lo contrario: favorece el reposo y la digestión, y baja la frecuencia cardiaca." },
+        { "label": "B", "text": "El sistema nervioso somático", "isCorrect": false, "explanation": "Incorrecta. El somático controla los movimientos voluntarios de los músculos esqueléticos; no es parte del autónomo." },
+        { "label": "C", "text": "El sistema nervioso simpático", "isCorrect": true, "explanation": "Correcta. El simpático se activa ante el peligro o el estrés y prepara al organismo para actuar." }
+      ] },
+    { "slug": "ce-037", "subareaSlug": "biologia", "topic": "Sistema endocrino", "difficulty": "easy",
+      "prompt": "¿Qué hormona, producida por el páncreas, disminuye la concentración de glucosa en la sangre?",
+      "options": [
+        { "label": "A", "text": "La insulina", "isCorrect": true, "explanation": "Correcta. La insulina facilita que las células tomen la glucosa de la sangre y que el hígado la almacene." },
+        { "label": "B", "text": "El glucagón", "isCorrect": false, "explanation": "Incorrecta. El glucagón, también pancreático, tiene el efecto contrario: eleva la glucosa en la sangre." },
+        { "label": "C", "text": "La adrenalina", "isCorrect": false, "explanation": "Incorrecta. La producen las glándulas suprarrenales y tiende a elevar la glucosa ante el estrés." }
+      ] },
+    { "slug": "ce-038", "subareaSlug": "biologia", "topic": "Sistema endocrino", "difficulty": "medium",
+      "prompt": "¿Qué glándula se considera «maestra» porque regula el funcionamiento de otras glándulas endocrinas?",
+      "options": [
+        { "label": "A", "text": "La glándula tiroides", "isCorrect": false, "explanation": "Incorrecta. La tiroides regula el metabolismo, pero ella misma es controlada por la hipófisis." },
+        { "label": "B", "text": "La glándula hipófisis", "isCorrect": true, "explanation": "Correcta. La hipófisis libera hormonas que estimulan a la tiroides, a las suprarrenales y a las gónadas, entre otras." },
+        { "label": "C", "text": "Las glándulas suprarrenales", "isCorrect": false, "explanation": "Incorrecta. Producen hormonas como la adrenalina y el cortisol, pero no regulan a las demás glándulas." }
+      ] },
+    { "slug": "ce-039", "subareaSlug": "biologia", "topic": "Aparato reproductor", "difficulty": "easy",
+      "prompt": "¿En qué órgano del aparato reproductor femenino ocurre normalmente la fecundación?",
+      "options": [
+        { "label": "A", "text": "En el útero", "isCorrect": false, "explanation": "Incorrecta. En el útero se implanta y se desarrolla el embrión, pero la fecundación ocurre antes." },
+        { "label": "B", "text": "En el ovario derecho o izquierdo", "isCorrect": false, "explanation": "Incorrecta. El ovario produce y libera el óvulo, que luego pasa a la trompa." },
+        { "label": "C", "text": "En la trompa uterina", "isCorrect": true, "explanation": "Correcta. La fecundación suele ocurrir en la trompa uterina (de Falopio), por donde el óvulo viaja hacia el útero." }
+      ] },
+    { "slug": "ce-040", "subareaSlug": "biologia", "topic": "Aparato reproductor", "difficulty": "easy",
+      "prompt": "¿Qué función cumplen los testículos en el aparato reproductor masculino?",
+      "options": [
+        { "label": "A", "text": "Producen espermatozoides y testosterona", "isCorrect": true, "explanation": "Correcta. Los testículos son las gónadas masculinas: forman los espermatozoides y secretan testosterona." },
+        { "label": "B", "text": "Almacenan la orina antes de expulsarla", "isCorrect": false, "explanation": "Incorrecta. La orina se almacena en la vejiga, que pertenece al aparato urinario." },
+        { "label": "C", "text": "Producen todo el líquido de la próstata", "isCorrect": false, "explanation": "Incorrecta. El líquido prostático lo produce la próstata, una glándula distinta de los testículos." }
       ] }
   ]
 }

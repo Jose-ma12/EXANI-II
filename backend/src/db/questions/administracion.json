@@ -168,6 +168,20 @@
         { "label": "A", "text": "posterior o de retroalimentación", "isCorrect": false, "explanation": "Incorrecta. Se aplica después de terminar la actividad." },
         { "label": "B", "text": "preventivo o anticipado", "isCorrect": true, "explanation": "Correcta. Se aplica antes de que inicie el proceso para prevenir problemas." },
         { "label": "C", "text": "concurrente", "isCorrect": false, "explanation": "Incorrecta. Se aplica mientras la actividad se realiza." }
+      ] },
+    { "slug": "ad-025", "subareaSlug": "fundamentos", "topic": "Emprendimiento", "difficulty": "medium",
+      "prompt": "Antes de lanzar su negocio, una emprendedora ofrece una versión sencilla de su producto a un grupo pequeño de clientes para comprobar si les interesa. ¿Qué está haciendo?",
+      "options": [
+        { "label": "A", "text": "Elabora el balance general de su empresa", "isCorrect": false, "explanation": "Incorrecta. El balance general es un estado financiero que muestra activos, pasivos y capital; no prueba el interés de los clientes." },
+        { "label": "B", "text": "Valida su idea con un producto mínimo viable", "isCorrect": true, "explanation": "Correcta. Un producto mínimo viable es una versión básica que permite comprobar, con poca inversión, si la idea responde a una necesidad real." },
+        { "label": "C", "text": "Registra su marca ante el instituto oficial del ramo", "isCorrect": false, "explanation": "Incorrecta. Registrar la marca la protege legalmente, pero no le dice si a los clientes les interesa el producto." }
+      ] },
+    { "slug": "ad-026", "subareaSlug": "fundamentos", "topic": "Emprendimiento", "difficulty": "easy",
+      "prompt": "¿Qué documento describe la idea de negocio, el mercado, la operación y las proyecciones financieras de un emprendimiento?",
+      "options": [
+        { "label": "A", "text": "El organigrama de la empresa", "isCorrect": false, "explanation": "Incorrecta. El organigrama muestra la estructura jerárquica y los puestos, no el negocio completo." },
+        { "label": "B", "text": "El estado de resultados anual", "isCorrect": false, "explanation": "Incorrecta. El estado de resultados resume ingresos, costos y utilidades de un periodo ya ocurrido." },
+        { "label": "C", "text": "El plan de negocios", "isCorrect": true, "explanation": "Correcta. El plan de negocios reúne la propuesta, el análisis de mercado, la operación y las finanzas para guiar el proyecto y conseguir financiamiento." }
       ] }
   ]
 }
