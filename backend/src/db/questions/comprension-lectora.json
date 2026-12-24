@@ -126,7 +126,7 @@
     { "slug": "cl-006", "subareaSlug": "ambito-literario", "topic": "Comparación", "passageSlug": "cl-p02", "difficulty": "hard",
       "prompt": "La comparación final con «una moneda que ya no tiene valor, pero que se niega a gastar» expresa que don Efrén:",
       "options": [
-        { "label": "A", "text": "lamenta no haber ganado suficiente dinero con el cine.", "isCorrect": false, "explanation": "Incorrecta. La moneda es una imagen simbólica; el texto no trata de ganancias." },
+        { "label": "A", "text": "lamenta no haber ganado suficiente dinero con el viejo cine.", "isCorrect": false, "explanation": "Incorrecta. La moneda es una imagen simbólica; el texto no trata de ganancias." },
         { "label": "B", "text": "quiere prolongar un momento que sabe que está terminando.", "isCorrect": true, "explanation": "Correcta. Retrasa el encendido de las luces para conservar unos segundos más la experiencia, como quien guarda algo valioso para él aunque ya no sirva." },
         { "label": "C", "text": "planea reabrir el cine en otro lugar de la ciudad.", "isCorrect": false, "explanation": "Incorrecta. Ningún dato del texto sugiere un proyecto de reapertura." }
       ] },
@@ -210,7 +210,7 @@
     { "slug": "cl-018", "subareaSlug": "ambito-estudio", "topic": "Argumentos", "passageSlug": "cl-p05", "difficulty": "medium",
       "prompt": "¿Qué tipo de argumento emplea el autor al mencionar estudios sobre la memoria?",
       "options": [
-        { "label": "A", "text": "De experiencia personal.", "isCorrect": false, "explanation": "Incorrecta. No narra vivencias propias en ese punto." },
+        { "label": "A", "text": "De experiencia personal de quien escribe.", "isCorrect": false, "explanation": "Incorrecta. No narra vivencias propias en ese punto." },
         { "label": "B", "text": "De autoridad o evidencia científica.", "isCorrect": true, "explanation": "Correcta. Respalda su idea en lo que «indican diversos estudios», es decir, en conocimiento especializado." },
         { "label": "C", "text": "De analogía con otra situación.", "isCorrect": false, "explanation": "Incorrecta. No compara las vacaciones con otro caso semejante." }
       ] },

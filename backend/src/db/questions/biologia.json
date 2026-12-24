@@ -26,7 +26,7 @@
       "prompt": "La bomba de sodio-potasio mueve iones en contra de su gradiente de concentración. ¿Qué tipo de transporte es?",
       "options": [
         { "label": "A", "text": "Transporte activo, porque requiere energía (ATP).", "isCorrect": true, "explanation": "Correcta. Mover sustancias de baja a alta concentración exige gasto de energía, que la bomba obtiene del ATP." },
-        { "label": "B", "text": "Difusión simple, porque no requiere proteínas.", "isCorrect": false, "explanation": "Incorrecta. La difusión va a favor del gradiente y la bomba es una proteína." },
+        { "label": "B", "text": "Difusión simple, porque no requiere proteínas ni energía.", "isCorrect": false, "explanation": "Incorrecta. La difusión va a favor del gradiente y la bomba es una proteína." },
         { "label": "C", "text": "Ósmosis, porque mueve agua.", "isCorrect": false, "explanation": "Incorrecta. La ósmosis es el paso de agua, no de iones." }
       ] },
     { "slug": "bi-005", "subareaSlug": "la-celula", "topic": "Fotosíntesis", "difficulty": "easy",
@@ -40,14 +40,14 @@
       "prompt": "¿Qué relación existe entre la fotosíntesis y la respiración celular aerobia?",
       "options": [
         { "label": "A", "text": "Ambas ocurren exclusivamente en animales.", "isCorrect": false, "explanation": "Incorrecta. Las plantas realizan ambos procesos; los animales, solo la respiración." },
-        { "label": "B", "text": "Son procesos idénticos que liberan oxígeno.", "isCorrect": false, "explanation": "Incorrecta. La respiración consume oxígeno." },
+        { "label": "B", "text": "Son procesos idénticos que liberan oxígeno a la atmósfera.", "isCorrect": false, "explanation": "Incorrecta. La respiración consume oxígeno." },
         { "label": "C", "text": "Los productos de una son los reactivos de la otra.", "isCorrect": true, "explanation": "Correcta. La fotosíntesis produce glucosa y $\\text{O}_2$, que la respiración usa para liberar energía, $\\text{CO}_2$ y agua, que a su vez usa la fotosíntesis." }
       ] },
     { "slug": "bi-007", "subareaSlug": "la-celula", "topic": "Meiosis", "difficulty": "medium",
       "prompt": "¿Cuál es una consecuencia del entrecruzamiento (crossing-over) durante la meiosis?",
       "options": [
         { "label": "A", "text": "Aumenta la variabilidad genética de los gametos.", "isCorrect": true, "explanation": "Correcta. Los cromosomas homólogos intercambian segmentos, lo que genera nuevas combinaciones de alelos." },
-        { "label": "B", "text": "Duplica el número de cromosomas de la especie.", "isCorrect": false, "explanation": "Incorrecta. La meiosis reduce el número de cromosomas a la mitad." },
+        { "label": "B", "text": "Duplica el número de cromosomas propio de la especie.", "isCorrect": false, "explanation": "Incorrecta. La meiosis reduce el número de cromosomas a la mitad." },
         { "label": "C", "text": "Produce células idénticas a la célula madre.", "isCorrect": false, "explanation": "Incorrecta. Eso ocurre en la mitosis." }
       ] },
     { "slug": "bi-008", "subareaSlug": "la-celula", "topic": "Herencia mendeliana", "difficulty": "medium",
@@ -55,7 +55,7 @@
       "options": [
         { "label": "A", "text": "1 morada : 1 blanca", "isCorrect": false, "explanation": "Incorrecta. Es la proporción de una cruza $Aa \\times aa$." },
         { "label": "B", "text": "3 moradas : 1 blanca", "isCorrect": true, "explanation": "Correcta. El cuadro de Punnett da $AA$, $Aa$, $Aa$, $aa$: tres genotipos con al menos un $A$ (moradas) y uno $aa$ (blanca)." },
-        { "label": "C", "text": "Todas moradas", "isCorrect": false, "explanation": "Incorrecta. Ocurriría si un progenitor fuera $AA$." }
+        { "label": "C", "text": "Todas moradas, sin ninguna blanca", "isCorrect": false, "explanation": "Incorrecta. Ocurriría si un progenitor fuera $AA$." }
       ] },
     { "slug": "bi-009", "subareaSlug": "la-celula", "topic": "Genotipo y fenotipo", "difficulty": "easy",
       "prompt": "¿Qué es el fenotipo de un organismo?",
@@ -111,7 +111,7 @@
       "options": [
         { "label": "A", "text": "Productor", "isCorrect": false, "explanation": "Incorrecta. El productor es el pasto." },
         { "label": "B", "text": "Consumidor secundario", "isCorrect": true, "explanation": "Correcta. El pasto es productor, el conejo consumidor primario (herbívoro) y el coyote, que se come al conejo, consumidor secundario." },
-        { "label": "C", "text": "Consumidor primario", "isCorrect": false, "explanation": "Incorrecta. Ese lugar corresponde al conejo." }
+        { "label": "C", "text": "Consumidor primario o herbívoro", "isCorrect": false, "explanation": "Incorrecta. Ese lugar corresponde al conejo." }
       ] },
     { "slug": "bi-017", "subareaSlug": "biodiversidad", "topic": "Flujo de energía", "difficulty": "hard",
       "prompt": "Si los productores de un ecosistema fijan 10 000 kcal, ¿cuántas llegarán aproximadamente a los consumidores secundarios, según la regla del 10 %?",
@@ -158,7 +158,7 @@
     { "slug": "bi-023", "subareaSlug": "biodiversidad", "topic": "Evidencias de la evolución", "difficulty": "hard",
       "prompt": "El brazo humano, el ala de un murciélago y la aleta de una ballena tienen la misma estructura ósea básica. Estas estructuras son:",
       "options": [
-        { "label": "A", "text": "análogas, porque cumplen la misma función.", "isCorrect": false, "explanation": "Incorrecta. Las análogas tienen función similar pero distinto origen, y aquí las funciones son diferentes." },
+        { "label": "A", "text": "análogas, porque cumplen la misma función aunque su origen difiera.", "isCorrect": false, "explanation": "Incorrecta. Las análogas tienen función similar pero distinto origen, y aquí las funciones son diferentes." },
         { "label": "B", "text": "vestigiales, porque ya no tienen función.", "isCorrect": false, "explanation": "Incorrecta. Las tres son funcionales." },
         { "label": "C", "text": "homólogas, porque comparten un origen evolutivo común.", "isCorrect": true, "explanation": "Correcta. Tienen el mismo patrón de huesos heredado de un ancestro común, aunque se adaptaron a funciones distintas." }
       ] },

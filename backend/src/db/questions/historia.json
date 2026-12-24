@@ -25,7 +25,7 @@
     { "slug": "hi-004", "subareaSlug": "historia-mexico", "topic": "Independencia", "difficulty": "easy",
       "prompt": "¿Qué personaje inició el movimiento de Independencia en Dolores, en septiembre de 1810?",
       "options": [
-        { "label": "A", "text": "Agustín de Iturbide", "isCorrect": false, "explanation": "Incorrecta. Iturbide participó en la consumación de la Independencia en 1821." },
+        { "label": "A", "text": "Agustín de Iturbide y Arámburu", "isCorrect": false, "explanation": "Incorrecta. Iturbide participó en la consumación de la Independencia en 1821." },
         { "label": "B", "text": "Miguel Hidalgo y Costilla", "isCorrect": true, "explanation": "Correcta. El cura Hidalgo convocó al levantamiento el 16 de septiembre de 1810." },
         { "label": "C", "text": "Benito Juárez", "isCorrect": false, "explanation": "Incorrecta. Juárez nació en 1806 y destacó a mediados del siglo XIX." }
       ] },
@@ -48,7 +48,7 @@
       "options": [
         { "label": "A", "text": "Separar a la Iglesia del Estado.", "isCorrect": true, "explanation": "Correcta. Establecieron, entre otras medidas, la nacionalización de bienes eclesiásticos, el matrimonio y el registro civil." },
         { "label": "B", "text": "Restablecer la monarquía.", "isCorrect": false, "explanation": "Incorrecta. Era el proyecto de los conservadores." },
-        { "label": "C", "text": "Prohibir la educación pública.", "isCorrect": false, "explanation": "Incorrecta. Los liberales impulsaron la educación laica." }
+        { "label": "C", "text": "Prohibir la educación pública y laica en el país.", "isCorrect": false, "explanation": "Incorrecta. Los liberales impulsaron la educación laica." }
       ] },
     { "slug": "hi-008", "subareaSlug": "historia-mexico", "topic": "Intervención francesa", "difficulty": "easy",
       "prompt": "¿Qué se conmemora el 5 de mayo de 1862?",
@@ -69,7 +69,7 @@
       "options": [
         { "label": "A", "text": "la restitución de tierras a los pueblos y campesinos.", "isCorrect": true, "explanation": "Correcta. Resumido en el lema «Tierra y libertad», exigía devolver las tierras despojadas y repartir las de los latifundios." },
         { "label": "B", "text": "la reelección de Porfirio Díaz.", "isCorrect": false, "explanation": "Incorrecta. Zapata se levantó contra el régimen porfirista y luego contra Madero." },
-        { "label": "C", "text": "la anexión de México a Estados Unidos.", "isCorrect": false, "explanation": "Incorrecta. No fue una demanda zapatista." }
+        { "label": "C", "text": "la anexión de todo el territorio de México a Estados Unidos.", "isCorrect": false, "explanation": "Incorrecta. No fue una demanda zapatista." }
       ] },
     { "slug": "hi-011", "subareaSlug": "historia-mexico", "topic": "Constitución de 1917", "difficulty": "easy",
       "prompt": "¿En qué ciudad se promulgó la Constitución de 1917, aún vigente con reformas?",
@@ -88,7 +88,7 @@
     { "slug": "hi-013", "subareaSlug": "historia-mexico", "topic": "Movimiento estudiantil de 1968", "difficulty": "medium",
       "prompt": "¿Qué ocurrió el 2 de octubre de 1968 en la Plaza de las Tres Culturas, en Tlatelolco?",
       "options": [
-        { "label": "A", "text": "La inauguración de los Juegos Olímpicos.", "isCorrect": false, "explanation": "Incorrecta. Los Juegos iniciaron días después, el 12 de octubre." },
+        { "label": "A", "text": "La ceremonia de inauguración de los Juegos Olímpicos de México.", "isCorrect": false, "explanation": "Incorrecta. Los Juegos iniciaron días después, el 12 de octubre." },
         { "label": "B", "text": "La represión violenta de un mitin del movimiento estudiantil.", "isCorrect": true, "explanation": "Correcta. Fuerzas del Estado dispararon contra los asistentes al mitin; es un episodio clave de la historia política reciente." },
         { "label": "C", "text": "La firma de un tratado comercial.", "isCorrect": false, "explanation": "Incorrecta. No corresponde a ese hecho." }
       ] },
@@ -151,7 +151,7 @@
     { "slug": "hi-022", "subareaSlug": "historia-universal", "topic": "Segunda Guerra Mundial", "difficulty": "medium",
       "prompt": "Al terminar la Segunda Guerra Mundial, en 1945, se fundó un organismo internacional para mantener la paz y la seguridad. ¿Cuál?",
       "options": [
-        { "label": "A", "text": "La Sociedad de Naciones", "isCorrect": false, "explanation": "Incorrecta. Se creó tras la Primera Guerra Mundial y fracasó en evitar la segunda." },
+        { "label": "A", "text": "La Sociedad de Naciones, con sede en la ciudad de Ginebra", "isCorrect": false, "explanation": "Incorrecta. Se creó tras la Primera Guerra Mundial y fracasó en evitar la segunda." },
         { "label": "B", "text": "La Organización de las Naciones Unidas (ONU)", "isCorrect": true, "explanation": "Correcta. La ONU se fundó en 1945 con la firma de la Carta de San Francisco." },
         { "label": "C", "text": "La Unión Europea", "isCorrect": false, "explanation": "Incorrecta. Se formó décadas después, a partir de comunidades económicas europeas." }
       ] },
@@ -167,7 +167,7 @@
       "options": [
         { "label": "A", "text": "La caída del Muro de Berlín", "isCorrect": true, "explanation": "Correcta. El muro dividía Berlín desde 1961; su caída abrió paso a la reunificación alemana en 1990." },
         { "label": "B", "text": "La Revolución rusa", "isCorrect": false, "explanation": "Incorrecta. Ocurrió en 1917." },
-        { "label": "C", "text": "La fundación de la OTAN", "isCorrect": false, "explanation": "Incorrecta. La OTAN se fundó en 1949, al inicio de la Guerra Fría." }
+        { "label": "C", "text": "La fundación de la Alianza Atlántica (OTAN)", "isCorrect": false, "explanation": "Incorrecta. La OTAN se fundó en 1949, al inicio de la Guerra Fría." }
       ] },
     { "slug": "hi-025", "subareaSlug": "historia-universal", "topic": "Imperialismo", "difficulty": "medium",
       "prompt": "En la Conferencia de Berlín (1884-1885), las potencias europeas acordaron principalmente:",

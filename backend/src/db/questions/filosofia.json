@@ -25,7 +25,7 @@
     { "slug": "fi-004", "subareaSlug": "fundamentos", "topic": "Platón", "difficulty": "medium",
       "prompt": "En la alegoría de la caverna de Platón, las sombras proyectadas en la pared representan:",
       "options": [
-        { "label": "A", "text": "el conocimiento verdadero de las Ideas.", "isCorrect": false, "explanation": "Incorrecta. Las Ideas se representan con el mundo exterior iluminado por el Sol." },
+        { "label": "A", "text": "el conocimiento verdadero de las Ideas eternas e inmutables.", "isCorrect": false, "explanation": "Incorrecta. Las Ideas se representan con el mundo exterior iluminado por el Sol." },
         { "label": "B", "text": "las apariencias sensibles que se confunden con la realidad.", "isCorrect": true, "explanation": "Correcta. Los prisioneros creen que las sombras son lo real; Platón ilustra así la opinión (*doxa*) frente al conocimiento verdadero." },
         { "label": "C", "text": "los dioses del Olimpo.", "isCorrect": false, "explanation": "Incorrecta. La alegoría no se refiere a la mitología." }
       ] },
@@ -34,7 +34,7 @@
       "options": [
         { "label": "A", "text": "la acumulación de riquezas.", "isCorrect": false, "explanation": "Incorrecta. Aristóteles considera la riqueza un medio, no el fin último." },
         { "label": "B", "text": "la práctica de la virtud conforme a la razón.", "isCorrect": true, "explanation": "Correcta. La vida buena consiste en actuar virtuosamente, buscando el término medio entre el exceso y el defecto." },
-        { "label": "C", "text": "la búsqueda constante del placer inmediato.", "isCorrect": false, "explanation": "Incorrecta. Se acerca más a un hedonismo simple, que Aristóteles rechaza como fin último." }
+        { "label": "C", "text": "la búsqueda constante del placer inmediato y fácil.", "isCorrect": false, "explanation": "Incorrecta. Se acerca más a un hedonismo simple, que Aristóteles rechaza como fin último." }
       ] },
     { "slug": "fi-006", "subareaSlug": "fundamentos", "topic": "Disciplinas filosóficas", "difficulty": "easy",
       "prompt": "¿Qué disciplina filosófica estudia el conocimiento, su origen, sus límites y su validez?",
@@ -47,13 +47,13 @@
       "prompt": "La frase «Pienso, luego existo» se asocia con René Descartes. ¿Qué buscaba con ella?",
       "options": [
         { "label": "A", "text": "Una verdad indudable que resistiera la duda metódica.", "isCorrect": true, "explanation": "Correcta. Aunque dudara de todo, Descartes no podía dudar de que dudaba, es decir, de que pensaba; de ahí la certeza de su existencia como ser pensante." },
-        { "label": "B", "text": "Demostrar que los sentidos nunca se equivocan.", "isCorrect": false, "explanation": "Incorrecta. Descartes desconfía precisamente de los sentidos." },
+        { "label": "B", "text": "Demostrar que los sentidos nunca se equivocan al percibir.", "isCorrect": false, "explanation": "Incorrecta. Descartes desconfía precisamente de los sentidos." },
         { "label": "C", "text": "Negar la existencia del pensamiento.", "isCorrect": false, "explanation": "Incorrecta. Afirma el pensamiento como primera certeza." }
       ] },
     { "slug": "fi-008", "subareaSlug": "fundamentos", "topic": "Empirismo", "difficulty": "hard",
       "prompt": "Para los empiristas, como John Locke, la mente al nacer es:",
       "options": [
-        { "label": "A", "text": "un depósito de ideas innatas.", "isCorrect": false, "explanation": "Incorrecta. Las ideas innatas son propias del racionalismo." },
+        { "label": "A", "text": "un depósito de ideas innatas que traemos desde el nacimiento.", "isCorrect": false, "explanation": "Incorrecta. Las ideas innatas son propias del racionalismo." },
         { "label": "B", "text": "una «tabla rasa» que se llena con la experiencia.", "isCorrect": true, "explanation": "Correcta. El empirismo sostiene que todo conocimiento procede de la experiencia sensible y de la reflexión sobre ella." },
         { "label": "C", "text": "incapaz de conocer cualquier cosa.", "isCorrect": false, "explanation": "Incorrecta. Locke sostiene que sí conocemos, pero a partir de la experiencia." }
       ] },
@@ -75,7 +75,7 @@
       "prompt": "«Todos los mamíferos tienen pulmones. Los delfines son mamíferos. Por lo tanto, los delfines tienen pulmones.» Este razonamiento es:",
       "options": [
         { "label": "A", "text": "un argumento deductivo válido", "isCorrect": true, "explanation": "Correcta. Es un silogismo: si las premisas son verdaderas, la conclusión se sigue necesariamente." },
-        { "label": "B", "text": "un argumento inductivo débil", "isCorrect": false, "explanation": "Incorrecta. No generaliza a partir de casos particulares." },
+        { "label": "B", "text": "un argumento inductivo muy débil", "isCorrect": false, "explanation": "Incorrecta. No generaliza a partir de casos particulares." },
         { "label": "C", "text": "una falacia de autoridad", "isCorrect": false, "explanation": "Incorrecta. No apela a ninguna autoridad." }
       ] },
     { "slug": "fi-012", "subareaSlug": "quehacer-filosofico", "topic": "Lógica: inducción", "difficulty": "medium",
@@ -96,7 +96,7 @@
       "prompt": "«Millones de personas usan este remedio, así que debe ser eficaz.» ¿Qué falacia se comete?",
       "options": [
         { "label": "A", "text": "Falacia *ad populum* (apelación a la mayoría)", "isCorrect": true, "explanation": "Correcta. Que muchos crean o hagan algo no prueba que sea verdadero o eficaz." },
-        { "label": "B", "text": "Falacia del hombre de paja", "isCorrect": false, "explanation": "Incorrecta. Consiste en deformar la postura del otro para refutarla." },
+        { "label": "B", "text": "Falacia del hombre de paja (distorsionar la postura ajena)", "isCorrect": false, "explanation": "Incorrecta. Consiste en deformar la postura del otro para refutarla." },
         { "label": "C", "text": "Pendiente resbaladiza", "isCorrect": false, "explanation": "Incorrecta. Supone una cadena de consecuencias extremas sin justificación." }
       ] },
     { "slug": "fi-015", "subareaSlug": "quehacer-filosofico", "topic": "Ética: utilitarismo", "difficulty": "medium",
@@ -116,7 +116,7 @@
     { "slug": "fi-017", "subareaSlug": "quehacer-filosofico", "topic": "Relativismo", "difficulty": "hard",
       "prompt": "El relativismo moral sostiene que:",
       "options": [
-        { "label": "A", "text": "existen normas morales válidas para todas las culturas y épocas.", "isCorrect": false, "explanation": "Incorrecta. Esa es la postura universalista u objetivista." },
+        { "label": "A", "text": "existen normas morales universales, válidas para todas las culturas y épocas.", "isCorrect": false, "explanation": "Incorrecta. Esa es la postura universalista u objetivista." },
         { "label": "B", "text": "lo correcto o incorrecto depende del contexto cultural o individual.", "isCorrect": true, "explanation": "Correcta. Para el relativismo no hay un criterio moral único y universal; esto plantea preguntas difíciles, como cómo criticar prácticas de otras culturas." },
         { "label": "C", "text": "la moral es innecesaria para la convivencia.", "isCorrect": false, "explanation": "Incorrecta. El relativismo no niega la moral, sino su universalidad." }
       ] },

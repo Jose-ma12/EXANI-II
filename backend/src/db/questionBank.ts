@@ -117,12 +117,13 @@ export interface LongestCorrectRow {
 }
 
 /**
- * Per area, the questions whose correct option is strictly longer (trimmed characters) than both
- * distractors. Ties do not count. Read-only report: it never blocks the upload.
+ * Per area, the active questions whose correct option is strictly longer (trimmed characters) than both
+ * distractors. Ties do not count, and draft questions never reach an exam, so they are left out.
+ * Read-only report: it never blocks the upload.
  */
 export function longestCorrectReport(questions: ImportQuestionInput[]): LongestCorrectRow[] {
   return OFFICIAL_AREAS.flatMap((a) => {
-    const rows = questions.filter((q) => q.areaSlug === a.slug)
+    const rows = questions.filter((q) => q.areaSlug === a.slug && (q.status ?? 'active') === 'active')
     if (!rows.length) return []
     const slugs = rows.filter((q) => {
       const correct = q.options.find((o) => o.isCorrect)

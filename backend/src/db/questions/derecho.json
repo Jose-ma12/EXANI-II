@@ -46,7 +46,7 @@
     { "slug": "de-007", "subareaSlug": "nociones-derecho", "topic": "Derecho objetivo y subjetivo", "difficulty": "hard",
       "prompt": "La facultad de una persona para exigir el pago de un préstamo que hizo es un ejemplo de:",
       "options": [
-        { "label": "A", "text": "derecho objetivo", "isCorrect": false, "explanation": "Incorrecta. El derecho objetivo es el conjunto de normas vigentes." },
+        { "label": "A", "text": "derecho objetivo o positivo", "isCorrect": false, "explanation": "Incorrecta. El derecho objetivo es el conjunto de normas vigentes." },
         { "label": "B", "text": "derecho subjetivo", "isCorrect": true, "explanation": "Correcta. El derecho subjetivo es la facultad que la norma otorga a una persona para exigir una conducta de otra." },
         { "label": "C", "text": "derecho natural", "isCorrect": false, "explanation": "Incorrecta. Se refiere a principios considerados inherentes a la naturaleza humana, no a una facultad concreta derivada de un contrato." }
       ] },
@@ -75,7 +75,7 @@
       "prompt": "Según la Constitución mexicana, el Supremo Poder de la Federación se divide para su ejercicio en:",
       "options": [
         { "label": "A", "text": "Legislativo, Ejecutivo y Judicial.", "isCorrect": true, "explanation": "Correcta. El artículo 49 constitucional establece esa división para evitar la concentración del poder." },
-        { "label": "B", "text": "Federal, Estatal y Municipal.", "isCorrect": false, "explanation": "Incorrecta. Son órdenes de gobierno, no la división de poderes." },
+        { "label": "B", "text": "Federal, Estatal, Municipal y de la Ciudad de México.", "isCorrect": false, "explanation": "Incorrecta. Son órdenes de gobierno, no la división de poderes." },
         { "label": "C", "text": "Civil, Penal y Laboral.", "isCorrect": false, "explanation": "Incorrecta. Son ramas del derecho." }
       ] },
     { "slug": "de-012", "subareaSlug": "ramas-derecho", "topic": "Derechos humanos", "difficulty": "medium",
@@ -124,7 +124,7 @@
       "prompt": "¿Qué artículo constitucional es la base del derecho del trabajo en México?",
       "options": [
         { "label": "A", "text": "Artículo 3", "isCorrect": false, "explanation": "Incorrecta. Regula el derecho a la educación." },
-        { "label": "B", "text": "Artículo 14", "isCorrect": false, "explanation": "Incorrecta. Establece garantías de legalidad y debido proceso." },
+        { "label": "B", "text": "Artículo 14 constitucional", "isCorrect": false, "explanation": "Incorrecta. Establece garantías de legalidad y debido proceso." },
         { "label": "C", "text": "Artículo 123", "isCorrect": true, "explanation": "Correcta. El artículo 123 consagra el derecho al trabajo digno y regula jornada, salario, descanso y seguridad social; la Ley Federal del Trabajo lo desarrolla." }
       ] },
     { "slug": "de-019", "subareaSlug": "ramas-derecho", "topic": "Derecho mercantil", "difficulty": "medium",
@@ -152,7 +152,7 @@
       "prompt": "La obligación de proporcionar comida, vestido, habitación, atención médica y educación a los hijos se denomina:",
       "options": [
         { "label": "A", "text": "obligación de alimentos", "isCorrect": true, "explanation": "Correcta. En el derecho familiar, los «alimentos» comprenden todo lo necesario para la subsistencia y el desarrollo, no solo la comida." },
-        { "label": "B", "text": "patria potestad", "isCorrect": false, "explanation": "Incorrecta. Es el conjunto de derechos y deberes de los padres sobre los hijos menores, más amplio que los alimentos." },
+        { "label": "B", "text": "patria potestad compartida", "isCorrect": false, "explanation": "Incorrecta. Es el conjunto de derechos y deberes de los padres sobre los hijos menores, más amplio que los alimentos." },
         { "label": "C", "text": "tutela dativa", "isCorrect": false, "explanation": "Incorrecta. Es la tutela designada por un juez cuando no hay tutor testamentario ni legítimo." }
       ] },
     { "slug": "de-023", "subareaSlug": "ramas-derecho", "topic": "Derecho internacional público", "difficulty": "medium", "status": "draft",

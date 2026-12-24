@@ -13,12 +13,12 @@
       "options": [
         { "label": "A", "text": "La antropología", "isCorrect": true, "explanation": "Correcta. La antropología estudia al ser humano en sus dimensiones culturales, sociales y biológicas." },
         { "label": "B", "text": "La geología", "isCorrect": false, "explanation": "Incorrecta. Estudia la composición y la estructura de la Tierra." },
-        { "label": "C", "text": "La astronomía", "isCorrect": false, "explanation": "Incorrecta. Estudia los cuerpos celestes." }
+        { "label": "C", "text": "La astronomía moderna", "isCorrect": false, "explanation": "Incorrecta. Estudia los cuerpos celestes." }
       ] },
     { "slug": "cs-003", "subareaSlug": "construccion-conocimiento", "topic": "Métodos cualitativos", "difficulty": "medium",
       "prompt": "Una investigadora convive durante meses con una comunidad pesquera para comprender sus prácticas desde dentro. ¿Qué técnica utiliza?",
       "options": [
-        { "label": "A", "text": "Encuesta estadística por teléfono", "isCorrect": false, "explanation": "Incorrecta. Es una técnica cuantitativa a distancia." },
+        { "label": "A", "text": "Encuesta estadística aplicada por teléfono", "isCorrect": false, "explanation": "Incorrecta. Es una técnica cuantitativa a distancia." },
         { "label": "B", "text": "Experimento de laboratorio", "isCorrect": false, "explanation": "Incorrecta. No se manipulan variables en un ambiente controlado." },
         { "label": "C", "text": "Observación participante (etnografía)", "isCorrect": true, "explanation": "Correcta. La investigadora se integra en la vida cotidiana del grupo para interpretar sus significados." }
       ] },
@@ -26,7 +26,7 @@
       "prompt": "¿Qué técnica es más adecuada para conocer el porcentaje de jóvenes de un estado que usa transporte público?",
       "options": [
         { "label": "A", "text": "Una encuesta aplicada a una muestra representativa.", "isCorrect": true, "explanation": "Correcta. Permite obtener datos numéricos y generalizarlos a la población con un margen de error conocido." },
-        { "label": "B", "text": "Una entrevista a profundidad con una sola persona.", "isCorrect": false, "explanation": "Incorrecta. Aporta comprensión detallada, pero no permite estimar porcentajes." },
+        { "label": "B", "text": "Una entrevista a profundidad con una sola persona del estado.", "isCorrect": false, "explanation": "Incorrecta. Aporta comprensión detallada, pero no permite estimar porcentajes." },
         { "label": "C", "text": "La lectura de una novela ambientada en el estado.", "isCorrect": false, "explanation": "Incorrecta. No es una fuente de datos sistemáticos." }
       ] },
     { "slug": "cs-005", "subareaSlug": "construccion-conocimiento", "topic": "Fuentes históricas", "difficulty": "medium",
@@ -74,7 +74,7 @@
     { "slug": "cs-011", "subareaSlug": "construccion-conocimiento", "topic": "Ética en la investigación social", "difficulty": "medium",
       "prompt": "Al entrevistar a víctimas de violencia para un estudio, ¿qué práctica es éticamente indispensable?",
       "options": [
-        { "label": "A", "text": "Publicar sus nombres para dar credibilidad al estudio.", "isCorrect": false, "explanation": "Incorrecta. Puede ponerlas en riesgo y viola su privacidad." },
+        { "label": "A", "text": "Publicar sus nombres completos para dar credibilidad al estudio.", "isCorrect": false, "explanation": "Incorrecta. Puede ponerlas en riesgo y viola su privacidad." },
         { "label": "B", "text": "Obtener su consentimiento informado y proteger su identidad.", "isCorrect": true, "explanation": "Correcta. La confidencialidad y la participación voluntaria protegen a las personas estudiadas." },
         { "label": "C", "text": "Presionarlas para que respondan todas las preguntas.", "isCorrect": false, "explanation": "Incorrecta. Las personas deben poder negarse o retirarse." }
       ] },
@@ -117,7 +117,7 @@
       "prompt": "¿Qué elemento es indispensable en un sistema democrático?",
       "options": [
         { "label": "A", "text": "Elecciones libres y periódicas, con respeto a derechos y libertades.", "isCorrect": true, "explanation": "Correcta. La democracia requiere que la ciudadanía elija a sus gobernantes y que existan contrapesos y libertades." },
-        { "label": "B", "text": "Un gobernante vitalicio que no rinde cuentas.", "isCorrect": false, "explanation": "Incorrecta. Describe un régimen autoritario." },
+        { "label": "B", "text": "Un gobernante vitalicio que no rinde cuentas a nadie ni convoca a elecciones.", "isCorrect": false, "explanation": "Incorrecta. Describe un régimen autoritario." },
         { "label": "C", "text": "La prohibición de partidos de oposición.", "isCorrect": false, "explanation": "Incorrecta. La pluralidad política es esencial en la democracia." }
       ] },
     { "slug": "cs-018", "subareaSlug": "fenomenos-sociales", "topic": "Transición demográfica", "difficulty": "hard",
@@ -144,7 +144,7 @@
     { "slug": "cs-021", "subareaSlug": "fenomenos-sociales", "topic": "Diversidad cultural", "difficulty": "medium",
       "prompt": "Reconocer y valorar que en México conviven pueblos con lenguas y tradiciones distintas expresa una postura de:",
       "options": [
-        { "label": "A", "text": "etnocentrismo", "isCorrect": false, "explanation": "Incorrecta. El etnocentrismo juzga a otras culturas desde la propia, considerándola superior." },
+        { "label": "A", "text": "etnocentrismo cultural", "isCorrect": false, "explanation": "Incorrecta. El etnocentrismo juzga a otras culturas desde la propia, considerándola superior." },
         { "label": "B", "text": "interculturalidad", "isCorrect": true, "explanation": "Correcta. Implica respeto, diálogo e intercambio en condiciones de igualdad entre culturas." },
         { "label": "C", "text": "segregación", "isCorrect": false, "explanation": "Incorrecta. La segregación separa y excluye a grupos." }
       ] },
