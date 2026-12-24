@@ -274,7 +274,8 @@ function goTo(index: number) {
         <button type="button" class="mobile-tab" :class="mobileTab === 'opciones' ? 'mobile-tab-active' : ''" @click="mobileTab = 'opciones'">Opciones</button>
       </div>
 
-      <div class="grid min-h-0 flex-1 gap-4 lg:grid-cols-2">
+      <!-- grid-cols-1 (minmax(0, 1fr)) keeps long truncated titles from widening the page on mobile -->
+      <div class="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-2">
         <div :class="['min-h-[320px]', mobileTab === 'pregunta' ? 'block' : 'hidden lg:block']">
           <StimulusPanel
             :question="question"
