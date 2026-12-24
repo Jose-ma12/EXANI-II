@@ -73,6 +73,16 @@ export const attemptLimiter = rateLimit({
   skip: skipInTests,
 })
 
+// Mounted after requireAuth: one account cannot flood the review queue, classmates keep their own budget
+export const reportLimiter = rateLimit({
+  ...common,
+  windowMs: WINDOW_15_MIN,
+  limit: 10,
+  message: { error: 'Ya enviaste 10 reportes en los últimos 15 minutos. Espera unos minutos para enviar otro.' },
+  keyGenerator: (req) => (req.user ? `u:${req.user.id}` : `ip:${clientIp(req)}`),
+  skip: skipInTests,
+})
+
 export const uploadLimiter = rateLimit({
   ...common,
   windowMs: WINDOW_15_MIN,

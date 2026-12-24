@@ -3,12 +3,13 @@ import { COL, col, nextId, nowIso, type AttemptDoc, type ReportDoc } from '../db
 import { db } from '../db/firebase.js'
 import { reportSchema } from '../schemas/examSchemas.js'
 import { requireAuth } from '../middleware/auth.js'
+import { reportLimiter } from '../middleware/rateLimit.js'
 import { getBank } from '../services/bank.js'
 import { isValidDocId } from '../utils/params.js'
 
 export const reportRoutes = Router()
 
-reportRoutes.post('/reports', requireAuth, async (req, res) => {
+reportRoutes.post('/reports', requireAuth, reportLimiter, async (req, res) => {
   const parsed = reportSchema.safeParse(req.body)
   if (!parsed.success) return res.status(400).json({ error: 'Payload inválido', details: parsed.error.flatten() })
   const { questionId, attemptId, reason, notes } = parsed.data

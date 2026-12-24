@@ -71,4 +71,23 @@ describe('rate limits behind one shared IP', () => {
     expect(limited).toBe(true)
     expect((await agents[1].get('/api/attempts')).status).toBe(200)
   })
+
+  it('question reports are limited to 10 per account every 15 minutes', async () => {
+    const { loadQuestionBank } = await import('../db/questionBank.js')
+    const { uploadQuestionBank } = await import('../services/bankSeeder.js')
+    await uploadQuestionBank(loadQuestionBank())
+    const slug = loadQuestionBank().questions.find((q) => q.status === 'active')!.slug
+    const reporter = request.agent(app)
+    expect((await reporter.post('/api/auth/login').send({ email: 'salon5@test.local', password: PASSWORD })).status).toBe(200)
+    for (let n = 0; n < 10; n++) {
+      expect((await reporter.post('/api/reports').send({ questionId: slug, reason: 'typo', notes: '' })).status).toBe(201)
+    }
+    const blocked = await reporter.post('/api/reports').send({ questionId: slug, reason: 'typo', notes: '' })
+    expect(blocked.status).toBe(429)
+    expect(blocked.body.error).toMatch(/10 reportes en los últimos 15 minutos/)
+    // A classmate on the same network still can
+    const classmate = request.agent(app)
+    expect((await classmate.post('/api/auth/login').send({ email: 'salon6@test.local', password: PASSWORD })).status).toBe(200)
+    expect((await classmate.post('/api/reports').send({ questionId: slug, reason: 'typo', notes: '' })).status).toBe(201)
+  })
 })

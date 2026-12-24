@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { COL, col, type QuestionDoc } from '../../db/collections.js'
-import { importBatchSchema } from '../../schemas/examSchemas.js'
+import { addDuplicateOptionIssues, importBatchSchema } from '../../schemas/examSchemas.js'
 import { requireAdminOnly } from '../../middleware/auth.js'
 import { uploadLimiter } from '../../middleware/rateLimit.js'
 import { env, uploadsDir } from '../../config/env.js'
@@ -41,6 +41,7 @@ const questionUpsertSchema = z.object({
   if (labels !== 'A,B,C') ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Las opciones deben ser exactamente A, B y C.' })
   const correctCount = q.options.filter((o) => o.isCorrect).length
   if (correctCount !== 1) ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Debe haber exactamente una opción correcta.' })
+  addDuplicateOptionIssues(q.options, ctx)
 })
 
 function shapeQuestion(bank: Bank, q: QuestionDoc) {

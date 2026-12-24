@@ -9,6 +9,14 @@ export async function verifyPassword(password: string, hash: string) {
   return bcrypt.compare(password, hash)
 }
 
+// Same cost as real hashes, computed once on first use: an unknown email costs the same time as a wrong password
+let dummyHash: Promise<string> | null = null
+export async function verifyAgainstDummy(password: string) {
+  dummyHash ??= bcrypt.hash(randomBytes(16).toString('hex'), 12)
+  await bcrypt.compare(password, await dummyHash)
+  return false
+}
+
 export function sha256(value: string) {
   return createHash('sha256').update(value).digest('hex')
 }

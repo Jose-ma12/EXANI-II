@@ -1,0 +1,147 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import bcrypt from 'bcryptjs'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import request from 'supertest'
+
+// In-memory Firestore: the tests never touch a real Firebase project
+process.env.FIRESTORE_IN_MEMORY = 'true'
+process.env.NODE_ENV = 'test'
+process.env.ADMIN_API_KEY = 'test-admin-key'
+process.env.SESSION_COOKIE_NAME = 'exani_session_test'
+process.env.SEED_ADMIN_EMAIL = 'admin@test.local'
+process.env.SEED_ADMIN_PASSWORD = 'Test-Admin-Pass-9'
+process.env.SEED_STUDENT_EMAIL = 'student@test.local'
+process.env.SEED_STUDENT_PASSWORD = 'Test-Student-Pass-9'
+
+const { createApp } = await import('../app.js')
+const { db } = await import('../db/firebase.js')
+const { runSeed } = await import('../db/seed.js')
+const { loadQuestionBank } = await import('../db/questionBank.js')
+const { uploadQuestionBank } = await import('../services/bankSeeder.js')
+const { createUser } = await import('../services/users.js')
+const { weakPasswordReason } = await import('../utils/passwordPolicy.js')
+const memory = db as unknown as import('../db/memoryFirestore.js').MemoryFirestore
+
+const app = createApp()
+const PASSWORD = 'Password123!'
+
+beforeAll(async () => {
+  await runSeed()
+  await uploadQuestionBank(loadQuestionBank())
+})
+
+afterAll(() => memory.clear())
+
+const register = (email: string, password: string) =>
+  request(app).post('/api/auth/register').send({ name: 'Alumno Prueba', email, password, acceptedPrivacy: true })
+
+async function asAdmin() {
+  const agent = request.agent(app)
+  expect((await agent.post('/api/auth/login').send({ email: 'admin@test.local', password: 'Test-Admin-Pass-9' })).status).toBe(200)
+  return agent
+}
+
+describe('weak passwords', () => {
+  it.each([
+    ['aaaaaaaa', /un solo carácter repetido/],
+    ['12345678', /demasiado común/],
+    ['password', /demasiado común/],
+    ['Contraseña', /demasiado común/],
+    ['qwertyui', /demasiado común/],
+    ['abc', /al menos 8 caracteres/],
+  ])('registration rejects %s with its reason in error', async (pw, reason) => {
+    const res = await register(`debil-${Math.random().toString(36).slice(2)}@test.local`, pw)
+    expect(res.status).toBe(400)
+    expect(res.body.error).toMatch(reason)
+  })
+
+  it('rejects a password equal to the email', async () => {
+    const res = await register('Igualito@Test.local', 'igualito@test.local')
+    expect(res.status).toBe(400)
+    expect(res.body.error).toBe('La contraseña no puede ser igual a tu correo.')
+    expect(weakPasswordReason('Buena-Clave-77', 'alumno@test.local')).toBeNull()
+  })
+
+  it('password change applies the same rules', async () => {
+    const agent = request.agent(app)
+    expect((await agent.post('/api/auth/register').send({ name: 'Cambio', email: 'cambio@test.local', password: PASSWORD, acceptedPrivacy: true })).status).toBe(201)
+    for (const [pw, reason] of [['bbbbbbbb', /repetido/], ['cambio@test.local', /correo/], ['corta', /8 caracteres/]] as const) {
+      const res = await agent.patch('/api/auth/password').send({ currentPassword: PASSWORD, newPassword: pw })
+      expect(res.status).toBe(400)
+      expect(res.body.error).toMatch(reason)
+    }
+    expect((await agent.patch('/api/auth/password').send({ currentPassword: PASSWORD, newPassword: 'Otra-Clave-2027' })).status).toBe(200)
+  })
+
+  it('existing accounts with a weak password can still log in', async () => {
+    await createUser({ name: 'Antigua', email: 'antigua@test.local', passwordHash: await bcrypt.hash('12345678', 4), role: 'student' })
+    expect((await request(app).post('/api/auth/login').send({ email: 'antigua@test.local', password: '12345678' })).status).toBe(200)
+  })
+})
+
+describe('login timing', () => {
+  it('compares against a dummy hash when the email does not exist, with the same response', async () => {
+    const spy = vi.spyOn(bcrypt, 'compare')
+    const unknown = await request(app).post('/api/auth/login').send({ email: 'nadie@test.local', password: 'Cualquiera-1' })
+    expect(spy).toHaveBeenCalledTimes(1)
+    const hash = (await spy.mock.calls[0]![1]) as string
+    expect(bcrypt.getRounds(hash)).toBe(12)
+    const wrong = await request(app).post('/api/auth/login').send({ email: 'student@test.local', password: 'Cualquiera-1' })
+    spy.mockRestore()
+    expect(unknown.status).toBe(401)
+    expect(unknown.body).toEqual(wrong.body)
+  })
+})
+
+describe('practice duration', () => {
+  it('rejects more than 6 hours and accepts up to 6', async () => {
+    const agent = request.agent(app)
+    await agent.post('/api/auth/register').send({ name: 'Duración', email: 'duracion@test.local', password: PASSWORD, acceptedPrivacy: true })
+    const base = { mode: 'practice', selectedModuleSlugs: ['calculo'] }
+    expect((await agent.post('/api/attempts').send({ ...base, durationSeconds: 10 ** 15 })).status).toBe(400)
+    expect((await agent.post('/api/attempts').send({ ...base, durationSeconds: 6 * 3600 + 1 })).status).toBe(400)
+    expect((await agent.post('/api/attempts').send({ ...base, durationSeconds: 6 * 3600 })).status).toBe(201)
+  })
+})
+
+describe('repeated options', () => {
+  const question = (texts: [string, string, string], slug = 'opciones-repetidas') => ({
+    slug, areaSlug: 'calculo', subareaSlug: 'calculo-diferencial', topic: '', prompt: `Enunciado único de ${slug}`,
+    difficulty: 'medium', status: 'draft',
+    options: texts.map((text, i) => ({ label: 'ABC'[i], text, isCorrect: i === 0, explanation: 'Porque sí.' })),
+  })
+
+  it('the editor rejects two options with the same text ignoring spaces, pointing at the option', async () => {
+    const admin = await asAdmin()
+    const res = await admin.post('/api/admin/questions').send(question(['Uno', 'Dos', '  Uno ']))
+    expect(res.status).toBe(400)
+    expect(res.body.details.fieldErrors.options ?? res.body.details).toBeTruthy()
+    expect(JSON.stringify(res.body)).toContain('La opción C tiene el mismo texto que la opción A.')
+    // Capitals count: a capitalization question has options that differ only in them
+    expect((await admin.post('/api/admin/questions').send(question(['Uno', 'uno', 'UNO'], 'solo-mayusculas'))).status).toBe(201)
+  })
+
+  it('the importer rejects them', async () => {
+    const admin = await asAdmin()
+    const res = await admin.post('/api/admin/questions/import').send({ questions: [question(['A  b', 'A b', 'C'], 'importada-repetida')] })
+    expect(res.status).toBe(400)
+    expect(JSON.stringify(res.body)).toContain('mismo texto')
+  })
+
+  it('the seed loader rejects them, and the current bank (ri-007 included) loads without errors', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'exani-dup-'))
+    try {
+      const { areaSlug: _a, ...q } = question(['Igual', 'Igual', 'Otra'], 'seed-repetida')
+      writeFileSync(path.join(dir, 'calculo.json'), JSON.stringify({ areaSlug: 'calculo', questions: [q] }))
+      const loaded = loadQuestionBank(dir)
+      expect(loaded.errors.join('\n')).toContain('La opción B tiene el mismo texto que la opción A.')
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+    const bank = loadQuestionBank()
+    expect(bank.errors).toEqual([])
+    expect(bank.questions.some((q) => q.slug === 'ri-007')).toBe(true)
+  })
+})

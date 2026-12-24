@@ -2,12 +2,29 @@ import { z } from 'zod'
 
 export const optionLabelSchema = z.enum(['A', 'B', 'C'])
 
+// Practice durations above this are rejected (a simulacro is fixed by the server at 270 minutes)
+export const MAX_PRACTICE_SECONDS = 6 * 60 * 60
+
+/**
+ * Two options with the same text once spaces are normalized make a question unanswerable. Case still counts:
+ * a capitalization question (ri-007) has options that differ only in their capitals.
+ */
+export function addDuplicateOptionIssues(options: { label: string; text: string }[], ctx: z.RefinementCtx) {
+  const seen = new Map<string, string>()
+  options.forEach((o, idx) => {
+    const key = o.text.replace(/\s+/g, ' ').trim()
+    const first = seen.get(key)
+    if (first) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['options', idx, 'text'], message: `La opción ${o.label} tiene el mismo texto que la opción ${first}.` })
+    else seen.set(key, o.label)
+  })
+}
+
 export const createAttemptSchema = z.object({
   folio: z.string().min(1).max(80).default('EXA-LOCAL'),
   mode: z.enum(['full', 'practice', 'retry_wrong']),
   selectedModuleSlugs: z.array(z.string().min(1)).default([]),
   includeEnglish: z.boolean().default(false),
-  durationSeconds: z.number().int().positive().nullable().optional(),
+  durationSeconds: z.number().int().positive().max(MAX_PRACTICE_SECONDS, 'La duración máxima de una práctica es de 6 horas.').nullable().optional(),
   sourceAttemptId: z.string().optional(),
   // Practice only: "area/subarea" keys (an area without any keeps all its subareas) and a total question limit
   subareaSlugs: z.array(z.string().regex(/^[a-z0-9-]+\/[a-z0-9-]+$/, 'Subárea inválida: usa el formato área/subárea.')).max(100).optional(),
@@ -69,6 +86,7 @@ export const importQuestionSchema = z.object({
   if (correctCount !== 1) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Debe haber exactamente una opción correcta.' })
   }
+  addDuplicateOptionIssues(q.options, ctx)
   if ((q.passageSlug && !q.passageText) || (!q.passageSlug && q.passageText)) {
     // allow passageSlug referencing existing passage without text; but if text provided slug required
   }
