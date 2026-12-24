@@ -37,7 +37,15 @@ Se actualiza en cada commit. Si la sesión se corta, comparar con `git log --one
 
 ## Parte B — Contenido y distribución (rama `feature/contenido-y-distribucion`)
 
-Sin empezar.
+| Fase | Estado | Commit |
+| --- | --- | --- |
+| 1 Práctica por área | hecha | 4c9bd76 |
+| 2 Subáreas, cantidad y no vistas primero | hecha | d16fb15 |
+| 3 Inicio | hecha | d9bb7ce, d687d6e |
+| 4 Examen, resultados e historial | hecha | 0c78fa0, aa79fbb |
+| 5 Preguntas mal ubicadas | en curso | — |
+| 6–9 Contenido | sin empezar | — |
+| 10.1 Explicaciones | sin empezar | — |
 
 ## Parte C — Subida a GitHub
 

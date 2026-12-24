@@ -43,7 +43,7 @@
         { "label": "B", "text": "únicamente las enfermedades infecciosas.", "isCorrect": false, "explanation": "Incorrecta. Se usan para muchos rasgos psicológicos." },
         { "label": "C", "text": "la eficacia de los medicamentos.", "isCorrect": false, "explanation": "Incorrecta. Eso se estudia con ensayos clínicos." }
       ] },
-    { "slug": "ps-007", "subareaSlug": "bases-biopsicosociales", "topic": "Desarrollo cognitivo", "difficulty": "medium",
+    { "slug": "ps-007", "subareaSlug": "aportaciones-psicologia", "topic": "Desarrollo cognitivo", "difficulty": "medium",
       "prompt": "Según Piaget, un niño que entiende que la cantidad de agua no cambia al pasarla a un vaso más alto ha adquirido:",
       "options": [
         { "label": "A", "text": "el egocentrismo", "isCorrect": false, "explanation": "Incorrecta. El egocentrismo es la dificultad para adoptar otros puntos de vista, típica de la etapa preoperacional." },
@@ -168,6 +168,20 @@
         { "label": "A", "text": "El consentimiento informado.", "isCorrect": true, "explanation": "Correcta. El participante debe conocer los objetivos, riesgos y su derecho a retirarse, y aceptar voluntariamente." },
         { "label": "B", "text": "El pago obligatorio de una cuota.", "isCorrect": false, "explanation": "Incorrecta. No es un principio ético de la investigación." },
         { "label": "C", "text": "La difusión pública de sus datos personales.", "isCorrect": false, "explanation": "Incorrecta. La confidencialidad es, justamente, una obligación ética." }
+      ] },
+    { "slug": "ps-025", "subareaSlug": "bases-biopsicosociales", "topic": "Funciones de las neuronas", "difficulty": "easy",
+      "prompt": "¿Cuál es la función principal de las dendritas de una neurona?",
+      "options": [
+        { "label": "A", "text": "Conducir los impulsos nerviosos hacia las terminales del axón.", "isCorrect": false, "explanation": "Incorrecta. Esa es la función del axón, que lleva el impulso desde el cuerpo celular hasta sus terminales." },
+        { "label": "B", "text": "Recibir señales de otras neuronas y llevarlas hacia el soma.", "isCorrect": true, "explanation": "Correcta. Las dendritas son prolongaciones ramificadas que reciben la información de otras neuronas en las sinapsis y la conducen hacia el cuerpo celular." },
+        { "label": "C", "text": "Producir la vaina de mielina que recubre y aísla al axón.", "isCorrect": false, "explanation": "Incorrecta. La mielina la forman células gliales: los oligodendrocitos en el sistema nervioso central y las células de Schwann en el periférico." }
+      ] },
+    { "slug": "ps-026", "subareaSlug": "bases-biopsicosociales", "topic": "Funciones de las neuronas", "difficulty": "medium",
+      "prompt": "Al tocar una superficie muy caliente, la mano se retira antes de que se sienta el dolor. En ese reflejo, ¿qué tipo de neurona lleva la orden desde la médula espinal hasta los músculos del brazo?",
+      "options": [
+        { "label": "A", "text": "Una neurona sensorial o aferente", "isCorrect": false, "explanation": "Incorrecta. La neurona sensorial lleva la información desde los receptores de la piel hacia la médula espinal, en sentido contrario." },
+        { "label": "B", "text": "Una interneurona de la médula", "isCorrect": false, "explanation": "Incorrecta. La interneurona conecta la neurona sensorial con la motora dentro de la médula, pero no llega hasta el músculo." },
+        { "label": "C", "text": "Una neurona motora o eferente", "isCorrect": true, "explanation": "Correcta. La neurona motora sale de la médula espinal y lleva la orden al músculo, que se contrae y retira la mano." }
       ] }
   ]
 }

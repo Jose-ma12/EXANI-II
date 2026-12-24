@@ -260,7 +260,7 @@
         { "label": "B", "text": "Quitina", "isCorrect": true, "explanation": "Correcta. La pared celular fúngica está formada principalmente por quitina, el mismo polisacárido del exoesqueleto de los artrópodos." },
         { "label": "C", "text": "Peptidoglucano", "isCorrect": false, "explanation": "Incorrecta. Es propio de la pared bacteriana." }
       ] },
-    { "slug": "pr-038", "subareaSlug": "biologia-celular-microbiologia", "topic": "Ósmosis", "difficulty": "hard",
+    { "slug": "pr-038", "subareaSlug": "bioquimica-biologia-molecular", "topic": "Ósmosis", "difficulty": "hard",
       "prompt": "¿Qué le ocurre a un eritrocito colocado en una solución hipotónica?",
       "options": [
         { "label": "A", "text": "Se arruga (crenación) porque pierde agua.", "isCorrect": false, "explanation": "Incorrecta. Eso ocurre en una solución hipertónica." },
@@ -336,6 +336,20 @@
         { "label": "A", "text": "Porque el calor puede alterar su estructura tridimensional (desnaturalización) y su sitio activo.", "isCorrect": true, "explanation": "Correcta. Las enzimas son proteínas; el calor excesivo rompe interacciones débiles que mantienen su forma, y sin la forma adecuada el sitio activo deja de reconocer al sustrato." },
         { "label": "B", "text": "Porque el calor convierte las enzimas en carbohidratos.", "isCorrect": false, "explanation": "Incorrecta. El calor no transforma una proteína en otro tipo de biomolécula." },
         { "label": "C", "text": "Porque las enzimas solo funcionan por debajo de 0 °C.", "isCorrect": false, "explanation": "Incorrecta. Las enzimas humanas funcionan óptimamente cerca de 37 °C." }
+      ] },
+    { "slug": "pr-049", "subareaSlug": "biologia-celular-microbiologia", "topic": "Esterilización y desinfección", "difficulty": "medium",
+      "prompt": "En un laboratorio clínico se necesita eliminar todas las formas de vida microbiana de un instrumental metálico, incluidas las esporas bacterianas. ¿Qué procedimiento lo logra?",
+      "options": [
+        { "label": "A", "text": "Hervir el instrumental en agua durante cinco minutos.", "isCorrect": false, "explanation": "Incorrecta. El agua hirviendo (100 °C) elimina la mayoría de las formas vegetativas, pero no destruye de manera confiable las esporas bacterianas, que resisten temperaturas mayores." },
+        { "label": "B", "text": "Frotar su superficie con alcohol etílico al 70 %.", "isCorrect": false, "explanation": "Incorrecta. El alcohol al 70 % es un desinfectante y antiséptico útil contra bacterias vegetativas y muchos virus, pero no es esporicida." },
+        { "label": "C", "text": "Someterlo a vapor a presión en autoclave a 121 °C.", "isCorrect": true, "explanation": "Correcta. El vapor saturado a presión en la autoclave (alrededor de 121 °C durante unos 15 minutos) esteriliza: destruye todas las formas de vida microbiana, también las esporas." }
+      ] },
+    { "slug": "pr-050", "subareaSlug": "biologia-celular-microbiologia", "topic": "Transporte activo", "difficulty": "medium",
+      "prompt": "La bomba de sodio y potasio de la membrana plasmática mantiene concentraciones distintas de estos iones dentro y fuera de la célula. ¿Qué característica tiene este transporte?",
+      "options": [
+        { "label": "A", "text": "Gasta ATP para mover los iones contra su gradiente.", "isCorrect": true, "explanation": "Correcta. Es transporte activo primario: por cada molécula de ATP que hidroliza, saca tres iones de sodio y mete dos de potasio, en contra de sus gradientes de concentración." },
+        { "label": "B", "text": "Ocurre por difusión simple, a favor de su gradiente.", "isCorrect": false, "explanation": "Incorrecta. La difusión simple no gasta energía y solo iguala concentraciones; no podría mantener la diferencia de iones. Además, los iones no cruzan la bicapa lipídica por difusión simple." },
+        { "label": "C", "text": "Usa canales siempre abiertos sin gasto de energía.", "isCorrect": false, "explanation": "Incorrecta. Eso describe la difusión facilitada por canales, que es transporte pasivo a favor del gradiente; la bomba requiere energía." }
       ] }
   ]
 }

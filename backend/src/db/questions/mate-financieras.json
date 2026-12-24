@@ -36,14 +36,14 @@
         { "label": "B", "text": "13 %", "isCorrect": false, "explanation": "Incorrecta. La inflación reduce el rendimiento real, no lo aumenta." },
         { "label": "C", "text": "9 %", "isCorrect": false, "explanation": "Incorrecta. Es el rendimiento nominal." }
       ] },
-    { "slug": "mf-006", "subareaSlug": "elementos-financieros-basicos", "topic": "Tasas proporcionales", "difficulty": "easy",
+    { "slug": "mf-006", "subareaSlug": "interes-simple", "topic": "Tasas proporcionales", "difficulty": "easy",
       "prompt": "Una tasa de interés simple del 24 % anual equivale a una tasa mensual de:",
       "options": [
         { "label": "A", "text": "$24\\%$", "isCorrect": false, "explanation": "Incorrecta. Confunde la tasa anual con la mensual." },
         { "label": "B", "text": "$12\\%$", "isCorrect": false, "explanation": "Incorrecta. Correspondería a una tasa semestral." },
         { "label": "C", "text": "$2\\%$", "isCorrect": true, "explanation": "Correcta. En interés simple, las tasas son proporcionales: $\\frac{24\\%}{12} = 2\\%$ mensual." }
       ] },
-    { "slug": "mf-007", "subareaSlug": "elementos-financieros-basicos", "topic": "Conceptos básicos", "difficulty": "easy",
+    { "slug": "mf-007", "subareaSlug": "interes-simple", "topic": "Monto e interés", "difficulty": "easy",
       "prompt": "En matemáticas financieras, el monto es:",
       "options": [
         { "label": "A", "text": "la suma del capital y los intereses generados.", "isCorrect": true, "explanation": "Correcta. $M = C + I$: es el valor acumulado al final del plazo." },
@@ -78,7 +78,7 @@
         { "label": "B", "text": "En unos 12.5 años", "isCorrect": false, "explanation": "Incorrecta. Corresponde a duplicar con interés simple ($\\frac{100}{8}$)." },
         { "label": "C", "text": "En unos 5 años", "isCorrect": false, "explanation": "Incorrecta. En 5 años crece aproximadamente 47 %." }
       ] },
-    { "slug": "mf-012", "subareaSlug": "elementos-financieros-basicos", "topic": "Amortización", "difficulty": "hard",
+    { "slug": "mf-012", "subareaSlug": "interes-simple", "topic": "Amortización", "difficulty": "hard",
       "prompt": "En un crédito con pagos fijos mensuales (amortización francesa), durante los primeros meses:",
       "options": [
         { "label": "A", "text": "la mayor parte de cada pago abona al capital.", "isCorrect": false, "explanation": "Incorrecta. Al inicio el saldo es alto y el interés absorbe una parte mayor." },
