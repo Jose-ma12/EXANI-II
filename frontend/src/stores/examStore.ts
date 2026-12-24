@@ -25,6 +25,8 @@ export const useExamStore = defineStore('exam', {
     submitFailure: null as SubmitFailure | null,
     // Changes on logout or an expired session, so requests still in flight do not write their outcome
     sessionEpoch: 0,
+    // Why the last batched save did not reach the server (null once a save succeeds); not persisted
+    saveProblem: null as 'offline' | 'server' | null,
     // Past attempt shown on the results page; apart from the attempt in progress, never persisted
     review: null as { attempt: Attempt; result: AttemptResult } | null,
   }),
@@ -54,9 +56,11 @@ export const useExamStore = defineStore('exam', {
 
   actions: {
     _persist() {
+      // Changes of a batch still in flight are stored too: if the tab closes and that batch fails, they survive
+      const inflight = getInflight()
       persist({
         attempt: this.attempt,
-        pendingSaves: this.pendingSaves,
+        pendingSaves: inflight ? mergeUndelivered(this.pendingSaves, inflight.attemptId, inflight.items) : this.pendingSaves,
         lastResult: this.lastResult,
         darkMode: this.darkMode,
         showTimer: this.showTimer,
@@ -144,6 +148,7 @@ export const useExamStore = defineStore('exam', {
       this.sessionEpoch++
       this.attempt = null
       this.pendingSaves = null
+      this.saveProblem = null
       this.lastResult = null
       this.review = null
       this.warnings = []
@@ -160,6 +165,7 @@ export const useExamStore = defineStore('exam', {
       this.sessionEpoch++
       this.attempt = null
       this.pendingSaves = null
+      this.saveProblem = null
       this.lastResult = null
       this.review = null
       this.warnings = []
@@ -367,6 +373,10 @@ export const useExamStore = defineStore('exam', {
         if (result === 'failed') {
           ok = false
           this._restorePending(attemptId, items)
+          this.saveProblem = typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'server'
+        } else {
+          // Saved, or refused by the server (closed attempt): nothing is waiting for the network any more
+          this.saveProblem = null
         }
         this._persist()
         if (this.pendingSaves) this._scheduleFlush()

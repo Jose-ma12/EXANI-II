@@ -183,3 +183,50 @@ describe('admin validation messages', () => {
     expect(taken.body.issues[0].path).toBe('slug')
   })
 })
+
+describe('assignment due dates (Mexico City)', () => {
+  it('a due day ends at midnight in Mexico City, not UTC', async () => {
+    const { isPastDue } = await import('../utils/mexicoDate.js')
+    // 23:30 of Dec 24 in Mexico City is already Dec 25 in UTC
+    expect(isPastDue('2026-12-24', new Date('2026-12-25T05:30:00Z'))).toBe(false)
+    expect(isPastDue('2026-12-24', new Date('2026-12-25T06:30:00Z'))).toBe(true)
+  })
+
+  it('rejects a past date on creation, allows today, keeps an old date on edit and labels it overdue', async () => {
+    const { mexicoDay } = await import('../utils/mexicoDate.js')
+    const today = mexicoDay()
+    const yesterday = mexicoDay(new Date(Date.now() - 86_400_000))
+    const lastWeek = mexicoDay(new Date(Date.now() - 7 * 86_400_000))
+    const admin = await asAdmin()
+    const teacher = request.agent(app)
+    const reg = await teacher.post('/api/auth/register').send({ name: 'Docente Fechas', email: 'fechas@test.local', password: PASSWORD, acceptedPrivacy: true })
+    expect((await admin.patch(`/api/admin/users/${reg.body.user.id}/role`).send({ role: 'teacher' })).status).toBe(200)
+    const classroom = (await teacher.post('/api/teacher/classrooms').send({ name: 'Grupo fechas', description: '' })).body.classroom
+    const url = `/api/teacher/classrooms/${classroom.id}/assignments`
+    const body = (dueDate: string | null) => ({ title: 'Práctica', description: '', config: { mode: 'practice', selectedModuleSlugs: ['calculo'], includeEnglish: false }, dueDate })
+
+    const past = await teacher.post(url).send(body(yesterday))
+    expect(past.status).toBe(400)
+    expect(past.body.error).toMatch(/anterior a hoy/)
+    const created = await teacher.post(url).send(body(today))
+    expect(created.status).toBe(201)
+    expect(created.body.assignment.isOverdue).toBe(false)
+
+    // The date passes: simulate it by moving the stored date back
+    const id = created.body.assignment.id as string
+    await db.collection('assignments').doc(id).update({ dueDate: lastWeek })
+    expect((await teacher.patch(`${url}/${id}`).send({ dueDate: lastWeek, title: 'Práctica editada' })).status).toBe(200)
+    expect((await teacher.patch(`${url}/${id}`).send({ dueDate: yesterday })).status).toBe(400)
+    const listed = (await teacher.get(url)).body.items.find((a: { id: string }) => a.id === id)
+    expect(listed.isOverdue).toBe(true)
+
+    // The student sees it as overdue and can still complete it
+    const student = request.agent(app)
+    await student.post('/api/auth/register').send({ name: 'Alumno Fechas', email: 'alumno-fechas@test.local', password: PASSWORD, acceptedPrivacy: true })
+    expect((await student.post('/api/student/classrooms/join').send({ joinCode: classroom.joinCode })).status).toBe(201)
+    const mine = (await student.get('/api/student/assignments')).body.items.find((a: { id: string }) => a.id === id)
+    expect(mine.isOverdue).toBe(true)
+    const attempt = await student.post('/api/attempts').send({ mode: 'practice', selectedModuleSlugs: ['calculo'], includeEnglish: false, config: { assignmentId: id } })
+    expect(attempt.status).toBe(201)
+  })
+})

@@ -117,7 +117,8 @@ function goNextPage() {
           <span class="inline-flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600 light:bg-[#FFFFFF] light:ring-1 light:ring-[#CCB27F]"></span>Pendiente</span>
         </div>
 
-        <div class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto sm:ml-auto sm:flex-none">
+        <!-- Page buttons stay outside the scrolling strip, so next and last are always visible (320-390 px) -->
+        <div class="flex min-w-0 flex-1 items-center gap-1 sm:ml-auto sm:flex-none">
           <button type="button" class="nav-btn" :disabled="page === 0" aria-label="Primera página del área" @click="page = 0">
             <ChevronsLeft class="h-4 w-4" />
           </button>
@@ -125,17 +126,19 @@ function goNextPage() {
             <ChevronLeft class="h-4 w-4" />
           </button>
 
-          <button
-            v-for="idx in visibleIndices"
-            :key="idx"
-            type="button"
-            :class="['h-8 min-w-8 shrink-0 rounded-md border px-2 text-sm font-semibold transition sm:h-9 sm:min-w-9', statusClass(idx)]"
-            :aria-label="`Ir a pregunta ${idx + 1}`"
-            :aria-current="idx === currentIndex ? 'true' : undefined"
-            @click="emit('go', idx)"
-          >
-            {{ idx + 1 }}
-          </button>
+          <div class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto" data-testid="question-strip">
+            <button
+              v-for="idx in visibleIndices"
+              :key="idx"
+              type="button"
+              :class="['h-8 min-w-8 shrink-0 rounded-md border px-2 text-sm font-semibold transition sm:h-9 sm:min-w-9', statusClass(idx)]"
+              :aria-label="`Ir a pregunta ${idx + 1}`"
+              :aria-current="idx === currentIndex ? 'true' : undefined"
+              @click="emit('go', idx)"
+            >
+              {{ idx + 1 }}
+            </button>
+          </div>
 
           <button type="button" class="nav-btn" :disabled="page >= totalPages - 1" aria-label="Página siguiente" @click="goNextPage">
             <ChevronRight class="h-4 w-4" />
@@ -145,8 +148,8 @@ function goNextPage() {
           </button>
         </div>
 
-        <div class="shrink-0 text-right text-xs text-slate-500 dark:text-slate-400">
-          Página {{ page + 1 }} / {{ totalPages }}
+        <div class="shrink-0 text-right text-xs text-slate-500 dark:text-slate-400" :aria-label="`Página ${page + 1} de ${totalPages}`">
+          <span class="hidden sm:inline">Página {{ page + 1 }} / {{ totalPages }}</span><span class="sm:hidden" aria-hidden="true">{{ page + 1 }}/{{ totalPages }}</span>
         </div>
       </div>
     </div>

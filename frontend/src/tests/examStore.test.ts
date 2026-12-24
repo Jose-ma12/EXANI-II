@@ -300,3 +300,46 @@ describe('reviewing a past attempt (B4)', () => {
     expect(store.attempt?.currentIndex).toBe(2)
   })
 })
+
+describe('unsent answers survive closing the tab (Fase 4)', () => {
+  const reload = () => {
+    setActivePinia(createPinia())
+    useAuthStore().user = user()
+    const reloaded = useExamStore()
+    reloaded.hydrateForCurrentUser()
+    return reloaded
+  }
+
+  it('keeps the answers of a failed batch and flags the problem until a save succeeds', async () => {
+    const store = setup()
+    store.selectAnswer('q1', 'A')
+    save.mockResolvedValueOnce('failed')
+    await store.flushAnswers()
+    expect(store.saveProblem).not.toBeNull()
+    expect(reload().pendingSaves?.items).toEqual({ q1: { selectedOption: 'A' } })
+  })
+
+  it('stores the changes of a batch still in flight when another answer is clicked', async () => {
+    const store = setup()
+    store.selectAnswer('q1', 'A')
+    let finish!: (v: 'failed') => void
+    save.mockImplementationOnce(() => new Promise((r) => { finish = r }))
+    const flushing = store.flushAnswers()
+    await vi.advanceTimersByTimeAsync(0)
+    // q1 is in flight; a new click persists the queue: q1 must still be in storage
+    store.selectAnswer('q2', 'B')
+    expect(reload().pendingSaves?.items).toEqual({ q1: { selectedOption: 'A' }, q2: { selectedOption: 'B' } })
+    finish('failed')
+    await flushing
+  })
+
+  it('clears the problem once the queue is delivered', async () => {
+    const store = setup()
+    store.selectAnswer('q1', 'A')
+    save.mockResolvedValueOnce('failed')
+    await store.flushAnswers()
+    await store.flushAnswers()
+    expect(store.saveProblem).toBeNull()
+    expect(store.pendingSaves).toBeNull()
+  })
+})

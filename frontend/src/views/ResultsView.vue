@@ -2,6 +2,7 @@
 import { useAuthStore } from '../stores/authStore'
 const auth = useAuthStore()
 import { optionLetter, withoutVerdict } from '../utils/optionLetter'
+import { countOf, plural } from '../utils/format'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { BarChart3, CheckCircle2, ChevronDown, FileText, Home, RefreshCcw, RotateCcw, XCircle } from '@lucide/vue'
@@ -21,6 +22,9 @@ const routeId = computed(() => (typeof route.params.id === 'string' ? route.para
 const showsCurrent = computed(() => !!store.lastResult && store.attempt?.status === 'finished' && (!routeId.value || store.attempt.id === routeId.value))
 const reviewed = computed(() => (routeId.value && store.review?.attempt.id === routeId.value ? store.review : null))
 const result = computed(() => (showsCurrent.value ? store.lastResult : reviewed.value?.result ?? null))
+// Evaluable questions left blank (the English diagnostic does not count) and the wrong ones
+const unansweredCount = computed(() => result.value?.questions.filter((q) => q.question.areaKind !== 'diagnostico' && q.selected === null).length ?? 0)
+const incorrectCount = computed(() => (result.value ? result.value.totalEvaluable - result.value.totalCorrect - unansweredCount.value : 0))
 const attempt = computed(() => (showsCurrent.value ? store.attempt : reviewed.value?.attempt ?? null))
 const loading = ref(false)
 
@@ -174,14 +178,14 @@ function newSimulation() {
           </div>
           <div v-if="isPracticeResult" class="mt-6 flex items-end gap-3">
             <p class="text-5xl font-bold tracking-tight text-brand-700 dark:text-brand-400">{{ result.globalPercent.toFixed(0) }}%</p>
-            <p class="mb-1 text-sm text-slate-500 dark:text-text-secondary">{{ result.totalCorrect }} de {{ result.totalEvaluable }} aciertos</p>
+            <p class="mb-1 text-sm text-slate-500 dark:text-text-secondary">{{ countOf(result.totalCorrect, 'acierto', 'aciertos') }} de {{ result.totalEvaluable }}</p>
           </div>
           <div v-else class="mt-6 flex items-end gap-3">
             <p class="text-5xl font-bold tracking-tight text-brand-700 dark:text-brand-400">{{ result.estimatedScore }}</p>
             <p class="mb-1 text-sm text-slate-500 dark:text-text-secondary">/ 1,300</p>
           </div>
           <p v-if="!isPracticeResult" class="mt-2 text-sm text-slate-600 dark:text-slate-300">
-            {{ result.totalCorrect }} aciertos de {{ result.totalEvaluable }} reactivos evaluables ({{ result.globalPercent.toFixed(1) }}%).
+            {{ countOf(result.totalCorrect, 'acierto', 'aciertos') }} de {{ countOf(result.totalEvaluable, 'reactivo evaluable', 'reactivos evaluables') }} ({{ result.globalPercent.toFixed(1) }}%).
           </p>
 
           <div v-if="!isPracticeResult" class="mt-6">
@@ -199,14 +203,14 @@ function newSimulation() {
           <div class="mt-6 grid grid-cols-3 gap-3 text-center">
             <div class="rounded-lg bg-emerald-50 px-3 py-3 dark:bg-emerald-950/30">
               <p class="text-2xl font-bold text-emerald-700 dark:text-emerald-300">{{ result.totalCorrect }}</p>
-              <p class="text-xs text-emerald-800 dark:text-emerald-400">Aciertos</p>
+              <p class="text-xs text-emerald-800 dark:text-emerald-400">{{ plural(result.totalCorrect, 'Acierto', 'Aciertos') }}</p>
             </div>
             <div class="rounded-lg bg-rose-50 px-3 py-3 dark:bg-rose-950/30">
-              <p class="text-2xl font-bold text-rose-700 dark:text-rose-300">{{ result.totalEvaluable - result.totalCorrect - result.questions.filter(q => q.question.areaKind !== 'diagnostico' && q.selected === null).length }}</p>
-              <p class="text-xs text-rose-800 dark:text-rose-400">Incorrectas</p>
+              <p class="text-2xl font-bold text-rose-700 dark:text-rose-300">{{ incorrectCount }}</p>
+              <p class="text-xs text-rose-800 dark:text-rose-400">{{ plural(incorrectCount, 'Incorrecta', 'Incorrectas') }}</p>
             </div>
             <div class="rounded-lg bg-slate-100 px-3 py-3 dark:bg-slate-800">
-              <p class="text-2xl font-bold text-slate-700 dark:text-slate-200">{{ result.questions.filter(q => q.question.areaKind !== 'diagnostico' && q.selected === null).length }}</p>
+              <p class="text-2xl font-bold text-slate-700 dark:text-slate-200">{{ unansweredCount }}</p>
               <p class="text-xs text-slate-600 dark:text-text-secondary">Sin responder</p>
             </div>
           </div>
@@ -246,7 +250,7 @@ function newSimulation() {
             <h2 class="mt-1 text-lg font-semibold text-text-primary dark:text-text-primary">Inglés · Nivel B1</h2>
             <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">
               Resultado: <span class="font-semibold" :class="result.englishLevel === 'Satisfactorio' ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'">{{ result.englishLevel }}</span>
-              · {{ result.englishDiagnostic.correct }}/{{ result.englishDiagnostic.total }} aciertos ({{ result.englishDiagnostic.percent.toFixed(0) }}%).
+              · {{ countOf(result.englishDiagnostic.correct, 'acierto', 'aciertos') }} de {{ result.englishDiagnostic.total }} ({{ result.englishDiagnostic.percent.toFixed(0) }}%).
             </p>
             <p class="mt-2 max-w-3xl text-sm text-slate-600 dark:text-text-secondary">
               {{ result.englishLevel === 'Satisfactorio'
@@ -301,7 +305,7 @@ function newSimulation() {
               <button type="button" class="flex w-full flex-wrap items-center justify-between gap-2 px-4 py-3 text-left" :aria-expanded="openAreas.has(g.areaId)" @click="toggleArea(g.areaId)">
                 <span class="font-semibold text-text-primary dark:text-text-primary">{{ g.areaName }}</span>
                 <span class="flex items-center gap-3 text-xs text-slate-600 dark:text-text-secondary">
-                  <span>{{ g.incorrect }} incorrectas · {{ g.unanswered }} sin responder</span>
+                  <span>{{ countOf(g.incorrect, 'incorrecta', 'incorrectas') }} · {{ g.unanswered }} sin responder</span>
                   <span v-if="filter !== 'all'" class="font-medium text-text-primary dark:text-text-primary">{{ g.items.length }} con este filtro</span>
                   <ChevronDown class="h-4 w-4 transition" :class="openAreas.has(g.areaId) ? 'rotate-180' : ''" />
                 </span>

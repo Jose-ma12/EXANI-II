@@ -17,6 +17,7 @@ import {
 } from '../services/teacherReports.js'
 import { scoreAttempt } from '../services/scoring.js'
 import { getAttemptSnapshot } from '../services/attemptSnapshot.js'
+import { dueDay, isPastDue } from '../utils/mexicoDate.js'
 import { getUsersBasic } from '../services/users.js'
 
 export const teacherRoutes = Router()
@@ -189,10 +190,14 @@ teacherRoutes.get('/teacher/classrooms/:id/assignments', async (req, res) => {
   })
 })
 
+const PAST_DUE = 'La fecha límite no puede ser anterior a hoy (hora de Ciudad de México).'
+const pastDue = (res: Response) => res.status(400).json({ error: PAST_DUE, issues: [{ path: 'dueDate', message: PAST_DUE }] })
+
 teacherRoutes.post('/teacher/classrooms/:id/assignments', async (req, res) => {
   const input = assignmentCreateSchema.parse(req.body)
   const classroom = await managedOr404(req, res)
   if (!classroom) return
+  if (isPastDue(input.dueDate)) return pastDue(res)
   const config = await checkAssignmentConfig(input.config)
   if (typeof config === 'string') return res.status(400).json({ error: config })
   const now = nowIso()
@@ -224,7 +229,12 @@ teacherRoutes.patch('/teacher/classrooms/:id/assignments/:assignmentId', async (
   const patch: Partial<AssignmentDoc> = { updatedAt: nowIso() }
   if (input.title !== undefined) patch.title = input.title
   if (input.description !== undefined) patch.description = input.description
-  if (input.dueDate !== undefined) patch.dueDate = input.dueDate
+  if (input.dueDate !== undefined) {
+    // Keeping the date it already had is allowed even once it has passed; a new date cannot be in the past
+    const unchanged = !!input.dueDate && !!assignment.dueDate && dueDay(input.dueDate) === dueDay(assignment.dueDate)
+    if (!unchanged && isPastDue(input.dueDate)) return pastDue(res)
+    patch.dueDate = input.dueDate
+  }
   if (input.isActive !== undefined) patch.isActive = input.isActive
   if (input.config) {
     const config = await checkAssignmentConfig(input.config)

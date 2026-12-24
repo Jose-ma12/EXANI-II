@@ -217,4 +217,16 @@ describe('attempt snapshots', () => {
     expect(largest).toBeLessThan(512 * 1024)
     console.info(`[snapshot] mayor copia posible: ${(largest / 1024).toFixed(0)} KiB`)
   })
+
+  it('lists the areas in exam order (catalog sort_order), not alphabetically', async () => {
+    const { agent } = await register()
+    const create = await agent.post('/api/attempts').send({ mode: 'full', selectedModuleSlugs: ['quimica', 'administracion'], includeEnglish: false })
+    expect(create.status).toBe(201)
+    const submit = await agent.post(`/api/attempts/${create.body.attempt.id}/submit`).send()
+    const order = (submit.body.report.areaScores as { areaId: string }[]).map((a) => a.areaId)
+    const bank = await getBank()
+    expect(order).toEqual([...order].sort((a, b) => bank.areaBySlug.get(a)!.sort_order - bank.areaBySlug.get(b)!.sort_order))
+    // Alphabetically "Pensamiento matemático" would come before "Redacción indirecta"
+    expect(order.slice(0, 3)).toEqual(['lectora', 'redaccion', 'matematica'])
+  })
 })

@@ -1,3 +1,5 @@
+/// <reference types="node" />
+// The contrast check reads the real theme tokens (vitest runs with css: false, so ?raw would be empty)
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

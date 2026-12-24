@@ -64,6 +64,21 @@ const currentAnswer = computed<AnswerOptionId | null>(() => {
   return (attempt.value.answers[question.value.id] as AnswerOptionId | null) ?? null
 })
 
+// Answers waiting on this device because the network or the server failed; cleared once they are saved
+const online = ref(typeof navigator === 'undefined' ? true : navigator.onLine !== false)
+const unsyncedNotice = computed(() => {
+  const waiting = !!store.pendingSaves && store.pendingSaves.attemptId === attempt.value?.id
+  if (!waiting || store.submitStatus === 'retrying' || store.submitStatus === 'rejected') return null
+  if (!online.value || store.saveProblem === 'offline') return 'Sin conexión: tus respuestas se guardaron en este dispositivo y se enviarán al reconectar.'
+  if (store.saveProblem === 'server') return 'Hay respuestas sin enviar por un error del servidor. Están guardadas en este dispositivo; reintentaremos en breve.'
+  return null
+})
+function onOnline() {
+  online.value = true
+  void store.flushAnswers()
+}
+function onOffline() { online.value = false }
+
 const isFlagged = computed(() => {
   if (!attempt.value || !question.value) return false
   return !!attempt.value.flagged[question.value.id]
@@ -97,6 +112,8 @@ onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
   document.addEventListener('visibilitychange', onVisibilityChange)
   window.addEventListener('pagehide', flushOnExit)
+  window.addEventListener('online', onOnline)
+  window.addEventListener('offline', onOffline)
 })
 
 onBeforeUnmount(() => {
@@ -104,6 +121,8 @@ onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleKeydown)
   document.removeEventListener('visibilitychange', onVisibilityChange)
   window.removeEventListener('pagehide', flushOnExit)
+  window.removeEventListener('online', onOnline)
+  window.removeEventListener('offline', onOffline)
   void store.flushAnswers()
 })
 
@@ -270,11 +289,17 @@ function goTo(index: number) {
 
     <main class="mx-auto flex w-full max-w-[1800px] flex-1 flex-col px-3 py-2 lg:px-5 lg:py-4">
       <!-- On small screens "Reportar reactivo" is in the toolbar menu -->
+      <!-- The unsent-answers notice takes the place of the hint (same line), so the question never moves -->
       <div class="mb-3 hidden items-center justify-between gap-3 md:flex">
-        <p class="text-xs text-slate-500 dark:text-slate-400">Si detectas un error en el reactivo, repórtalo.</p>
+        <p v-if="unsyncedNotice" role="status" data-testid="unsynced-notice" class="flex min-w-0 items-center gap-1.5 text-xs font-medium text-amber-800 dark:text-amber-300"><span aria-hidden="true" class="h-2 w-2 shrink-0 rounded-full bg-amber-500"></span><span class="truncate">{{ unsyncedNotice }}</span></p>
+        <p v-else class="text-xs text-slate-500 dark:text-slate-400">Si detectas un error en el reactivo, repórtalo.</p>
         <button type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-app dark:border-border-subtle dark:bg-surface dark:text-slate-200" @click="showReport = true">Reportar reactivo</button>
       </div>
       <!-- Mobile tabs -->
+      <!-- Small screens: a line reserved for the notice (always the same height) -->
+      <p role="status" data-testid="unsynced-notice-mobile" class="mb-1 flex h-4 min-w-0 items-center gap-1.5 text-[11px] font-medium leading-4 text-amber-800 md:hidden dark:text-amber-300">
+        <template v-if="unsyncedNotice"><span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"></span><span class="truncate">{{ unsyncedNotice }}</span></template>
+      </p>
       <div class="mb-2 flex gap-2 lg:hidden">
         <button type="button" class="mobile-tab" :class="mobileTab === 'pregunta' ? 'mobile-tab-active' : ''" @click="mobileTab = 'pregunta'">Pregunta</button>
         <button type="button" class="mobile-tab" :class="mobileTab === 'opciones' ? 'mobile-tab-active' : ''" @click="mobileTab = 'opciones'">Opciones</button>
