@@ -280,6 +280,20 @@
         { "label": "A", "text": "La Comisión Nacional de los Derechos Humanos", "isCorrect": true, "explanation": "Correcta. La CNDH, organismo constitucional autónomo, recibe quejas contra autoridades federales y emite recomendaciones." },
         { "label": "B", "text": "El Banco de México y su junta de gobierno", "isCorrect": false, "explanation": "Incorrecta. El Banco de México es el banco central y se encarga de la política monetaria." },
         { "label": "C", "text": "La Secretaría de Hacienda y Crédito Público federal", "isCorrect": false, "explanation": "Incorrecta. Hacienda administra las finanzas públicas; no atiende quejas de derechos humanos." }
+      ] },
+    { "slug": "cs-041", "subareaSlug": "fenomenos-sociales", "topic": "Instituciones del Estado mexicano", "difficulty": "easy",
+      "prompt": "¿Qué poder de la Unión se deposita en un Congreso General formado por la Cámara de Diputados y la Cámara de Senadores?",
+      "options": [
+        { "label": "A", "text": "El Poder Ejecutivo", "isCorrect": false, "explanation": "Incorrecta. El Poder Ejecutivo se deposita en una sola persona: la persona titular de la Presidencia de la República." },
+        { "label": "B", "text": "El Poder Judicial federal", "isCorrect": false, "explanation": "Incorrecta. El Poder Judicial de la Federación se deposita en la Suprema Corte, los tribunales y los juzgados." },
+        { "label": "C", "text": "El Poder Legislativo", "isCorrect": true, "explanation": "Correcta. Según el artículo 50 de la Constitución, el Poder Legislativo se deposita en un Congreso General dividido en dos cámaras." }
+      ] },
+    { "slug": "cs-042", "subareaSlug": "fenomenos-sociales", "topic": "Instituciones del Estado mexicano", "difficulty": "easy",
+      "prompt": "¿Qué órgano es el máximo tribunal del Poder Judicial de la Federación en México?",
+      "options": [
+        { "label": "A", "text": "La Suprema Corte de Justicia de la Nación", "isCorrect": true, "explanation": "Correcta. La Suprema Corte es el máximo tribunal del país y, entre otras funciones, resuelve sobre la constitucionalidad de leyes y actos." },
+        { "label": "B", "text": "La Cámara de Senadores del Congreso de la Unión", "isCorrect": false, "explanation": "Incorrecta. El Senado forma parte del Poder Legislativo; no es un tribunal." },
+        { "label": "C", "text": "La Fiscalía General de la República en el país", "isCorrect": false, "explanation": "Incorrecta. La Fiscalía investiga y persigue los delitos federales, pero no juzga: es un órgano autónomo, no un tribunal." }
       ] }
   ]
 }

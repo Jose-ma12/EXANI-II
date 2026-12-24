@@ -46,7 +46,7 @@ Se actualiza en cada commit. Si la sesión se corta, comparar con `git log --one
 | 5 Preguntas mal ubicadas | hecha | b5f2005 |
 | 6 Retirar y reemplazar | hecha (redacción en la 7) | 8e0c044 |
 | 7 Redacción indirecta y lectora | hecha | 665283b |
-| 8 Temas faltantes | en curso (matematización hecha: 4f6ebaa) | — |
+| 8 Temas faltantes | hecha (264 preguntas nuevas en total en las fases 5–8) | 4f6ebaa, 3623ca7, b8b0b8c, 4ae01eb, fe1b059, d844d8f y el lote 6 |
 | 9 Adivinar por longitud | sin empezar | — |
 | 10.1 Explicaciones | sin empezar | — |
 
