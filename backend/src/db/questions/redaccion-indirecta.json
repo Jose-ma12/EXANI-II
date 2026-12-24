@@ -95,6 +95,56 @@
       "slug": "ri-p19",
       "title": "Borrador de una publicación de la biblioteca en redes sociales",
       "text": "(1) ¡Visítanos! Estamos habiertos de lunes a viernes, de 8:00 a 15:00 horas. (2) Puedes llevarte hasta tres libros a la vez durante dos semanas. (3) Si quieres renovar el préstamo, ven antes de la fecha de entrega, sino tendrás que pagar una multa. (4) Les recordamos de nuevo otra vez que los libros de consulta no salen de la sala."
+    },
+    {
+      "slug": "ri-p20",
+      "title": "Borrador de un resumen sobre la fotosíntesis",
+      "text": "(1) La fotosíntesis es el proceso mediante el cual las plantas producen su propio alimento. (2) Las raíces absorven el agua del suelo y las hojas toman dióxido de carbono del aire. (3) La clorofila y la luz solar permite transformar esas sustancias en glucosa, y como resultado se libera oxígeno. (4) Gracias a este proceso, las plantas son la base de casi todas las cadenas alimentarias."
+    },
+    {
+      "slug": "ri-p21",
+      "title": "Borrador de las conclusiones de una investigación escolar",
+      "text": "(1) Apartir de los datos de la encuesta aplicada a 120 estudiantes del plantel, se obtuvieron las siguientes conclusiones. (2) El 40 % de los encuestados no desayuna antes de llegar a la escuela. (3) Los estudiantes que no desayunan reportaron más cansancio a media mañana, esto indica que existe una relación entre ambos hechos. (4) Esto demuestra que no desayunar causa un bajo rendimiento escolar."
+    },
+    {
+      "slug": "ri-p22",
+      "title": "Borrador de una semblanza de Juana Inés de la Cruz",
+      "text": "(1) Juana Inés de la Cruz fue una escritora novohispana del Siglo XVII y una de las figuras más importantes de las letras en español. (2) Escribió poemas, obras de teatro y textos en prosa, como la «Respuesta a sor Filotea de la Cruz». (3) En sus escritos defendió el derecho de las mujeres a estudiar, lo cuál le causó conflictos. (4) Fue muy admirada en su tiempo. ________ recibió críticas de algunas autoridades eclesiásticas."
+    },
+    {
+      "slug": "ri-p23",
+      "title": "Borrador de un párrafo expositivo sobre el ciclo del agua",
+      "text": "(1) El sol calienta el agua de mares, ríos y lagos, y está se evapora. (2) El vapor sube a la atmósfera, se enfría y se condensa en pequeñas gotas que forman las nubes. (3) ________ cuando las gotas crecen y pesan demasiado, caen en forma de lluvia, granizo o nieve. (4) Una parte del agua que cae se mete en el suelo y alimenta los depósitos subterráneos."
+    },
+    {
+      "slug": "ri-p24",
+      "title": "Borrador de un comentario sobre un poema",
+      "text": "(1) El poema «Calendario» habla acerca de el paso del tiempo y de la forma en que lo vivimos. (2) El autor utiliza metáforas, como «el río de los días», y repeticiones que dan ritmo al texto. (3) Para comprenderlo, el lector debe de prestar atención a las imágenes de la naturaleza. (4) ________"
+    },
+    {
+      "slug": "ri-p25",
+      "title": "Borrador del reglamento del laboratorio de cómputo",
+      "text": "(1) Esta prohibido introducir alimentos y bebidas al laboratorio. (2) Los usuarios deberán registrar su entrada en la bitácora, apagar el equipo al terminar y que no instalen programas sin autorización. (3) Los alumnos podrán usar las computadoras con su maestro en su horario. (4) El incumplimiento de este reglamento será sancionado conforme a las normas del plantel."
+    },
+    {
+      "slug": "ri-p26",
+      "title": "Borrador de una invitación a la feria de ciencias",
+      "text": "(1) Te invitamos a la Feria de Ciencias del Bachillerato Lomas Altas, que se llevará acabo el viernes 14 de noviembre, de 9:00 a 14:00 horas. (2) Habrá experimentos, exposiciones de proyectos y talleres para niños y adultos. (3) La entrada es libre y no necesitas registrarte. (4) ¡No faltes!, te esperamos."
+    },
+    {
+      "slug": "ri-p27",
+      "title": "Borrador de una queja dirigida a una empresa de transporte",
+      "text": "(1) Por medio de la presente me dirijo a ustedes para expresar mi inconformidad con el servicio de la ruta 12. (2) El autobús pasa con mucho retrazo, sobre todo en las mañanas. (3) Ayer esperé cuarenta minutos y, cuando por fin llegó, no se detuvo, a pesar que levanté la mano. (4) ________"
+    },
+    {
+      "slug": "ri-p28",
+      "title": "Borrador del anuncio de un torneo deportivo escolar",
+      "text": "(1) La sociedad de alumnos anuncia el Torneo Interescolar de Voleibol. (2) Las inscripciones estarán abiertas del 3 al 10 de Marzo en la coordinación de deportes. (3) Ay que presentar la credencial vigente de cada integrante del equipo. (4) Se premiará a el primer lugar con un trofeo y uniformes nuevos."
+    },
+    {
+      "slug": "ri-p29",
+      "title": "Borrador de un mensaje sobre una encuesta del comedor",
+      "text": "(1) La sociedad de alumnos quiere conocer tu opinión sobre el servicio del comedor escolar. (2) La encuesta es anonima y te tomará menos de cinco minutos. (3) Esta es la razón por qué te pedimos que la contestes con sinceridad: con tus respuestas propondremos mejoras a la dirección. (4) Esperamos que todos participan antes del viernes."
     }
   ],
   "questions": [
@@ -706,6 +756,216 @@
         { "label": "A", "text": "Les recordamos otra vez de nuevo que los libros de consulta no salen…", "isCorrect": false, "explanation": "Incorrecta. Mantiene la redundancia: «otra vez» y «de nuevo» significan lo mismo." },
         { "label": "B", "text": "Les recordamos que los libros de consulta no salen de la sala.", "isCorrect": true, "explanation": "Correcta. «Recordar» ya implica repetir algo dicho antes; eliminar «de nuevo otra vez» hace el mensaje claro y breve." },
         { "label": "C", "text": "Les recordamos de nuevo que los libros de consulta no salen…", "isCorrect": false, "explanation": "Incorrecta. Elimina una repetición, pero «de nuevo» sigue siendo innecesario con «recordar»." }
+      ] },
+    { "slug": "ri-088", "subareaSlug": "estudio", "topic": "Ortografía: verbos terminados en -bir", "passageSlug": "ri-p20", "difficulty": "easy",
+      "prompt": "En la oración (2) del resumen sobre la fotosíntesis, ¿cómo debe escribirse el verbo de «Las raíces absorven el agua del suelo»?",
+      "options": [
+        { "label": "A", "text": "Las raíces absorvén el agua del suelo", "isCorrect": false, "explanation": "Incorrecta. Mantiene la «v» y añade una tilde indebida: «absorben» es grave terminada en «n»." },
+        { "label": "B", "text": "Las raíces absorben el agua del suelo", "isCorrect": true, "explanation": "Correcta. Los verbos terminados en -bir se escriben con «b» (absorber, escribir, recibir), salvo hervir, servir y vivir y sus derivados." },
+        { "label": "C", "text": "Las raíces absorvien el agua del suelo", "isCorrect": false, "explanation": "Incorrecta. No es una forma del verbo absorber y conserva la «v»." }
+      ] },
+    { "slug": "ri-089", "subareaSlug": "estudio", "topic": "Concordancia del verbo con un sujeto compuesto", "passageSlug": "ri-p20", "difficulty": "medium",
+      "prompt": "¿Cómo debe corregirse la oración (3) del resumen, «La clorofila y la luz solar permite transformar esas sustancias…»?",
+      "options": [
+        { "label": "A", "text": "La clorofila y la luz solar permiten transformar esas sustancias…", "isCorrect": true, "explanation": "Correcta. El sujeto es compuesto (la clorofila y la luz solar), por lo que el verbo va en plural." },
+        { "label": "B", "text": "La clorofila, y la luz solar permite transformar esas sustancias…", "isCorrect": false, "explanation": "Incorrecta. La coma no cambia la concordancia y además separa sin motivo los dos núcleos del sujeto." },
+        { "label": "C", "text": "La clorofila y la luz solar permitió transformar esas sustancias…", "isCorrect": false, "explanation": "Incorrecta. Sigue en singular y además cambia al pretérito, que no corresponde a una explicación general." }
+      ] },
+    { "slug": "ri-090", "subareaSlug": "estudio", "topic": "Elegir el título adecuado para un resumen", "passageSlug": "ri-p20", "difficulty": "easy",
+      "prompt": "¿Qué título es el más adecuado para el resumen sobre la fotosíntesis?",
+      "options": [
+        { "label": "A", "text": "Las raíces y su función en el suelo", "isCorrect": false, "explanation": "Incorrecta. Las raíces se mencionan solo en una oración; no es el tema del resumen." },
+        { "label": "B", "text": "El oxígeno que respiran los animales y las personas", "isCorrect": false, "explanation": "Incorrecta. El oxígeno aparece como resultado del proceso, pero el resumen no trata de la respiración animal." },
+        { "label": "C", "text": "La fotosíntesis: cómo se alimentan las plantas", "isCorrect": true, "explanation": "Correcta. Anuncia el tema central (qué es la fotosíntesis y cómo produce alimento la planta) de manera clara." }
+      ] },
+    { "slug": "ri-091", "subareaSlug": "estudio", "topic": "Locución a partir de", "passageSlug": "ri-p21", "difficulty": "easy",
+      "prompt": "En la oración (1) de las conclusiones, ¿cómo debe escribirse «Apartir de los datos de la encuesta»?",
+      "options": [
+        { "label": "A", "text": "A partir de los datos de la encuesta", "isCorrect": true, "explanation": "Correcta. Es una locución de tres palabras: la preposición «a», el infinitivo «partir» y la preposición «de»." },
+        { "label": "B", "text": "Apartír de los datos de la encuesta", "isCorrect": false, "explanation": "Incorrecta. Sigue unida y además lleva una tilde que no corresponde." },
+        { "label": "C", "text": "Á partir de los datos de la encuesta", "isCorrect": false, "explanation": "Incorrecta. Separa la palabra, pero la preposición «a» nunca lleva tilde." }
+      ] },
+    { "slug": "ri-092", "subareaSlug": "estudio", "topic": "Evitar unir dos oraciones solo con coma", "passageSlug": "ri-p21", "difficulty": "medium",
+      "prompt": "¿Cuál es la puntuación correcta de la oración (3) de las conclusiones?",
+      "options": [
+        { "label": "A", "text": "…reportaron más cansancio a media mañana, esto, indica que existe una relación…", "isCorrect": false, "explanation": "Incorrecta. Conserva la unión con coma y agrega otra coma entre sujeto y verbo." },
+        { "label": "B", "text": "…reportaron más cansancio a media mañana esto indica que existe una relación…", "isCorrect": false, "explanation": "Incorrecta. Sin ningún signo, las dos oraciones quedan unidas sin pausa." },
+        { "label": "C", "text": "…reportaron más cansancio a media mañana; esto indica que existe una relación…", "isCorrect": true, "explanation": "Correcta. Son dos oraciones con sentido completo y estrechamente relacionadas: se separan con punto y coma (o con punto), no solo con coma." }
+      ] },
+    { "slug": "ri-093", "subareaSlug": "estudio", "topic": "Precisión al formular una conclusión a partir de datos", "passageSlug": "ri-p21", "difficulty": "hard",
+      "prompt": "La oración (4) de las conclusiones afirma más de lo que permiten los datos. ¿Qué versión es la más precisa?",
+      "options": [
+        { "label": "A", "text": "Esto prueba que todos los que no desayunan reprueban.", "isCorrect": false, "explanation": "Incorrecta. Exagera todavía más: los datos no hablan de calificaciones ni de todos los estudiantes." },
+        { "label": "B", "text": "Esto sugiere una relación entre no desayunar y el cansancio.", "isCorrect": true, "explanation": "Correcta. La encuesta muestra una asociación con el cansancio reportado; no demuestra una causa ni mide el rendimiento escolar." },
+        { "label": "C", "text": "Esto demuestra que el desayuno no influye en el estudio.", "isCorrect": false, "explanation": "Incorrecta. Contradice los propios datos, que sí muestran una relación." }
+      ] },
+    { "slug": "ri-094", "subareaSlug": "estudio", "topic": "Minúscula en la palabra siglo", "passageSlug": "ri-p22", "difficulty": "easy",
+      "prompt": "¿Qué corrección necesita la oración (1) de la semblanza de Juana Inés de la Cruz?",
+      "options": [
+        { "label": "A", "text": "Escribir «novohispana» con mayúscula inicial", "isCorrect": false, "explanation": "Incorrecta. Los gentilicios se escriben con minúscula." },
+        { "label": "B", "text": "Escribir «español» con mayúscula inicial", "isCorrect": false, "explanation": "Incorrecta. Los nombres de las lenguas se escriben con minúscula." },
+        { "label": "C", "text": "Escribir «siglo» con minúscula inicial", "isCorrect": true, "explanation": "Correcta. «Siglo» es un sustantivo común y se escribe con minúscula: «siglo XVII»." }
+      ] },
+    { "slug": "ri-095", "subareaSlug": "estudio", "topic": "Relativo lo cual sin tilde", "passageSlug": "ri-p22", "difficulty": "medium",
+      "prompt": "¿Cómo debe escribirse la oración (3) de la semblanza, «…defendió el derecho de las mujeres a estudiar, lo cuál le causó conflictos»?",
+      "options": [
+        { "label": "A", "text": "…a estudiar, lo cual le causó conflictos.", "isCorrect": true, "explanation": "Correcta. «Lo cual» es un relativo que retoma lo dicho antes; los relativos no llevan tilde." },
+        { "label": "B", "text": "…a estudiar, lo cuál le causó conflíctos.", "isCorrect": false, "explanation": "Incorrecta. Mantiene la tilde en «cuál» y agrega otra en «conflictos», que es grave terminada en «s»." },
+        { "label": "C", "text": "…a estudiar, ¿lo cuál le causó conflictos?", "isCorrect": false, "explanation": "Incorrecta. Convierte la oración en una pregunta que no corresponde al sentido del texto." }
+      ] },
+    { "slug": "ri-096", "subareaSlug": "estudio", "topic": "Conector adversativo entre dos ideas opuestas", "passageSlug": "ri-p22", "difficulty": "medium",
+      "prompt": "¿Qué conector debe ir en el espacio en blanco de la oración (4) de la semblanza?",
+      "options": [
+        { "label": "A", "text": "Por consiguiente,", "isCorrect": false, "explanation": "Incorrecta. Indicaría que las críticas fueron consecuencia de la admiración, lo cual no tiene sentido." },
+        { "label": "B", "text": "No obstante,", "isCorrect": true, "explanation": "Correcta. Introduce una idea que contrasta con la anterior: fue admirada y, aun así, recibió críticas." },
+        { "label": "C", "text": "Es decir,", "isCorrect": false, "explanation": "Incorrecta. Es un conector explicativo; las críticas no reformulan la admiración, sino que se oponen a ella." }
+      ] },
+    { "slug": "ri-097", "subareaSlug": "estudio", "topic": "Diferencia entre esta y está", "passageSlug": "ri-p23", "difficulty": "easy",
+      "prompt": "En la oración (1) del párrafo sobre el ciclo del agua, ¿qué palabra está mal acentuada?",
+      "options": [
+        { "label": "A", "text": "«está», que debe escribirse «esta» porque es un demostrativo", "isCorrect": true, "explanation": "Correcta. Aquí se refiere al agua («y esta se evapora»): es un demostrativo y, según la norma actual, no lleva tilde. «Está» con tilde es una forma del verbo estar." },
+        { "label": "B", "text": "«ríos», que debe escribirse «rios» porque es una palabra grave", "isCorrect": false, "explanation": "Incorrecta. «Ríos» lleva tilde para marcar el hiato entre la «i» tónica y la «o»." },
+        { "label": "C", "text": "«sol», que debe escribirse «sól» porque es la palabra tónica", "isCorrect": false, "explanation": "Incorrecta. Los monosílabos no llevan tilde, salvo los de tilde diacrítica, y «sol» no es uno de ellos." }
+      ] },
+    { "slug": "ri-098", "subareaSlug": "estudio", "topic": "Conector de secuencia en la descripción de un proceso", "passageSlug": "ri-p23", "difficulty": "easy",
+      "prompt": "¿Qué conector es el adecuado para el espacio en blanco de la oración (3) del párrafo sobre el ciclo del agua?",
+      "options": [
+        { "label": "A", "text": "En cambio,", "isCorrect": false, "explanation": "Incorrecta. Indica contraste, pero la precipitación no se opone a la condensación: la sigue." },
+        { "label": "B", "text": "Por ejemplo,", "isCorrect": false, "explanation": "Incorrecta. La oración no es un ejemplo de la anterior, sino la siguiente etapa del ciclo." },
+        { "label": "C", "text": "Después,", "isCorrect": true, "explanation": "Correcta. El párrafo describe las etapas en orden; «después» marca la etapa que sigue a la formación de las nubes." }
+      ] },
+    { "slug": "ri-099", "subareaSlug": "estudio", "topic": "Precisión léxica en un texto científico", "passageSlug": "ri-p23", "difficulty": "medium",
+      "prompt": "En la oración (4) del párrafo sobre el ciclo del agua, ¿qué expresión sustituye con mayor precisión a «se mete en el suelo»?",
+      "options": [
+        { "label": "A", "text": "se evapora en el suelo", "isCorrect": false, "explanation": "Incorrecta. Evaporarse es pasar a vapor; el agua que alimenta los depósitos subterráneos no se evapora." },
+        { "label": "B", "text": "se infiltra en el suelo", "isCorrect": true, "explanation": "Correcta. «Infiltrarse» es el término preciso para el agua que penetra en el suelo y llega a los depósitos subterráneos." },
+        { "label": "C", "text": "se condensa en el suelo", "isCorrect": false, "explanation": "Incorrecta. La condensación es el paso de vapor a líquido; no describe el agua que entra en la tierra." }
+      ] },
+    { "slug": "ri-100", "subareaSlug": "estudio", "topic": "Contracción del artículo con de", "passageSlug": "ri-p24", "difficulty": "easy",
+      "prompt": "¿Cómo debe corregirse la oración (1) del comentario, «El poema habla acerca de el paso del tiempo»?",
+      "options": [
+        { "label": "A", "text": "El poema habla acerca del paso del tiempo", "isCorrect": true, "explanation": "Correcta. La preposición «de» y el artículo «el» se contraen en «del», salvo cuando el artículo forma parte de un nombre propio." },
+        { "label": "B", "text": "El poema habla acerca dél paso del tiempo", "isCorrect": false, "explanation": "Incorrecta. La contracción «del» no lleva tilde." },
+        { "label": "C", "text": "El poema habla a cerca de el paso del tiempo", "isCorrect": false, "explanation": "Incorrecta. «Acerca de» se escribe en una palabra más «de», y la contracción sigue sin hacerse." }
+      ] },
+    { "slug": "ri-101", "subareaSlug": "estudio", "topic": "Diferencia entre deber y deber de", "passageSlug": "ri-p24", "difficulty": "hard",
+      "prompt": "En la oración (3) del comentario se quiere expresar una obligación. ¿Cuál es la forma correcta?",
+      "options": [
+        { "label": "A", "text": "el lector debe de prestar atención a las imágenes", "isCorrect": false, "explanation": "Incorrecta. «Deber de» + infinitivo expresa suposición o probabilidad («debe de ser tarde»), no obligación." },
+        { "label": "B", "text": "el lector deberá de prestar atención a las imágenes", "isCorrect": false, "explanation": "Incorrecta. Cambia el tiempo, pero conserva el «de» que convierte la obligación en suposición." },
+        { "label": "C", "text": "el lector debe prestar atención a las imágenes", "isCorrect": true, "explanation": "Correcta. Para expresar obligación se usa «deber» + infinitivo, sin preposición." }
+      ] },
+    { "slug": "ri-102", "subareaSlug": "estudio", "topic": "Interpretación fundamentada en un comentario literario", "passageSlug": "ri-p24", "difficulty": "medium",
+      "prompt": "¿Qué oración es la más adecuada para cerrar el comentario sobre el poema en la posición (4)?",
+      "options": [
+        { "label": "A", "text": "En lo personal, el poema me pareció bonito y fácil de leer.", "isCorrect": false, "explanation": "Incorrecta. Es una opinión vaga que no se apoya en los recursos analizados en el comentario." },
+        { "label": "B", "text": "El poema tiene catorce versos y fue publicado en una revista literaria.", "isCorrect": false, "explanation": "Incorrecta. Aporta datos que no se mencionaron y no cierra el análisis." },
+        { "label": "C", "text": "Así, las metáforas muestran que el tiempo fluye sin detenerse.", "isCorrect": true, "explanation": "Correcta. Concluye con una interpretación que se apoya en la metáfora citada («el río de los días»)." }
+      ] },
+    { "slug": "ri-103", "subareaSlug": "participacion-social", "topic": "Tilde en formas del verbo estar", "passageSlug": "ri-p25", "difficulty": "easy",
+      "prompt": "¿Cómo debe escribirse la oración (1) del reglamento del laboratorio?",
+      "options": [
+        { "label": "A", "text": "Está prohibido introducir alimentos y bebidas al laboratorio.", "isCorrect": true, "explanation": "Correcta. «Está» es una forma del verbo estar, palabra aguda terminada en vocal; por eso lleva tilde." },
+        { "label": "B", "text": "Ésta prohibido introducir alimentos y bebidas al laboratorio.", "isCorrect": false, "explanation": "Incorrecta. Pone la tilde en la sílaba equivocada; «ésta» sería un pronombre demostrativo." },
+        { "label": "C", "text": "Esta prohibído introducir alimentos y bebidas al laboratorio.", "isCorrect": false, "explanation": "Incorrecta. Mantiene el error en «esta» y agrega una tilde indebida en «prohibido», que es grave terminada en vocal." }
+      ] },
+    { "slug": "ri-104", "subareaSlug": "participacion-social", "topic": "Paralelismo en una enumeración de obligaciones", "passageSlug": "ri-p25", "difficulty": "medium",
+      "prompt": "¿Cómo debe corregirse la enumeración de la oración (2) del reglamento?",
+      "options": [
+        { "label": "A", "text": "…registrar su entrada, apagan el equipo al terminar y no instalar programas…", "isCorrect": false, "explanation": "Incorrecta. Mezcla un verbo conjugado («apagan») con infinitivos, de modo que sigue sin haber paralelismo." },
+        { "label": "B", "text": "…registrar su entrada, apagar el equipo al terminar y no instalar programas…", "isCorrect": true, "explanation": "Correcta. Los tres elementos dependen de «deberán» y deben tener la misma forma: infinitivo." },
+        { "label": "C", "text": "…registrar su entrada, apagar el equipo al terminar y que no instalan programas…", "isCorrect": false, "explanation": "Incorrecta. Mantiene la construcción con «que», que rompe la serie de infinitivos." }
+      ] },
+    { "slug": "ri-105", "subareaSlug": "participacion-social", "topic": "Ambigüedad en el uso del posesivo su", "passageSlug": "ri-p25", "difficulty": "hard",
+      "prompt": "La oración (3) del reglamento es ambigua porque no queda claro de quién es el horario. ¿Qué versión elimina la ambigüedad?",
+      "options": [
+        { "label": "A", "text": "Los alumnos podrán usar las computadoras con su maestro, en su horario de él.", "isCorrect": false, "explanation": "Incorrecta. «Su horario de él» es una construcción redundante y poco adecuada para un reglamento." },
+        { "label": "B", "text": "Los alumnos podrán usar las computadoras con su maestro y en su propio horario.", "isCorrect": false, "explanation": "Incorrecta. «Su propio» sigue sin aclarar si el horario es de los alumnos o del maestro." },
+        { "label": "C", "text": "Los alumnos podrán usar las computadoras durante la clase y con su maestro.", "isCorrect": true, "explanation": "Correcta. Al decir «durante la clase» queda claro cuándo pueden usarse los equipos, sin un «su» de doble lectura." }
+      ] },
+    { "slug": "ri-106", "subareaSlug": "participacion-social", "topic": "Locución llevar a cabo", "passageSlug": "ri-p26", "difficulty": "easy",
+      "prompt": "En la oración (1) de la invitación, ¿cómo debe escribirse «que se llevará acabo el viernes 14»?",
+      "options": [
+        { "label": "A", "text": "que se llevará a cabo el viernes 14", "isCorrect": true, "explanation": "Correcta. La locución es «llevar a cabo» (realizar), con la preposición «a» y el sustantivo «cabo» separados." },
+        { "label": "B", "text": "que se llevará acabó el viernes 14", "isCorrect": false, "explanation": "Incorrecta. «Acabó» es el pretérito de acabar y no forma la locución." },
+        { "label": "C", "text": "que se llevará ha cabo el viernes 14", "isCorrect": false, "explanation": "Incorrecta. «Ha» es una forma del verbo haber; la locución lleva la preposición «a»." }
+      ] },
+    { "slug": "ri-107", "subareaSlug": "participacion-social", "topic": "Puntuación después de un signo de exclamación", "passageSlug": "ri-p26", "difficulty": "medium",
+      "prompt": "¿Cuál es la puntuación correcta de la oración (4) de la invitación?",
+      "options": [
+        { "label": "A", "text": "¡No faltes, te esperamos.", "isCorrect": false, "explanation": "Incorrecta. Abre el signo de exclamación y no lo cierra." },
+        { "label": "B", "text": "¡No faltes!, te esperamos.", "isCorrect": false, "explanation": "Incorrecta. Si después de la exclamación empieza un nuevo enunciado, no se coloca coma: se escribe mayúscula." },
+        { "label": "C", "text": "¡No faltes! Te esperamos.", "isCorrect": true, "explanation": "Correcta. El signo de cierre funciona como punto; la oración siguiente comienza con mayúscula." }
+      ] },
+    { "slug": "ri-108", "subareaSlug": "participacion-social", "topic": "Identificar un dato faltante en una invitación", "passageSlug": "ri-p26", "difficulty": "medium",
+      "prompt": "¿Qué dato indispensable le falta a la invitación a la feria de ciencias?",
+      "options": [
+        { "label": "A", "text": "El horario en que se realizará la feria", "isCorrect": false, "explanation": "Incorrecta. El horario sí aparece: de 9:00 a 14:00 horas." },
+        { "label": "B", "text": "El lugar exacto donde se realizará la feria", "isCorrect": true, "explanation": "Correcta. Se nombra la escuela, pero no la dirección ni el espacio donde ocurrirá; sin ese dato, quien no conozca el plantel no sabrá a dónde ir." },
+        { "label": "C", "text": "Si la entrada tiene algún costo para el público", "isCorrect": false, "explanation": "Incorrecta. La invitación aclara que la entrada es libre." }
+      ] },
+    { "slug": "ri-109", "subareaSlug": "participacion-social", "topic": "Ortografía: retraso con s", "passageSlug": "ri-p27", "difficulty": "easy",
+      "prompt": "¿Qué palabra de la oración (2) de la queja está mal escrita?",
+      "options": [
+        { "label": "A", "text": "«retrazo», que debe escribirse «retraso»", "isCorrect": true, "explanation": "Correcta. «Retraso» se escribe con «s», igual que «retrasar» y «atraso»." },
+        { "label": "B", "text": "«mañanas», que debe escribirse «mañanaz»", "isCorrect": false, "explanation": "Incorrecta. El plural de los sustantivos se forma con «s», no con «z»." },
+        { "label": "C", "text": "«autobús», que debe escribirse «autobus»", "isCorrect": false, "explanation": "Incorrecta. «Autobús» es aguda terminada en «s» y lleva tilde." }
+      ] },
+    { "slug": "ri-110", "subareaSlug": "participacion-social", "topic": "Locución a pesar de que", "passageSlug": "ri-p27", "difficulty": "medium",
+      "prompt": "¿Cómo debe corregirse el final de la oración (3) de la queja, «no se detuvo, a pesar que levanté la mano»?",
+      "options": [
+        { "label": "A", "text": "no se detuvo, a pesar de qué levanté la mano", "isCorrect": false, "explanation": "Incorrecta. Agrega la preposición, pero acentúa «qué», que aquí no es interrogativo ni exclamativo." },
+        { "label": "B", "text": "no se detuvo, a pesar de que levanté la mano", "isCorrect": true, "explanation": "Correcta. La locución concesiva es «a pesar de que»; omitir «de» es un caso de queísmo." },
+        { "label": "C", "text": "no se detuvo, apesar que levanté la mano", "isCorrect": false, "explanation": "Incorrecta. Une indebidamente «a pesar» y sigue sin la preposición «de»." }
+      ] },
+    { "slug": "ri-111", "subareaSlug": "participacion-social", "topic": "Petición adecuada en una carta de queja", "passageSlug": "ri-p27", "difficulty": "medium",
+      "prompt": "¿Qué oración es la más adecuada para cerrar la queja en la posición (4)?",
+      "options": [
+        { "label": "A", "text": "Ustedes son unos irresponsables y su servicio es el peor de la ciudad.", "isCorrect": false, "explanation": "Incorrecta. El tono ofensivo resta seriedad a la queja y no propone ninguna solución." },
+        { "label": "B", "text": "Les pido que revisen la frecuencia de la ruta y que el autobús haga sus paradas.", "isCorrect": true, "explanation": "Correcta. Formula una petición concreta, relacionada con los dos problemas descritos, con un tono respetuoso." },
+        { "label": "C", "text": "Bueno, pues eso era todo lo que les quería decir por el momento.", "isCorrect": false, "explanation": "Incorrecta. Es un cierre coloquial que no pide nada a la empresa." }
+      ] },
+    { "slug": "ri-112", "subareaSlug": "participacion-social", "topic": "Minúscula en los nombres de los meses", "passageSlug": "ri-p28", "difficulty": "easy",
+      "prompt": "¿Qué corrección necesita la oración (2) del anuncio del torneo?",
+      "options": [
+        { "label": "A", "text": "Escribir «coordinación» con mayúscula inicial", "isCorrect": false, "explanation": "Incorrecta. Aquí se usa como sustantivo común («en la coordinación de deportes»); no es necesaria la mayúscula." },
+        { "label": "B", "text": "Escribir «inscripciones» con mayúscula inicial", "isCorrect": false, "explanation": "Incorrecta. Es un sustantivo común; no lleva mayúscula." },
+        { "label": "C", "text": "Escribir «marzo» con minúscula inicial", "isCorrect": true, "explanation": "Correcta. Los nombres de los meses se escriben con minúscula en español." }
+      ] },
+    { "slug": "ri-113", "subareaSlug": "participacion-social", "topic": "Diferencia entre hay, ahí y ay", "passageSlug": "ri-p28", "difficulty": "easy",
+      "prompt": "¿Cómo debe escribirse la oración (3) del anuncio del torneo?",
+      "options": [
+        { "label": "A", "text": "Ahí que presentar la credencial vigente de cada integrante.", "isCorrect": false, "explanation": "Incorrecta. «Ahí» es un adverbio de lugar; no expresa obligación." },
+        { "label": "B", "text": "Hay que presentar la credencial vigente de cada integrante.", "isCorrect": true, "explanation": "Correcta. «Hay que» + infinitivo expresa obligación; «hay» es una forma del verbo haber." },
+        { "label": "C", "text": "Ay que presentar la credencial vigente de cada integrante.", "isCorrect": false, "explanation": "Incorrecta. «Ay» es una interjección de dolor o sorpresa." }
+      ] },
+    { "slug": "ri-114", "subareaSlug": "participacion-social", "topic": "Contracción al ante complemento directo", "passageSlug": "ri-p28", "difficulty": "easy",
+      "prompt": "¿Cómo debe corregirse la oración (4) del anuncio del torneo, «Se premiará a el primer lugar…»?",
+      "options": [
+        { "label": "A", "text": "Se premiará al primer lugar con un trofeo y uniformes nuevos.", "isCorrect": true, "explanation": "Correcta. La preposición «a» y el artículo «el» se contraen en «al»." },
+        { "label": "B", "text": "Se premiará a él primer lugar con un trofeo y uniformes nuevos.", "isCorrect": false, "explanation": "Incorrecta. «Él» con tilde es un pronombre personal; aquí se necesita el artículo, contraído con la preposición." },
+        { "label": "C", "text": "Se premiará el primer lugar con un trofeo y uniformes nuevos.", "isCorrect": false, "explanation": "Incorrecta. Elimina la preposición que introduce a quien recibe el premio." }
+      ] },
+    { "slug": "ri-115", "subareaSlug": "participacion-social", "topic": "Tilde en palabras esdrújulas", "passageSlug": "ri-p29", "difficulty": "easy",
+      "prompt": "En la oración (2) del mensaje sobre la encuesta del comedor, ¿qué palabra necesita tilde?",
+      "options": [
+        { "label": "A", "text": "«encuesta», porque es una palabra grave terminada en vocal", "isCorrect": false, "explanation": "Incorrecta. Las graves terminadas en vocal no llevan tilde." },
+        { "label": "B", "text": "«minutos», porque termina en «s»", "isCorrect": false, "explanation": "Incorrecta. Es grave terminada en «s»; no lleva tilde." },
+        { "label": "C", "text": "«anonima», porque es esdrújula: «anónima»", "isCorrect": true, "explanation": "Correcta. Su sílaba tónica es la antepenúltima (a-nó-ni-ma), y todas las esdrújulas llevan tilde." }
+      ] },
+    { "slug": "ri-116", "subareaSlug": "participacion-social", "topic": "Uso de por la que tras un sustantivo", "passageSlug": "ri-p29", "difficulty": "hard",
+      "prompt": "¿Cómo debe corregirse el inicio de la oración (3), «Esta es la razón por qué te pedimos que la contestes»?",
+      "options": [
+        { "label": "A", "text": "Esta es la razón por la que te pedimos que la contestes", "isCorrect": true, "explanation": "Correcta. Tras el sustantivo «razón» se necesita la preposición «por» seguida de un relativo («la que»), que no lleva tilde." },
+        { "label": "B", "text": "Esta es la razón porqué te pedimos que la contestes", "isCorrect": false, "explanation": "Incorrecta. «Porqué» es un sustantivo y no puede introducir esta oración." },
+        { "label": "C", "text": "Esta es la razón porque te pedimos que la contestes", "isCorrect": false, "explanation": "Incorrecta. «Porque» es una conjunción causal; aquí se necesita preposición más relativo." }
+      ] },
+    { "slug": "ri-117", "subareaSlug": "participacion-social", "topic": "Subjuntivo después de esperar que", "passageSlug": "ri-p29", "difficulty": "medium",
+      "prompt": "¿Cuál es la forma correcta de la oración (4) del mensaje sobre la encuesta del comedor?",
+      "options": [
+        { "label": "A", "text": "Esperamos que todos participarán antes del viernes.", "isCorrect": false, "explanation": "Incorrecta. Cambia al futuro de indicativo, que tampoco corresponde después de «esperar que» con sentido de deseo." },
+        { "label": "B", "text": "Esperamos que todos participen antes del viernes.", "isCorrect": true, "explanation": "Correcta. «Esperar que», cuando expresa deseo, exige el verbo en subjuntivo: «participen»." },
+        { "label": "C", "text": "Esperamos que todos participan antes del viernes.", "isCorrect": false, "explanation": "Incorrecta. Usa el presente de indicativo; tras un verbo de deseo se requiere el subjuntivo." }
       ] }
   ]
 }
