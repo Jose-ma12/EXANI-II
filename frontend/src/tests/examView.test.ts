@@ -156,7 +156,8 @@ describe('unsent answers notice (Fase 4)', () => {
     await nextTick()
     const [desktop, mobile] = notices(el)
     expect(desktop?.textContent).toContain('error del servidor')
-    expect(mobile?.textContent).toContain('error del servidor')
+    expect(mobile?.textContent?.trim()).toBe('Error del servidor · respuestas guardadas aquí')
+    expect(mobile?.getAttribute('title')).toContain('error del servidor')
     // Same element and fixed height on small screens; on wider screens it replaces the hint on the same line
     expect(mobile).toBe(mobileLine)
     expect(mobile?.className).toContain('h-4')

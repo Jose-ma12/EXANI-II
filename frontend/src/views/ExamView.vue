@@ -73,6 +73,11 @@ const unsyncedNotice = computed(() => {
   if (store.saveProblem === 'server') return 'Hay respuestas sin enviar por un error del servidor. Están guardadas en este dispositivo; reintentaremos en breve.'
   return null
 })
+// Small screens have one short line: the same notice in a few words (the full text stays in its title)
+const unsyncedShort = computed(() => {
+  if (!unsyncedNotice.value) return null
+  return unsyncedNotice.value.startsWith('Sin conexión') ? 'Sin conexión · respuestas guardadas aquí' : 'Error del servidor · respuestas guardadas aquí'
+})
 function onOnline() {
   online.value = true
   void store.flushAnswers()
@@ -297,8 +302,8 @@ function goTo(index: number) {
       </div>
       <!-- Mobile tabs -->
       <!-- Small screens: a line reserved for the notice (always the same height) -->
-      <p role="status" data-testid="unsynced-notice-mobile" class="mb-1 flex h-4 min-w-0 items-center gap-1.5 text-[11px] font-medium leading-4 text-amber-800 md:hidden dark:text-amber-300">
-        <template v-if="unsyncedNotice"><span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"></span><span class="truncate">{{ unsyncedNotice }}</span></template>
+      <p role="status" data-testid="unsynced-notice-mobile" :title="unsyncedNotice ?? undefined" class="mb-1 flex h-4 min-w-0 items-center gap-1.5 text-[11px] font-medium leading-4 text-amber-800 md:hidden dark:text-amber-300">
+        <template v-if="unsyncedShort"><span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"></span><span class="truncate">{{ unsyncedShort }}</span></template>
       </p>
       <div class="mb-2 flex gap-2 lg:hidden">
         <button type="button" class="mobile-tab" :class="mobileTab === 'pregunta' ? 'mobile-tab-active' : ''" @click="mobileTab = 'pregunta'">Pregunta</button>
