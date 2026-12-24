@@ -168,6 +168,118 @@
         { "label": "A", "text": "maximizar la producción presente sin considerar sus efectos futuros.", "isCorrect": false, "explanation": "Incorrecta. Contradice la idea de sustentabilidad." },
         { "label": "B", "text": "satisfacer las necesidades del presente sin comprometer las de las generaciones futuras.", "isCorrect": true, "explanation": "Correcta. Integra las dimensiones económica, social y ambiental." },
         { "label": "C", "text": "detener por completo toda actividad económica.", "isCorrect": false, "explanation": "Incorrecta. Propone transformar el desarrollo, no eliminarlo." }
+      ] },
+    { "slug": "cs-025", "subareaSlug": "construccion-conocimiento", "topic": "Revolución Científica", "difficulty": "easy",
+      "prompt": "¿Qué propuso Nicolás Copérnico en el siglo XVI?",
+      "options": [
+        { "label": "A", "text": "Que la Tierra es el centro inmóvil del universo", "isCorrect": false, "explanation": "Incorrecta. Es el modelo geocéntrico de Ptolomeo, que Copérnico cuestionó." },
+        { "label": "B", "text": "Que los cuerpos caen por efecto de la gravitación universal", "isCorrect": false, "explanation": "Incorrecta. La ley de la gravitación universal la formuló Isaac Newton en el siglo XVII." },
+        { "label": "C", "text": "Que la Tierra y los planetas giran alrededor del Sol", "isCorrect": true, "explanation": "Correcta. Copérnico propuso el modelo heliocéntrico, punto de partida de la Revolución Científica." }
+      ] },
+    { "slug": "cs-026", "subareaSlug": "construccion-conocimiento", "topic": "Revolución Científica", "difficulty": "medium",
+      "prompt": "¿Qué aportó Francis Bacon a la Revolución Científica?",
+      "options": [
+        { "label": "A", "text": "La defensa de un método inductivo basado en la observación", "isCorrect": true, "explanation": "Correcta. En el *Novum Organum* (1620), Bacon propuso obtener conocimiento a partir de la observación y la experimentación sistemáticas." },
+        { "label": "B", "text": "La teoría de la evolución de las especies por selección natural", "isCorrect": false, "explanation": "Incorrecta. La propuso Charles Darwin en el siglo XIX." },
+        { "label": "C", "text": "El descubrimiento de la circulación de la sangre en el cuerpo", "isCorrect": false, "explanation": "Incorrecta. La describió William Harvey en 1628." }
+      ] },
+    { "slug": "cs-027", "subareaSlug": "construccion-conocimiento", "topic": "Revolución Industrial", "difficulty": "easy",
+      "prompt": "¿Qué invento fue clave para mecanizar la producción durante la primera Revolución Industrial?",
+      "options": [
+        { "label": "A", "text": "El motor eléctrico de corriente", "isCorrect": false, "explanation": "Incorrecta. La electricidad se difundió en la industria durante la segunda Revolución Industrial, a fines del siglo XIX." },
+        { "label": "B", "text": "La máquina de vapor", "isCorrect": true, "explanation": "Correcta. La máquina de vapor, perfeccionada por James Watt, movió telares, minas, barcos y ferrocarriles." },
+        { "label": "C", "text": "La computadora", "isCorrect": false, "explanation": "Incorrecta. La computadora es un invento del siglo XX." }
+      ] },
+    { "slug": "cs-028", "subareaSlug": "construccion-conocimiento", "topic": "Revolución Industrial", "difficulty": "easy",
+      "prompt": "¿Cuál fue una consecuencia social de la Revolución Industrial?",
+      "options": [
+        { "label": "A", "text": "El crecimiento acelerado de las ciudades y de la clase obrera", "isCorrect": true, "explanation": "Correcta. Las fábricas atrajeron a la población del campo a las ciudades y se formó una numerosa clase obrera asalariada." },
+        { "label": "B", "text": "El regreso masivo de la población a las zonas rurales del país", "isCorrect": false, "explanation": "Incorrecta. Ocurrió lo contrario: la migración del campo a la ciudad." },
+        { "label": "C", "text": "La desaparición inmediata del trabajo infantil en las fábricas", "isCorrect": false, "explanation": "Incorrecta. El trabajo infantil fue común en las primeras fábricas; las leyes que lo limitaron llegaron después." }
+      ] },
+    { "slug": "cs-029", "subareaSlug": "construccion-conocimiento", "topic": "Revolución francesa", "difficulty": "easy",
+      "prompt": "¿Qué lema resumió los ideales de la Revolución francesa?",
+      "options": [
+        { "label": "A", "text": "«Paz, pan y tierra»", "isCorrect": false, "explanation": "Incorrecta. Fue una consigna bolchevique durante la Revolución rusa de 1917." },
+        { "label": "B", "text": "«Orden y progreso para toda la nación»", "isCorrect": false, "explanation": "Incorrecta. Es un lema inspirado en el positivismo, que figura en la bandera de Brasil." },
+        { "label": "C", "text": "«Libertad, igualdad, fraternidad»", "isCorrect": true, "explanation": "Correcta. Resume los ideales revolucionarios de 1789 y hoy es el lema de la República Francesa." }
+      ] },
+    { "slug": "cs-030", "subareaSlug": "construccion-conocimiento", "topic": "Revolución francesa", "difficulty": "easy",
+      "prompt": "¿Qué hecho de 1789 se considera el inicio simbólico de la Revolución francesa?",
+      "options": [
+        { "label": "A", "text": "La toma de la Bastilla", "isCorrect": true, "explanation": "Correcta. El 14 de julio de 1789 el pueblo de París tomó la fortaleza-prisión de la Bastilla, símbolo del poder absoluto del rey." },
+        { "label": "B", "text": "La coronación de Napoleón", "isCorrect": false, "explanation": "Incorrecta. Napoleón se coronó emperador en 1804, años después." },
+        { "label": "C", "text": "La batalla de Waterloo", "isCorrect": false, "explanation": "Incorrecta. Waterloo (1815) marcó la derrota final de Napoleón." }
+      ] },
+    { "slug": "cs-031", "subareaSlug": "construccion-conocimiento", "topic": "Materialismo histórico", "difficulty": "medium",
+      "prompt": "Según el materialismo histórico de Karl Marx, ¿qué determina en última instancia la organización de una sociedad?",
+      "options": [
+        { "label": "A", "text": "Las ideas religiosas de sus gobernantes", "isCorrect": false, "explanation": "Incorrecta. Para Marx las ideas forman parte de la superestructura, que depende de la base económica." },
+        { "label": "B", "text": "Las condiciones materiales de producción", "isCorrect": true, "explanation": "Correcta. El modo de producción (fuerzas productivas y relaciones de producción) es la base sobre la que se levantan las instituciones y las ideas." },
+        { "label": "C", "text": "El clima y la geografía de su territorio", "isCorrect": false, "explanation": "Incorrecta. Eso es el determinismo geográfico, una explicación distinta de la marxista." }
+      ] },
+    { "slug": "cs-032", "subareaSlug": "construccion-conocimiento", "topic": "Materialismo histórico", "difficulty": "medium",
+      "prompt": "Para el marxismo, ¿qué es la lucha de clases?",
+      "options": [
+        { "label": "A", "text": "La competencia entre los países por el control del comercio a nivel mundial", "isCorrect": false, "explanation": "Incorrecta. La lucha de clases se da dentro de una sociedad, entre grupos con posiciones económicas opuestas." },
+        { "label": "B", "text": "La rivalidad entre partidos políticos durante las campañas", "isCorrect": false, "explanation": "Incorrecta. Los partidos pueden expresar intereses de clase, pero la lucha de clases es un conflicto económico de fondo." },
+        { "label": "C", "text": "El conflicto entre dueños de los medios de producción y trabajadores", "isCorrect": true, "explanation": "Correcta. Para Marx, la historia está marcada por el conflicto entre quienes poseen los medios de producción y quienes venden su fuerza de trabajo." }
+      ] },
+    { "slug": "cs-033", "subareaSlug": "construccion-conocimiento", "topic": "Funcionalismo", "difficulty": "medium",
+      "prompt": "¿Cómo explica el funcionalismo, asociado a autores como Émile Durkheim, a la sociedad?",
+      "options": [
+        { "label": "A", "text": "Como un sistema cuyas partes cumplen funciones para su equilibrio", "isCorrect": true, "explanation": "Correcta. El funcionalismo compara la sociedad con un organismo: cada institución cumple una función que contribuye a su estabilidad." },
+        { "label": "B", "text": "Como un conflicto permanente entre clases sociales enfrentadas", "isCorrect": false, "explanation": "Incorrecta. Esa visión corresponde a las teorías del conflicto, como el marxismo." },
+        { "label": "C", "text": "Como una suma de decisiones individuales sin ninguna estructura común", "isCorrect": false, "explanation": "Incorrecta. El funcionalismo destaca justamente el peso de las estructuras sociales sobre los individuos." }
+      ] },
+    { "slug": "cs-034", "subareaSlug": "construccion-conocimiento", "topic": "Funcionalismo", "difficulty": "easy",
+      "prompt": "Desde el funcionalismo, ¿qué función cumple la escuela en la sociedad?",
+      "options": [
+        { "label": "A", "text": "Reproducir la dominación de una clase sobre las demás", "isCorrect": false, "explanation": "Incorrecta. Es la lectura de las teorías críticas o del conflicto, no la funcionalista." },
+        { "label": "B", "text": "Producir bienes materiales para su intercambio en el mercado", "isCorrect": false, "explanation": "Incorrecta. Esa es una función económica de las empresas, no de la escuela." },
+        { "label": "C", "text": "Socializar a las personas y transmitir normas compartidas", "isCorrect": true, "explanation": "Correcta. Para el funcionalismo, la escuela integra a las nuevas generaciones transmitiendo valores, normas y conocimientos comunes." }
+      ] },
+    { "slug": "cs-035", "subareaSlug": "construccion-conocimiento", "topic": "Teoría crítica", "difficulty": "medium",
+      "prompt": "La teoría crítica de la Escuela de Fráncfort (Adorno, Horkheimer, Marcuse) se caracteriza por:",
+      "options": [
+        { "label": "A", "text": "Describir los hechos sociales sin juzgarlos ni intentar cambiarlos nunca", "isCorrect": false, "explanation": "Incorrecta. Esa neutralidad es propia del positivismo, que la teoría crítica cuestiona." },
+        { "label": "B", "text": "Analizar las estructuras de dominación para transformar la sociedad", "isCorrect": true, "explanation": "Correcta. La teoría crítica busca desenmascarar las formas de dominación y contribuir a la emancipación de las personas." },
+        { "label": "C", "text": "Explicar la conducta de las personas solo por factores genéticos", "isCorrect": false, "explanation": "Incorrecta. La teoría crítica pone el acento en las condiciones sociales e históricas, no en la herencia biológica." }
+      ] },
+    { "slug": "cs-036", "subareaSlug": "construccion-conocimiento", "topic": "Teoría crítica", "difficulty": "hard",
+      "prompt": "Adorno y Horkheimer acuñaron el concepto de «industria cultural» para criticar:",
+      "options": [
+        { "label": "A", "text": "La falta de fábricas en los países que tienen una gran actividad artística", "isCorrect": false, "explanation": "Incorrecta. El concepto no trata sobre fábricas, sino sobre la manera en que se produce y consume la cultura." },
+        { "label": "B", "text": "La enseñanza de las artes en las escuelas públicas del país", "isCorrect": false, "explanation": "Incorrecta. La crítica se dirige a los medios masivos y al mercado, no a la educación artística." },
+        { "label": "C", "text": "La cultura producida en masa como mercancía que fomenta el conformismo", "isCorrect": true, "explanation": "Correcta. Para ellos, el cine, la radio y otros medios estandarizaban la cultura para venderla y volvían pasivo al público." }
+      ] },
+    { "slug": "cs-037", "subareaSlug": "fenomenos-sociales", "topic": "Discriminación", "difficulty": "medium",
+      "prompt": "¿Qué es la discriminación estructural?",
+      "options": [
+        { "label": "A", "text": "La desigualdad que se reproduce en normas, prácticas e instituciones", "isCorrect": true, "explanation": "Correcta. Es la desventaja persistente que resulta de cómo están organizadas las instituciones y las costumbres, aunque nadie la busque de manera directa." },
+        { "label": "B", "text": "Un acto aislado y ocasional de una persona en contra de otra en la calle", "isCorrect": false, "explanation": "Incorrecta. Un acto aislado es discriminación interpersonal; la estructural es sistemática y duradera." },
+        { "label": "C", "text": "La diferencia de opiniones entre dos grupos políticos rivales", "isCorrect": false, "explanation": "Incorrecta. Tener opiniones distintas no es discriminación." }
+      ] },
+    { "slug": "cs-038", "subareaSlug": "fenomenos-sociales", "topic": "Discriminación", "difficulty": "easy",
+      "prompt": "¿Cuál de las siguientes situaciones es un ejemplo de discriminación?",
+      "options": [
+        { "label": "A", "text": "Exigir un título profesional para ejercer la medicina", "isCorrect": false, "explanation": "Incorrecta. Es un requisito razonable relacionado con la actividad; no se basa en rasgos de la persona." },
+        { "label": "B", "text": "Negarle un empleo a una mujer por estar embarazada", "isCorrect": true, "explanation": "Correcta. Se le niega una oportunidad por una condición que no afecta su derecho al trabajo; la ley lo prohíbe." },
+        { "label": "C", "text": "Pedir una credencial para votar en las elecciones", "isCorrect": false, "explanation": "Incorrecta. Es un requisito general que se aplica a todas las personas por igual." }
+      ] },
+    { "slug": "cs-039", "subareaSlug": "fenomenos-sociales", "topic": "Derechos humanos", "difficulty": "easy",
+      "prompt": "¿Qué significa que los derechos humanos sean universales?",
+      "options": [
+        { "label": "A", "text": "Que solo los tienen las personas que son ciudadanas de cada país", "isCorrect": false, "explanation": "Incorrecta. Los derechos humanos corresponden a todas las personas, sean o no ciudadanas." },
+        { "label": "B", "text": "Que cada gobierno decide a quién los otorga", "isCorrect": false, "explanation": "Incorrecta. Los gobiernos deben reconocerlos y protegerlos, pero no los otorgan a su criterio." },
+        { "label": "C", "text": "Que corresponden a todas las personas, sin excepción", "isCorrect": true, "explanation": "Correcta. La universalidad significa que todas las personas tienen derechos humanos por el solo hecho de serlo." }
+      ] },
+    { "slug": "cs-040", "subareaSlug": "fenomenos-sociales", "topic": "Derechos humanos", "difficulty": "easy",
+      "prompt": "¿Qué organismo mexicano recibe quejas por violaciones a los derechos humanos cometidas por autoridades federales?",
+      "options": [
+        { "label": "A", "text": "La Comisión Nacional de los Derechos Humanos", "isCorrect": true, "explanation": "Correcta. La CNDH, organismo constitucional autónomo, recibe quejas contra autoridades federales y emite recomendaciones." },
+        { "label": "B", "text": "El Banco de México y su junta de gobierno", "isCorrect": false, "explanation": "Incorrecta. El Banco de México es el banco central y se encarga de la política monetaria." },
+        { "label": "C", "text": "La Secretaría de Hacienda y Crédito Público federal", "isCorrect": false, "explanation": "Incorrecta. Hacienda administra las finanzas públicas; no atiende quejas de derechos humanos." }
       ] }
   ]
 }
