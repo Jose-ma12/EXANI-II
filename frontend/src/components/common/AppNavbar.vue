@@ -58,7 +58,7 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b border-border-subtle bg-surface light:border-b-2 light:border-[rgba(180,122,25,0.55)] light:bg-[#FBF8F1]">
+  <header class="app-header sticky top-0 z-40 border-b border-border-subtle bg-surface light:border-b-2 light:border-[rgba(180,122,25,0.55)] light:bg-[#FBF8F1]">
     <div class="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
       <div class="flex items-center gap-6">
         <RouterLink :to="auth.isAuthenticated ? '/' : { name: 'login' }" class="flex items-center gap-3">

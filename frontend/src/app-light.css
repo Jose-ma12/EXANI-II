@@ -1,0 +1,127 @@
+/*
+ * Light mode of the inner screens: navy-to-bronze bars, antique gold canvas, soft blue cards.
+ * Every rule is limited to html.app-inner:not(.dark) on screen, so dark mode, printing and the
+ * sign-in screens are never affected. Unlayered on purpose: it wins over the Tailwind utilities.
+ */
+@media screen {
+  html.app-inner:not(.dark) {
+    --bg-app: #B47A19;
+    --bg-surface: #D3DDF2;
+    --bg-elevated: #D3DDF2;
+    --bg-muted: #E2E9F8;
+    --bg-input: #FFFFFF;
+    --bg-accent-soft: #BCCBEC;
+    --border-subtle: #A6B5DA;
+    --border-accent: #80500D;
+    --brand-accent: #5B3508;
+    --brand-accent-hover: #0B1935;
+    --brand-accent-soft: #BCCBEC;
+    --text-primary: #0B1935;
+    --text-heading: #0B1935;
+    --text-secondary: #1C2B4D;
+    --text-muted: #34446A;
+    --on-primary: #FFFFFF;
+    --color-white: #D3DDF2;
+    --color-slate-50: #E2E9F8;
+    --color-slate-100: #E2E9F8;
+    --color-slate-200: #A6B5DA;
+    --color-slate-300: #8E9FCB;
+    --color-slate-400: #56658A;
+    --color-slate-500: #34446A;
+    --color-slate-600: #1C2B4D;
+  }
+
+  html.app-inner:not(.dark) .app-canvas { background: #B47A19; }
+
+  /* Bars */
+  html.app-inner:not(.dark) :is(.app-header, .app-footer) {
+    background: linear-gradient(105deg, #0B1935 0%, #0B1935 45%, #5B3508 100%);
+    border-color: #D6A63A;
+  }
+  html.app-inner:not(.dark) .app-header {
+    --bg-surface: #0B1935;
+    --bg-elevated: #0B1935;
+    --border-subtle: rgba(214, 166, 58, 0.45);
+    --brand-accent: #D6A63A;
+    --text-primary: #FFFFFF;
+    --text-secondary: #FFFFFF;
+    --text-muted: #D5DCEC;
+    --color-white: rgba(255, 255, 255, 0.1);
+    --color-slate-50: rgba(255, 255, 255, 0.14);
+    --color-slate-500: #D5DCEC;
+    --color-slate-600: #FFFFFF;
+    color: #FFFFFF;
+  }
+  html.app-inner:not(.dark) .app-header :is(a, p, span, button, svg):not([role="menu"] *) { color: #FFFFFF; }
+  html.app-inner:not(.dark) .app-header .text-brand-700 { color: #D6A63A; }
+  html.app-inner:not(.dark) .app-header nav a[aria-current="page"] { color: #D6A63A; border-color: #D6A63A; }
+  html.app-inner:not(.dark) .app-header :is(.bg-brand-700, .avatar) {
+    background: linear-gradient(135deg, #D6A63A, #B47A19);
+    color: #0B1935;
+  }
+  html.app-inner:not(.dark) .app-header .bg-brand-700 svg,
+  html.app-inner:not(.dark) .app-header span.avatar { color: #0B1935; }
+  html.app-inner:not(.dark) .app-header button:hover { background-color: rgba(255, 255, 255, 0.14); }
+  /* The account menu drops over the page, so it uses the card colors */
+  html.app-inner:not(.dark) .app-header [role="menu"] {
+    background: #D3DDF2;
+    color: #0B1935;
+    --text-primary: #0B1935;
+    --text-secondary: #1C2B4D;
+    --color-slate-500: #34446A;
+    --color-slate-100: #A6B5DA;
+  }
+  html.app-inner:not(.dark) .app-header [role="menu"] p { color: #0B1935; }
+  html.app-inner:not(.dark) .app-header [role="menu"] [role="menuitem"] { color: #9F1239; }
+  html.app-inner:not(.dark) .app-header [role="menu"] [role="menuitem"]:hover { background: #BCCBEC; }
+  html.app-inner:not(.dark) .app-footer p { color: #D5DCEC; }
+
+  /* Tables */
+  html.app-inner:not(.dark) tbody tr:nth-child(odd) { background-color: #D3DDF2; }
+  html.app-inner:not(.dark) tbody tr:nth-child(even) { background-color: #E2E9F8; }
+  html.app-inner:not(.dark) tbody tr:hover { background-color: #BCCBEC; }
+
+  /* Inicio */
+  html.app-inner:not(.dark) .fit .mode-card:not(.mode-card-active) { background: #D3DDF2; border-color: #A6B5DA; }
+  html.app-inner:not(.dark) .fit .mode-card-active {
+    background: linear-gradient(105deg, #0B1935 55%, #5B3508) !important;
+    border-color: #D6A63A !important;
+    --text-primary: #FFFFFF;
+    --brand-accent: #D6A63A;
+  }
+  html.app-inner:not(.dark) .fit .mode-card-active p { color: #FFFFFF; }
+  html.app-inner:not(.dark) .fit .toggle-row { background: #E2E9F8; border-color: #A6B5DA; }
+  html.app-inner:not(.dark) .fit aside > div.rounded-xl { background: #D3DDF2; border-color: #A6B5DA; }
+  html.app-inner:not(.dark) .fit aside button.bg-brand-700 {
+    background: linear-gradient(135deg, #D6A63A, #B47A19);
+    color: #0B1935;
+  }
+  html.app-inner:not(.dark) .fit :is(.step-title, h3) { color: #5B3508; }
+  html.app-inner:not(.dark) .fit section section h3 button { border-bottom: 2px solid #B47A19; }
+  html.app-inner:not(.dark) .fit input[type="checkbox"] { accent-color: #0B1935; }
+
+  /* Text that sits straight on the gold canvas is navy; inside cards the usual hierarchy comes back */
+  html.app-inner:not(.dark) .app-canvas {
+    --text-secondary: #0B1935;
+    --text-muted: #0B1935;
+    --brand-accent: #0B1935;
+    --color-slate-500: #0B1935;
+    --color-slate-600: #0B1935;
+    --color-rose-700: #4C0519;
+  }
+  html.app-inner:not(.dark) .app-canvas :is(.card, .fit, .bg-white, .bg-surface, .bg-elevated, .bg-surface-muted, table, [role="dialog"]) {
+    --text-secondary: #1C2B4D;
+    --text-muted: #34446A;
+    --brand-accent: #5B3508;
+    --color-slate-500: #34446A;
+    --color-slate-600: #1C2B4D;
+    --color-rose-700: #9F1239;
+  }
+  html.app-inner:not(.dark) .app-results { background: #B47A19; }
+
+  /* No ivory or cream left */
+  html.app-inner:not(.dark) { --brand-ivory: #E2E9F8; }
+  html.app-inner:not(.dark) :is(.light\:border-\[\#CCB27F\]) { border-color: #8E9FCB; }
+  html.app-inner:not(.dark) :is(.light\:ring-\[\#CCB27F\], .light\:ring-\[\#CCB27F\]\/70) { --tw-ring-color: #8E9FCB; }
+  html.app-inner:not(.dark) [role="progressbar"] { background-color: #FFFFFF; }
+}

@@ -134,7 +134,7 @@ function newSimulation() {
 </script>
 
 <template>
-  <div v-if="result && attempt" class="min-h-screen bg-slate-100 dark:bg-slate-950">
+  <div v-if="result && attempt" class="app-results min-h-screen bg-slate-100 dark:bg-slate-950">
     <header class="border-b border-border-subtle bg-white dark:border-border-subtle dark:bg-surface">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <div>
