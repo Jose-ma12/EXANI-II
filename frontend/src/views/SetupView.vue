@@ -208,51 +208,50 @@ function resetAll() {
 
 <template>
   <!-- Bottom padding below 1024 px so the fixed bar never covers the last content -->
-  <main class="mx-auto max-w-[1320px] px-4 pb-32 pt-6 sm:px-6 sm:pt-8 lg:pb-8">
+  <main class="fit mx-auto w-full max-w-[1320px] px-4 pb-32 pt-2 sm:px-6 lg:pb-2">
     <!-- Two clear entries: the full simulation or a practice -->
-    <div class="mb-6 grid gap-3 sm:grid-cols-2" role="group" aria-label="¿Qué quieres hacer?">
+    <div class="mb-2 grid gap-3 sm:grid-cols-2" role="group" aria-label="¿Qué quieres hacer?">
       <button type="button" class="mode-card" :class="config.mode === 'simulacro' ? 'mode-card-active' : ''" :aria-pressed="config.mode === 'simulacro'" @click="setMode('simulacro')">
         <div class="flex items-center gap-2 text-lg font-semibold text-text-primary dark:text-text-primary"><Clock3 class="h-5 w-5 text-brand-700 dark:text-brand-400" />Simulacro</div>
         <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">Examen completo: 4 h 30 min (270 min) sin receso, con cierre automático.</p>
       </button>
       <button type="button" class="mode-card" :class="config.mode === 'practica' ? 'mode-card-active' : ''" :aria-pressed="config.mode === 'practica'" @click="setMode('practica')">
         <div class="flex items-center gap-2 text-lg font-semibold text-text-primary dark:text-text-primary"><BookOpenCheck class="h-5 w-5 text-brand-700 dark:text-brand-400" />Practicar</div>
-        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">Por área, subárea o módulo, sin límite obligatorio. Puedes pausar y limpiar respuestas.</p>
+        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">Por área, subárea o módulo, sin límite de tiempo y con pausa.</p>
       </button>
     </div>
-    <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+    <div class="grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
       <!-- Columna izquierda: configuración -->
-      <section class="card p-5 sm:p-6">
-        <h1 class="text-xl font-semibold text-text-primary dark:text-text-primary">{{ isPractice ? 'Configura tu práctica' : 'Configura tu simulacro' }}</h1>
-        <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">{{ isPractice ? 'Elige las áreas o módulos que quieres practicar.' : 'Elige los módulos disciplinares; las áreas transversales se incluyen siempre.' }} El banco actual es una muestra inicial con reactivos originales.</p>
+      <section class="card min-w-0 p-4">
+        <h1 class="text-base font-semibold text-text-primary dark:text-text-primary">{{ isPractice ? 'Configura tu práctica' : 'Configura tu simulacro' }}</h1>
+        <p class="text-xs text-slate-600 dark:text-slate-300">{{ isPractice ? 'Elige las áreas o módulos que quieres practicar.' : 'Elige los módulos disciplinares; las áreas transversales se incluyen siempre.' }}</p>
 
-        <div v-if="!isPractice" class="mt-6">
+        <div v-if="!isPractice" class="mt-2">
           <p class="step-title">1. Perfil rápido</p>
-          <div class="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+          <div class="mt-1.5 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
             <button
               v-for="profile in QUICK_PROFILES"
               :key="profile.id"
               type="button"
-              class="rounded-xl border px-3.5 py-2.5 text-left transition"
+              class="rounded-lg border px-3 py-1.5 text-left transition"
               :class="JSON.stringify([...selectedModules].sort()) === JSON.stringify([...profile.moduleIds].sort())
                 ? 'border-brand-600 bg-brand-50 dark:border-brand-500 dark:bg-brand-950/40'
                 : 'border-slate-200 bg-white hover:bg-app dark:border-border-subtle dark:bg-surface dark:hover:bg-slate-800'"
               @click="applyProfile(profile.id)"
             >
               <p class="text-sm font-medium text-text-primary dark:text-text-primary">{{ profile.name }}</p>
-              <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">{{ profile.description }}</p>
+              <p class="truncate text-[11px] text-slate-600 dark:text-slate-300" :title="profile.description">{{ profile.description }}</p>
             </button>
           </div>
         </div>
 
-        <div v-if="isPractice && catalog.status === 'ready'" class="mt-6">
+        <div v-if="isPractice && catalog.status === 'ready'" class="mt-2">
           <p class="step-title">1. Áreas</p>
-          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Elige una o más áreas; puedes combinarlas con módulos.</p>
-          <div class="mt-3 grid gap-2.5 md:grid-cols-2 xl:grid-cols-4">
+                    <div class="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
             <label
               v-for="area in practiceAreas"
               :key="area.id"
-              class="flex cursor-pointer gap-2.5 rounded-xl border px-3 py-2.5 transition hover:border-border-subtle dark:hover:border-slate-500"
+              class="flex min-w-0 cursor-pointer gap-2 rounded-lg border px-3 py-1.5 transition hover:border-border-subtle dark:hover:border-slate-500"
               :class="selectedModules.includes(area.id) ? 'border-brand-600 bg-brand-50 ring-1 ring-brand-600 dark:border-brand-500 dark:bg-brand-950/40 dark:ring-brand-500' : 'border-slate-200 bg-white dark:border-border-subtle dark:bg-surface'"
             >
               <input type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 rounded border-border-subtle text-brand-700 focus:ring-brand-600" :checked="selectedModules.includes(area.id)" @change="toggleModule(area.id)" />
@@ -261,23 +260,23 @@ function resetAll() {
                   <span class="text-sm font-medium leading-snug text-text-primary dark:text-slate-50">{{ area.name }}</span>
                   <span class="shrink-0 text-[11px] font-semibold text-slate-500 dark:text-text-secondary">{{ area.officialQuestionCount }}</span>
                 </div>
-                <p class="mt-0.5 line-clamp-2 text-xs text-slate-600 dark:text-slate-300">{{ area.kind === 'diagnostico' ? 'Diagnóstico: no suma al puntaje global.' : area.description }}</p>
+                <p class="truncate text-[11px] text-slate-600 dark:text-slate-300 lg:hidden">{{ area.kind === 'diagnostico' ? 'Diagnóstico: no suma al puntaje global.' : area.description }}</p>
               </div>
             </label>
           </div>
         </div>
 
-        <div class="mt-6">
+        <div class="mt-2">
           <div class="flex flex-wrap items-end justify-between gap-2">
             <div>
               <p class="step-title">2. {{ isPractice ? 'Módulos' : 'Módulos disciplinares' }}</p>
-              <p v-if="isPractice" class="mt-1 text-sm text-slate-600 dark:text-slate-300">Cualquier combinación: un módulo, varios o ninguno si ya elegiste un área.</p>
-              <p v-else class="mt-1 text-sm text-slate-600 dark:text-slate-300">Elige <strong class="font-semibold text-slate-800 dark:text-text-primary">2 módulos específicos</strong> (24 reactivos c/u), <strong class="font-semibold text-slate-800 dark:text-text-primary">Premedicina</strong> sola (48) o el <strong class="font-semibold text-slate-800 dark:text-text-primary">par de módulos generales</strong>.</p>
+              <p v-if="isPractice" class="text-xs text-slate-600 dark:text-slate-300">Cualquier combinación: un módulo, varios o ninguno si ya elegiste un área.</p>
+              <p v-else class="text-xs text-slate-600 dark:text-slate-300">Elige <strong class="font-semibold text-slate-800 dark:text-text-primary">2 módulos específicos</strong> (24 reactivos c/u), <strong class="font-semibold text-slate-800 dark:text-text-primary">Premedicina</strong> sola (48) o el <strong class="font-semibold text-slate-800 dark:text-text-primary">par de módulos generales</strong>.</p>
             </div>
             <p class="text-xs font-medium text-slate-500 dark:text-text-secondary">Seleccionados: {{ selectedModules.length }}</p>
           </div>
 
-          <div class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div class="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div class="inline-flex self-start rounded-lg border border-slate-200 p-0.5 text-xs dark:border-border-subtle" role="group" aria-label="Filtrar módulos">
               <button
                 v-for="f in filterOptions"
@@ -303,20 +302,21 @@ function resetAll() {
             <p>No se pudo cargar el catálogo de módulos. {{ catalog.error }}</p>
             <button type="button" class="mt-2 font-semibold underline underline-offset-2" @click="catalog.load(true)">Reintentar</button>
           </div>
-          <div v-else class="mt-3 space-y-4">
+          <div v-else class="mt-3 grid gap-x-2 gap-y-3 sm:grid-cols-2 lg:grid-cols-5">
             <section v-for="group in groupedModules" :key="group.id" :aria-labelledby="`grupo-${group.id}`">
               <h3 :id="`grupo-${group.id}`" class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-text-secondary">
                 <!-- Below 1024 px the heading folds its group; on desktop every group is open -->
                 <button type="button" class="flex w-full items-center justify-between gap-2 py-1 text-left lg:pointer-events-none" :aria-expanded="isGroupOpen(group)" @click="toggleGroup(group)">
-                  <span>{{ group.title }} <span class="font-normal normal-case tracking-normal">· {{ group.modules.filter((m) => selectedModules.includes(m.id)).length }}/{{ group.modules.length }}</span></span>
+                  <span class="truncate" :title="group.title"><span class="sr-only">{{ group.title }}</span><span aria-hidden="true">{{ ({ salud: 'Salud', sociales: 'Sociales', economicas: 'Económicas' } as Record<string, string>)[group.id] ?? group.title }}</span> <span class="font-normal normal-case tracking-normal">· {{ group.modules.filter((m) => selectedModules.includes(m.id)).length }}/{{ group.modules.length }}</span></span>
                   <ChevronDown class="h-4 w-4 transition lg:hidden" :class="isGroupOpen(group) ? 'rotate-180' : ''" />
                 </button>
               </h3>
-              <div class="mt-2 gap-2.5 md:grid-cols-2 xl:grid-cols-3 lg:grid" :class="isGroupOpen(group) ? 'grid' : 'hidden'">
+              <div class="mt-1 flex-col gap-1 lg:flex" :class="isGroupOpen(group) ? 'flex' : 'hidden'">
             <label
               v-for="mod in group.modules"
               :key="mod.id"
-              class="flex cursor-pointer gap-2.5 rounded-xl border px-3 py-2.5 transition hover:border-border-subtle dark:hover:border-slate-500"
+              :title="[mod.description, moduleHint(mod)].filter(Boolean).join(' ')"
+              class="flex min-h-[34px] cursor-pointer items-center gap-2 rounded-lg border px-2 py-1 transition hover:border-brand-500"
               :class="selectedModules.includes(mod.id) ? 'border-brand-600 bg-brand-50 ring-1 ring-brand-600 dark:border-brand-500 dark:bg-brand-950/40 dark:ring-brand-500' : 'border-slate-200 bg-white dark:border-border-subtle dark:bg-surface'"
             >
               <input
@@ -325,31 +325,21 @@ function resetAll() {
                 :checked="selectedModules.includes(mod.id)"
                 @change="toggleModule(mod.id)"
               />
-              <div class="min-w-0 flex-1">
-                <div class="flex items-start justify-between gap-2">
-                  <span class="text-sm font-medium leading-snug text-text-primary dark:text-slate-50">{{ mod.name }}</span>
-                  <span class="shrink-0 text-[11px] font-semibold text-slate-500 dark:text-text-secondary">{{ mod.officialQuestionCount }}</span>
-                </div>
-                <p class="mt-0.5 line-clamp-2 text-xs text-slate-600 dark:text-slate-300">{{ mod.description }}</p>
-                <div v-if="mod.type === 'general' || !hasSample(mod) || moduleHint(mod)" class="mt-1.5 flex flex-wrap items-center gap-1.5">
-                  <span v-if="mod.type === 'general'" class="badge border-violet-200 text-violet-700 dark:border-violet-800 dark:text-violet-300">General</span>
-                  <span v-if="!hasSample(mod)" class="badge border-slate-200 text-slate-500 dark:border-border-subtle dark:text-text-secondary">Sin muestra</span>
-                  <span v-if="moduleHint(mod)" class="text-[11px] text-slate-500 dark:text-text-secondary">{{ moduleHint(mod) }}</span>
-                </div>
-              </div>
+              <span class="min-w-0 text-[12.5px] font-medium leading-tight text-text-primary dark:text-slate-50">{{ mod.name.replace(' (módulo general)', '') }}</span>
             </label>
               </div>
             </section>
           </div>
           <p v-if="catalog.status === 'ready' && visibleModules.length === 0" class="mt-3 rounded-lg border border-dashed border-border-subtle px-4 py-6 text-center text-sm text-slate-500 dark:border-border-subtle dark:text-text-secondary">Ningún módulo coincide con el filtro.</p>
 
-          <div class="mt-3 rounded-lg border px-4 py-2.5 text-sm" role="status" :class="validation.ok ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300' : 'border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200'">
+          <div v-show="!isPractice || !validation.ok || changeNote" class="mt-2 rounded-lg border px-3 py-1.5 text-xs" role="status" :class="validation.ok ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300' : 'border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200'">
             <p v-if="changeNote" class="font-medium">{{ changeNote }}</p>
             <p>{{ validation.message }}</p>
           </div>
         </div>
-        <div v-if="isPractice && selectedModules.length" class="mt-6">
-          <p class="step-title">3. Subáreas y cantidad</p>
+        <div v-if="isPractice && selectedModules.length" class="mt-2 flex flex-wrap items-start justify-between gap-2">
+          <details class="min-w-0 flex-1">
+          <summary class="step-title cursor-pointer">3. Subáreas (opcional)</summary>
           <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Por defecto entran todas las subáreas de cada área elegida. Las lecturas siempre entran completas.</p>
           <div class="mt-3 space-y-2.5">
             <fieldset v-for="id in selectedModules" :key="id" class="rounded-xl border border-slate-200 px-3 pb-2.5 pt-1 dark:border-border-subtle">
@@ -362,24 +352,27 @@ function resetAll() {
               </div>
             </fieldset>
           </div>
-          <p id="limit-label" class="mt-4 text-sm font-medium text-text-primary dark:text-text-primary">Cantidad de reactivos</p>
-          <div class="mt-2 inline-flex rounded-lg border border-slate-200 p-0.5 text-sm dark:border-border-subtle" role="group" aria-labelledby="limit-label">
+          </details>
+          <div class="flex flex-wrap items-center gap-2">
+          <p id="limit-label" class=" text-sm font-medium text-text-primary dark:text-text-primary">Cantidad de reactivos</p>
+          <div class="inline-flex rounded-lg border border-slate-200 p-0.5 text-xs dark:border-border-subtle" role="group" aria-labelledby="limit-label">
             <button
               v-for="opt in LIMIT_OPTIONS"
               :key="opt.label"
               type="button"
-              class="rounded-md px-4 py-1.5 font-medium transition"
+              class="rounded-md px-3 py-1 font-medium transition"
               :class="(config.questionLimit ?? null) === opt.value ? 'bg-brand-700 text-on-primary' : 'text-slate-600 hover:text-text-primary dark:text-slate-300 dark:hover:text-on-primary'"
               :aria-pressed="(config.questionLimit ?? null) === opt.value"
               @click="store.updateSetupDraft({ questionLimit: opt.value })"
             >{{ opt.label }}</button>
           </div>
         </div>
+        </div>
       </section>
 
       <!-- Columna derecha: resumen y acción, siempre visible en escritorio -->
-      <aside class="space-y-4 lg:sticky lg:top-[84px]">
-        <div class="card p-5">
+      <aside class="flex flex-col gap-3">
+        <div class="card flex-1 p-4">
           <h2 class="font-semibold text-text-primary dark:text-text-primary">Tu selección</h2>
           <dl class="mt-3 space-y-2 text-sm">
             <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-text-secondary">Modo</dt><dd class="text-right font-medium text-slate-800 dark:text-text-primary">{{ config.mode === 'simulacro' ? 'Simulacro (270 min)' : 'Práctica' }}</dd></div>
@@ -421,7 +414,7 @@ function resetAll() {
         </div>
 
         <details class="card group">
-          <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-sm font-semibold text-text-primary dark:text-text-primary">
+          <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-2 text-sm font-semibold text-text-primary dark:text-text-primary">
             Estructura oficial (referencia)
             <ChevronDown class="h-4 w-4 text-slate-500 transition group-open:rotate-180" />
           </summary>
@@ -441,7 +434,7 @@ function resetAll() {
           </ul>
         </details>
 
-        <div class="flex gap-2.5 rounded-2xl border border-slate-200 bg-app px-4 py-3 text-xs text-slate-600 dark:border-border-subtle dark:bg-surface/60 dark:text-slate-300">
+        <div class="flex gap-2 rounded-xl border border-slate-200 bg-app px-3 py-2 text-[11px] leading-snug text-slate-600 dark:border-border-subtle dark:bg-surface/60 dark:text-slate-300">
           <TriangleAlert class="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
           <p><span class="font-semibold text-slate-800 dark:text-text-primary">Aviso importante:</span> simulador independiente, no afiliado al Ceneval. La calificación es orientativa y no corresponde a la fórmula psicométrica oficial.</p>
         </div>
@@ -474,4 +467,13 @@ function resetAll() {
 .badge { @apply rounded-md border px-1.5 py-px text-[10px] font-medium uppercase tracking-wide; }
 .toggle-row { @apply flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-app px-3 py-2.5 hover:border-border-subtle dark:border-border-subtle dark:bg-slate-800/60 dark:hover:border-slate-600; }
 summary::-webkit-details-marker { display: none; }
+</style>
+
+<style scoped>
+.fit .mode-card{display:flex;align-items:center;gap:.75rem}
+.fit .mode-card > div{font-size:1rem}
+.fit .mode-card p{margin:0}
+.fit .mode-card{padding:.45rem 1rem}
+.fit .mode-card p{margin-top:.1rem;font-size:.75rem}
+.fit .toggle-row{padding:.5rem .75rem}
 </style>
