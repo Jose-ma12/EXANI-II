@@ -47,7 +47,7 @@
     "prettier": "^3.10.3",
     "supertest": "^7.2.2",
     "tsx": "^4.21.0",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "typescript-eslint": "^8.77.0",
     "vitest": "^4.1.7"
   },
